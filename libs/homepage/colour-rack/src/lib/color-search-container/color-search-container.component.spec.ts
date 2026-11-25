@@ -1,65 +1,175 @@
 /*
- * Copyright (c) 2024-2026. Frank-Peter Andrä
+ * Copyright (c) 2026. Frank-Peter Andrä
  * All rights reserved.
  */
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { By, Meta, Title } from '@angular/platform-browser';
-import { type Mocked, createMock } from '@application-platform/testing';
-import { assert, vi } from 'vitest';
+import { Meta, Title } from '@angular/platform-browser';
+import { of, Subject } from 'rxjs';
+import { vi } from 'vitest';
 
+import asset from '../../assets/colors.json';
 import { setupTestingModule } from '../../test-setup';
-import { ColorGridComponent } from '../color-grid/color-grid.component';
+import type { Color } from '../models/color.model';
+import { ColorService } from '../services/color.service';
 
 import { ColorSearchContainerComponent } from './color-search-container.component';
 
 describe('ColorSearchContainerComponent', () => {
 	let fixture: ComponentFixture<ColorSearchContainerComponent>;
-	let mockMeta: Mocked<Meta>;
-	let mockTitle: Mocked<Title>;
+	const request = vi.fn<ColorService['getColors']>();
+	const updateTag = vi.fn();
+	const setTitle = vi.fn();
+
+	function createPaints(count: number): Color[] {
+		return Array.from({ length: count }, (_, index) => ({
+			name: `Paint ${index}`,
+			sku: String(index),
+			alternativeNames: [],
+			type: 'M',
+			mainColor: '#123456'
+		}));
+	}
+
+	function render(): void {
+		fixture = TestBed.createComponent(ColorSearchContainerComponent);
+		fixture.detectChanges();
+	}
+
+	function tiles(): HTMLButtonElement[] {
+		return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.color-tile'));
+	}
+
+	function search(value: string): void {
+		const input = (fixture.nativeElement as HTMLElement).querySelectorAll('input')[0];
+		input.value = value;
+		input.dispatchEvent(new Event('input'));
+		fixture.detectChanges();
+	}
 
 	beforeEach(async () => {
-		mockMeta = createMock<Meta>({
-			addTag: vi.fn()
-		});
-
-		mockTitle = createMock<Title>({
-			setTitle: vi.fn()
-		});
-
+		request.mockReset();
 		await setupTestingModule({
 			imports: [ColorSearchContainerComponent],
 			providers: [
-				{ provide: Meta, useValue: mockMeta },
-				{ provide: Title, useValue: mockTitle }
+				{ provide: ColorService, useValue: { getColors: request } },
+				{ provide: Meta, useValue: { updateTag } },
+				{ provide: Title, useValue: { setTitle } }
 			]
 		});
-
-		fixture = TestBed.createComponent(ColorSearchContainerComponent);
-
-		fixture.detectChanges();
 	});
 
-	it('forwards typed and cleared search terms to the grid input', () => {
-		const input = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('cr-color-search input');
-		assert(input);
-		const grid = fixture.debugElement.query(By.directive(ColorGridComponent)).componentInstance as ColorGridComponent;
+	it('renders the exported layout and preserves positions when sorting or filtering', async () => {
+		request.mockReturnValue(of(asset as Color[]));
+		render();
 
-		input.value = 'blue';
-		input.dispatchEvent(new Event('input'));
-		fixture.detectChanges();
-		expect(grid.searchQuery()).toBe('blue');
+		expect(tiles()[0].textContent).toContain(asset[0].name);
+		expect(tiles()[0].textContent).toContain('1 - 1');
 
-		input.value = '';
-		input.dispatchEvent(new Event('input'));
+		await fixture.whenStable();
+		const [sort] = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('theme-select [role=combobox]');
+		sort.click();
 		fixture.detectChanges();
-		expect(grid.searchQuery()).toBe('');
+
+		const [, nameOrder] = document.querySelectorAll<HTMLButtonElement>('.cdk-overlay-container [role=option]');
+		nameOrder.click();
+		fixture.detectChanges();
+
+		const firstByName = [...asset].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))[0];
+		expect(tiles()[0].textContent).toContain(firstByName.name);
+
+		const paint = asset[12];
+		search(`  ${paint.sku.toUpperCase()}  `);
+		expect(tiles().map((tile) => tile.textContent)).toEqual([expect.stringContaining('2 - 1')]);
+
+		search('');
+		expect(tiles()[0].textContent).toContain(firstByName.name);
+		expect(request).toHaveBeenCalledOnce();
 	});
 
-	it('should set the page metadata', () => {
-		expect(mockTitle.setTitle).toHaveBeenCalledWith('colourRackI18n.ColorSearchContainer.meta.Title');
+	it('finds alternative names and barcodes and handles zero results', () => {
+		const color: Color = {
+			name: 'Blue',
+			sku: '001',
+			alternativeNames: ['Azure (GW)'],
+			barcode: '012345',
+			type: 'M',
+			mainColor: '#123456'
+		};
+		request.mockReturnValue(of([color]));
+		render();
 
-		expect(mockMeta.addTag).toHaveBeenCalledWith({
+		search('  AZURE ');
+		expect(tiles()[0].textContent).toContain('Blue');
+		search('012345');
+		expect(tiles()).toHaveLength(1);
+		search('red');
+		expect(tiles()).toHaveLength(0);
+		expect(fixture.nativeElement.querySelector('output')).toBeTruthy();
+		expect(color).not.toHaveProperty('row');
+	});
+
+	it('renders at most 48 tiles for a catalog of 2,401 paints', () => {
+		request.mockReturnValue(of(createPaints(2401)));
+		render();
+
+		expect(tiles()).toHaveLength(48);
+		const root = fixture.nativeElement as HTMLElement;
+		expect(root.querySelector('theme-pagination')?.textContent).toContain('1 / 51');
+	});
+
+	it('reaches the last page from the bottom controls and resets paging when searching', () => {
+		request.mockReturnValue(of(createPaints(49)));
+		render();
+
+		const root = fixture.nativeElement as HTMLElement;
+		const [bottomPrevious, bottomNext] = root.querySelectorAll<HTMLButtonElement>('theme-pagination:last-child button');
+		const [, topNext] = root.querySelectorAll<HTMLButtonElement>('theme-pagination:first-of-type button');
+		expect(bottomPrevious.disabled).toBe(true);
+
+		bottomNext.click();
+		fixture.detectChanges();
+		expect(tiles()).toHaveLength(1);
+		expect(tiles()[0].textContent).toContain('Paint 48');
+		expect(document.activeElement).toBe(root.querySelector('output'));
+		expect(bottomPrevious.disabled).toBe(false);
+		expect(bottomNext.disabled).toBe(true);
+		expect(topNext.disabled).toBe(true);
+
+		bottomPrevious.click();
+		fixture.detectChanges();
+		expect(tiles()[0].textContent).toContain('Paint 0');
+
+		topNext.click();
+		fixture.detectChanges();
+		search('paint 12');
+		expect(tiles()).toHaveLength(1);
+		expect(tiles()[0].textContent).toContain('Paint 12');
+	});
+
+	it('shows loading and error states and retries the asset request', () => {
+		const pending = new Subject<Color[]>();
+		request.mockReturnValueOnce(pending).mockReturnValueOnce(of(asset as Color[]));
+		render();
+
+		expect(fixture.nativeElement.querySelector('output')).toBeTruthy();
+		pending.error(new Error('load failed'));
+		fixture.detectChanges();
+
+		expect(fixture.nativeElement.querySelector('[role=alert]')).toBeTruthy();
+		(fixture.nativeElement as HTMLElement).querySelectorAll('button')[0].click();
+		fixture.detectChanges();
+
+		expect(tiles().length).toBeGreaterThan(0);
+		expect(request).toHaveBeenCalledTimes(2);
+	});
+
+	it('sets the page metadata', () => {
+		request.mockReturnValue(of([]));
+		render();
+
+		expect(setTitle).toHaveBeenCalledWith('colourRackI18n.ColorSearchContainer.meta.Title');
+		expect(updateTag).toHaveBeenCalledWith({
 			name: 'description',
 			content: 'colourRackI18n.ColorSearchContainer.meta.Description'
 		});
