@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Page not found</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Page not found</defaultText><usage>Message</usage><usageDescription>Text „PageNotFound“ für Error404Component.lbl im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

@@ -6,9 +6,10 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { TreeViewComponent, type FolderItem, type LeafItem, type TreeItems } from '@application-platform/shared/ui-theme';
-import { Scopes, TranslationPipe } from '@application-platform/shared-ui';
+import { TranslationPipe } from '@application-platform/shared-ui';
 
 import { i18nTextModules } from '../../../i18n/i18n';
+import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
@@ -19,13 +20,13 @@ import { Description } from '../../description';
 	templateUrl: './tree-view-demo.component.html'
 })
 export class TreeViewDemoComponent {
-	protected readonly i18nTextModules = i18nTextModules;
-	protected readonly Scopes = Scopes;
+	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
+	protected readonly translationScope = translationScope;
 	protected readonly selectedItemContent = signal<unknown>(undefined);
 
 	protected readonly description: Description = {
-		title: i18nTextModules.TreeView.lbl.Title,
-		description: i18nTextModules.TreeView.lbl.Description,
+		title: i18nTextModules['demo-feature'].TreeView.lbl.Title,
+		description: i18nTextModules['demo-feature'].TreeView.lbl.Description,
 		usage:
 			'<!-- Basic TreeView with folders and leafs -->\n' +
 			'<theme-tree-view [items]="items" (selectedItem)="onItemSelected($event)"></theme-tree-view>\n\n' +
@@ -43,37 +44,37 @@ export class TreeViewDemoComponent {
 				{
 					columns: [
 						{ value: 'items', span: 2, columntype: 'code', type: 'TreeItems[]', optional: false },
-						{ value: i18nTextModules.TreeView.lbl.Items, span: 10, columntype: 'string' }
+						{ value: i18nTextModules['demo-feature'].TreeView.lbl.Items, span: 10, columntype: 'string' }
 					]
 				},
 				{
 					columns: [
 						{ value: 'selectedItem', span: 2, columntype: 'code', type: 'Output<unknown>', optional: false },
-						{ value: i18nTextModules.TreeView.lbl.SelectedItem, span: 10, columntype: 'string' }
+						{ value: i18nTextModules['demo-feature'].TreeView.lbl.SelectedItem, span: 10, columntype: 'string' }
 					]
 				},
 				{
 					columns: [
 						{ value: 'LeafItem<T>', span: 2, columntype: 'code', type: 'Type', optional: false },
-						{ value: i18nTextModules.TreeView.lbl.LeafItem, span: 10, columntype: 'string' }
+						{ value: i18nTextModules['demo-feature'].TreeView.lbl.LeafItem, span: 10, columntype: 'string' }
 					]
 				},
 				{
 					columns: [
 						{ value: 'FolderItem', span: 2, columntype: 'code', type: 'Type', optional: false },
-						{ value: i18nTextModules.TreeView.lbl.FolderItem, span: 10, columntype: 'string' }
+						{ value: i18nTextModules['demo-feature'].TreeView.lbl.FolderItem, span: 10, columntype: 'string' }
 					]
 				},
 				{
 					columns: [
 						{ value: 'expanded', span: 2, columntype: 'code', type: 'boolean', optional: true },
-						{ value: i18nTextModules.TreeView.lbl.Expanded, span: 10, columntype: 'string' }
+						{ value: i18nTextModules['demo-feature'].TreeView.lbl.Expanded, span: 10, columntype: 'string' }
 					]
 				},
 				{
 					columns: [
 						{ value: 'content', span: 2, columntype: 'code', type: 'T (generic)', optional: true },
-						{ value: i18nTextModules.TreeView.lbl.Content, span: 10, columntype: 'string' }
+						{ value: i18nTextModules['demo-feature'].TreeView.lbl.Content, span: 10, columntype: 'string' }
 					]
 				}
 			]

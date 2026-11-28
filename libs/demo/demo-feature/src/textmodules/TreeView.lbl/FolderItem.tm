@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Type for folder items.</text>
     </translation>
-    <version>0.1.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Type for folder items.</defaultText><usage>Message</usage><usageDescription>Text „FolderItem“ für TreeView.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

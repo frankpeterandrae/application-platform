@@ -1,0 +1,16 @@
+{
+	"streamdeck-yamaha-tsr700": {
+		"Description": "Elgato Stream Deck Plugin for Yamaha TSR-700 / RX-V6A receivers",
+		"Localization": {
+			"Forward": "Forward",
+			"NoTitle": "No title",
+			"NowPlaying": "Now Playing",
+			"Paused": "Paused",
+			"Playing": "Playing",
+			"Rewind": "Rewind",
+			"Stopped": "Stopped",
+			"Unavailable": "Unavailable"
+		},
+		"Name": "Yamaha TSR-700"
+	}
+}

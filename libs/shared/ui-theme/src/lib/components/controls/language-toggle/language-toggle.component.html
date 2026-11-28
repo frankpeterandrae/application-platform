@@ -6,7 +6,7 @@
 <button
 	type="button"
 	class="fpa-button-no-style fpa-p-1"
-	[attr.aria-label]="ariaLabelKey() | fpaSharedUiTranslate: Scopes.THEME"
+	[attr.aria-label]="ariaLabelKey() | fpaSharedUiTranslate: translationScope"
 	(click)="toggleLanguage()"
 >
 	@if (language() === 'de') {

@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The &lt;code&gt;theme-select&lt;/code&gt; component is a dropdown select field with support for single and multi-select, custom labels, and dynamic layout.</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The &lt;code&gt;theme-select&lt;/code&gt; component is a dropdown select field with support for single and multi-select, custom labels, and dynamic layout.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für Select.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

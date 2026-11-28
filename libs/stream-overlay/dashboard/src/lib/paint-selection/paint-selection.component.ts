@@ -10,9 +10,12 @@ import { PaintSelector, PaintSelectorSlot } from '@application-platform/paint-se
 import { PaintSwatchComponent } from '@application-platform/shared-ui';
 import { PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import { forkJoin } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
+import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 
 /**
  * Provides the paint selection interface for the stream overlay dashboard.
@@ -25,10 +28,13 @@ import { DashboardContainerComponent } from '../dashboard-container/dashboard-co
 	selector: 'stream-dashboard-root',
 	standalone: true,
 	templateUrl: './paint-selection.component.html',
-	imports: [DashboardContainerComponent, PaintSwatchComponent],
+	providers: [provideTranslocoScope(translationScope)],
+	imports: [TranslocoPipe, DashboardContainerComponent, PaintSwatchComponent],
 	styleUrl: './paint-selection.component.scss'
 })
 export class PaintSelectionComponent {
+	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
+
 	private readonly paintApiService = inject(PaintApiService);
 	private readonly paintService = inject(PaintService);
 	private readonly router = inject(Router);

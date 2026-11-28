@@ -19,15 +19,21 @@ vi.mock('../services', () => ({
 	yamaha: mocks.yamaha
 }));
 
-vi.mock('@elgato/streamdeck', () => ({
-	default: {
-		logger: streamDeckMocks.logger
-	},
-	action: () => (target: unknown) => target,
-	SingletonAction: class {
-		public actions: unknown[] = [];
-	}
-}));
+vi.mock('@elgato/streamdeck', async () => {
+	const { Localization } = await import('../../de.frankpeterandrae.yamaha.sdPlugin/en.json').then(
+		(module) => module.default['streamdeck-yamaha-tsr700']
+	);
+	return {
+		default: {
+			i18n: { translate: (key: keyof typeof Localization): string => Localization[key] },
+			logger: streamDeckMocks.logger
+		},
+		action: () => (target: unknown) => target,
+		SingletonAction: class {
+			public actions: unknown[] = [];
+		}
+	};
+});
 
 import { NowPlayingActionImpl } from './now-playing.action.impl';
 

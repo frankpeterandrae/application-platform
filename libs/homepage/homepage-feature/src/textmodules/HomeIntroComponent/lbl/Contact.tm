@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>For urgent inquiries, please contact me at:</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>For urgent inquiries, please contact me at:</defaultText><usage>Message</usage><usageDescription>Text „Contact“ für HomeIntroComponent.lbl im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

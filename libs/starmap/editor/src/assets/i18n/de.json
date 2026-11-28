@@ -1,1 +1,43 @@
-{}
+{
+	"starmap-editor": {
+		"NebulaEditor": {
+			"AddConnection": "Verbindung hinzufügen",
+			"AddPoint": "Punkt hinzufügen",
+			"Appearance": "Darstellung",
+			"Color": "Farbe",
+			"Connections": "Verbindungen",
+			"ControlPoints": "Kontrollpunkte",
+			"DeleteNebula": "Nebel löschen",
+			"From": "Von",
+			"Nebula": "Nebel",
+			"Opacity": "Deckkraft",
+			"Properties": "Eigenschaften",
+			"Save": "Speichern",
+			"To": "Nach"
+		},
+		"StarmapEditor": {
+			"ExportSvg": "SVG exportieren",
+			"FitToViewport": "Karte einpassen",
+			"LoadMap": "Karte laden",
+			"NewNebula": "Neuer Nebel",
+			"NewSystem": "Neues System",
+			"SaveMap": "Karte speichern",
+			"SelectObject": "Bitte ein Sternensystem oder einen Nebel auswählen."
+		},
+		"SystemEditor": {
+			"AddConnection": "Verbindung hinzufügen",
+			"AddJumpLink": "Sprungverbindung hinzufügen",
+			"AddPlanet": "Planet hinzufügen",
+			"AddStar": "Stern hinzufügen",
+			"Classification": "Klassifikation",
+			"DeleteSystem": "System löschen",
+			"DestinationSystem": "Zielsystem",
+			"Faction": "Fraktion",
+			"JumpLinks": "Sprungverbindungen",
+			"Planets": "Planeten",
+			"SpectralType": "Spektraltyp",
+			"Stars": "Sterne",
+			"Type": "Typ"
+		}
+	}
+}

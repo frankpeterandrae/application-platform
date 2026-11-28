@@ -80,4 +80,11 @@ describe('TranslationDirective', () => {
 
 		expect(debugEl.nativeElement.textContent).toBe('greeting{"name":"John"}_firstsuffix');
 	});
+
+	it('passes no explicit scope to Transloco when given an empty scope list', () => {
+		component.scope = [];
+		fixture.detectChanges();
+
+		expect(debugEl.nativeElement.textContent).toBe('greeting{"name":"John"}suffix');
+	});
 });

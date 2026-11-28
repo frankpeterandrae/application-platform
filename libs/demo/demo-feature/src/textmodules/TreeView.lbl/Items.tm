@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Array of folder and file items. Items must be typed with LeafItem&lt;T&gt; or FolderItem using satisfies operator.</text>
     </translation>
-    <version>0.1.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Array of folder and file items. Items must be typed with LeafItem&lt;T&gt; or FolderItem using satisfies operator.</defaultText><usage>Message</usage><usageDescription>Text „Items“ für TreeView.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

@@ -1,11 +1,13 @@
 {
-	"AppComponent": {
-		"menu": {
-			"lbl": {
-				"Home": "Startseite",
-				"InDevelopment": "In Entwicklung",
-				"PaintRack": "Farbregal",
-				"Test": "Test"
+	"homepage": {
+		"AppComponent": {
+			"menu": {
+				"lbl": {
+					"Home": "Startseite",
+					"InDevelopment": "In Entwicklung",
+					"PaintRack": "Farbregal",
+					"Test": "Test"
+				}
 			}
 		}
 	}

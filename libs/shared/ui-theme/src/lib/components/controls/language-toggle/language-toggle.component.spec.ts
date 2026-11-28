@@ -42,12 +42,12 @@ describe('LanguageToggleComponent', () => {
 		const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
 		const decorativeIcons = button.querySelectorAll('[aria-hidden="true"]');
 
-		expect(button.getAttribute('aria-label')).toBe('themeI18n.LanguageToggleComponent.lbl.SwitchToGerman');
+		expect(button.getAttribute('aria-label')).toBe('Switch to German');
 		expect(decorativeIcons).toHaveLength(2);
 
 		mockTranslationService.currentLang.set('de');
 		fixture.detectChanges();
 
-		expect(button.getAttribute('aria-label')).toBe('themeI18n.LanguageToggleComponent.lbl.SwitchToEnglish');
+		expect(button.getAttribute('aria-label')).toBe('Switch to English');
 	});
 });

@@ -1,26 +1,28 @@
 {
-	"Error404Component": {
-		"lbl": {
-			"BackToStartpage": "Zurück zur Startseite",
-			"PageNotFound": "Seite nicht gefunden",
-			"PageNotFoundDescription": "Die von Ihnen aufgerufene Seite existiert möglicherweise nicht mehr oder wurde verschoben."
-		}
-	},
-	"HomeComponent": {
-		"meta": {
-			"Description": "Entdecken Sie die Webseite von Frank-Peter Andrä mit Themen wie Warhammer, Fotografie und Eishockey. Kontakt: admin@frankpeterandrae.de",
-			"Title": "Frank-Peter Andrä - Startseite von frankpeterandrae.de"
-		}
-	},
-	"HomeIntroComponent": {
-		"lbl": {
-			"Contact": "Bei dringenden Anfragen kontaktieren Sie mich bitte unter:",
-			"Paragraph1": "Ich bin Frank-Peter Andrä, ich habe eine große Begeisterung für <span class=\"fpa-font-weight-extra-black\">Warhammer</span>, <span class=\"fpa-font-weight-extra-black\">Modellbau</span>, <span class=\"fpa-font-weight-extra-black\">Fotografie</span> und <span class=\"fpa-font-weight-extra-black\">Eishockey</span>. Auf dieser Seite möchte ich meine vielfältigen Interessen und mich vorstellen.",
-			"Paragraph2": "Wenn ich nicht gerade arbeite, findet man mich oft beim Basteln an meinen Warhammer-Modellen, beim Festhalten besonderer Momente mit meiner Kamera oder auf und neben dem Eis beim Eishockey. Diese Hobbys ermöglichen mir, kreativ zu sein.",
-			"Paragraph3": "Ich habe diese Webseite erstellt, um meine Projekte und Erfahrungen zu teilen. Wenn Sie mehr über mich erfahren möchten, schauen Sie sich gerne meine Projekte an oder kontaktieren Sie mich direkt.",
-			"Quote": "Gemeinsam gestalten wir epische Welten.",
-			"ReworkHint": "Zurzeit befindet sich diese Seite in einem kompletten Neuaufbau.",
-			"Title": "Willkommen auf meiner Webseite"
+	"homepage-feature": {
+		"Error404Component": {
+			"lbl": {
+				"BackToStartpage": "Zurück zur Startseite",
+				"PageNotFound": "Seite nicht gefunden",
+				"PageNotFoundDescription": "Die von Ihnen aufgerufene Seite existiert möglicherweise nicht mehr oder wurde verschoben."
+			}
+		},
+		"HomeComponent": {
+			"meta": {
+				"Description": "Entdecken Sie die Webseite von Frank-Peter Andrä mit Themen wie Warhammer, Fotografie und Eishockey. Kontakt: admin@frankpeterandrae.de",
+				"Title": "Frank-Peter Andrä - Startseite von frankpeterandrae.de"
+			}
+		},
+		"HomeIntroComponent": {
+			"lbl": {
+				"Contact": "Bei dringenden Anfragen kontaktieren Sie mich bitte unter:",
+				"Paragraph1": "Ich bin Frank-Peter Andrä, ich habe eine große Begeisterung für <span class=\"fpa-font-weight-extra-black\">Warhammer</span>, <span class=\"fpa-font-weight-extra-black\">Modellbau</span>, <span class=\"fpa-font-weight-extra-black\">Fotografie</span> und <span class=\"fpa-font-weight-extra-black\">Eishockey</span>. Auf dieser Seite möchte ich meine vielfältigen Interessen und mich vorstellen.",
+				"Paragraph2": "Wenn ich nicht gerade arbeite, findet man mich oft beim Basteln an meinen Warhammer-Modellen, beim Festhalten besonderer Momente mit meiner Kamera oder auf und neben dem Eis beim Eishockey. Diese Hobbys ermöglichen mir, kreativ zu sein.",
+				"Paragraph3": "Ich habe diese Webseite erstellt, um meine Projekte und Erfahrungen zu teilen. Wenn Sie mehr über mich erfahren möchten, schauen Sie sich gerne meine Projekte an oder kontaktieren Sie mich direkt.",
+				"Quote": "Gemeinsam gestalten wir epische Welten.",
+				"ReworkHint": "Zurzeit befindet sich diese Seite in einem kompletten Neuaufbau.",
+				"Title": "Willkommen auf meiner Webseite"
+			}
 		}
 	}
 }

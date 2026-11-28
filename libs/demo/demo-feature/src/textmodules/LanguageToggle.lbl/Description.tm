@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The &lt;code&gt;theme-language-toggle&lt;/code&gt; component allows users to switch between available languages (English and German) with a visual flag indicator.</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The &lt;code&gt;theme-language-toggle&lt;/code&gt; component allows users to switch between available languages (English and German) with a visual flag indicator.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für LanguageToggle.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

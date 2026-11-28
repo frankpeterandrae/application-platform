@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Disables the dropdown field or individual options</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Disables the dropdown field or individual options</defaultText><usage>Message</usage><usageDescription>Text „DisabledDescription“ für Dropdown.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

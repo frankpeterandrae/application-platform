@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The text displayed on the button</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The text displayed on the button</defaultText><usage>Message</usage><usageDescription>Text „ButtonTextDescription“ für Button.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

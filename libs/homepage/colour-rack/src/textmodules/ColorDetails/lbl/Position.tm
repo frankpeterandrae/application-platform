@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Position</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Position</defaultText><usage>Message</usage><usageDescription>Text „Position“ für ColorDetails.lbl im Projekt colour-rack.</usageDescription></metadata></textmodules:TextModule>

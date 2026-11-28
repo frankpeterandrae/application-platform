@@ -30,8 +30,8 @@ export class TabsDemoComponent {
 	];
 
 	protected readonly description: Description = {
-		title: i18nTextModules.Tabs.lbl.Title,
-		description: i18nTextModules.Tabs.lbl.Description,
+		title: i18nTextModules['demo-feature'].Tabs.lbl.Title,
+		description: i18nTextModules['demo-feature'].Tabs.lbl.Description,
 		usage:
 			'<theme-tab-group>\n' +
 			'\t<theme-tab [label]="\'Tab 1\'">\n' +
@@ -48,13 +48,23 @@ export class TabsDemoComponent {
 				{
 					columns: [
 						{ value: 'theme-tab-group', span: 1, columntype: 'code' },
-						{ value: i18nTextModules.Tabs.lbl.TabsDescription, span: 5, columntype: 'string', type: 'TabGroupComponent' }
+						{
+							value: i18nTextModules['demo-feature'].Tabs.lbl.TabsDescription,
+							span: 5,
+							columntype: 'string',
+							type: 'TabGroupComponent'
+						}
 					]
 				},
 				{
 					columns: [
 						{ value: 'theme-tab', span: 1, columntype: 'code' },
-						{ value: i18nTextModules.Tabs.lbl.ThemeTabDescription, span: 5, columntype: 'string', type: 'TabComponent' }
+						{
+							value: i18nTextModules['demo-feature'].Tabs.lbl.ThemeTabDescription,
+							span: 5,
+							columntype: 'string',
+							type: 'TabComponent'
+						}
 					]
 				}
 			]

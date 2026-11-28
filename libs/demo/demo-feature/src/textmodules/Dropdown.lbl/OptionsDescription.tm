@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Array of available options to select from</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Array of available options to select from</defaultText><usage>Message</usage><usageDescription>Text „OptionsDescription“ für Dropdown.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

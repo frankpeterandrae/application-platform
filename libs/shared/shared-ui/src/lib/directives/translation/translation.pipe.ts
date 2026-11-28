@@ -4,7 +4,7 @@
  */
 
 import { ChangeDetectorRef, inject, OnDestroy, Pipe, PipeTransform } from '@angular/core';
-import { ProviderScope, TRANSLOCO_SCOPE, TranslocoScope, TranslocoService } from '@jsverse/transloco';
+import { TRANSLOCO_SCOPE, TranslocoScope, TranslocoService } from '@jsverse/transloco';
 import { Subscription } from 'rxjs';
 
 /**
@@ -28,7 +28,7 @@ export class TranslationPipe implements PipeTransform, OnDestroy {
 	private readonly cdr = inject(ChangeDetectorRef, { optional: true });
 
 	private lastKey = '';
-	private lastScope: string | undefined = '';
+	private lastScope: string | TranslocoScope | undefined;
 	private lastParams: Record<string, unknown> | undefined;
 	private lastValue = '';
 	private subscription?: Subscription;
@@ -42,7 +42,7 @@ export class TranslationPipe implements PipeTransform, OnDestroy {
 		}
 
 		const rawScope = scope ?? this.activeScope;
-		const resolvedScope = this.resolveScope(rawScope);
+		const resolvedScope = (Array.isArray(rawScope) ? rawScope[0] : rawScope) || undefined;
 
 		const paramsChanged = JSON.stringify(params) !== JSON.stringify(this.lastParams);
 		const inputsChanged = key !== this.lastKey || resolvedScope !== this.lastScope || paramsChanged;
@@ -54,15 +54,15 @@ export class TranslationPipe implements PipeTransform, OnDestroy {
 
 			this.subscription?.unsubscribe();
 
-			this.subscription = this.translocoService
-				.selectTranslate(key, params, resolvedScope ? { scope: resolvedScope } : undefined)
-				.subscribe((value) => {
-					if (value !== this.lastValue) {
-						this.lastValue = value;
-						// Ensure zoneless change detection picks up async translation updates.
-						this.cdr?.markForCheck();
-					}
-				});
+			const providerScope = typeof resolvedScope === 'string' ? { scope: resolvedScope } : resolvedScope;
+
+			this.subscription = this.translocoService.selectTranslate(key, params, providerScope).subscribe((value) => {
+				if (value !== this.lastValue) {
+					this.lastValue = value;
+					// Ensure zoneless change detection picks up async translation updates.
+					this.cdr?.markForCheck();
+				}
+			});
 		}
 
 		return this.lastValue || key;
@@ -73,18 +73,5 @@ export class TranslationPipe implements PipeTransform, OnDestroy {
 	 */
 	ngOnDestroy(): void {
 		this.subscription?.unsubscribe();
-	}
-
-	/**
-	 * Resolves the configured Transloco scope to a single scope name.
-	 *
-	 * @param scope The configured Transloco scope.
-	 * @returns The resolved scope name, or `undefined` if no scope is configured.
-	 */
-	private resolveScope(scope: string | ProviderScope | string[] | null | undefined): string | undefined {
-		if (!scope) return undefined;
-		if (typeof scope === 'string') return scope;
-		if (Array.isArray(scope)) return scope[0];
-		return scope.scope;
 	}
 }

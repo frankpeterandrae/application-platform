@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>The page you have accessed may no longer exist or may have been moved.</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The page you have accessed may no longer exist or may have been moved.</defaultText><usage>Message</usage><usageDescription>Text „PageNotFoundDescription“ für Error404Component.lbl im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

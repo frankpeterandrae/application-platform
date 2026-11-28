@@ -53,6 +53,7 @@
 					"shx rm -rf dist/apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin",
 					"shx mkdir -p dist/apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/bin",
 					"shx cp apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/manifest.json dist/apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/",
+					"node tools/package-streamdeck-translations.mjs apps/streamdeck/yamaha-tsr700/src/textmodules/i18n.configuration dist/apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin",
 					"shx cp -r apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/imgs dist/apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/",
 					"shx cp -r apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/ui dist/apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/",
 					"shx cp dist/apps/streamdeck/yamaha-tsr700/build/main.js dist/apps/streamdeck/yamaha-tsr700/de.frankpeterandrae.yamaha.sdPlugin/bin/plugin.mjs"

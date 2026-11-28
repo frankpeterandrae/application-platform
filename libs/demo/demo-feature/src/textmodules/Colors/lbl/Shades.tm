@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Shades</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Shades</defaultText><usage>Message</usage><usageDescription>Text „Shades“ für Colors.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

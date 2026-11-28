@@ -23,6 +23,10 @@ npm run e2e
 On Linux, use `npm exec -- playwright install --with-deps chromium firefox webkit` to also install the required system libraries; CI runs this step automatically.
 All E2E projects run together through Nx. Reports and test artifacts are collected under `test-result/apps/<e2e-project>/`.
 
+## Translations
+
+Edit the `.tm` sources under each participating project's `src/textmodules` directory with the IntelliJ Textmodules plug-in **0.2.0**. Run **Textmodule Actions → Generate i18n.json** on that directory. Commit the updated language catalogs and any generated `i18n.ts` with the sources so Nx builds can use them in CI. Angular apps load the German and English catalogs through Transloco. Each catalog uses the Nx project name as its key prefix. The Stream Deck packaging targets copy the project catalog into the corresponding `.sdPlugin` directory in the format the SDK expects.
+
 ## Start the app
 
 To start the development server run `nx serve homepage`. Open your browser and navigate to http://localhost:4200/. Happy coding!

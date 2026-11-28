@@ -1,1 +1,24 @@
-{}
+{
+	"z21-ui": {
+		"Z21": {
+			"Connected": "Verbunden",
+			"Connection": "Verbindung: {{ status }}",
+			"Direction": "Richtung: {{ direction }}",
+			"Disconnected": "Getrennt",
+			"Diverging": "Abzweig",
+			"Forward": "Vorwärts",
+			"Locomotive": "Lok",
+			"PowerOff": "Gleisspannung AUS",
+			"PowerOn": "Gleisspannung EIN",
+			"Read": "Lesen",
+			"Reverse": "Rückwärts",
+			"Speed": "Geschwindigkeit",
+			"Stop": "Stopp",
+			"Straight": "Gerade",
+			"Turnout": "Weiche",
+			"Value": "Wert",
+			"ValueRequired": "Bitte einen CV-Wert eingeben.",
+			"Write": "Schreiben"
+		}
+	}
+}

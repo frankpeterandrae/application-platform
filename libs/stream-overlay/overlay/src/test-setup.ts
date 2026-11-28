@@ -19,5 +19,5 @@ import en from './assets/i18n/en.json';
  * @returns A promise that resolves when the testing module has been compiled.
  */
 export function setupTestingModule(metadata: TestingModuleMetadata): Promise<void> {
-	return sharedSetup(metadata, { en, de });
+	return sharedSetup(metadata, { en, de, 'streamOverlay/en': en, 'streamOverlay/de': de });
 }

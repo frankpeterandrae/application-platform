@@ -5,6 +5,7 @@
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import type { ClientToServer, ServerToClient } from '@application-platform/protocol';
+import { TranslocoService } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../test-setup';
@@ -64,6 +65,15 @@ describe('AppComponent', () => {
 		const heading = fixture.nativeElement.querySelector('h1') as HTMLHeadingElement;
 
 		expect(heading.textContent).toContain('Z21 UI');
+	});
+
+	it('updates the connection message when the active language changes', () => {
+		const connection = fixture.nativeElement.querySelector('p') as HTMLParagraphElement;
+
+		expect(connection.textContent).toContain('Connection: Connected');
+		TestBed.inject(TranslocoService).setActiveLang('de');
+		fixture.detectChanges();
+		expect(connection.textContent).toContain('Verbindung: Verbunden');
 	});
 
 	it('updates the selected locomotive address from the input', () => {
@@ -163,7 +173,7 @@ describe('AppComponent', () => {
 
 		fixture.detectChanges();
 
-		expect(button.textContent).toContain('REV');
+		expect(button.textContent).toContain('Direction: Reverse');
 	});
 
 	it('renders locomotive functions in numeric order', () => {
@@ -378,7 +388,7 @@ describe('AppComponent', () => {
 
 		const error = fixture.nativeElement.querySelector('#cv-error') as HTMLElement;
 
-		expect(error.textContent).toContain('cvValue is null');
+		expect(error.textContent).toContain('Enter a CV value.');
 		expect(request).not.toHaveBeenCalled();
 	});
 

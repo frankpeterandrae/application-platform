@@ -1,43 +1,45 @@
 {
-	"ColorDetails": {
-		"lbl": {
-			"AlternativeNames": "Alternative names",
-			"Barcode": "Barcode",
-			"Position": "Position",
-			"SKU": "SKU",
-			"Type": "Type",
-			"Wave": "Wave"
-		}
-	},
-	"ColorGrid": {
-		"lbl": {
-			"TwoThinCoats": "Two Thin Coats"
-		}
-	},
-	"ColorSearch": {
-		"lbl": {
-			"SearchColor": "Search color"
-		}
-	},
-	"ColorSearchContainer": {
-		"lbl": {
-			"Description": "I have created an overview of Duncan Rhodes' Two Thin Coats colors on this page.",
-			"Loading": "Loading paints…",
-			"LoadError": "Could not load paints.",
-			"Retry": "Try again",
-			"Sort": "Sort by",
-			"RackOrder": "Rack position",
-			"NameOrder": "Name (A–Z)",
-			"Results": "Results",
-			"NoResults": "No matching paints found.",
-			"Page": "Page",
-			"Previous": "Previous",
-			"Next": "Next",
-			"Title": "Paint rack"
+	"colour-rack": {
+		"ColorDetails": {
+			"lbl": {
+				"AlternativeNames": "Alternative names",
+				"Barcode": "Barcode",
+				"Position": "Position",
+				"SKU": "SKU",
+				"Type": "Type",
+				"Wave": "Wave"
+			}
 		},
-		"meta": {
-			"Description": "Discover Duncan Rhodes' worlds of color: Search, select and learn details about Two Thin Coats colors in an interactive grid.",
-			"Title": "Frank-Peter Andrä - Color rack of frankpeterandrae.de"
+		"ColorGrid": {
+			"lbl": {
+				"TwoThinCoats": "Two Thin Coats"
+			}
+		},
+		"ColorSearch": {
+			"lbl": {
+				"SearchColor": "Search color"
+			}
+		},
+		"ColorSearchContainer": {
+			"lbl": {
+				"Description": "I have created an overview of Duncan Rhodes' Two Thin Coats colors on this page.",
+				"Loading": "Loading paints…",
+				"LoadError": "Could not load paints.",
+				"Retry": "Try again",
+				"Sort": "Sort by",
+				"RackOrder": "Rack position",
+				"NameOrder": "Name (A–Z)",
+				"Results": "Results",
+				"NoResults": "No matching paints found.",
+				"Page": "Page",
+				"Previous": "Previous",
+				"Next": "Next",
+				"Title": "Paint rack"
+			},
+			"meta": {
+				"Description": "Discover Duncan Rhodes' worlds of color: Search, select and learn details about Two Thin Coats colors in an interactive grid.",
+				"Title": "Frank-Peter Andrä - Color rack of frankpeterandrae.de"
+			}
 		}
 	}
 }

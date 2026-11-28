@@ -7,18 +7,23 @@ import { JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CardComponent, TextareaComponent } from '@application-platform/shared/ui-theme';
+import { TranslationPipe } from '@application-platform/shared-ui';
 
 import { i18nTextModules } from '../../../i18n/i18n';
+import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
 /** Displays textarea usage examples. */
 @Component({
 	selector: 'demo-textarea',
-	imports: [TextareaComponent, DemoThemeContainerComponent, ReactiveFormsModule, CardComponent, JsonPipe],
+	imports: [TranslationPipe, TextareaComponent, DemoThemeContainerComponent, ReactiveFormsModule, CardComponent, JsonPipe],
 	templateUrl: './textarea-demo.component.html'
 })
 export class TextareaDemoComponent {
+	protected readonly exampleTexts = i18nTextModules['demo-feature'];
+	protected readonly translationScope = translationScope;
+
 	protected readonly demoForm = new FormGroup({
 		comment: new FormControl('', [Validators.required, Validators.minLength(10)]),
 		description: new FormControl(''),
@@ -26,8 +31,8 @@ export class TextareaDemoComponent {
 	});
 
 	protected readonly description: Description = {
-		title: i18nTextModules.Textarea.lbl.Title,
-		description: i18nTextModules.Textarea.lbl.Description,
+		title: i18nTextModules['demo-feature'].Textarea.lbl.Title,
+		description: i18nTextModules['demo-feature'].Textarea.lbl.Description,
 		usage: String.raw`<theme-textarea\n\t[label]="'Comments'"\n\t[placeholder]="'Enter your comments...'"\n\t[formControl]="commentControl"\n></theme-textarea>`,
 		definition: {
 			span: 12,
@@ -36,7 +41,7 @@ export class TextareaDemoComponent {
 					columns: [
 						{ value: 'label', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Textarea.lbl.LabelDescription,
+							value: i18nTextModules['demo-feature'].Textarea.lbl.LabelDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'string'
@@ -47,7 +52,7 @@ export class TextareaDemoComponent {
 					columns: [
 						{ value: 'placeholder', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Textarea.lbl.PlaceholderDescription,
+							value: i18nTextModules['demo-feature'].Textarea.lbl.PlaceholderDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'string'
@@ -58,7 +63,7 @@ export class TextareaDemoComponent {
 					columns: [
 						{ value: 'isDynamic', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Textarea.lbl.IsDynamicDescription,
+							value: i18nTextModules['demo-feature'].Textarea.lbl.IsDynamicDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'boolean'

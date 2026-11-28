@@ -4,10 +4,11 @@
  */
 
 import { Component } from '@angular/core';
-import { BaseComponent, LOGGER_SOURCE, Scopes, TranslationDirective, TranslationPipe } from '@application-platform/shared-ui';
+import { BaseComponent, LOGGER_SOURCE, TranslationDirective, TranslationPipe } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../i18n/i18n';
+import { translationScope } from '../../i18n/translation-scope';
 
 /** Displays the homepage hero content. */
 @Component({
@@ -15,10 +16,10 @@ import { i18nTextModules } from '../../i18n/i18n';
 	templateUrl: './home-intro.component.html',
 	styleUrl: './home-intro.component.scss',
 	imports: [TranslationDirective, TranslationPipe],
-	providers: [{ provide: LOGGER_SOURCE, useValue: 'HomeIntroComponent' }, provideTranslocoScope(Scopes.HOMEPAGE_FEATURE)]
+	providers: [{ provide: LOGGER_SOURCE, useValue: 'HomeIntroComponent' }, provideTranslocoScope(translationScope)]
 })
 export class HomeIntroComponent extends BaseComponent {
-	protected readonly i18nTextModules = i18nTextModules;
+	protected readonly i18nTextModules = i18nTextModules['homepage-feature'];
 
-	protected readonly paragraph = translateSignal(i18nTextModules.HomeIntroComponent.lbl.Paragraph1);
+	protected readonly paragraph = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.Paragraph1);
 }

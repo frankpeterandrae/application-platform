@@ -50,6 +50,7 @@
 				"commands": [
 					"shx mkdir -p dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/bin",
 					"shx cp apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/manifest.json dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/",
+					"node tools/package-streamdeck-translations.mjs apps/streamdeck/paint-selector-plugin/src/textmodules/i18n.configuration dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin",
 					"shx cp -r apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/imgs dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/",
 					"shx cp apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/package.json dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/",
 					"shx cp -r apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/profiles dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/",

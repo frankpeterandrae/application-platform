@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The &lt;code&gt;theme-input&lt;/code&gt; component is a form input field with floating labels, icon support, and validation integration.</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The &lt;code&gt;theme-input&lt;/code&gt; component is a form input field with floating labels, icon support, and validation integration.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für Input.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

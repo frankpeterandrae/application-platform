@@ -22,6 +22,10 @@ import {
 	randomSpectralType,
 	StarSystem
 } from '@application-platform/starmap-domain';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+
+import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 
 type PlanetForm = FormGroup<{
 	id: FormControl<string>;
@@ -35,11 +39,14 @@ type PlanetForm = FormGroup<{
  */
 @Component({
 	selector: 'starmap-editor-system-editor',
-	imports: [FormsModule, ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
+	providers: [provideTranslocoScope(translationScope)],
+	imports: [TranslocoPipe, FormsModule, ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
 	templateUrl: './system-editor.component.html',
 	styleUrl: './system-editor.component.scss'
 })
 export class SystemEditorComponent {
+	protected readonly texts = i18nTextModules['starmap-editor'];
+
 	private readonly formBuilder = inject(FormBuilder);
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 

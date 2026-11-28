@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Discover the website of Frank-Peter Andrä with topics such as Warhammer, photography and ice hockey. Contact: admin@frankpeterandrae.de</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Discover the website of Frank-Peter Andrä with topics such as Warhammer, photography and ice hockey. Contact: admin@frankpeterandrae.de</defaultText><usage>Message</usage><usageDescription>Text „Description“ für HomeComponent.meta im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

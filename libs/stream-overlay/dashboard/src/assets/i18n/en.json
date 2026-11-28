@@ -1,1 +1,83 @@
-{}
+{
+	"stream-overlay-dashboard": {
+		"Config": {
+			"Alerts": "Alerts for follows, subscriptions and Bits",
+			"AppRequired": "Save the Twitch app first and restart the overlay server.",
+			"AppSaved": "Twitch app saved. Restart the overlay server to apply the credentials.",
+			"AppSaveFailed": "Could not save the Twitch app.",
+			"CheckingGrant": "Checking Twitch credentials …",
+			"ChoosePermission": "Select at least one permission.",
+			"ConfigKey": "Configuration key",
+			"ConfigKeyHelp": "Enter the <code>configKey</code> value from <code>%LOCALAPPDATA%\\StreamOverlay\\twitch-config.json</code>.",
+			"Configuration": "Configuration",
+			"Connect": "Connect to Twitch",
+			"Connected": "Twitch account connected. The server saved the tokens.",
+			"Denied": "Twitch authorization was cancelled.",
+			"EnterToken": "Enter an existing refresh token",
+			"Expired": "Twitch authorization expired. Start it again.",
+			"Failed": "Could not connect the Twitch account. Check the app credentials and registered redirect URL.",
+			"GrantSaved": "Twitch credentials verified and saved.",
+			"GrantSaveFailed": "Could not verify or save Twitch credentials.",
+			"InvalidKey": "The configuration key is invalid.",
+			"MissingAppCredentials": "Enter the client ID and client secret.",
+			"MissingKey": "A configuration key is required for this operation.",
+			"OpeningTwitch": "Opening Twitch …",
+			"Permissions": "Permissions",
+			"ReadChat": "Read chat",
+			"ReconnectPermissions": "When reconnecting, select all the permissions you still need.",
+			"RedirectHelp": "Enter this full URL under <strong>OAuth Redirect URLs</strong> in the Twitch Console.",
+			"RedirectMismatch": "Open the dashboard using the same hostname and protocol as the Twitch redirect URL.",
+			"RefreshToken": "Twitch refresh token",
+			"RejectedToken": "Twitch rejected the refresh token. Check that it belongs to the configured Twitch app and is still valid.",
+			"SaveToken": "Save Twitch credentials",
+			"SaveTwitchApp": "Save Twitch app",
+			"SavingApp": "Saving Twitch app …",
+			"SendChat": "Send chat messages",
+			"TwitchAccount": "Twitch account",
+			"TwitchApp": "Twitch app"
+		},
+		"Dashboard": {
+			"ChoosePaint": "Choose the paint currently shown in the stream overlay.",
+			"Configuration": "Configuration",
+			"EditCatalog": "Edit the current paint catalog",
+			"EditStreamInfo": "Edit the current stream title and subtitle.",
+			"Intro": "Manage your overlay and streaming features.",
+			"PaintEditor": "Paint editor",
+			"PaintSelection": "Paint selection",
+			"SetupTwitch": "Set up Twitch access.",
+			"StreamInfo": "Stream information"
+		},
+		"PaintEditor": {
+			"Category": "Category",
+			"MainColor": "Main color",
+			"MatchColor": "Matching paint",
+			"MatchColorHint": "Enter one matching paint per line, e.g. Word Bearers Red (GW).",
+			"NoColorGroup": "No color group assigned",
+			"Range": "Range",
+			"Saved": "Saved",
+			"SaveFailed": "Could not save",
+			"SaveSuccess": "Saved successfully",
+			"Search": "Search",
+			"SecondaryColor": "Secondary color",
+			"Title": "Paint editor"
+		},
+		"PaintSelection": {
+			"Intro": "Choose the paint to show on stream.",
+			"Title": "Paint selection"
+		},
+		"StreamInfo": {
+			"ExampleTitle": "Painting miniatures",
+			"Heading": "Stream information",
+			"LoadingTitle": "Loading Twitch title …",
+			"LoadTwitchTitle": "Load title from Twitch",
+			"NoTitle": "Twitch returned no title for the connected channel.",
+			"RateLimited": "Twitch reported a rate limit. Try again later.",
+			"Subtitle": "Subtitle",
+			"Title": "Title",
+			"TitleEdited": "The title was edited while loading. Load the Twitch title again if needed.",
+			"TitleLoaded": "Twitch title loaded.",
+			"TitleLoadFailed": "Could not load the Twitch title.",
+			"Unavailable": "The Twitch connection is unavailable. Check it under Configuration."
+		}
+	}
+}

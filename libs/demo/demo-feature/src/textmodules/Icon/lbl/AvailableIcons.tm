@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Available icons</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Available icons</defaultText><usage>Message</usage><usageDescription>Text „AvailableIcons“ für Icon.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

@@ -6,9 +6,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { FEATURE_TOGGLES } from '@application-platform/config';
-import { BrowserFilePersistenceService, FILE_PERSISTENCE } from '@application-platform/shared-ui';
+import { createTranslocoConfig, FEATURE_TOGGLES } from '@application-platform/config';
+import { BrowserFilePersistenceService, FILE_PERSISTENCE, TranslocoHttpLoader } from '@application-platform/shared-ui';
 import { STAR_MAP_WORKSPACE } from '@application-platform/starmap-data-access';
+import { provideTransloco } from '@jsverse/transloco';
 import { provideFastSVG } from '@push-based/ngx-fast-svg';
 import { isTauri } from '@tauri-apps/api/core';
 
@@ -22,6 +23,8 @@ import { TauriStarMapWorkspaceService } from './persistence/tauri-star-map-works
 
 export const appConfig: ApplicationConfig = {
 	providers: [
+		provideTransloco({ config: createTranslocoConfig(environment.production), loader: TranslocoHttpLoader }),
+
 		provideBrowserGlobalErrorListeners(),
 		provideHttpClient(),
 		provideRouter(appRoutes),

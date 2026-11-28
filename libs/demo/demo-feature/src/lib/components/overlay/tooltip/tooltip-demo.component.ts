@@ -18,8 +18,8 @@ import { Description } from '../../description';
 })
 export class TooltipDemoComponent {
 	protected readonly description: Description = {
-		title: i18nTextModules.Tooltip.lbl.Title,
-		description: i18nTextModules.Tooltip.lbl.Description,
+		title: i18nTextModules['demo-feature'].Tooltip.lbl.Title,
+		description: i18nTextModules['demo-feature'].Tooltip.lbl.Description,
 		usage: '<button\n' + '\t[themeTooltip]="\'This is a helpful tooltip\'"\n' + '>\n' + '\tHover me\n' + '</button>',
 		language: 'html',
 		definition: {
@@ -28,7 +28,12 @@ export class TooltipDemoComponent {
 				{
 					columns: [
 						{ value: 'themeTooltip', span: 1, columntype: 'code' },
-						{ value: i18nTextModules.Tooltip.lbl.TooltipTextDescription, span: 5, columntype: 'string', type: 'string' }
+						{
+							value: i18nTextModules['demo-feature'].Tooltip.lbl.TooltipTextDescription,
+							span: 5,
+							columntype: 'string',
+							type: 'string'
+						}
 					]
 				}
 			]

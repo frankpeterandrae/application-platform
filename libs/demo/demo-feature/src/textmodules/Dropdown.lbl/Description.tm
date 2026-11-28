@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The &lt;code&gt;theme-dropdown-select&lt;/code&gt; component is a flexible dropdown select field with keyboard navigation and automatic popup alignment. It supports any value type through generics.</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The &lt;code&gt;theme-dropdown-select&lt;/code&gt; component is a flexible dropdown select field with keyboard navigation and automatic popup alignment. It supports any value type through generics.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für Dropdown.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

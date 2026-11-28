@@ -4,14 +4,14 @@
   -->
 <demo-theme [description]="description">
 	<div class="fpa-mt-2">
-		<h3>Basic Image Loader</h3>
+		<h3>{{ exampleTexts.Examples.ImageLoader.Basic | fpaSharedUiTranslate: translationScope }}</h3>
 		<theme-image-loader [src]="exampleImage" [alt]="'Example demonstration image'"> </theme-image-loader>
-		<h3 class="fpa-mt-3">Features</h3>
+		<h3 class="fpa-mt-3">{{ exampleTexts.Examples.ImageLoader.Features | fpaSharedUiTranslate: translationScope }}</h3>
 		<ul>
-			<li>Lazy loading with IntersectionObserver</li>
-			<li>Automatic responsive image generation (srcset)</li>
-			<li>Placeholder while loading</li>
-			<li>Error handling with fallback</li>
+			<li>{{ exampleTexts.Examples.ImageLoader.Lazy | fpaSharedUiTranslate: translationScope }}</li>
+			<li>{{ exampleTexts.Examples.ImageLoader.Responsive | fpaSharedUiTranslate: translationScope }}</li>
+			<li>{{ exampleTexts.Examples.ImageLoader.Placeholder | fpaSharedUiTranslate: translationScope }}</li>
+			<li>{{ exampleTexts.Examples.ImageLoader.Fallback | fpaSharedUiTranslate: translationScope }}</li>
 		</ul>
 	</div>
 </demo-theme>

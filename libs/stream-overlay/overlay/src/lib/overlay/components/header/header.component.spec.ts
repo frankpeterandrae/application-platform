@@ -6,6 +6,8 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
+import { TranslocoService } from '@jsverse/transloco';
+import { firstValueFrom } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { setupTestingModule } from '../../../../test-setup';
@@ -24,6 +26,7 @@ describe('HeaderComponent', () => {
 			imports: [HeaderComponent],
 			providerOverrides: [{ provide: StreamStateService, useValue: { title, subtitle } }]
 		});
+		await firstValueFrom(TestBed.inject(TranslocoService).load('streamOverlay/en'));
 	});
 
 	it('should not render title or subtitle when no stream state is available', () => {

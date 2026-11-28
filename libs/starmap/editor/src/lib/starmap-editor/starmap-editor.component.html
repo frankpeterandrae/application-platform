@@ -38,7 +38,7 @@
 						</theme-card>
 					} @else {
 						<theme-card>
-							<p>Bitte ein Sternensystem oder einen Nebel auswählen.</p>
+							<p>{{ 'starmapEditor.' + texts.StarmapEditor.SelectObject | transloco }}</p>
 						</theme-card>
 					}
 				</div>
@@ -75,9 +75,13 @@
 					/>
 				}
 				@if (mapView() === '2d') {
-					<theme-button-bar [buttons]="toolbarButtons" />
+					<theme-button-bar [buttons]="toolbarButtons()" />
 				} @else {
-					<theme-button buttonText="Karte einpassen" [color]="ButtonColorDefinition.PRIMARY" (buttonClick)="fitToViewport()" />
+					<theme-button
+						[buttonText]="'starmapEditor.' + texts.StarmapEditor.FitToViewport | transloco"
+						[color]="ButtonColorDefinition.PRIMARY"
+						(buttonClick)="fitToViewport()"
+					/>
 				}
 			</div>
 

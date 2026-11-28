@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Frank-Peter Andrä - Home of frankpeterandrae.de</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Frank-Peter Andrä - Home of frankpeterandrae.de</defaultText><usage>Message</usage><usageDescription>Text „Title“ für HomeComponent.meta im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

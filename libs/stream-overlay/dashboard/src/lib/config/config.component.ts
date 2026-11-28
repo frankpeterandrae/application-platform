@@ -10,18 +10,24 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonColorDefinition, ButtonComponent, InputComponent } from '@application-platform/shared/ui-theme';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
+import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 
 /** Lets an authorized operator configure the Twitch app and user grant. */
 @Component({
 	selector: 'stream-dashboard-config',
-	imports: [ReactiveFormsModule, DashboardContainerComponent, InputComponent, ButtonComponent],
+	providers: [provideTranslocoScope(translationScope)],
+	imports: [TranslocoPipe, ReactiveFormsModule, DashboardContainerComponent, InputComponent, ButtonComponent],
 	templateUrl: './config.component.html',
 	styleUrl: './config.component.scss'
 })
 export class ConfigComponent {
+	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
+
 	private readonly http = inject(HttpClient);
 	private readonly document = inject(DOCUMENT);
 	private readonly destroyRef = inject(DestroyRef);
@@ -70,13 +76,13 @@ export class ConfigComponent {
 		}
 		const permissions = this.permissions.getRawValue();
 		if (!permissions.chatRead && !permissions.chatWrite && !permissions.alerts) {
-			this.message.set('Wähle mindestens eine Berechtigung aus.');
+			this.message.set(this.texts.Config.ChoosePermission);
 			return;
 		}
 
 		this.saving.set(true);
 		this.permissions.disable();
-		this.message.set('Twitch wird geöffnet …');
+		this.message.set(this.texts.Config.OpeningTwitch);
 		this.http
 			.post<{ url: string }>('/api/twitch/config/authorize', permissions, { headers: this.authorizationHeaders() })
 			.pipe(
@@ -89,11 +95,7 @@ export class ConfigComponent {
 			.subscribe({
 				next: ({ url }) => this.document.location.assign(url),
 				error: (error: HttpErrorResponse) => {
-					this.message.set(
-						error.status === 400
-							? 'Öffne das Dashboard mit demselben Hostnamen und Protokoll wie die Twitch-Weiterleitungs-URL.'
-							: this.errorMessage(error.status, false)
-					);
+					this.message.set(error.status === 400 ? this.texts.Config.RedirectMismatch : this.errorMessage(error.status, false));
 				}
 			});
 	}
@@ -122,7 +124,7 @@ export class ConfigComponent {
 		const isApp = kind === 'app';
 		const form = isApp ? this.appForm : this.grantForm;
 		this.saving.set(true);
-		this.message.set(isApp ? 'Twitch-App wird gespeichert …' : 'Twitch-Zugang wird geprüft …');
+		this.message.set(isApp ? this.texts.Config.SavingApp : this.texts.Config.CheckingGrant);
 		form.disable();
 		this.http
 			.put<void>(isApp ? '/api/twitch/config/app' : '/api/twitch/config', credentials, {
@@ -138,11 +140,7 @@ export class ConfigComponent {
 			.subscribe({
 				next: () => {
 					form.reset();
-					this.message.set(
-						isApp
-							? 'Twitch-App gespeichert. Starte den Overlay-Server neu, um die Zugangsdaten zu übernehmen.'
-							: 'Twitch-Zugang geprüft und gespeichert.'
-					);
+					this.message.set(isApp ? this.texts.Config.AppSaved : this.texts.Config.GrantSaved);
 				},
 				error: (error: HttpErrorResponse) => this.message.set(this.errorMessage(error.status, isApp))
 			});
@@ -156,33 +154,27 @@ export class ConfigComponent {
 	private errorMessage(status: number, isApp: boolean): string {
 		switch (status) {
 			case 400:
-				return isApp
-					? 'Gib die Client-ID und das Client Secret ein.'
-					: 'Twitch hat den Refresh-Token abgelehnt. Prüfe, ob er zur konfigurierten Twitch-App gehört und noch gültig ist.';
+				return isApp ? this.texts.Config.MissingAppCredentials : this.texts.Config.RejectedToken;
 			case 401:
 				this.needsConfigKey.set(true);
-				return this.configKey.getRawValue().trim()
-					? 'Der Konfigurationsschlüssel ist ungültig.'
-					: 'Für diesen Zugriff ist ein Konfigurationsschlüssel erforderlich.';
+				return this.configKey.getRawValue().trim() ? this.texts.Config.InvalidKey : this.texts.Config.MissingKey;
 			case 503:
-				return 'Speichere zuerst die Twitch-App und starte den Overlay-Server neu.';
+				return this.texts.Config.AppRequired;
 			default:
-				return isApp
-					? 'Die Twitch-App konnte nicht gespeichert werden.'
-					: 'Der Twitch-Zugang konnte nicht geprüft oder gespeichert werden.';
+				return isApp ? this.texts.Config.AppSaveFailed : this.texts.Config.GrantSaveFailed;
 		}
 	}
 
 	private authorizationResult(result: string): string {
 		switch (result) {
 			case 'connected':
-				return 'Twitch-Konto verbunden. Der Server hat die Tokens gespeichert.';
+				return this.texts.Config.Connected;
 			case 'denied':
-				return 'Die Twitch-Autorisierung wurde abgebrochen.';
+				return this.texts.Config.Denied;
 			case 'expired':
-				return 'Die Twitch-Autorisierung ist abgelaufen. Starte sie erneut.';
+				return this.texts.Config.Expired;
 			case 'failed':
-				return 'Twitch-Konto konnte nicht verbunden werden. Prüfe die App-Zugangsdaten und die registrierte Weiterleitungs-URL.';
+				return this.texts.Config.Failed;
 			default:
 				return '';
 		}

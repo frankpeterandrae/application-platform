@@ -14,6 +14,10 @@ import {
 	SelectOption
 } from '@application-platform/shared/ui-theme';
 import { Nebula, NebulaConnection, NebulaNode, NebulaType } from '@application-platform/starmap-domain';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+
+import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 
 type NebulaNodeForm = FormGroup<{
 	id: FormControl<string>;
@@ -43,11 +47,14 @@ type NebulaForm = FormGroup<{
  */
 @Component({
 	selector: 'starmap-editor-nebula-editor',
-	imports: [ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
+	providers: [provideTranslocoScope(translationScope)],
+	imports: [TranslocoPipe, ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
 	templateUrl: './nebula-editor.component.html',
 	styleUrl: './nebula-editor.component.scss'
 })
 export class NebulaEditorComponent {
+	protected readonly texts = i18nTextModules['starmap-editor'];
+
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly IconDefinition = IconDefinition;
 

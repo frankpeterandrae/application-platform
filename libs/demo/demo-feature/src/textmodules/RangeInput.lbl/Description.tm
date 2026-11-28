@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The &lt;code&gt;theme-range-input&lt;/code&gt; component provides a two-input range selector with from and to values, integrated with ControlValueAccessor for Reactive Forms support.</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The &lt;code&gt;theme-range-input&lt;/code&gt; component provides a two-input range selector with from and to values, integrated with ControlValueAccessor for Reactive Forms support.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für RangeInput.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

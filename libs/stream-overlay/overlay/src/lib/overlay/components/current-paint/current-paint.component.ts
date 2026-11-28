@@ -7,6 +7,10 @@ import { Component, effect, inject, signal } from '@angular/core';
 import { Paint } from '@application-platform/paint';
 import { PaintSwatchComponent } from '@application-platform/shared-ui';
 import { PaintService, WebSocketService } from '@application-platform/stream-overlay-data-access';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+
+import { i18nTextModules } from '../../../i18n/i18n';
+import { translationScope } from '../../../i18n/translation-scope';
 
 /**
  * Displays the currently selected paint in the stream overlay.
@@ -18,11 +22,13 @@ import { PaintService, WebSocketService } from '@application-platform/stream-ove
 	selector: 'stream-overlay-current-paint',
 	standalone: true,
 	templateUrl: './current-paint.component.html',
-	imports: [PaintSwatchComponent],
-	providers: [PaintService, WebSocketService],
+	imports: [TranslocoPipe, PaintSwatchComponent],
+	providers: [provideTranslocoScope(translationScope), PaintService, WebSocketService],
 	styleUrl: './current-paint.component.scss'
 })
 export class CurrentPaintComponent {
+	protected readonly texts = i18nTextModules['stream-overlay'];
+
 	private readonly PAINT_TRANSITION_DURATION_MS = 500;
 	private readonly paintService = inject(PaintService);
 

@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Search color</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Search color</defaultText><usage>Message</usage><usageDescription>Text „SearchColor“ für ColorSearch.lbl im Projekt colour-rack.</usageDescription></metadata></textmodules:TextModule>

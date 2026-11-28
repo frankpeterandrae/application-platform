@@ -5,35 +5,52 @@
 
 <section class="fpa-flex fpa-flex-column fpa-gap-1">
 	<div class="section-header">
-		<h2>Nebel</h2>
+		<h2>{{ 'starmapEditor.' + texts.NebulaEditor.Nebula | transloco }}</h2>
 	</div>
 
 	<form class="fpa-flex fpa-flex-column fpa-gap-1" [formGroup]="form">
 		<section class="fpa-flex fpa-flex-column fpa-gap-1">
-			<h3>Eigenschaften</h3>
+			<h3>{{ 'starmapEditor.' + texts.NebulaEditor.Properties | transloco }}</h3>
 
 			<div class="fpa-grid-2 fpa-gap-1">
 				<theme-input label="Name" [darkText]="true" formControlName="name" />
 
 				<theme-select
-					label="Darstellung"
+					[label]="'starmapEditor.' + texts.NebulaEditor.Appearance | transloco"
 					[darkText]="true"
 					[options]="styleOptions"
 					[emptySelection]="false"
 					formControlName="style"
 				/>
 
-				<theme-input label="Farbe" type="color" [darkText]="true" formControlName="color" />
+				<theme-input
+					[label]="'starmapEditor.' + texts.NebulaEditor.Color | transloco"
+					type="color"
+					[darkText]="true"
+					formControlName="color"
+				/>
 
-				<theme-input label="Deckkraft" type="number" [darkText]="true" formControlName="opacity" [step]="0.1" [min]="0" [max]="1" />
+				<theme-input
+					[label]="'starmapEditor.' + texts.NebulaEditor.Opacity | transloco"
+					type="number"
+					[darkText]="true"
+					formControlName="opacity"
+					[step]="0.1"
+					[min]="0"
+					[max]="1"
+				/>
 			</div>
 		</section>
 
 		<section class="fpa-flex fpa-flex-column fpa-gap-1">
 			<div class="fpa-flex fpa-flex-align-items-center fpa-flex-justify-space-between fpa-gap-1">
-				<h3>Kontrollpunkte</h3>
+				<h3>{{ 'starmapEditor.' + texts.NebulaEditor.ControlPoints | transloco }}</h3>
 
-				<theme-button buttonText="Punkt hinzufügen" [color]="ButtonColorDefinition.PRIMARY" (buttonClick)="addNode()" />
+				<theme-button
+					[buttonText]="'starmapEditor.' + texts.NebulaEditor.AddPoint | transloco"
+					[color]="ButtonColorDefinition.PRIMARY"
+					(buttonClick)="addNode()"
+				/>
 			</div>
 
 			<div class="fpa-flex fpa-flex-column fpa-gap-1" formArrayName="nodes">
@@ -62,10 +79,10 @@
 
 		<section class="fpa-flex fpa-flex-column fpa-gap-1">
 			<div class="fpa-flex fpa-flex-align-items-center fpa-flex-justify-space-between fpa-gap-1">
-				<h3>Verbindungen</h3>
+				<h3>{{ 'starmapEditor.' + texts.NebulaEditor.Connections | transloco }}</h3>
 
 				<theme-button
-					buttonText="Verbindung hinzufügen"
+					[buttonText]="'starmapEditor.' + texts.NebulaEditor.AddConnection | transloco"
 					[color]="ButtonColorDefinition.PRIMARY"
 					[disabled]="nodes.length < 2"
 					(buttonClick)="addConnection()"
@@ -77,7 +94,7 @@
 					<div class="fpa-grid-5 fpa-gap-1" [formGroupName]="index">
 						<theme-select
 							class="fpa-grid-col-end-2"
-							label="Von"
+							[label]="'starmapEditor.' + texts.NebulaEditor.From | transloco"
 							[darkText]="true"
 							[options]="nodeOptions"
 							[emptySelection]="false"
@@ -86,7 +103,7 @@
 
 						<theme-select
 							class="fpa-grid-col-end-2"
-							label="Nach"
+							[label]="'starmapEditor.' + texts.NebulaEditor.To | transloco"
 							[darkText]="true"
 							[options]="nodeOptions"
 							[emptySelection]="false"
@@ -107,14 +124,14 @@
 
 		<div class="fpa-flex fpa-flex-justify-flex-end fpa-gap-05">
 			<theme-button
-				buttonText="Speichern"
+				[buttonText]="'starmapEditor.' + texts.NebulaEditor.Save | transloco"
 				[color]="ButtonColorDefinition.PRIMARY"
 				[disabled]="form.invalid || nodes.length === 0"
 				(buttonClick)="saveNebula()"
 			/>
 
 			<theme-button
-				buttonText="Nebel löschen"
+				[buttonText]="'starmapEditor.' + texts.NebulaEditor.DeleteNebula | transloco"
 				[color]="ButtonColorDefinition.DANGER"
 				(buttonClick)="nebulaDeleted.emit(nebula().id)"
 			/>

@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Label text displayed above the range input</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Label text displayed above the range input</defaultText><usage>Message</usage><usageDescription>Text „LabelDescription“ für RangeInput.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The HTML input type (text, email, password, etc.)</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The HTML input type (text, email, password, etc.)</defaultText><usage>Message</usage><usageDescription>Text „TypeDescription“ für Input.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

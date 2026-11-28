@@ -5,13 +5,18 @@
 
 // Ensure the Angular JIT compiler is loaded for tests that require runtime compilation fallback.
 import '@angular/compiler';
-import type { TestModuleMetadata } from '@angular/core/testing';
+import { TestBed, type TestModuleMetadata } from '@angular/core/testing';
 import { setupTestingModule as sharedSetup } from '@application-platform/testing';
 import '@application-platform/testing/analog';
+import { TranslocoService } from '@jsverse/transloco';
+import { firstValueFrom } from 'rxjs';
 
 import de from './assets/i18n/de.json';
 import en from './assets/i18n/en.json';
+import { translationScope } from './lib/i18n/translation-scope';
 
-export function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
-	return sharedSetup({ imports, providers, declarations }, { en, de });
+export async function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
+	const englishScope = `${translationScope.scope}/en`;
+	await sharedSetup({ imports, providers, declarations }, { en, de, [englishScope]: en });
+	await firstValueFrom(TestBed.inject(TranslocoService).load(englishScope));
 }
