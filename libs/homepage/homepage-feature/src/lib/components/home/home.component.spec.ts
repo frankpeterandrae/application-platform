@@ -19,7 +19,7 @@ describe('HomeComponent', () => {
 
 	beforeEach(async () => {
 		mockMeta = createMock<Meta>({
-			addTag: vi.fn()
+			updateTag: vi.fn()
 		});
 
 		mockTitle = createMock<Title>({
@@ -39,11 +39,12 @@ describe('HomeComponent', () => {
 	});
 
 	it('should set the page metadata', () => {
-		expect(mockTitle.setTitle).toHaveBeenCalledWith('homepageFeatureI18n.HomeComponent.meta.Title');
+		expect(mockTitle.setTitle).toHaveBeenCalledWith('Frank-Peter Andrä - Home of frankpeterandrae.de');
 
-		expect(mockMeta.addTag).toHaveBeenCalledWith({
+		expect(mockMeta.updateTag).toHaveBeenCalledWith({
 			name: 'description',
-			content: 'homepageFeatureI18n.HomeComponent.meta.Description'
+			content:
+				'Discover the website of Frank-Peter Andrä with topics such as Warhammer, photography and ice hockey. Contact: admin@frankpeterandrae.de'
 		});
 	});
 });

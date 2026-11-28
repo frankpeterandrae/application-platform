@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>My name is Frank-Peter Andrä, I have a great enthusiasm for &lt;span class="fpa-font-weight-extra-black"&gt;Warhammer&lt;/span&gt;, &lt;span class="fpa-font-weight-extra-black"&gt;model building&lt;/span&gt;, &lt;span class="fpa-font-weight-extra-black"&gt;photography&lt;/span&gt; and &lt;span class="fpa-font-weight-extra-black"&gt;ice hockey&lt;/span&gt;. On this page, I would like to introduce my various interests and myself.</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>My name is Frank-Peter Andrä, I have a great enthusiasm for &lt;span class="fpa-font-weight-extra-black"&gt;Warhammer&lt;/span&gt;, &lt;span class="fpa-font-weight-extra-black"&gt;model building&lt;/span&gt;, &lt;span class="fpa-font-weight-extra-black"&gt;photography&lt;/span&gt; and &lt;span class="fpa-font-weight-extra-black"&gt;ice hockey&lt;/span&gt;. On this page, I would like to introduce my various interests and myself.</defaultText><usage>Message</usage><usageDescription>Text „Paragraph1“ für HomeIntroComponent.lbl im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

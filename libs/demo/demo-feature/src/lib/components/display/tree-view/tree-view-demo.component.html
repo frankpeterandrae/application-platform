@@ -3,7 +3,7 @@
   ~ All rights reserved.
   -->
 <demo-theme [description]="description">
-	<h3 class="fpa-h2">{{ i18nTextModules.TreeView.lbl.Title | fpaSharedUiTranslate: Scopes.DEMO_FEATURE }}</h3>
+	<h3 class="fpa-h2">{{ i18nTextModules.TreeView.lbl.Title | fpaSharedUiTranslate: translationScope }}</h3>
 	<theme-tree-view [items]="items" (selectedItem)="selectedItem($event)"></theme-tree-view>
 
 	@if (selectedItemContent()) {

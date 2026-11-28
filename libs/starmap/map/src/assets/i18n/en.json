@@ -1,1 +1,11 @@
-{}
+{
+	"starmap-map": {
+		"SystemDetails": {
+			"Faction": "Faction",
+			"NoPlanets": "No planets",
+			"Planets": "Planets",
+			"Stars": "Stars",
+			"StarSystem": "Star system"
+		}
+	}
+}

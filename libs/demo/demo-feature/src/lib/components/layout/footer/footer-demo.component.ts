@@ -18,8 +18,8 @@ import { Description } from '../../description';
 })
 export class FooterDemoComponent {
 	protected readonly description: Description = {
-		title: i18nTextModules.Footer.lbl.Title,
-		description: i18nTextModules.Footer.lbl.Description,
+		title: i18nTextModules['demo-feature'].Footer.lbl.Title,
+		description: i18nTextModules['demo-feature'].Footer.lbl.Description,
 		usage: '<theme-footer></theme-footer>',
 		language: 'html'
 	};

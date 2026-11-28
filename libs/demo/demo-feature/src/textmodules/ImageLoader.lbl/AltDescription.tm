@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Alternative text for the image (required for accessibility)</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Alternative text for the image (required for accessibility)</defaultText><usage>Message</usage><usageDescription>Text „AltDescription“ für ImageLoader.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

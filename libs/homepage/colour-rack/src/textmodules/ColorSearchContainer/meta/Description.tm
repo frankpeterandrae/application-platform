@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Discover Duncan Rhodes' worlds of color: Search, select and learn details about Two Thin Coats colors in an interactive grid.</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Discover Duncan Rhodes' worlds of color: Search, select and learn details about Two Thin Coats colors in an interactive grid.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für ColorSearchContainer.meta im Projekt colour-rack.</usageDescription></metadata></textmodules:TextModule>

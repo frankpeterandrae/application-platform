@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Back to the home</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Back to the home</defaultText><usage>Message</usage><usageDescription>Text „BackToStartpage“ für Error404Component.lbl im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

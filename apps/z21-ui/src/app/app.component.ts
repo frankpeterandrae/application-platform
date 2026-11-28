@@ -2,11 +2,14 @@
  * Copyright (c) 2026. Frank-Peter Andrä
  * All rights reserved.
  */
+
 import { KeyValuePipe, type KeyValue } from '@angular/common';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import type { ServerToClient } from '@application-platform/protocol';
 import { TurnoutState } from '@application-platform/z21-shared';
+import { TranslocoPipe } from '@jsverse/transloco';
 
+import { i18nTextModules } from './i18n/i18n';
 import { WsClientService } from './ws-client.service';
 import { Z21UiStore } from './z21-ui-store.service';
 
@@ -17,11 +20,13 @@ const TURNOUT_PULSE_MS = 200;
  */
 @Component({
 	selector: 'z21-app-root',
-	imports: [KeyValuePipe],
+	imports: [TranslocoPipe, KeyValuePipe],
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
+	protected readonly texts = i18nTextModules['z21-ui'];
+
 	protected readonly cvAddress = signal(29);
 	protected readonly cvValue = signal<number | null>(null);
 	protected readonly cvError = signal<string | null>(null);
@@ -125,7 +130,7 @@ export class AppComponent {
 
 		const value = this.cvValue();
 		if (value === null) {
-			this.cvError.set('cvValue is null');
+			this.cvError.set(this.texts.Z21.ValueRequired);
 			return;
 		}
 

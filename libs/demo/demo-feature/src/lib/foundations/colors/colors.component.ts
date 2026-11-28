@@ -6,11 +6,12 @@
 import { NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { TooltipDirective } from '@application-platform/shared/ui-theme';
-import { Scopes, TranslationPipe } from '@application-platform/shared-ui';
+import { TranslationPipe } from '@application-platform/shared-ui';
 
 import { DemoThemeContainerComponent } from '../../components/demo-theme-container.component';
 import { Description } from '../../components/description';
 import { i18nTextModules } from '../../i18n/i18n';
+import { translationScope } from '../../i18n/translation-scope';
 
 /**
  * Component representing a color palette with various shades.
@@ -23,11 +24,11 @@ import { i18nTextModules } from '../../i18n/i18n';
 	styleUrl: './colors.component.scss'
 })
 export class ColorsComponent {
-	protected readonly i18nTextModules = i18nTextModules;
+	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
 
 	protected readonly description: Description = {
-		title: i18nTextModules.Colors.lbl.Title,
-		description: i18nTextModules.Colors.lbl.Description,
+		title: i18nTextModules['demo-feature'].Colors.lbl.Title,
+		description: i18nTextModules['demo-feature'].Colors.lbl.Description,
 		usage:
 			'<!-- Using colors with variants -->\n' +
 			'<div class="fpa-bg-light-shades">Light Shades</div>\n' +
@@ -59,5 +60,5 @@ export class ColorsComponent {
 	];
 
 	protected readonly shades = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-	protected readonly Scopes = Scopes;
+	protected readonly translationScope = translationScope;
 }

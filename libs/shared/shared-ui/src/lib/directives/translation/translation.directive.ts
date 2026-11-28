@@ -4,7 +4,7 @@
  */
 
 import { Directive, effect, ElementRef, inject, Injector, input, OnInit, runInInjectionContext } from '@angular/core';
-import { ProviderScope, translateSignal, TRANSLOCO_SCOPE, TranslocoScope } from '@jsverse/transloco';
+import { translateSignal, TRANSLOCO_SCOPE, TranslocoScope } from '@jsverse/transloco';
 
 /**
  * Translates the text content of an element and preserves its existing suffix.
@@ -28,27 +28,18 @@ export class TranslationDirective implements OnInit {
 		this.el.nativeElement.textContent = '';
 
 		const rawScope = this.fpaSharedUiTranslateScope() ?? this.activeScope;
-		const scope = this.resolveScope(rawScope);
+		const scope = (Array.isArray(rawScope) ? rawScope[0] : rawScope) || undefined;
 
 		runInInjectionContext(this.injector, () => {
-			const sig = translateSignal(this.fpaSharedUiTranslate, this.fpaSharedUiTranslateParams, scope ? { scope } : undefined);
+			const sig = translateSignal(
+				this.fpaSharedUiTranslate,
+				this.fpaSharedUiTranslateParams,
+				typeof scope === 'string' ? { scope } : scope
+			);
 
 			effect(() => {
 				this.el.nativeElement.textContent = sig() + suffix;
 			});
 		});
-	}
-
-	/**
-	 * Resolves the configured Transloco scope to a single scope name.
-	 *
-	 * @param scope The configured Transloco scope.
-	 * @returns The resolved scope name, or `undefined` if no scope is configured.
-	 */
-	private resolveScope(scope: string | ProviderScope | string[] | null | undefined): string | undefined {
-		if (!scope) return undefined;
-		if (typeof scope === 'string') return scope;
-		if (Array.isArray(scope)) return scope[0];
-		return scope.scope;
 	}
 }

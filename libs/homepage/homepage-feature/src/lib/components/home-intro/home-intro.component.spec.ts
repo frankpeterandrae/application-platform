@@ -25,7 +25,7 @@ describe('HomeIntroComponent', () => {
 		const paragraph = fixture.nativeElement.querySelector('.fpa-flex-align-self-start > p');
 
 		expect(paragraph).not.toBeNull();
-		expect(paragraph.textContent).toContain('homepageFeatureI18n.HomeIntroComponent.lbl.Paragraph1');
+		expect(paragraph.textContent).toContain('My name is Frank-Peter Andrä');
 	});
 
 	it('should render the contact email link', () => {

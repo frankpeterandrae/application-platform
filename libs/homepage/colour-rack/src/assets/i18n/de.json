@@ -1,43 +1,45 @@
 {
-	"ColorDetails": {
-		"lbl": {
-			"AlternativeNames": "Alternative Namen",
-			"Barcode": "Barcode",
-			"Position": "Position",
-			"SKU": "SKU",
-			"Type": "Type",
-			"Wave": "Welle"
-		}
-	},
-	"ColorGrid": {
-		"lbl": {
-			"TwoThinCoats": "Two Thin Coats"
-		}
-	},
-	"ColorSearch": {
-		"lbl": {
-			"SearchColor": "Farbe suchen"
-		}
-	},
-	"ColorSearchContainer": {
-		"lbl": {
-			"Description": "Ich habe auf dieser Seite eine Übersicht über Duncan Rhodes' Two Thin Coats Farben erstellt.",
-			"Loading": "Farben werden geladen …",
-			"LoadError": "Die Farben konnten nicht geladen werden.",
-			"Retry": "Erneut versuchen",
-			"Sort": "Sortieren nach",
-			"RackOrder": "Rack-Position",
-			"NameOrder": "Name (A–Z)",
-			"Results": "Treffer",
-			"NoResults": "Keine passenden Farben gefunden.",
-			"Page": "Seite",
-			"Previous": "Zurück",
-			"Next": "Weiter",
-			"Title": "Farbregal"
+	"colour-rack": {
+		"ColorDetails": {
+			"lbl": {
+				"AlternativeNames": "Alternative Namen",
+				"Barcode": "Barcode",
+				"Position": "Position",
+				"SKU": "SKU",
+				"Type": "Type",
+				"Wave": "Welle"
+			}
 		},
-		"meta": {
-			"Description": "Entdecken Sie Duncan Rhodes' Farbwelten: Suchen, wählen und erfahren Sie Details zu Two Thin Coats Farben in einem interaktiven Raster.",
-			"Title": "Frank-Peter Andrä - Farbregal von frankpeterandrae.de"
+		"ColorGrid": {
+			"lbl": {
+				"TwoThinCoats": "Two Thin Coats"
+			}
+		},
+		"ColorSearch": {
+			"lbl": {
+				"SearchColor": "Farbe suchen"
+			}
+		},
+		"ColorSearchContainer": {
+			"lbl": {
+				"Description": "Ich habe auf dieser Seite eine Übersicht über Duncan Rhodes' Two Thin Coats Farben erstellt.",
+				"Loading": "Farben werden geladen …",
+				"LoadError": "Die Farben konnten nicht geladen werden.",
+				"Retry": "Erneut versuchen",
+				"Sort": "Sortieren nach",
+				"RackOrder": "Rack-Position",
+				"NameOrder": "Name (A–Z)",
+				"Results": "Treffer",
+				"NoResults": "Keine passenden Farben gefunden.",
+				"Page": "Seite",
+				"Previous": "Zurück",
+				"Next": "Weiter",
+				"Title": "Farbregal"
+			},
+			"meta": {
+				"Description": "Entdecken Sie Duncan Rhodes' Farbwelten: Suchen, wählen und erfahren Sie Details zu Two Thin Coats Farben in einem interaktiven Raster.",
+				"Title": "Frank-Peter Andrä - Farbregal von frankpeterandrae.de"
+			}
 		}
 	}
 }

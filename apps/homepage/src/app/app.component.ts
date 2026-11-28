@@ -31,10 +31,10 @@ import { i18nTextModules } from './i18n/i18n';
 export class AppComponent implements OnInit {
 	private readonly meta = inject(Meta);
 
-	private readonly homeLabel = translateSignal(i18nTextModules.AppComponent.menu.lbl.Home);
-	private readonly paintRackLabel = translateSignal(i18nTextModules.AppComponent.menu.lbl.PaintRack);
-	private readonly inDevelopmentLabel = translateSignal(i18nTextModules.AppComponent.menu.lbl.InDevelopment);
-	private readonly testLabel = translateSignal(i18nTextModules.AppComponent.menu.lbl.Test);
+	private readonly homeLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.Home);
+	private readonly paintRackLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.PaintRack);
+	private readonly inDevelopmentLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.InDevelopment);
+	private readonly testLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.Test);
 
 	// Keep the menu stable until a label changes through the active language.
 	protected readonly menuItems = computed<MenuItem[]>(() => [

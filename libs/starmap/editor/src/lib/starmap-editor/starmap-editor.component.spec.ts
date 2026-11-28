@@ -10,6 +10,8 @@ import { BrowserFilePersistenceService, BrowserFileService, FILE_PERSISTENCE } f
 import { StarMapStore } from '@application-platform/starmap-data-access';
 import type { StarMap } from '@application-platform/starmap-domain';
 import { WebglRendererFactory } from '@application-platform/starmap-renderer-3d';
+import { TranslocoService } from '@jsverse/transloco';
+import { NEVER } from 'rxjs';
 import type { WebGLRenderer } from 'three';
 
 import { setupTestingModule } from '../../test-setup';
@@ -156,6 +158,20 @@ describe('StarmapEditorComponent', () => {
 
 		fixture.detectChanges();
 		await fixture.whenStable();
+	});
+
+	it('keeps toolbar labels empty while the translation catalog is loading', () => {
+		const translations = vi.spyOn(TestBed.inject(TranslocoService), 'selectTranslate').mockReturnValue(NEVER);
+		const pendingFixture = TestBed.createComponent(StarmapEditorComponent);
+
+		try {
+			const buttons = pendingFixture.componentInstance['toolbarButtons']();
+			expect(buttons).toHaveLength(6);
+			expect(buttons.map(({ buttonText }) => buttonText)).toEqual(['', '', '', '', '', '']);
+		} finally {
+			pendingFixture.destroy();
+			translations.mockRestore();
+		}
 	});
 
 	it('should build menu items from systems and nebulae', () => {
@@ -394,7 +410,7 @@ describe('StarmapEditorComponent', () => {
 	});
 
 	it('should execute the create system toolbar action', () => {
-		const button = (component as any).toolbarButtons.find((button: any) => button.buttonText === 'Neues System');
+		const button = (component as any).toolbarButtons().find((button: any) => button.buttonText === 'New system');
 
 		button.callback();
 
@@ -402,7 +418,7 @@ describe('StarmapEditorComponent', () => {
 	});
 
 	it('should execute the create nebula toolbar action', () => {
-		const button = (component as any).toolbarButtons.find((button: any) => button.buttonText === 'Neuer Nebel');
+		const button = (component as any).toolbarButtons().find((button: any) => button.buttonText === 'New nebula');
 
 		button.callback();
 
@@ -414,7 +430,7 @@ describe('StarmapEditorComponent', () => {
 
 		const saveSpy = vi.spyOn(browserFileService, 'save').mockImplementation(() => undefined);
 
-		const button = (component as any).toolbarButtons.find((button: any) => button.buttonText === 'Karte speichern');
+		const button = (component as any).toolbarButtons().find((button: any) => button.buttonText === 'Save map');
 
 		button.callback();
 
@@ -435,7 +451,7 @@ describe('StarmapEditorComponent', () => {
 
 		const spy = vi.spyOn(starmap, 'fitToViewport');
 
-		const button = (component as any).toolbarButtons.find((button: any) => button.buttonText === 'Karte einpassen');
+		const button = (component as any).toolbarButtons().find((button: any) => button.buttonText === 'Fit map to view');
 
 		button.callback();
 
@@ -445,7 +461,7 @@ describe('StarmapEditorComponent', () => {
 	it('should execute the load map toolbar action', async () => {
 		const openSpy = vi.spyOn(filePersistence, 'open').mockResolvedValue(null);
 
-		const button = (component as any).toolbarButtons.find((button: any) => button.buttonText === 'Karte laden');
+		const button = (component as any).toolbarButtons().find((button: any) => button.buttonText === 'Load map');
 
 		button.callback();
 
@@ -461,7 +477,7 @@ describe('StarmapEditorComponent', () => {
 
 		const spy = vi.spyOn(starmap, 'exportSvg');
 
-		const button = (component as any).toolbarButtons.find((button: any) => button.buttonText === 'SVG exportieren');
+		const button = (component as any).toolbarButtons().find((button: any) => button.buttonText === 'Export SVG');
 
 		button.callback();
 

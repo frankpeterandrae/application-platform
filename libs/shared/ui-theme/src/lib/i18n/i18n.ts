@@ -1,13 +1,15 @@
 export const i18nTextModules = {
-	LanguageToggleComponent: {
-		lbl: {
-			SwitchToEnglish: 'LanguageToggleComponent.lbl.SwitchToEnglish',
-			SwitchToGerman: 'LanguageToggleComponent.lbl.SwitchToGerman'
-		}
-	},
-	FooterComponent: {
-		lbl: {
-			Copyright: 'FooterComponent.lbl.Copyright'
+	'shared-ui-theme': {
+		LanguageToggleComponent: {
+			lbl: {
+				SwitchToEnglish: 'shared-ui-theme.LanguageToggleComponent.lbl.SwitchToEnglish',
+				SwitchToGerman: 'shared-ui-theme.LanguageToggleComponent.lbl.SwitchToGerman'
+			}
+		},
+		FooterComponent: {
+			lbl: {
+				Copyright: 'shared-ui-theme.FooterComponent.lbl.Copyright'
+			}
 		}
 	}
 };

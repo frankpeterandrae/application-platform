@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Placeholder text displayed when no option is selected</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Placeholder text displayed when no option is selected</defaultText><usage>Message</usage><usageDescription>Text „PlaceholderDescription“ für Dropdown.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

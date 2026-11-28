@@ -19,5 +19,5 @@ import en from './assets/i18n/en.json';
  * @returns A promise that resolves when the testing module has been compiled.
  */
 export function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
-	return sharedSetup({ imports, providers, declarations }, { en, de });
+	return sharedSetup({ imports, providers, declarations }, { en, de, 'starmapMap/en': en, 'starmapMap/de': de });
 }

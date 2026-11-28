@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Emits when a folder or file item is clicked. Returns the entire item object.</text>
     </translation>
-    <version>0.1.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Emits when a folder or file item is clicked. Returns the entire item object.</defaultText><usage>Message</usage><usageDescription>Text „SelectedItem“ für TreeView.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

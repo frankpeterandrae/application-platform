@@ -1,3 +1,5 @@
+import streamDeck from '@elgato/streamdeck';
+
 import type { NetUsbPlayInfo, NetUsbPlaybackStatus } from '../yamaha';
 
 /** Renders playback metadata as key titles or escaped SVG fallback images. */
@@ -9,7 +11,7 @@ export class NowPlayingRenderer {
 			this.clean(playInfo.album) ??
 			this.clean(playInfo.artist) ??
 			this.formatId(playInfo.input) ??
-			'Now Playing';
+			streamDeck.i18n.translate('NowPlaying');
 
 		const secondary = this.getSecondaryLine(playInfo, primary);
 
@@ -25,7 +27,7 @@ export class NowPlayingRenderer {
 			this.clean(playInfo.album) ??
 			this.clean(playInfo.artist) ??
 			this.formatId(playInfo.input) ??
-			'No title';
+			streamDeck.i18n.translate('NoTitle');
 
 		const secondary = this.getSecondaryLine(playInfo, primary);
 
@@ -88,8 +90,8 @@ export class NowPlayingRenderer {
 			<rect width="144" height="144" rx="18" fill="#111111" />
 			<rect x="6" y="6" width="132" height="132" rx="16" fill="#1b1b1b" />
 
-			<text x="72" y="62" text-anchor="middle" class="primary">Now Playing</text>
-			<text x="72" y="86" text-anchor="middle" class="secondary">Unavailable</text>
+			<text x="72" y="62" text-anchor="middle" class="primary">${this.escapeXml(streamDeck.i18n.translate('NowPlaying'))}</text>
+			<text x="72" y="86" text-anchor="middle" class="secondary">${this.escapeXml(streamDeck.i18n.translate('Unavailable'))}</text>
 
 			<style>
 				.primary {
@@ -119,15 +121,15 @@ export class NowPlayingRenderer {
 	private getPlaybackText(playback: NetUsbPlaybackStatus): string {
 		switch (playback) {
 			case 'play':
-				return 'Playing';
+				return streamDeck.i18n.translate('Playing');
 			case 'pause':
-				return 'Paused';
+				return streamDeck.i18n.translate('Paused');
 			case 'stop':
-				return 'Stopped';
+				return streamDeck.i18n.translate('Stopped');
 			case 'fast_reverse':
-				return 'Rewind';
+				return streamDeck.i18n.translate('Rewind');
 			case 'fast_forward':
-				return 'Forward';
+				return streamDeck.i18n.translate('Forward');
 		}
 	}
 
@@ -186,7 +188,7 @@ export class NowPlayingRenderer {
 			lines[lastIndex] = this.shorten(lines[lastIndex], maxLength);
 		}
 
-		return lines.length > 0 ? lines : ['No title'];
+		return lines.length > 0 ? lines : [streamDeck.i18n.translate('NoTitle')];
 	}
 
 	private formatId(id: string | undefined): string | undefined {

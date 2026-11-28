@@ -1,0 +1,6 @@
+{
+	"paint-selector-plugin": {
+		"Description": "Select paints for the stream overlay.",
+		"Name": "Paint Selector"
+	}
+}

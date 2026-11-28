@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>When true, applies inverted color scheme to the card</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>When true, applies inverted color scheme to the card</defaultText><usage>Message</usage><usageDescription>Text „InvertedDescription“ für Card.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

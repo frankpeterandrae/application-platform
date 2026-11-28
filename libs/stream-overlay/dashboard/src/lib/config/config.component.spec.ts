@@ -6,7 +6,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 
 import { setupTestingModule } from '../../test-setup';
 
@@ -16,12 +16,19 @@ describe('ConfigComponent', () => {
 	let fixture: ComponentFixture<ConfigComponent>;
 	let element: HTMLElement;
 	let http: HttpTestingController;
+	let authorizationResult: string | null;
 	const redirectUri = 'http://localhost:3000/api/twitch/config/callback';
 
 	beforeEach(async () => {
+		authorizationResult = null;
 		await setupTestingModule({
 			imports: [ConfigComponent],
-			providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]
+			providers: [
+				provideRouter([]),
+				provideHttpClient(),
+				provideHttpClientTesting(),
+				{ provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: { get: (): string | null => authorizationResult } } } }
+			]
 		});
 		fixture = TestBed.createComponent(ConfigComponent);
 		fixture.detectChanges();
@@ -53,6 +60,50 @@ describe('ConfigComponent', () => {
 		const request = http.expectOne({ method: 'POST', url: '/api/twitch/config/authorize' });
 		expect(request.request.headers.get('Authorization')).toBe('Bearer operator-key');
 		request.flush(null, { status: 401, statusText: 'Unauthorized' });
+		fixture.detectChanges();
+		expect(element.querySelector('output')?.textContent).toContain('Konfigurationsschlüssel ist ungültig');
+	});
+
+	it.each([
+		[400, 'demselben Hostnamen und Protokoll'],
+		[503, 'Speichere zuerst die Twitch-App'],
+		[500, 'Twitch-Zugang konnte nicht geprüft oder gespeichert werden']
+	])('shows the localized OAuth error for HTTP %i', (status, message) => {
+		element.querySelector<HTMLButtonElement>('fieldset button')!.click();
+		http.expectOne({ method: 'POST', url: '/api/twitch/config/authorize' }).flush(null, { status, statusText: 'Request failed' });
+		fixture.detectChanges();
+
+		expect(element.querySelector('output')?.textContent).toContain(message);
+	});
+
+	it.each([
+		[400, 'Gib die Client-ID und das Client Secret ein'],
+		[500, 'Twitch-App konnte nicht gespeichert werden']
+	])('shows the localized app save error for HTTP %i', (status, message) => {
+		setInput(element.querySelector<HTMLInputElement>('input#twitch-client-id')!, 'client');
+		setInput(element.querySelector<HTMLInputElement>('input#twitch-client-secret')!, 'secret');
+		fixture.detectChanges();
+		element.querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
+		http.expectOne({ method: 'PUT', url: '/api/twitch/config/app' }).flush(null, { status, statusText: 'Request failed' });
+		fixture.detectChanges();
+
+		expect(element.querySelector('output')?.textContent).toContain(message);
+	});
+
+	it.each([
+		['connected', 'Twitch-Konto verbunden'],
+		['denied', 'Twitch-Autorisierung wurde abgebrochen'],
+		['expired', 'Twitch-Autorisierung ist abgelaufen'],
+		['failed', 'Twitch-Konto konnte nicht verbunden werden']
+	])('shows the localized OAuth callback result %s', (result, message) => {
+		fixture.destroy();
+		authorizationResult = result;
+		fixture = TestBed.createComponent(ConfigComponent);
+		fixture.detectChanges();
+		http.expectOne('/api/twitch/config/redirect-uri').flush({ redirectUri });
+		fixture.detectChanges();
+
+		expect((fixture.nativeElement as HTMLElement).querySelector('output')?.textContent).toContain(message);
 	});
 
 	it('requires a permission before contacting Twitch', () => {

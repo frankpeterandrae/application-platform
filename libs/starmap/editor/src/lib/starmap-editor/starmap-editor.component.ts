@@ -5,6 +5,7 @@
 
 import { NgClass } from '@angular/common';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FeatureToggleService } from '@application-platform/config';
 import {
 	ButtonBarComponent,
@@ -21,7 +22,10 @@ import { StarMapFileService, StarMapStore } from '@application-platform/starmap-
 import { Nebula, randomSpectralType, StarSystem } from '@application-platform/starmap-domain';
 import { StarmapComponent } from '@application-platform/starmap-map';
 import { StarMap3dComponent } from '@application-platform/starmap-renderer-3d';
+import { provideTranslocoScope, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
+import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 import { NebulaEditorComponent } from '../nebula-editor/nebula-editor.component';
 import { SystemEditorComponent } from '../system-editor/system-editor.component';
 
@@ -45,7 +49,9 @@ type MapView = '2d' | '3d';
  */
 @Component({
 	selector: 'starmap-editor-container',
+	providers: [provideTranslocoScope(translationScope)],
 	imports: [
+		TranslocoPipe,
 		CardComponent,
 		SystemEditorComponent,
 		NebulaEditorComponent,
@@ -60,6 +66,8 @@ type MapView = '2d' | '3d';
 	styleUrl: './starmap-editor.component.scss'
 })
 export class StarmapEditorComponent {
+	protected readonly texts = i18nTextModules['starmap-editor'];
+
 	protected readonly store = inject(StarMapStore);
 	private readonly starMapFileService = inject(StarMapFileService);
 	private readonly filePersistence = inject(FILE_PERSISTENCE);
@@ -164,38 +172,55 @@ export class StarmapEditorComponent {
 		this.editorOpen.update((open) => !open);
 	}
 
-	protected readonly toolbarButtons: ButtonConfigModel[] = [
+	private readonly toolbarActions: Array<Omit<ButtonConfigModel, 'buttonText'> & { key: string }> = [
 		{
-			buttonText: 'Neues System',
+			key: this.texts.StarmapEditor.NewSystem,
 			color: ButtonColorDefinition.PRIMARY,
 			callback: () => this.createSystem()
 		},
 		{
-			buttonText: 'Neuer Nebel',
+			key: this.texts.StarmapEditor.NewNebula,
 			color: ButtonColorDefinition.PRIMARY,
 			callback: () => this.createNebula()
 		},
 		{
-			buttonText: 'Karte einpassen',
+			key: this.texts.StarmapEditor.FitToViewport,
 			color: ButtonColorDefinition.PRIMARY,
 			callback: () => this.fitToViewport()
 		},
 		{
-			buttonText: 'Karte laden',
+			key: this.texts.StarmapEditor.LoadMap,
 			color: ButtonColorDefinition.PRIMARY,
 			callback: () => void this.loadMap()
 		},
 		{
-			buttonText: 'Karte speichern',
+			key: this.texts.StarmapEditor.SaveMap,
 			color: ButtonColorDefinition.PRIMARY,
 			callback: () => void this.saveMap()
 		},
 		{
-			buttonText: 'SVG exportieren',
+			key: this.texts.StarmapEditor.ExportSvg,
 			color: ButtonColorDefinition.PRIMARY,
 			callback: () => void this.starmap()?.exportSvg()
 		}
 	];
+
+	private readonly toolbarLabels = toSignal(
+		inject(TranslocoService).selectTranslate<string[]>(
+			this.toolbarActions.map(({ key }) => key),
+			{},
+			translationScope
+		)
+	);
+
+	protected readonly toolbarButtons = computed<ButtonConfigModel[]>(() => {
+		const labels = this.toolbarLabels();
+		return this.toolbarActions.map(({ color, callback }, index) => ({
+			buttonText: labels?.[index] ?? '',
+			color,
+			callback
+		}));
+	});
 
 	protected createSystem(): void {
 		const map = this.store.map();

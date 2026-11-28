@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>I have created this website to share my projects and experiences. If you would like to know more about me, please take a look at my projects or contact me directly.</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>I have created this website to share my projects and experiences. If you would like to know more about me, please take a look at my projects or contact me directly.</defaultText><usage>Message</usage><usageDescription>Text „Paragraph3“ für HomeIntroComponent.lbl im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

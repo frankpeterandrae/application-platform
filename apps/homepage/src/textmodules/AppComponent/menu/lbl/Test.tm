@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Test</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Test</defaultText><usage>Message</usage><usageDescription>Text „Test“ für AppComponent.menu.lbl im Projekt homepage.</usageDescription></metadata></textmodules:TextModule>

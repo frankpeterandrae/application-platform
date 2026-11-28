@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The &lt;code&gt;theme-footer&lt;/code&gt; component displays a small footer section with copyright text and translated labels.</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The &lt;code&gt;theme-footer&lt;/code&gt; component displays a small footer section with copyright text and translated labels.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für Footer.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

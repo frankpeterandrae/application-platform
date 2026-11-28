@@ -1,0 +1,16 @@
+{
+	"streamdeck-yamaha-tsr700": {
+		"Description": "Elgato Stream Deck-Plug-in für Yamaha TSR-700- und RX-V6A-Receiver",
+		"Localization": {
+			"Forward": "Vorspulen",
+			"NoTitle": "Kein Titel",
+			"NowPlaying": "Aktuelle Wiedergabe",
+			"Paused": "Pausiert",
+			"Playing": "Wiedergabe",
+			"Rewind": "Zurückspulen",
+			"Stopped": "Gestoppt",
+			"Unavailable": "Nicht verfügbar"
+		},
+		"Name": "Yamaha TSR-700"
+	}
+}

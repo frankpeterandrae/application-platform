@@ -1,13 +1,15 @@
 {
-	"FooterComponent": {
-		"lbl": {
-			"Copyright": "All rights reserved."
-		}
-	},
-	"LanguageToggleComponent": {
-		"lbl": {
-			"SwitchToEnglish": "Switch to English",
-			"SwitchToGerman": "Switch to German"
+	"shared-ui-theme": {
+		"FooterComponent": {
+			"lbl": {
+				"Copyright": "All rights reserved."
+			}
+		},
+		"LanguageToggleComponent": {
+			"lbl": {
+				"SwitchToEnglish": "Switch to English",
+				"SwitchToGerman": "Switch to German"
+			}
 		}
 	}
 }

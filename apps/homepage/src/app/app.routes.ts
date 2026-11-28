@@ -4,8 +4,7 @@
  */
 
 import type { Routes } from '@angular/router';
-import { EnvGuard, Scopes } from '@application-platform/shared-ui';
-import { provideTranslocoScope } from '@jsverse/transloco';
+import { EnvGuard } from '@application-platform/shared-ui';
 
 import { environment } from '../environments/environment';
 
@@ -33,8 +32,7 @@ export const appRoutes: Routes = [
 	},
 	{
 		path: 'paint-rack',
-		loadComponent: () => import('@application-platform/colour-rack').then((m) => m.ColorSearchContainerComponent),
-		providers: [provideTranslocoScope(Scopes.COLOUR_RACK)]
+		loadComponent: () => import('@application-platform/colour-rack').then((m) => m.ColorSearchContainerComponent)
 	},
 	...(environment.production ? [] : devRoutes),
 	{

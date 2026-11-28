@@ -19,9 +19,12 @@ import {
 } from '@application-platform/shared/ui-theme';
 import { PaintSwatchComponent } from '@application-platform/shared-ui';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
+import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 
 type ColorGroupFilter = PaintColorGroup | 'unassigned' | undefined;
 type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
@@ -35,7 +38,9 @@ type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
  */
 @Component({
 	selector: 'stream-dashboard-paint-editor',
+	providers: [provideTranslocoScope(translationScope)],
 	imports: [
+		TranslocoPipe,
 		FastSvgComponent,
 		FormsModule,
 		ReactiveFormsModule,
@@ -50,6 +55,8 @@ type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
 	styleUrl: './paint-editor.component.scss'
 })
 export class PaintEditorComponent {
+	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
+
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	private readonly paintApiService = inject(PaintApiService);
 	private readonly formBuilder = inject(FormBuilder);

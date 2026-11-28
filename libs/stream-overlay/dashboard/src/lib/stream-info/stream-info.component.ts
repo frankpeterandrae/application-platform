@@ -9,9 +9,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ButtonColorDefinition, ButtonComponent, InputComponent } from '@application-platform/shared/ui-theme';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
+import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 
 /**
  * Allows editing transient stream information.
@@ -19,11 +22,14 @@ import { DashboardContainerComponent } from '../dashboard-container/dashboard-co
 @Component({
 	selector: 'stream-dashboard-stream-info',
 	standalone: true,
-	imports: [ReactiveFormsModule, InputComponent, ButtonComponent, DashboardContainerComponent],
+	providers: [provideTranslocoScope(translationScope)],
+	imports: [TranslocoPipe, ReactiveFormsModule, InputComponent, ButtonComponent, DashboardContainerComponent],
 	templateUrl: './stream-info.component.html',
 	styleUrl: './stream-info.component.scss'
 })
 export class StreamInfoComponent {
+	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
+
 	private readonly http = inject(HttpClient);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly streamStateService = inject(StreamStateService);
@@ -58,7 +64,7 @@ export class StreamInfoComponent {
 		const title = this.form.controls.title;
 		const previousTitle = title.value;
 		this.loadingTitle.set(true);
-		this.titleStatus.set('Twitch-Titel wird geladen …');
+		this.titleStatus.set(this.texts.StreamInfo.LoadingTitle);
 		this.http
 			.get<{ title: string }>('/api/twitch/stream-title')
 			.pipe(
@@ -68,11 +74,11 @@ export class StreamInfoComponent {
 			.subscribe({
 				next: (result) => {
 					if (title.value !== previousTitle) {
-						this.titleStatus.set('Der Titel wurde inzwischen bearbeitet. Lade den Twitch-Titel bei Bedarf erneut.');
+						this.titleStatus.set(this.texts.StreamInfo.TitleEdited);
 						return;
 					}
 					title.setValue(result.title);
-					this.titleStatus.set('Twitch-Titel geladen.');
+					this.titleStatus.set(this.texts.StreamInfo.TitleLoaded);
 				},
 				error: (error: HttpErrorResponse) => this.titleStatus.set(this.titleError(error.status))
 			});
@@ -93,13 +99,13 @@ export class StreamInfoComponent {
 	private titleError(status: number): string {
 		switch (status) {
 			case 404:
-				return 'Twitch meldet keinen Titel für den verbundenen Kanal.';
+				return this.texts.StreamInfo.NoTitle;
 			case 429:
-				return 'Twitch meldet ein Anfragelimit. Versuche es später erneut.';
+				return this.texts.StreamInfo.RateLimited;
 			case 503:
-				return 'Die Twitch-Verbindung ist nicht verfügbar. Prüfe sie unter Konfiguration.';
+				return this.texts.StreamInfo.Unavailable;
 			default:
-				return 'Der Twitch-Titel konnte nicht geladen werden.';
+				return this.texts.StreamInfo.TitleLoadFailed;
 		}
 	}
 }

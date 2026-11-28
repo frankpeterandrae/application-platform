@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Props interface</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Props interface</defaultText><usage>Message</usage><usageDescription>Text „PropsInterface“ für DemoThemeContainer.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

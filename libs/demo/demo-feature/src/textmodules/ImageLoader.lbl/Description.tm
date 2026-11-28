@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The &lt;code&gt;theme-image-loader&lt;/code&gt; component provides lazy loading, responsive images with automatic srcset generation, placeholder support, and error handling.</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The &lt;code&gt;theme-image-loader&lt;/code&gt; component provides lazy loading, responsive images with automatic srcset generation, placeholder support, and error handling.</defaultText><usage>Message</usage><usageDescription>Text „Description“ für ImageLoader.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

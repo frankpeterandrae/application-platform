@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Dropdown Select</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Dropdown Select</defaultText><usage>Message</usage><usageDescription>Text „Title“ für Dropdown.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

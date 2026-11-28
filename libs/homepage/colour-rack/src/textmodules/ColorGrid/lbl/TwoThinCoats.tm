@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Two Thin Coats</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Two Thin Coats</defaultText><usage>Message</usage><usageDescription>Text „TwoThinCoats“ für ColorGrid.lbl im Projekt colour-rack.</usageDescription></metadata></textmodules:TextModule>

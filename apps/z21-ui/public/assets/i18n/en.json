@@ -1,1 +1,24 @@
-{}
+{
+	"z21-ui": {
+		"Z21": {
+			"Connected": "Connected",
+			"Connection": "Connection: {{ status }}",
+			"Direction": "Direction: {{ direction }}",
+			"Disconnected": "Disconnected",
+			"Diverging": "Diverging",
+			"Forward": "Forward",
+			"Locomotive": "Locomotive",
+			"PowerOff": "Track power OFF",
+			"PowerOn": "Track power ON",
+			"Read": "Read",
+			"Reverse": "Reverse",
+			"Speed": "Speed",
+			"Stop": "Stop",
+			"Straight": "Straight",
+			"Turnout": "Turnout",
+			"Value": "Value",
+			"ValueRequired": "Enter a CV value.",
+			"Write": "Write"
+		}
+	}
+}

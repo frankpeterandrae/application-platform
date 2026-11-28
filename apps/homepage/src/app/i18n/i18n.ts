@@ -1,11 +1,13 @@
 export const i18nTextModules = {
-	AppComponent: {
-		menu: {
-			lbl: {
-				Home: 'AppComponent.menu.lbl.Home',
-				InDevelopment: 'AppComponent.menu.lbl.InDevelopment',
-				PaintRack: 'AppComponent.menu.lbl.PaintRack',
-				Test: 'AppComponent.menu.lbl.Test'
+	homepage: {
+		AppComponent: {
+			menu: {
+				lbl: {
+					Home: 'homepage.AppComponent.menu.lbl.Home',
+					InDevelopment: 'homepage.AppComponent.menu.lbl.InDevelopment',
+					PaintRack: 'homepage.AppComponent.menu.lbl.PaintRack',
+					Test: 'homepage.AppComponent.menu.lbl.Test'
+				}
 			}
 		}
 	}

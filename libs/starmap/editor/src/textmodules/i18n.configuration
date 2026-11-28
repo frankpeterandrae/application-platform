@@ -1,0 +1,5 @@
+{
+	"defaultLanguage": "DE",
+	"outputPath": "libs/starmap/editor/src/assets/i18n",
+	"projectName": "starmap-editor"
+}

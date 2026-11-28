@@ -45,6 +45,13 @@ describe('TranslationPipe', () => {
 		expect(result).toBe('Translated Value');
 	});
 
+	it('returns the key when Transloco is unavailable', async () => {
+		translocoService = null;
+		pipe = await createPipe();
+
+		expect(pipe.transform('test.key')).toBe('test.key');
+	});
+
 	it('should handle parameters in translation', async () => {
 		pipe = await createPipe();
 		const params = { name: 'John' };
@@ -64,6 +71,13 @@ describe('TranslationPipe', () => {
 
 		expect(translocoService.selectTranslate).toHaveBeenCalledWith('test.key', undefined, { scope: 'custom-scope' });
 		expect(result).toBe('Scoped Translation');
+	});
+
+	it('translates without a scope when the caller overrides the injected scope with an empty string', async () => {
+		pipe = await createPipe({ scope: 'default' });
+
+		expect(pipe.transform('test.key', '')).toBe('test');
+		expect(translocoService.selectTranslate).toHaveBeenCalledWith('test.key', undefined, undefined);
 	});
 
 	it('should handle scope as array', async () => {
@@ -130,5 +144,18 @@ describe('TranslationPipe', () => {
 
 		expect(translocoService.selectTranslate).toHaveBeenCalledWith('test.key', undefined, { scope: 'default' });
 		expect(result).toBe('Scoped Translation');
+	});
+
+	it('passes the inline loader through with the injected scope', async () => {
+		const scope = {
+			scope: 'feature',
+			loader: { en: (): Promise<Record<string, string>> => Promise.resolve({ 'test.key': 'Feature translation' }) }
+		};
+		pipe = await createPipe(scope);
+
+		translocoService.selectTranslate.mockReturnValue(of('Feature translation'));
+
+		expect(pipe.transform('test.key')).toBe('Feature translation');
+		expect(translocoService.selectTranslate).toHaveBeenCalledWith('test.key', undefined, scope);
 	});
 });

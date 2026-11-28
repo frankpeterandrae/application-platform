@@ -28,8 +28,8 @@ export class HeaderDemoComponent {
 	];
 
 	protected readonly description: Description = {
-		title: i18nTextModules.Header.lbl.Title,
-		description: i18nTextModules.Header.lbl.Description,
+		title: i18nTextModules['demo-feature'].Header.lbl.Title,
+		description: i18nTextModules['demo-feature'].Header.lbl.Description,
 		usage: '<theme-header [menuItems]="menuItems"></theme-header>',
 		language: 'html',
 		definition: {
@@ -38,7 +38,13 @@ export class HeaderDemoComponent {
 				{
 					columns: [
 						{ value: 'menuItems', span: 1, columntype: 'code' },
-						{ value: i18nTextModules.Header.lbl.MenuItemsDescription, span: 5, columntype: 'string', type: 'MenuItem[]', optional: true }
+						{
+							value: i18nTextModules['demo-feature'].Header.lbl.MenuItemsDescription,
+							span: 5,
+							columntype: 'string',
+							type: 'MenuItem[]',
+							optional: true
+						}
 					]
 				}
 			]

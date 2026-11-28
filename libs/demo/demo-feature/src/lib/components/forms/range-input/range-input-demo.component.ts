@@ -35,8 +35,8 @@ export class RangeInputDemoComponent {
 	}
 
 	protected readonly description: Description = {
-		title: i18nTextModules.RangeInput.lbl.Title,
-		description: i18nTextModules.RangeInput.lbl.Description,
+		title: i18nTextModules['demo-feature'].RangeInput.lbl.Title,
+		description: i18nTextModules['demo-feature'].RangeInput.lbl.Description,
 		usage: String.raw`<theme-range-input\n\t[label]="'Price Range'"\n\t[formControl]="priceRangeControl"\n></theme-range-input>`,
 		language: 'html',
 		definition: {
@@ -46,7 +46,7 @@ export class RangeInputDemoComponent {
 					columns: [
 						{ value: 'label', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.RangeInput.lbl.LabelDescription,
+							value: i18nTextModules['demo-feature'].RangeInput.lbl.LabelDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'string'
@@ -57,7 +57,7 @@ export class RangeInputDemoComponent {
 					columns: [
 						{ value: 'formControl', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.RangeInput.lbl.FormControlDescription,
+							value: i18nTextModules['demo-feature'].RangeInput.lbl.FormControlDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'FormControl'
@@ -68,7 +68,7 @@ export class RangeInputDemoComponent {
 					columns: [
 						{ value: 'valueChange', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.RangeInput.lbl.ValueChangeDescription,
+							value: i18nTextModules['demo-feature'].RangeInput.lbl.ValueChangeDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'OutputEmitterRef<RangeInput>',

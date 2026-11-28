@@ -1,1 +1,83 @@
-{}
+{
+	"stream-overlay-dashboard": {
+		"Config": {
+			"Alerts": "Alerts für Follows, Abos und Bits",
+			"AppRequired": "Speichere zuerst die Twitch-App und starte den Overlay-Server neu.",
+			"AppSaved": "Twitch-App gespeichert. Starte den Overlay-Server neu, um die Zugangsdaten zu übernehmen.",
+			"AppSaveFailed": "Die Twitch-App konnte nicht gespeichert werden.",
+			"CheckingGrant": "Twitch-Zugang wird geprüft …",
+			"ChoosePermission": "Wähle mindestens eine Berechtigung aus.",
+			"ConfigKey": "Konfigurationsschlüssel",
+			"ConfigKeyHelp": "Trage den Wert <code>configKey</code> aus <code>%LOCALAPPDATA%\\StreamOverlay\\twitch-config.json</code> ein.",
+			"Configuration": "Konfiguration",
+			"Connect": "Mit Twitch verbinden",
+			"Connected": "Twitch-Konto verbunden. Der Server hat die Tokens gespeichert.",
+			"Denied": "Die Twitch-Autorisierung wurde abgebrochen.",
+			"EnterToken": "Vorhandenen Refresh-Token eingeben",
+			"Expired": "Die Twitch-Autorisierung ist abgelaufen. Starte sie erneut.",
+			"Failed": "Twitch-Konto konnte nicht verbunden werden. Prüfe die App-Zugangsdaten und die registrierte Weiterleitungs-URL.",
+			"GrantSaved": "Twitch-Zugang geprüft und gespeichert.",
+			"GrantSaveFailed": "Der Twitch-Zugang konnte nicht geprüft oder gespeichert werden.",
+			"InvalidKey": "Der Konfigurationsschlüssel ist ungültig.",
+			"MissingAppCredentials": "Gib die Client-ID und das Client Secret ein.",
+			"MissingKey": "Für diesen Zugriff ist ein Konfigurationsschlüssel erforderlich.",
+			"OpeningTwitch": "Twitch wird geöffnet …",
+			"Permissions": "Berechtigungen",
+			"ReadChat": "Chat lesen",
+			"ReconnectPermissions": "Wähle bei einer erneuten Verbindung alle Berechtigungen aus, die du weiterhin brauchst.",
+			"RedirectHelp": "Trage diese vollständige URL in der Twitch Console unter <strong>OAuth Redirect URLs</strong> ein.",
+			"RedirectMismatch": "Öffne das Dashboard mit demselben Hostnamen und Protokoll wie die Twitch-Weiterleitungs-URL.",
+			"RefreshToken": "Twitch-Refresh-Token",
+			"RejectedToken": "Twitch hat den Refresh-Token abgelehnt. Prüfe, ob er zur konfigurierten Twitch-App gehört und noch gültig ist.",
+			"SaveToken": "Twitch-Zugang speichern",
+			"SaveTwitchApp": "Twitch-App speichern",
+			"SavingApp": "Twitch-App wird gespeichert …",
+			"SendChat": "Chat-Nachrichten senden",
+			"TwitchAccount": "Twitch-Konto",
+			"TwitchApp": "Twitch-App"
+		},
+		"Dashboard": {
+			"ChoosePaint": "Wähle die aktuell verwendete Farbe für das Stream-Overlay.",
+			"Configuration": "Konfiguration",
+			"EditCatalog": "Bearbeite den aktuellen Farbkatalog",
+			"EditStreamInfo": "Bearbeite Titel und Untertitel des aktuellen Streams.",
+			"Intro": "Steuere dein Overlay und deine Stream-Funktionen.",
+			"PaintEditor": "Farbeditor",
+			"PaintSelection": "Farbauswahl",
+			"SetupTwitch": "Richte den Twitch-Zugang ein.",
+			"StreamInfo": "Stream-Informationen"
+		},
+		"PaintEditor": {
+			"Category": "Kategorie",
+			"MainColor": "Hauptfarbe",
+			"MatchColor": "Alternativfarbe",
+			"MatchColorHint": "Eine Alternativfarbe pro Zeile, z. B. Word Bearers Red (GW).",
+			"NoColorGroup": "Keine ColorGroup zugewiesen",
+			"Range": "Sortiment",
+			"Saved": "Gespeichert",
+			"SaveFailed": "Speichern fehlgeschlagen",
+			"SaveSuccess": "Erfolgreich gespeichert",
+			"Search": "Suche",
+			"SecondaryColor": "Sekundärfarbe",
+			"Title": "Farbeditor"
+		},
+		"PaintSelection": {
+			"Intro": "Wähle die Farbe aus, die aktuell im Stream angezeigt werden soll.",
+			"Title": "Farbauswahl"
+		},
+		"StreamInfo": {
+			"ExampleTitle": "Miniaturen bemalen",
+			"Heading": "Stream-Informationen",
+			"LoadingTitle": "Twitch-Titel wird geladen …",
+			"LoadTwitchTitle": "Titel von Twitch laden",
+			"NoTitle": "Twitch meldet keinen Titel für den verbundenen Kanal.",
+			"RateLimited": "Twitch meldet ein Anfragelimit. Versuche es später erneut.",
+			"Subtitle": "Untertitel",
+			"Title": "Titel",
+			"TitleEdited": "Der Titel wurde inzwischen bearbeitet. Lade den Twitch-Titel bei Bedarf erneut.",
+			"TitleLoaded": "Twitch-Titel geladen.",
+			"TitleLoadFailed": "Der Twitch-Titel konnte nicht geladen werden.",
+			"Unavailable": "Die Twitch-Verbindung ist nicht verfügbar. Prüfe sie unter Konfiguration."
+		}
+	}
+}

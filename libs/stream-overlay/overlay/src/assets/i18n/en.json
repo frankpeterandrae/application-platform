@@ -1,1 +1,11 @@
-{}
+{
+	"stream-overlay": {
+		"CurrentPaint": {
+			"Label": "Current paint"
+		},
+		"Header": {
+			"Live": "Live: {{ title }}",
+			"Logo": "Stream overlay header"
+		}
+	}
+}

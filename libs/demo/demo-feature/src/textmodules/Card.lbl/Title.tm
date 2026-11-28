@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Card</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Card</defaultText><usage>Message</usage><usageDescription>Text „Title“ für Card.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

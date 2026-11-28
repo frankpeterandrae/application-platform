@@ -4,21 +4,26 @@
  */
 
 import { Component } from '@angular/core';
+import { TranslationPipe } from '@application-platform/shared-ui';
 
 import { i18nTextModules } from '../../i18n/i18n';
+import { translationScope } from '../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../demo-theme-container.component';
 import { Description } from '../description';
 
 /** Displays typography samples. */
 @Component({
 	selector: 'demo-typography',
-	imports: [DemoThemeContainerComponent],
+	imports: [TranslationPipe, DemoThemeContainerComponent],
 	templateUrl: './typography-demo.component.html'
 })
 export class TypographyDemoComponent {
+	protected readonly exampleTexts = i18nTextModules['demo-feature'];
+	protected readonly translationScope = translationScope;
+
 	protected readonly description: Description = {
-		title: i18nTextModules.Typography.lbl.Title,
-		description: i18nTextModules.Typography.lbl.Description,
+		title: i18nTextModules['demo-feature'].Typography.lbl.Title,
+		description: i18nTextModules['demo-feature'].Typography.lbl.Description,
 		usage:
 			'<h1>Überschrift 1</h1>\n' +
 			'<h2>Überschrift 2</h2>\n\n' +

@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Translated">
         <text>Welcome to my website</text>
     </translation>
-    <version>1.0</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Welcome to my website</defaultText><usage>Message</usage><usageDescription>Text „Title“ für HomeIntroComponent.lbl im Projekt homepage-feature.</usageDescription></metadata></textmodules:TextModule>

@@ -5,8 +5,10 @@
 
 import { Component, signal } from '@angular/core';
 import { DropdownOption, DropdownSelectComponent, IconDefinition } from '@application-platform/shared/ui-theme';
+import { TranslationPipe } from '@application-platform/shared-ui';
 
 import { i18nTextModules } from '../../../i18n/i18n';
+import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
@@ -18,10 +20,13 @@ interface DemoOption {
 /** Shows object-valued and icon options, including a disabled option. */
 @Component({
 	selector: 'demo-dropdown-select',
-	imports: [DropdownSelectComponent, DemoThemeContainerComponent],
+	imports: [TranslationPipe, DropdownSelectComponent, DemoThemeContainerComponent],
 	templateUrl: './dropdown-demo.component.html'
 })
 export class DropdownDemoComponent {
+	protected readonly exampleTexts = i18nTextModules['demo-feature'];
+	protected readonly translationScope = translationScope;
+
 	protected readonly selectedValue = signal<DemoOption | null>(null);
 
 	protected readonly selectedIcon = signal<string | null>(null);
@@ -41,8 +46,8 @@ export class DropdownDemoComponent {
 	]);
 
 	protected readonly description: Description = {
-		title: i18nTextModules.Dropdown.lbl.Title,
-		description: i18nTextModules.Dropdown.lbl.Description,
+		title: i18nTextModules['demo-feature'].Dropdown.lbl.Title,
+		description: i18nTextModules['demo-feature'].Dropdown.lbl.Description,
 		usage:
 			'<theme-dropdown-select\n' +
 			'\t[options]="options()"\n' +
@@ -57,7 +62,7 @@ export class DropdownDemoComponent {
 					columns: [
 						{ value: 'options', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Dropdown.lbl.OptionsDescription,
+							value: i18nTextModules['demo-feature'].Dropdown.lbl.OptionsDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'DropdownOption<T>[]'
@@ -68,7 +73,7 @@ export class DropdownDemoComponent {
 					columns: [
 						{ value: 'selected', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Dropdown.lbl.SelectedDescription,
+							value: i18nTextModules['demo-feature'].Dropdown.lbl.SelectedDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'T | null'
@@ -79,7 +84,7 @@ export class DropdownDemoComponent {
 					columns: [
 						{ value: 'placeholder', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Dropdown.lbl.PlaceholderDescription,
+							value: i18nTextModules['demo-feature'].Dropdown.lbl.PlaceholderDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'string'
@@ -90,7 +95,7 @@ export class DropdownDemoComponent {
 					columns: [
 						{ value: 'disabled', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Dropdown.lbl.DisabledDescription,
+							value: i18nTextModules['demo-feature'].Dropdown.lbl.DisabledDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'boolean'
@@ -105,7 +110,7 @@ export class DropdownDemoComponent {
 							columntype: 'code'
 						},
 						{
-							value: i18nTextModules.Dropdown.lbl.SelectionChangeDescription,
+							value: i18nTextModules['demo-feature'].Dropdown.lbl.SelectionChangeDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'T'

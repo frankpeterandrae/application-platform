@@ -4,12 +4,17 @@
   -->
 
 <h1>Z21 UI</h1>
-<p>WS: {{ ws.status() }}</p>
+<p>
+	{{
+		texts.Z21.Connection
+			| transloco: { status: ((ws.status() === 'connected' ? texts.Z21.Connected : texts.Z21.Disconnected) | transloco) }
+	}}
+</p>
 
 <div style="display: flex; gap: 12px; align-items: center; margin: 12px 0">
-	<label for="loco">Lok</label>
+	<label for="loco">{{ texts.Z21.Locomotive | transloco }}</label>
 	<input id="loco" type="number" [value]="store.selectedAddr()" (input)="setLocoNumber(+$any($event.target).value)" />
-	<label for="speed">Speed</label>
+	<label for="speed">{{ texts.Z21.Speed | transloco }}</label>
 	<input
 		id="speed"
 		type="range"
@@ -22,41 +27,38 @@
 		(pointercancel)="draggingSpeed(false)"
 		(input)="setSpeed(+$any($event.target).value)"
 	/>
-	<button id="loco-estop" (click)="sendEStop()">Stop</button>
-	<button id="loco-direction" (click)="store.dir.set(store.dir() === 'FWD' ? 'REV' : 'FWD')">>Dir: {{ store.dir() }}</button>
+	<button id="loco-estop" (click)="sendEStop()">{{ texts.Z21.Stop | transloco }}</button>
+	<button id="loco-direction" (click)="store.dir.set(store.dir() === 'FWD' ? 'REV' : 'FWD')">
+		{{ texts.Z21.Direction | transloco: { direction: ((store.dir() === 'FWD' ? texts.Z21.Forward : texts.Z21.Reverse) | transloco) } }}
+	</button>
 	@for (fn of store.functions() | keyvalue: numericKeySort; track fn.key) {
 		<button [id]="'loco-function-' + fn.key" (click)="sendFn(+fn.key, !fn.value)">F{{ fn.key }}: {{ fn.value }}</button>
 	}
 </div>
 
 <div style="display: flex; gap: 12px; align-items: center; margin: 12px 0">
-	<label for="turnout">Weiche</label>
+	<label for="turnout">{{ texts.Z21.Turnout | transloco }}</label>
 	<input id="turnout" type="number" [value]="store.turnoutAddr()" (input)="store.turnoutAddr.set(+$any($event.target).value)" />
-	<button id="turnout-straight" (click)="sendTurnout(TurnoutState.STRAIGHT)">Gerade</button>
-	<button id="turnout-diverging" (click)="sendTurnout(TurnoutState.DIVERGING)">Abzweig</button>
+	<button id="turnout-straight" (click)="sendTurnout(TurnoutState.STRAIGHT)">{{ texts.Z21.Straight | transloco }}</button>
+	<button id="turnout-diverging" (click)="sendTurnout(TurnoutState.DIVERGING)">{{ texts.Z21.Diverging | transloco }}</button>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: center; margin: 12px 0">
 	<label for="cv">CV</label>
 	<input id="cv" type="number" [value]="cvAddress()" (input)="cvAddress.set(+$any($event.target).value)" />
-	<label for="cvValue">Wert</label>
+	<label for="cvValue">{{ texts.Z21.Value | transloco }}</label>
 	<input id="cvValue" type="number" [value]="cvValue()" (input)="cvValue.set(+$any($event.target).value)" />
-	<button id="cv-read" (click)="readCv()">Lesen</button>
-	<button id="cv-write" (click)="writeCv()">Schreiben</button>
+	<button id="cv-read" (click)="readCv()">{{ texts.Z21.Read | transloco }}</button>
+	<button id="cv-write" (click)="writeCv()">{{ texts.Z21.Write | transloco }}</button>
 
 	@if (cvError()) {
-		<span id="cv-error">{{ cvError() }}</span>
+		<span id="cv-error">{{ cvError() === texts.Z21.ValueRequired ? (texts.Z21.ValueRequired | transloco) : cvError() }}</span>
 	}
 </div>
 
 <div style="display: flex; gap: 12px; align-items: center; margin: 12px 0">
 	<button id="track-power" (click)="togglePower()">
-		Power
-		@if (store.powerOn()) {
-			ON
-		} @else {
-			OFF
-		}
+		{{ (store.powerOn() ? texts.Z21.PowerOn : texts.Z21.PowerOff) | transloco }}
 	</button>
 </div>
 

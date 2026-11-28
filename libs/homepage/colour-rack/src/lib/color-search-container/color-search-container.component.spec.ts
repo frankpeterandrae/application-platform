@@ -168,10 +168,11 @@ describe('ColorSearchContainerComponent', () => {
 		request.mockReturnValue(of([]));
 		render();
 
-		expect(setTitle).toHaveBeenCalledWith('colourRackI18n.ColorSearchContainer.meta.Title');
+		expect(setTitle).toHaveBeenCalledWith('Frank-Peter Andrä - Color rack of frankpeterandrae.de');
 		expect(updateTag).toHaveBeenCalledWith({
 			name: 'description',
-			content: 'colourRackI18n.ColorSearchContainer.meta.Description'
+			content:
+				"Discover Duncan Rhodes' worlds of color: Search, select and learn details about Two Thin Coats colors in an interactive grid."
 		});
 	});
 });

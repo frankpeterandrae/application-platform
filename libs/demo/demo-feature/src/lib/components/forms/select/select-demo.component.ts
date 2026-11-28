@@ -44,8 +44,8 @@ export class SelectDemoComponent {
 	}
 
 	protected readonly description: Description = {
-		title: i18nTextModules.Select.lbl.Title,
-		description: i18nTextModules.Select.lbl.Description,
+		title: i18nTextModules['demo-feature'].Select.lbl.Title,
+		description: i18nTextModules['demo-feature'].Select.lbl.Description,
 		usage: String.raw`<theme-select\n\t[label]="'Select Country'"\n\t[options]="countryOptions"\n\t[formControl]="countryControl"\n></theme-select>`,
 		language: 'html',
 		definition: {
@@ -55,7 +55,7 @@ export class SelectDemoComponent {
 					columns: [
 						{ value: 'label', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Select.lbl.LabelDescription,
+							value: i18nTextModules['demo-feature'].Select.lbl.LabelDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'string'
@@ -66,7 +66,7 @@ export class SelectDemoComponent {
 					columns: [
 						{ value: 'options', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Select.lbl.OptionsDescription,
+							value: i18nTextModules['demo-feature'].Select.lbl.OptionsDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'SelectOption[]'
@@ -77,7 +77,7 @@ export class SelectDemoComponent {
 					columns: [
 						{ value: 'formControl', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Select.lbl.FormControlDescription,
+							value: i18nTextModules['demo-feature'].Select.lbl.FormControlDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'FormControl'
@@ -88,7 +88,7 @@ export class SelectDemoComponent {
 					columns: [
 						{ value: 'multiple', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Select.lbl.MultipleDescription,
+							value: i18nTextModules['demo-feature'].Select.lbl.MultipleDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'boolean',
@@ -100,7 +100,7 @@ export class SelectDemoComponent {
 					columns: [
 						{ value: 'isDynamic', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Select.lbl.IsDynamicDescription,
+							value: i18nTextModules['demo-feature'].Select.lbl.IsDynamicDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'boolean',

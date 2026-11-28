@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Examples</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Examples</defaultText><usage>Message</usage><usageDescription>Text „Examples“ für DemoThemeContainer.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

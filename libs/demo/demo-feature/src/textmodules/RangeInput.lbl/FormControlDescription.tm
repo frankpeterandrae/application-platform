@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>FormControl instance for managing the range input value</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>FormControl instance for managing the range input value</defaultText><usage>Message</usage><usageDescription>Text „FormControlDescription“ für RangeInput.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

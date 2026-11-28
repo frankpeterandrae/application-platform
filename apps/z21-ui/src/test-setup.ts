@@ -17,5 +17,5 @@ import en from '../public/assets/i18n/en.json';
  * @returns A promise that resolves when the testing module has been compiled.
  */
 export function setupTestingModule(metadata: TestModuleMetadata): Promise<any> {
-	return sharedSetupTestingModule(metadata, { en, de });
+	return sharedSetupTestingModule(metadata, { en, de }, { reRenderOnLangChange: true });
 }

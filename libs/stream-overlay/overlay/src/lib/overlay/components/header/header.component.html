@@ -6,14 +6,18 @@
 <div class="header">
 	<div class="logo-background">
 		<div class="logo-container">
-			<img class="logo" src="assets/stream-overlay/images/stream-overlay-header.png" alt="Stream Overlay Header" />
+			<img
+				class="logo"
+				src="assets/stream-overlay/images/stream-overlay-header.png"
+				[alt]="'streamOverlay.' + texts.Header.Logo | transloco"
+			/>
 		</div>
 	</div>
 	@if (title() || subtitle()) {
 		<div class="title-background">
 			<div class="title-container">
 				@if (title(); as title) {
-					<h1>Live: {{ title }}</h1>
+					<h1>{{ 'streamOverlay.' + texts.Header.Live | transloco: { title } }}</h1>
 				}
 
 				@if (subtitle(); as subtitle) {

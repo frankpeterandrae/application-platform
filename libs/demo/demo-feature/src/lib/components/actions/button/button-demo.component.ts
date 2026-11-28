@@ -5,9 +5,10 @@
 
 import { Component } from '@angular/core';
 import { ButtonColorDefinition, ButtonComponent, IconDefinition } from '@application-platform/shared/ui-theme';
-import { Scopes, TranslationPipe } from '@application-platform/shared-ui';
+import { TranslationPipe } from '@application-platform/shared-ui';
 
 import { i18nTextModules } from '../../../i18n/i18n';
+import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
@@ -20,14 +21,16 @@ import { Description } from '../../description';
 	templateUrl: './button-demo.component.html'
 })
 export class ButtonDemoComponent {
-	protected readonly i18nTextModules = i18nTextModules;
+	protected readonly exampleTexts = i18nTextModules['demo-feature'];
+
+	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly IconDefinition = IconDefinition;
-	protected readonly Scopes = Scopes;
+	protected readonly translationScope = translationScope;
 
 	protected readonly description: Description = {
-		title: i18nTextModules.Button.lbl.Title,
-		description: i18nTextModules.Button.lbl.Description,
+		title: i18nTextModules['demo-feature'].Button.lbl.Title,
+		description: i18nTextModules['demo-feature'].Button.lbl.Description,
 		usage:
 			'<theme-button\n' +
 			'\t[color]="ButtonColorDefinition.PRIMARY"\n' +
@@ -43,7 +46,7 @@ export class ButtonDemoComponent {
 					columns: [
 						{ value: 'color', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Button.lbl.ColorDescription,
+							value: i18nTextModules['demo-feature'].Button.lbl.ColorDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'ButtonColorDefinition'
@@ -54,7 +57,7 @@ export class ButtonDemoComponent {
 					columns: [
 						{ value: 'buttonText', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Button.lbl.ButtonTextDescription,
+							value: i18nTextModules['demo-feature'].Button.lbl.ButtonTextDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'string'
@@ -65,7 +68,7 @@ export class ButtonDemoComponent {
 					columns: [
 						{ value: 'icon', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Button.lbl.IconDescription,
+							value: i18nTextModules['demo-feature'].Button.lbl.IconDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'IconDefinition',
@@ -77,7 +80,7 @@ export class ButtonDemoComponent {
 					columns: [
 						{ value: 'iconEnd', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Button.lbl.IconEndDescription,
+							value: i18nTextModules['demo-feature'].Button.lbl.IconEndDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'boolean',
@@ -89,7 +92,7 @@ export class ButtonDemoComponent {
 					columns: [
 						{ value: 'disabled', span: 1, columntype: 'code' },
 						{
-							value: i18nTextModules.Button.lbl.DisabledDescription,
+							value: i18nTextModules['demo-feature'].Button.lbl.DisabledDescription,
 							span: 5,
 							columntype: 'string',
 							type: 'boolean',

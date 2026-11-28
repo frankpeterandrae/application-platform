@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The text to be displayed inside the tooltip</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The text to be displayed inside the tooltip</defaultText><usage>Message</usage><usageDescription>Text „TooltipTextDescription“ für Tooltip.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

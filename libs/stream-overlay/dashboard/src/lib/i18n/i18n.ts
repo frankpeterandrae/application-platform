@@ -1,0 +1,83 @@
+export const i18nTextModules = {
+	'stream-overlay-dashboard': {
+		Config: {
+			Alerts: 'stream-overlay-dashboard.Config.Alerts',
+			AppRequired: 'stream-overlay-dashboard.Config.AppRequired',
+			AppSaved: 'stream-overlay-dashboard.Config.AppSaved',
+			AppSaveFailed: 'stream-overlay-dashboard.Config.AppSaveFailed',
+			CheckingGrant: 'stream-overlay-dashboard.Config.CheckingGrant',
+			ChoosePermission: 'stream-overlay-dashboard.Config.ChoosePermission',
+			ConfigKey: 'stream-overlay-dashboard.Config.ConfigKey',
+			ConfigKeyHelp: 'stream-overlay-dashboard.Config.ConfigKeyHelp',
+			Configuration: 'stream-overlay-dashboard.Config.Configuration',
+			Connect: 'stream-overlay-dashboard.Config.Connect',
+			Connected: 'stream-overlay-dashboard.Config.Connected',
+			Denied: 'stream-overlay-dashboard.Config.Denied',
+			EnterToken: 'stream-overlay-dashboard.Config.EnterToken',
+			Expired: 'stream-overlay-dashboard.Config.Expired',
+			Failed: 'stream-overlay-dashboard.Config.Failed',
+			GrantSaved: 'stream-overlay-dashboard.Config.GrantSaved',
+			GrantSaveFailed: 'stream-overlay-dashboard.Config.GrantSaveFailed',
+			InvalidKey: 'stream-overlay-dashboard.Config.InvalidKey',
+			MissingAppCredentials: 'stream-overlay-dashboard.Config.MissingAppCredentials',
+			MissingKey: 'stream-overlay-dashboard.Config.MissingKey',
+			OpeningTwitch: 'stream-overlay-dashboard.Config.OpeningTwitch',
+			Permissions: 'stream-overlay-dashboard.Config.Permissions',
+			ReadChat: 'stream-overlay-dashboard.Config.ReadChat',
+			ReconnectPermissions: 'stream-overlay-dashboard.Config.ReconnectPermissions',
+			RedirectHelp: 'stream-overlay-dashboard.Config.RedirectHelp',
+			RedirectMismatch: 'stream-overlay-dashboard.Config.RedirectMismatch',
+			RefreshToken: 'stream-overlay-dashboard.Config.RefreshToken',
+			RejectedToken: 'stream-overlay-dashboard.Config.RejectedToken',
+			SaveToken: 'stream-overlay-dashboard.Config.SaveToken',
+			SaveTwitchApp: 'stream-overlay-dashboard.Config.SaveTwitchApp',
+			SavingApp: 'stream-overlay-dashboard.Config.SavingApp',
+			SendChat: 'stream-overlay-dashboard.Config.SendChat',
+			TwitchAccount: 'stream-overlay-dashboard.Config.TwitchAccount',
+			TwitchApp: 'stream-overlay-dashboard.Config.TwitchApp'
+		},
+		Dashboard: {
+			ChoosePaint: 'stream-overlay-dashboard.Dashboard.ChoosePaint',
+			Configuration: 'stream-overlay-dashboard.Dashboard.Configuration',
+			EditCatalog: 'stream-overlay-dashboard.Dashboard.EditCatalog',
+			EditStreamInfo: 'stream-overlay-dashboard.Dashboard.EditStreamInfo',
+			Intro: 'stream-overlay-dashboard.Dashboard.Intro',
+			PaintEditor: 'stream-overlay-dashboard.Dashboard.PaintEditor',
+			PaintSelection: 'stream-overlay-dashboard.Dashboard.PaintSelection',
+			SetupTwitch: 'stream-overlay-dashboard.Dashboard.SetupTwitch',
+			StreamInfo: 'stream-overlay-dashboard.Dashboard.StreamInfo'
+		},
+		PaintEditor: {
+			Category: 'stream-overlay-dashboard.PaintEditor.Category',
+			MainColor: 'stream-overlay-dashboard.PaintEditor.MainColor',
+			MatchColor: 'stream-overlay-dashboard.PaintEditor.MatchColor',
+			MatchColorHint: 'stream-overlay-dashboard.PaintEditor.MatchColorHint',
+			NoColorGroup: 'stream-overlay-dashboard.PaintEditor.NoColorGroup',
+			Range: 'stream-overlay-dashboard.PaintEditor.Range',
+			Saved: 'stream-overlay-dashboard.PaintEditor.Saved',
+			SaveFailed: 'stream-overlay-dashboard.PaintEditor.SaveFailed',
+			SaveSuccess: 'stream-overlay-dashboard.PaintEditor.SaveSuccess',
+			Search: 'stream-overlay-dashboard.PaintEditor.Search',
+			SecondaryColor: 'stream-overlay-dashboard.PaintEditor.SecondaryColor',
+			Title: 'stream-overlay-dashboard.PaintEditor.Title'
+		},
+		PaintSelection: {
+			Intro: 'stream-overlay-dashboard.PaintSelection.Intro',
+			Title: 'stream-overlay-dashboard.PaintSelection.Title'
+		},
+		StreamInfo: {
+			ExampleTitle: 'stream-overlay-dashboard.StreamInfo.ExampleTitle',
+			Heading: 'stream-overlay-dashboard.StreamInfo.Heading',
+			LoadingTitle: 'stream-overlay-dashboard.StreamInfo.LoadingTitle',
+			LoadTwitchTitle: 'stream-overlay-dashboard.StreamInfo.LoadTwitchTitle',
+			NoTitle: 'stream-overlay-dashboard.StreamInfo.NoTitle',
+			RateLimited: 'stream-overlay-dashboard.StreamInfo.RateLimited',
+			Subtitle: 'stream-overlay-dashboard.StreamInfo.Subtitle',
+			Title: 'stream-overlay-dashboard.StreamInfo.Title',
+			TitleEdited: 'stream-overlay-dashboard.StreamInfo.TitleEdited',
+			TitleLoaded: 'stream-overlay-dashboard.StreamInfo.TitleLoaded',
+			TitleLoadFailed: 'stream-overlay-dashboard.StreamInfo.TitleLoadFailed',
+			Unavailable: 'stream-overlay-dashboard.StreamInfo.Unavailable'
+		}
+	}
+};

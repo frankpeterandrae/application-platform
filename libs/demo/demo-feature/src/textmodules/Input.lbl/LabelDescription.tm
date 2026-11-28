@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>The label text for the input field</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>The label text for the input field</defaultText><usage>Message</usage><usageDescription>Text „LabelDescription“ für Input.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

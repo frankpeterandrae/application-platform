@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>Individual tab within the tab group with label input</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>Individual tab within the tab group with label input</defaultText><usage>Message</usage><usageDescription>Text „ThemeTabDescription“ für Tabs.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>

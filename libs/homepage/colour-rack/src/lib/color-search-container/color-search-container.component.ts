@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
@@ -16,12 +16,13 @@ import {
 	PaginationComponent,
 	SelectComponent
 } from '@application-platform/shared/ui-theme';
-import { LOGGER_SOURCE, Scopes, TranslationDirective } from '@application-platform/shared-ui';
+import { LOGGER_SOURCE, TranslationDirective } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
 
 import { ColorGridComponent } from '../color-grid/color-grid.component';
 import { i18nTextModules } from '../i18n/i18n';
+import { translationScope } from '../i18n/translation-scope';
 import type { Color, ColorTypeCode, RackColor } from '../models/color.model';
 import { ColorService } from '../services/color.service';
 
@@ -37,17 +38,17 @@ const rackColumns = 12;
 	styleUrl: './color-search-container.component.scss',
 	host: { class: 'fpa-block fpa-min-width-0 fpa-height-100 fpa-overflow-y-auto' },
 	imports: [ButtonComponent, ColorGridComponent, FormsModule, InputComponent, PaginationComponent, SelectComponent, TranslationDirective],
-	providers: [{ provide: LOGGER_SOURCE, useValue: 'ColorSearchContainerComponent' }, provideTranslocoScope(Scopes.COLOUR_RACK)],
+	providers: [{ provide: LOGGER_SOURCE, useValue: 'ColorSearchContainerComponent' }, provideTranslocoScope(translationScope)],
 	changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ColorSearchContainerComponent implements OnInit {
+export class ColorSearchContainerComponent {
 	private readonly meta = inject(Meta);
 	private readonly title = inject(Title);
 	private readonly colorService = inject(ColorService);
 	private readonly reload = new Subject<void>();
 
-	private readonly metaTitle = translateSignal(i18nTextModules.ColorSearchContainer.meta.Title);
-	private readonly metaDescription = translateSignal(i18nTextModules.ColorSearchContainer.meta.Description);
+	private readonly metaTitle = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.meta.Title);
+	private readonly metaDescription = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.meta.Description);
 	private readonly nameCollator = new Intl.Collator('en', { sensitivity: 'base' });
 	private readonly query = signal('');
 	protected readonly sort = signal('rack');
@@ -61,23 +62,23 @@ export class ColorSearchContainerComponent implements OnInit {
 		W: [PaintColorGroup.Washes]
 	};
 
-	protected readonly i18nTextModules = i18nTextModules;
+	protected readonly i18nTextModules = i18nTextModules['colour-rack'];
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly searchIcon = IconDefinition.SEARCH;
-	protected readonly rackTitle = translateSignal(i18nTextModules.ColorSearchContainer.lbl.Title);
-	protected readonly rackBrand = translateSignal(i18nTextModules.ColorGrid.lbl.TwoThinCoats);
-	protected readonly searchLabel = translateSignal(i18nTextModules.ColorSearch.lbl.SearchColor);
-	protected readonly sortLabel = translateSignal(i18nTextModules.ColorSearchContainer.lbl.Sort);
-	protected readonly rackOrderLabel = translateSignal(i18nTextModules.ColorSearchContainer.lbl.RackOrder);
-	protected readonly nameOrderLabel = translateSignal(i18nTextModules.ColorSearchContainer.lbl.NameOrder);
+	protected readonly rackTitle = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Title);
+	protected readonly rackBrand = translateSignal(i18nTextModules['colour-rack'].ColorGrid.lbl.TwoThinCoats);
+	protected readonly searchLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearch.lbl.SearchColor);
+	protected readonly sortLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Sort);
+	protected readonly rackOrderLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.RackOrder);
+	protected readonly nameOrderLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.NameOrder);
 	protected readonly sortOptions = computed(() => [
 		{ value: 'rack', label: this.rackOrderLabel() },
 		{ value: 'name', label: this.nameOrderLabel() }
 	]);
-	protected readonly retryLabel = translateSignal(i18nTextModules.ColorSearchContainer.lbl.Retry);
-	protected readonly pageLabel = translateSignal(i18nTextModules.ColorSearchContainer.lbl.Page);
-	protected readonly previousLabel = translateSignal(i18nTextModules.ColorSearchContainer.lbl.Previous);
-	protected readonly nextLabel = translateSignal(i18nTextModules.ColorSearchContainer.lbl.Next);
+	protected readonly retryLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Retry);
+	protected readonly pageLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Page);
+	protected readonly previousLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Previous);
+	protected readonly nextLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Next);
 	protected readonly page = signal(0);
 	protected readonly state = toSignal(
 		this.reload.pipe(
@@ -114,9 +115,11 @@ export class ColorSearchContainerComponent implements OnInit {
 		return this.matches().slice(offset, offset + pageSize);
 	});
 
-	ngOnInit(): void {
-		this.title.setTitle(this.metaTitle());
-		this.meta.updateTag({ name: 'description', content: this.metaDescription() });
+	constructor() {
+		effect(() => {
+			this.title.setTitle(this.metaTitle());
+			this.meta.updateTag({ name: 'description', content: this.metaDescription() });
+		});
 	}
 
 	protected search(query: string): void {

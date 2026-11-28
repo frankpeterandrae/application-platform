@@ -1,0 +1,5 @@
+{
+	"defaultLanguage": "DE",
+	"outputPath": "apps/stream-overlay-ui/public/assets/i18n",
+	"projectName": "stream-overlay-ui"
+}

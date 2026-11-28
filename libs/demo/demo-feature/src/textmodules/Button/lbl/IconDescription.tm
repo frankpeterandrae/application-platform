@@ -5,5 +5,5 @@
     <translation language="EN" oneTimeComment="" state="Initial">
         <text>An icon before the text</text>
     </translation>
-    <version>0.0.3</version>
-</textmodules:TextModule>
+    <version>0.2.0</version>
+<metadata><defaultText>An icon before the text</defaultText><usage>Message</usage><usageDescription>Text „IconDescription“ für Button.lbl im Projekt demo-feature.</usageDescription></metadata></textmodules:TextModule>
