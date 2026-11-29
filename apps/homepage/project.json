@@ -155,7 +155,7 @@
 					}
 				]
 			},
-			"dependsOn": ["build:production"]
+			"dependsOn": ["build"]
 		},
 		"test": {
 			"executor": "@angular/build:unit-test",
