@@ -155,8 +155,23 @@ jobs:
             npx nx affected --target=typecheck --base='${{ steps.affected-base.outputs.base }}' --head='${{ inputs.head }}'
           fi
 
+      - name: Detect affected test projects
+        id: affected-tests
+        if: ${{ inputs.mode != 'main' && steps.ci-changes.outputs.run_ci == 'true' }}
+        shell: bash
+        run: |
+          projects=$(npx nx show projects --affected --with-target=test \
+            --base='${{ steps.affected-base.outputs.base }}' \
+            --head='${{ inputs.head }}')
+          echo "$projects"
+          if [ -n "$projects" ]; then
+            echo "has_tests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_tests=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Test (with coverage)
-        if: ${{ inputs.mode == 'main' || steps.ci-changes.outputs.run_ci == 'true' }}
+        if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_tests == 'true' }}
         run: |
           if [ "${{ inputs.mode }}" = "main" ]; then
             npx nx run-many --target=test --all --configuration=ci
@@ -165,7 +180,7 @@ jobs:
           fi
 
       - name: Merge coverage reports
-        if: ${{ inputs.mode == 'main' || steps.ci-changes.outputs.run_ci == 'true' }}
+        if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_tests == 'true' }}
         run: npm run coverage:report
 
       - name: Detect affected E2E projects

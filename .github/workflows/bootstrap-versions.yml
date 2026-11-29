@@ -1,0 +1,39 @@
+name: Bootstrap application versions (read-only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/versioning/**'
+      - '.github/workflows/bootstrap-versions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Test versioning rules
+        run: npx vitest run --config tools/versioning/vitest.config.mts
+      - name: Calculate candidate versions
+        env:
+          REFERENCE: ${{ github.event.pull_request.base.sha || github.sha }}
+        run: |
+          npx tsx tools/versioning/bootstrap-versions.ts --ref "$REFERENCE" --json > "$RUNNER_TEMP/bootstrap-report.json"
+          node --input-type=module -e 'import fs from "node:fs"; const r = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/bootstrap-report.json")); console.log("Reference:", r.sha, "Commits:", r.commits); console.table(r.apps.map(a => ({app:a.name,version:a.version,...a.counts,uncertain:a.uncertainChanges}))); console.log("Warnings:", r.warnings.length, "Global changes:", r.globalChangesToReview.length);' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootstrap-version-report
+          path: ${{ runner.temp }}/bootstrap-report.json
