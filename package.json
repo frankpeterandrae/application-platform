@@ -22,7 +22,7 @@
 		"lint:staged": "nx affected -t lint --fix --files",
 		"nx": "nx",
 		"prepare": "husky",
-		"release": "node tools/release.mjs",
+		"package:z21": "node tools/package-z21.mjs",
 		"reset": "nx reset",
 		"serve": "nx run-many -t serve --projects=homepage,demo --parallel=2",
 		"serve:demo": "nx run demo:serve",

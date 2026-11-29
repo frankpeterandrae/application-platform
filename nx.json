@@ -84,7 +84,15 @@
 			"!{projectRoot}/eslint.config.mjs",
 			"!{projectRoot}/.stylelintrc(.(json|yml|yaml|js))?"
 		],
-		"sharedGlobals": []
+		"sharedGlobals": [],
+		"versionedBuild": [
+			"{workspaceRoot}/tools/versioning/build-metadata.ts",
+			"{workspaceRoot}/tools/versioning/git-version.ts",
+			"{workspaceRoot}/tools/versioning/version-rules.ts",
+			{
+				"runtime": "node --import tsx tools/versioning/build-metadata.ts --cache-key"
+			}
+		]
 	},
 	"plugins": [
 		{

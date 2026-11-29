@@ -1,4 +1,4 @@
-name: Main - Full CI + Sonar + Deploy homepage
+name: Main - CI, app versions and homepage deployment
 
 on:
   push:
@@ -17,51 +17,70 @@ jobs:
       PROJECT_KEY: ${{ secrets.PROJECT_KEY }}
       SONAR_ORG: ${{ secrets.SONAR_ORG }}
 
-  deploy-homepage:
-    needs: [ ci ]
-    if: needs.ci.outputs.homepage_affected == 'true'
+  version-apps:
+    needs: ci
     runs-on: ubuntu-latest
+    concurrency:
+      group: app-versioning-main
+      queue: max
     permissions:
       contents: write
+    outputs:
+      homepage_tag: ${{ steps.version.outputs.homepage_tag }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
       - uses: actions/setup-node@v7
         with:
-          node-version-file: ".nvmrc"
-          cache: "npm"
-
+          node-version-file: .nvmrc
+          cache: npm
       - run: npm ci --ignore-scripts
+      - name: Build and tag release-relevant apps
+        id: version
+        env:
+          NX_DAEMON: 'false'
+        run: npm exec -- tsx tools/versioning/release-apps.ts --apply
 
-      - name: Build homepage package (prod)
-        run: npx nx run homepage:build-production
-
-      - name: Create deploy marker tag (homepage@YYYY.MM.DD+N)
+  deploy-homepage:
+    needs: version-apps
+    if: needs.version-apps.outputs.homepage_tag != ''
+    runs-on: ubuntu-latest
+    concurrency:
+      group: homepage-production
+      queue: max
+    environment: homepage-production
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version-apps.outputs.homepage_tag }}
+          fetch-depth: 0
+      - name: Check whether the deployment was superseded
+        id: current
+        env:
+          TAG: ${{ needs.version-apps.outputs.homepage_tag }}
         run: |
-          git fetch --tags
-
-          DATE=$(TZ=Europe/Berlin date +%Y.%m.%d)
-          PREFIX="homepage@${DATE}+"
-
-          LAST_N=$(git tag --list "${PREFIX}*" \
-            | sed -E "s/^${PREFIX}([0-9]+)$/\1/" \
-            | sort -n \
-            | tail -n 1)
-
-          if [ -z "$LAST_N" ]; then
-            NEXT_N=1
+          git fetch --tags origin
+          latest=$(git tag --list --sort=-version:refname 'homepage@*' | grep -E '^homepage@(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' | head -n 1)
+          if [ "$latest" = "$TAG" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
-            NEXT_N=$((LAST_N+1))
+            echo "Deployment of $TAG superseded by $latest" >> "$GITHUB_STEP_SUMMARY"
           fi
-
-          TAG="${PREFIX}${NEXT_N}"
-          git tag "$TAG"
-          git push origin "$TAG"
-          echo "Deploy marker: $TAG"
-
+      - uses: actions/setup-node@v7
+        if: steps.current.outputs.deploy == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.current.outputs.deploy == 'true'
+        run: npm ci --ignore-scripts
+      - name: Build homepage production package
+        if: steps.current.outputs.deploy == 'true'
+        run: npm exec -- nx run homepage:build-production
       - name: Upload to FTP server
+        if: steps.current.outputs.deploy == 'true'
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -70,3 +89,8 @@ jobs:
           protocol: ftps
           local-dir: dist/production/
           server-dir: /html/
+      - name: Record successful deployment
+        if: steps.current.outputs.deploy == 'true'
+        env:
+          TAG: ${{ needs.version-apps.outputs.homepage_tag }}
+        run: echo "Deployed $TAG at $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

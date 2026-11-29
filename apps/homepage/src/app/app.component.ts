@@ -16,7 +16,6 @@ import {
 import { Logger } from '@application-platform/shared-ui';
 import { translateSignal } from '@jsverse/transloco';
 
-import { BUILD_DATE } from '../config/build-date';
 import { environment } from '../environments/environment';
 
 import { i18nTextModules } from './i18n/i18n';
@@ -71,7 +70,6 @@ export class AppComponent implements OnInit {
 			{ name: 'robots', content: 'index, follow' },
 			{ name: 'author', content: 'Frank-Peter Andrä' },
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
-			{ name: 'date', content: BUILD_DATE, scheme: 'YYYY-MM-DDTHH:mm:ss.sssZ' },
 			{ charset: 'UTF-8' }
 		]);
 	}

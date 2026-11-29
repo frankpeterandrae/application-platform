@@ -4,7 +4,7 @@
 	"projectType": "application",
 	"prefix": "app",
 	"sourceRoot": "apps/demo/src",
-	"tags": ["type:ui-app", "scope:demo", "platform:browser"],
+	"tags": ["type:ui-app", "scope:demo", "platform:browser", "release:app"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -35,6 +35,11 @@
 						"glob": "**/*",
 						"input": "libs/homepage/colour-rack/src/assets",
 						"output": "assets/colour-rack"
+					},
+					{
+						"glob": "version.json",
+						"input": "tmp/versioning/demo",
+						"output": "/"
 					}
 				],
 				"styles": [
@@ -73,7 +78,9 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			}
+			},
+			"dependsOn": ["^build", "version-metadata"],
+			"inputs": ["production", "^production", "versionedBuild"]
 		},
 		"serve": {
 			"executor": "@angular/build:dev-server",
@@ -93,7 +100,8 @@
 			},
 			"readyWhen": {
 				"signal": true
-			}
+			},
+			"dependsOn": ["version-metadata"]
 		},
 		"test": {
 			"executor": "@angular/build:unit-test",
@@ -124,6 +132,14 @@
 			"executor": "nx:run-commands",
 			"options": {
 				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts demo",
+				"forwardAllArgs": false
 			}
 		}
 	}

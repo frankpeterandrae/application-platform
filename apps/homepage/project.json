@@ -4,7 +4,7 @@
 	"projectType": "application",
 	"prefix": "fpa",
 	"sourceRoot": "apps/homepage/src",
-	"tags": ["type:ui-app", "scope:homepage", "platform:browser"],
+	"tags": ["type:ui-app", "scope:homepage", "platform:browser", "release:app"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -44,6 +44,11 @@
 						"glob": "**/*.json",
 						"input": "tmp/generated/paints",
 						"output": "assets/paints"
+					},
+					{
+						"glob": "version.json",
+						"input": "tmp/versioning/homepage",
+						"output": "/"
 					}
 				],
 				"styles": [
@@ -87,7 +92,9 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			}
+			},
+			"dependsOn": ["^build", "version-metadata"],
+			"inputs": ["production", "^production", "versionedBuild"]
 		},
 		"serve": {
 			"executor": "@angular/build:dev-server",
@@ -107,7 +114,8 @@
 				"development": {
 					"buildTarget": "homepage:build:development"
 				}
-			}
+			},
+			"dependsOn": ["version-metadata"]
 		},
 		"build-production": {
 			"outputs": ["{workspaceRoot}/dist/production"],
@@ -122,19 +130,7 @@
 						"command": "shx mkdir -p dist/production"
 					},
 					{
-						"command": "node ./scripts/replace-build-date.js"
-					},
-					{
-						"command": "nx build homepage --configuration=production"
-					},
-					{
 						"command": "shx cp -r dist/apps/homepage/browser/. dist/production/"
-					},
-					{
-						"command": "echo shx cp -r apps/php-api dist/production/php-api/"
-					},
-					{
-						"command": "echo shx rm -f dist/production/php-api/encryption.php"
 					},
 					{
 						"command": "node ./scripts/generate-htaccess.js"
@@ -158,7 +154,8 @@
 						"command": "npm run foss"
 					}
 				]
-			}
+			},
+			"dependsOn": ["build:production"]
 		},
 		"test": {
 			"executor": "@angular/build:unit-test",
@@ -203,6 +200,14 @@
 			"executor": "nx:run-commands",
 			"options": {
 				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts homepage",
+				"forwardAllArgs": false
 			}
 		}
 	}

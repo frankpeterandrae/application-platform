@@ -7,7 +7,7 @@ const configValues = {
 			compiler: 'tsc',
 			main: './src/main.ts',
 			tsConfig: './tsconfig.app.json',
-			assets: ['./src/assets'],
+			assets: ['./src/assets', { input: '../../tmp/versioning/stream-overlay-server', glob: 'version.json', output: '/' }],
 			// @nx/js:node starts main.js for inferred builds in both modes.
 			outputHashing: 'none',
 			outputPath: '../../dist/apps/stream-overlay-server'

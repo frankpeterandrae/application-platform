@@ -4,7 +4,7 @@
 	"projectType": "application",
 	"prefix": "stream-overlay",
 	"sourceRoot": "apps/stream-overlay-ui/src",
-	"tags": ["platform:browser", "scope:stream", "type:ui-app"],
+	"tags": ["platform:browser", "scope:stream", "type:ui-app", "release:app"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -29,6 +29,11 @@
 						"glob": "**/*",
 						"input": "libs/stream-overlay/overlay/src/assets",
 						"output": "assets/stream-overlay"
+					},
+					{
+						"glob": "version.json",
+						"input": "tmp/versioning/stream-overlay-ui",
+						"output": "/"
 					}
 				],
 				"styles": ["apps/stream-overlay-ui/src/styles.scss", "libs/shared/ui-theme/src/lib/theme/themes/stream-overlay.scss"]
@@ -52,13 +57,15 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			}
+			},
+			"dependsOn": ["^build", "version-metadata"],
+			"inputs": ["production", "^production", "versionedBuild"]
 		},
 		"serve": {
 			"executor": "@angular/build:dev-server",
 			"defaultConfiguration": "development",
 			"continuous": true,
-			"dependsOn": ["stream-overlay-server:serve"],
+			"dependsOn": ["stream-overlay-server:serve", "version-metadata"],
 			"readyWhen": {
 				"signal": true
 			},
@@ -120,6 +127,14 @@
 			"executor": "nx:run-commands",
 			"options": {
 				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts stream-overlay-ui",
+				"forwardAllArgs": false
 			}
 		}
 	}

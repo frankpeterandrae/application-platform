@@ -1,0 +1,25 @@
+{
+	"name": "php-api",
+	"projectType": "application",
+	"sourceRoot": "apps/php-api",
+	"tags": ["release:app"],
+	"targets": {
+		"build": {
+			"executor": "nx:run-commands",
+			"dependsOn": ["version-metadata"],
+			"inputs": ["production", "versionedBuild", "{workspaceRoot}/tools/versioning/package-php.ts"],
+			"outputs": ["{workspaceRoot}/dist/apps/php-api"],
+			"options": {
+				"command": "tsx tools/versioning/package-php.ts"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts php-api",
+				"forwardAllArgs": false
+			}
+		}
+	}
+}
