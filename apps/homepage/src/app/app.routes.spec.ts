@@ -19,6 +19,7 @@ describe('appRoutes', () => {
 	it.each([
 		['/', 'homepage-feature-home'],
 		['/paint-rack', 'cr-color-search-container'],
+		['/impressum', 'homepage-feature-impressum'],
 		['/unknown-page', 'homepage-feature-error404']
 	])('renders the page for %s', async (url, selector) => {
 		const harness = await RouterTestingHarness.create(url);

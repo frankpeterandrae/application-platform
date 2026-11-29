@@ -1,0 +1,47 @@
+<!--
+  ~ Copyright (c) 2026. Frank-Peter Andrä
+  ~ All rights reserved.
+  -->
+
+<main class="impressum fpa-grid-column-1 fpa-gap-2 fpa-gap-md-3">
+	<h1 class="impressum-title">{{ title() }}</h1>
+	@let notice = config();
+	<div class="impressum-details" aria-live="polite" aria-atomic="true">
+		@if (notice === undefined) {
+			<p>{{ loadingLabel() }}</p>
+		} @else if (notice === null) {
+			<p>{{ loadErrorLabel() }}</p>
+		} @else {
+			<section>
+				<h2 class="h5 fpa-flex fpa-flex-align-items-center fpa-gap-075 fpa-mb-075">
+					<fast-svg class="fpa-color-light-accent fpa-flex-shrink-0" [name]="icons.AVATAR" [size]="'16'" aria-hidden="true" />
+					{{ providerLabel() }}
+				</h2>
+				<address class="fpa-paragraph">
+					<strong>{{ notice.name }}</strong>
+					@for (line of notice.address; track $index) {
+						<br />{{ line }}
+					}
+				</address>
+			</section>
+			<section>
+				<h2 class="h5 fpa-flex fpa-flex-align-items-center fpa-gap-075 fpa-mb-075">
+					<fast-svg class="fpa-color-light-accent fpa-flex-shrink-0" [name]="icons.MAIL" [size]="'16'" aria-hidden="true" />
+					{{ contactLabel() }}
+				</h2>
+				<p>
+					{{ emailLabel() }}
+					<a class="fpa-link" [href]="'mailto:' + notice.email">{{ notice.email }}</a>
+				</p>
+			</section>
+			@if (notice.additionalInformation?.length) {
+				<section>
+					<h2 class="h5 fpa-mb-075">{{ additionalInformationLabel() }}</h2>
+					@for (paragraph of notice.additionalInformation; track $index) {
+						<p>{{ paragraph }}</p>
+					}
+				</section>
+			}
+		}
+	</div>
+</main>

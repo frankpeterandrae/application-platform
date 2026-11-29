@@ -23,6 +23,17 @@ export const i18nTextModules = {
 				ReworkHint: 'homepage-feature.HomeIntroComponent.lbl.ReworkHint',
 				Title: 'homepage-feature.HomeIntroComponent.lbl.Title'
 			}
+		},
+		ImpressumComponent: {
+			lbl: {
+				AdditionalInformation: 'homepage-feature.ImpressumComponent.lbl.AdditionalInformation',
+				Contact: 'homepage-feature.ImpressumComponent.lbl.Contact',
+				Email: 'homepage-feature.ImpressumComponent.lbl.Email',
+				LoadError: 'homepage-feature.ImpressumComponent.lbl.LoadError',
+				Loading: 'homepage-feature.ImpressumComponent.lbl.Loading',
+				Provider: 'homepage-feature.ImpressumComponent.lbl.Provider',
+				Title: 'homepage-feature.ImpressumComponent.lbl.Title'
+			}
 		}
 	}
 };

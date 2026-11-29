@@ -46,6 +46,7 @@ Thumbs.db
 /libs/shared/config/src/lib/htaccess/.htaccess
 /libs/shared/config/src/lib/sitemap/sitemap.xml
 /apps/homepage/public/images/
+impressum.json
 *.xlsm
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md

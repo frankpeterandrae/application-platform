@@ -17,6 +17,8 @@ import { translationScope } from './lib/i18n/translation-scope';
 
 export async function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
 	const englishScope = `${translationScope.scope}/en`;
-	await sharedSetup({ imports, providers, declarations }, { en, de, [englishScope]: en });
-	await firstValueFrom(TestBed.inject(TranslocoService).load(englishScope));
+	const germanScope = `${translationScope.scope}/de`;
+	await sharedSetup({ imports, providers, declarations }, { en, de, [englishScope]: en, [germanScope]: de });
+	const translations = TestBed.inject(TranslocoService);
+	await Promise.all([firstValueFrom(translations.load(englishScope)), firstValueFrom(translations.load(germanScope))]);
 }

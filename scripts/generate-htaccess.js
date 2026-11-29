@@ -62,6 +62,10 @@ let htaccessContent = String.raw`
 
 # Set cache control headers for better control
 <IfModule mod_headers.c>
+    <Files "impressum.json">
+        Header set Cache-Control "no-store"
+    </Files>
+
     # Enable caching for static assets
     <FilesMatch "\\.(jpg|jpeg|png|gif|svg|webp|woff2|js|css)$">
         Header set Cache-Control "max-age=31536000, public"
@@ -90,6 +94,7 @@ RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
 # Exclude specific files from being rewritten
+RewriteRule ^impressum[.]json$ - [L]
 RewriteRule ^(robots\\.txt|sitemap\\.xml)$ - [L]
 
 # List of known client-side routes

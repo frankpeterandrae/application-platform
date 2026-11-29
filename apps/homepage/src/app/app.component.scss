@@ -2,3 +2,24 @@
  * Copyright (c) 2024. Frank-Peter Andrä
  * All rights reserved.
  */
+
+.homepage-content:has(> homepage-feature-impressum) {
+	overflow-y: auto;
+}
+
+.homepage-footer {
+	a {
+		color: inherit;
+		text-decoration: underline;
+	}
+}
+
+.homepage-footer-meta {
+	min-inline-size: 0;
+	margin-inline-start: auto;
+}
+
+.homepage-version {
+	overflow-wrap: anywhere;
+	min-inline-size: 0;
+}

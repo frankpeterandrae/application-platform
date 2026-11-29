@@ -1,4 +1,4 @@
-﻿import { mkdirSync, writeFileSync } from 'node:fs';
+﻿import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildVersion, git, sourceState } from './git-version';
 
@@ -12,6 +12,10 @@ if (app === '--cache-key') {
 	const metadata = buildVersion(app);
 	mkdirSync(output, { recursive: true });
 	writeFileSync(join(output, 'version.json'), JSON.stringify(metadata, null, '\t') + '\n');
+	if (app === 'homepage') {
+		const template = readFileSync('apps/homepage/src/index.html', 'utf8');
+		writeFileSync(join(output, 'index.html'), template.replace('__HOMEPAGE_VERSION__', metadata.version));
+	}
 	if (app === 'starmap') {
 		writeFileSync(join(output, 'tauri.conf.json'), JSON.stringify({ version: metadata.version.split('-')[0] }) + '\n');
 	}

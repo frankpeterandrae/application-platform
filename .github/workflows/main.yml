@@ -79,6 +79,9 @@ jobs:
       - name: Build homepage production package
         if: steps.current.outputs.deploy == 'true'
         run: npm exec -- nx run homepage:build-production
+      - name: Validate the public legal notice configuration
+        if: steps.current.outputs.deploy == 'true'
+        run: npm exec -- tsx apps/homepage/tools/check-deployment.ts
       - name: Upload to FTP server
         if: steps.current.outputs.deploy == 'true'
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
@@ -89,6 +92,17 @@ jobs:
           protocol: ftps
           local-dir: dist/production/
           server-dir: /html/
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/impressum.json
+      - name: Verify the deployed legal notice route and build version
+        if: steps.current.outputs.deploy == 'true'
+        env:
+          TAG: ${{ needs.version-apps.outputs.homepage_tag }}
+        run: npm exec -- tsx apps/homepage/tools/check-deployment.ts "$TAG"
       - name: Record successful deployment
         if: steps.current.outputs.deploy == 'true'
         env:

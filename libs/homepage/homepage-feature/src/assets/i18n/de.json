@@ -23,6 +23,17 @@
 				"ReworkHint": "Zurzeit befindet sich diese Seite in einem kompletten Neuaufbau.",
 				"Title": "Willkommen auf meiner Webseite"
 			}
+		},
+		"ImpressumComponent": {
+			"lbl": {
+				"AdditionalInformation": "Weitere Angaben",
+				"Contact": "Kontakt",
+				"Email": "E-Mail:",
+				"LoadError": "Das Impressum ist derzeit nicht verfügbar.",
+				"Loading": "Impressum wird geladen …",
+				"Provider": "Anbieter",
+				"Title": "Impressum"
+			}
 		}
 	}
 }
