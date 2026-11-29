@@ -4,7 +4,7 @@
 	"projectType": "application",
 	"prefix": "z21",
 	"sourceRoot": "apps/z21-ui/src",
-	"tags": ["type:ui-app", "scope:z21", "platform:browser"],
+	"tags": ["type:ui-app", "scope:z21", "platform:browser", "release:app"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -19,6 +19,11 @@
 					{
 						"glob": "**/*",
 						"input": "apps/z21-ui/public"
+					},
+					{
+						"glob": "version.json",
+						"input": "tmp/versioning/z21-ui",
+						"output": "/"
 					}
 				],
 				"styles": ["apps/z21-ui/src/styles.scss"]
@@ -44,7 +49,9 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			}
+			},
+			"dependsOn": ["^build", "version-metadata"],
+			"inputs": ["production", "^production", "versionedBuild"]
 		},
 		"serve": {
 			"continuous": true,
@@ -64,7 +71,8 @@
 				"development": {
 					"buildTarget": "z21-ui:build:development"
 				}
-			}
+			},
+			"dependsOn": ["version-metadata"]
 		},
 		"test": {
 			"executor": "@angular/build:unit-test",
@@ -110,6 +118,14 @@
 			"executor": "nx:run-commands",
 			"options": {
 				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts z21-ui",
+				"forwardAllArgs": false
 			}
 		}
 	}

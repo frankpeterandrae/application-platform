@@ -25,7 +25,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Test versioning rules
-        run: npx vitest run --config tools/versioning/vitest.config.mts
+        run: npm exec -- nx run versioning:test
       - name: Calculate candidate versions
         env:
           REFERENCE: ${{ github.event.pull_request.base.sha || github.sha }}

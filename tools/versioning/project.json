@@ -1,0 +1,14 @@
+﻿{
+	"name": "versioning",
+	"projectType": "library",
+	"targets": {
+		"test": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"options": {
+				"command": "vitest run --config tools/versioning/vitest.config.mts",
+				"forwardAllArgs": false
+			}
+		}
+	}
+}

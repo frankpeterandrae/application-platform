@@ -18,16 +18,6 @@ on:
       run_sonar:
         required: true
         type: boolean
-    outputs:
-      z21_ui_affected:
-        description: "Whether z21-ui is affected"
-        value: ${{ jobs.ci.outputs.z21_ui_affected }}
-      z21_server_affected:
-        description: "Whether z21-server is affected"
-        value: ${{ jobs.ci.outputs.z21_server_affected }}
-      homepage_affected:
-        description: "Whether homepage is affected"
-        value: ${{ jobs.ci.outputs.homepage_affected }}
     secrets:
       SONAR_TOKEN:
         required: false
@@ -39,11 +29,6 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
-
-    outputs:
-      z21_ui_affected: ${{ steps.affected.outputs.z21_ui }}
-      z21_server_affected: ${{ steps.affected.outputs.z21_server }}
-      homepage_affected: ${{ steps.affected.outputs.homepage }}
 
     permissions:
       contents: read
@@ -117,24 +102,6 @@ jobs:
             echo "has_affected=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_affected=false" >> "$GITHUB_OUTPUT"
-          fi
-
-          if echo "$projects" | grep -Fxq 'z21-ui'; then
-            echo "z21_ui=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "z21_ui=false" >> "$GITHUB_OUTPUT"
-          fi
-
-          if echo "$projects" | grep -Fxq 'z21-server'; then
-            echo "z21_server=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "z21_server=false" >> "$GITHUB_OUTPUT"
-          fi
-
-          if echo "$projects" | grep -Fxq 'homepage'; then
-            echo "homepage=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "homepage=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Lint

@@ -3,7 +3,7 @@
 	"$schema": "../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "apps/stream-overlay-server/src",
 	"projectType": "application",
-	"tags": ["platform:nestJS", "scope:stream", "type:server-app"],
+	"tags": ["platform:nestJS", "scope:stream", "type:server-app", "release:app"],
 	"targets": {
 		"build": {
 			"inputs": [
@@ -12,14 +12,16 @@
 				{
 					"json": "{workspaceRoot}/tsconfig.json",
 					"fields": ["extends", "files", "include"]
-				}
+				},
+				"versionedBuild"
 			],
 			"outputs": ["{workspaceRoot}/dist/apps/stream-overlay-server"],
 			"defaultConfiguration": "production",
 			"configurations": {
 				"development": {},
 				"production": {}
-			}
+			},
+			"dependsOn": ["^build", "version-metadata"]
 		},
 		"migrate-db": {
 			"executor": "nx:run-commands",
@@ -75,6 +77,14 @@
 			"executor": "nx:run-commands",
 			"options": {
 				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts stream-overlay-server",
+				"forwardAllArgs": false
 			}
 		}
 	}

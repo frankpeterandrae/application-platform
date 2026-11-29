@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "apps/streamdeck/paint-selector-plugin/src",
 	"projectType": "application",
-	"tags": ["platform:node", "scope:stream", "type:app"],
+	"tags": ["platform:node", "scope:stream", "type:app", "release:app"],
 	"targets": {
 		"build": {
 			"executor": "@nx/esbuild:esbuild",
@@ -11,13 +11,21 @@
 			"defaultConfiguration": "production",
 			"options": {
 				"platform": "node",
+				"includeIgnoredAssetFiles": true,
 				"outputPath": "dist/apps/streamdeck/paint-selector-plugin/build",
 				"format": ["esm"],
 				"bundle": true,
 				"thirdParty": true,
 				"main": "apps/streamdeck/paint-selector-plugin/src/main.ts",
 				"tsConfig": "apps/streamdeck/paint-selector-plugin/tsconfig.app.json",
-				"assets": ["apps/streamdeck/paint-selector-plugin/src/assets"],
+				"assets": [
+					"apps/streamdeck/paint-selector-plugin/src/assets",
+					{
+						"glob": "version.json",
+						"input": "tmp/versioning/paint-selector-plugin",
+						"output": "/"
+					}
+				],
 				"esbuildOptions": {
 					"sourcemap": true,
 					"outExtension": {
@@ -41,7 +49,17 @@
 						}
 					}
 				}
-			}
+			},
+			"dependsOn": ["^build", "version-metadata"],
+			"inputs": [
+				"production",
+				"^production",
+				{
+					"dependentTasksOutputFiles": "**/*",
+					"transitive": true
+				},
+				"versionedBuild"
+			]
 		},
 		"package-plugin": {
 			"executor": "nx:run-commands",
@@ -54,7 +72,8 @@
 					"shx cp -r apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/imgs dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/",
 					"shx cp apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/package.json dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/",
 					"shx cp -r apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/profiles dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/",
-					"shx cp dist/apps/streamdeck/paint-selector-plugin/build/main.js dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/bin/main.js"
+					"shx cp dist/apps/streamdeck/paint-selector-plugin/build/main.js dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin/bin/main.js",
+					"tsx tools/versioning/streamdeck-manifest.ts dist/apps/streamdeck/paint-selector-plugin/de.frankpeterandrae.paint-selector.sdPlugin dist/apps/streamdeck/paint-selector-plugin/build"
 				],
 				"parallel": false
 			}
@@ -107,6 +126,14 @@
 			"executor": "nx:run-commands",
 			"options": {
 				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts paint-selector-plugin",
+				"forwardAllArgs": false
 			}
 		}
 	}

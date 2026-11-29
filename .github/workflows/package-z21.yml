@@ -1,0 +1,84 @@
+﻿name: Package Z21 from application tags
+
+on:
+  workflow_dispatch:
+    inputs:
+      ui_tag:
+        description: 'Z21 UI tag (z21-ui@MAJOR.MINOR.PATCH)'
+        required: true
+        type: string
+      server_tag:
+        description: 'Z21 server tag (z21-server@MAJOR.MINOR.PATCH)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate tag names
+        env:
+          UI_TAG: ${{ inputs.ui_tag }}
+          SERVER_TAG: ${{ inputs.server_tag }}
+        run: |
+          version='(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
+          [[ "$UI_TAG" =~ ^z21-ui@$version$ && "$SERVER_TAG" =~ ^z21-server@$version$ ]]
+      - uses: actions/checkout@v7
+        with:
+          path: automation
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.ui_tag }}
+          path: ui
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.server_tag }}
+          path: server
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ui/.nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Build tagged UI
+        working-directory: ui
+        env:
+          TAG: ${{ inputs.ui_tag }}
+        run: |
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          npm ci --ignore-scripts
+          npm exec -- nx run z21-ui:build
+          node --import tsx ../automation/tools/versioning/build-metadata.ts z21-ui
+          node -e 'if (require("./tmp/versioning/z21-ui/version.json").version !== process.env.TAG.split("@")[1]) process.exit(1)'
+          cp tmp/versioning/z21-ui/version.json dist/apps/z21-ui/browser/version.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: server/.nvmrc
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Build tagged server
+        working-directory: server
+        env:
+          TAG: ${{ inputs.server_tag }}
+        run: |
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          npm ci --ignore-scripts
+          npm exec -- nx run z21-server:build
+          node --import tsx ../automation/tools/versioning/build-metadata.ts z21-server
+          node -e 'if (require("./tmp/versioning/z21-server/version.json").version !== process.env.TAG.split("@")[1]) process.exit(1)'
+          cp tmp/versioning/z21-server/version.json dist/apps/z21-server/version.json
+      - name: Assemble Z21 package
+        run: node automation/tools/package-z21.mjs ui server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Z21-${{ inputs.ui_tag }}-${{ inputs.server_tag }}
+          path: release/
+          if-no-files-found: error

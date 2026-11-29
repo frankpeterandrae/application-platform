@@ -4,7 +4,7 @@
 	"projectType": "application",
 	"prefix": "starmap",
 	"sourceRoot": "apps/starmap/src",
-	"tags": ["type:ui-app", "scope:starmap", "platform:browser"],
+	"tags": ["type:ui-app", "scope:starmap", "platform:browser", "release:app"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -34,6 +34,11 @@
 						"glob": "**/*",
 						"input": "libs/starmap/editor/src/assets",
 						"output": "assets/editor"
+					},
+					{
+						"glob": "version.json",
+						"input": "tmp/versioning/starmap",
+						"output": "/"
 					}
 				],
 				"styles": ["apps/starmap/src/styles.scss", "libs/shared/ui-theme/src/lib/theme/themes/starmap-theme.scss"]
@@ -63,7 +68,9 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			}
+			},
+			"dependsOn": ["^build", "version-metadata"],
+			"inputs": ["production", "^production", "versionedBuild"]
 		},
 		"serve": {
 			"executor": "@angular/build:dev-server",
@@ -83,7 +90,8 @@
 				"development": {
 					"buildTarget": "starmap:build:development"
 				}
-			}
+			},
+			"dependsOn": ["version-metadata"]
 		},
 		"test": {
 			"executor": "@angular/build:unit-test",
@@ -134,13 +142,25 @@
 		"desktop-dev": {
 			"executor": "nx:run-commands",
 			"options": {
-				"command": "npx tauri dev"
-			}
+				"cwd": "apps/starmap",
+				"command": "npm exec -- tauri dev --config ../../tmp/versioning/starmap/tauri.conf.json"
+			},
+			"dependsOn": ["version-metadata"]
 		},
 		"desktop-build": {
 			"executor": "nx:run-commands",
 			"options": {
-				"command": "npx tauri build"
+				"cwd": "apps/starmap",
+				"command": "npm exec -- tauri build --config ../../tmp/versioning/starmap/tauri.conf.json"
+			},
+			"dependsOn": ["version-metadata"]
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts starmap",
+				"forwardAllArgs": false
 			}
 		}
 	}
