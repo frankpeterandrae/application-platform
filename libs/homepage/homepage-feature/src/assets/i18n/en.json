@@ -23,6 +23,17 @@
 				"ReworkHint": "This page is currently undergoing a complete rebuild.",
 				"Title": "Welcome to my website"
 			}
+		},
+		"ImpressumComponent": {
+			"lbl": {
+				"AdditionalInformation": "Additional information",
+				"Contact": "Contact",
+				"Email": "Email:",
+				"LoadError": "The legal notice is currently unavailable.",
+				"Loading": "Loading legal notice …",
+				"Provider": "Provider",
+				"Title": "Legal notice"
+			}
 		}
 	}
 }

@@ -5,14 +5,8 @@
 
 import { Component, computed, inject, type OnInit } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
-import {
-	FooterComponent,
-	HeaderComponent,
-	IconDefinition,
-	LanguageToggleComponent,
-	type MenuItem
-} from '@application-platform/shared/ui-theme';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { HeaderComponent, IconDefinition, LanguageToggleComponent, type MenuItem } from '@application-platform/shared/ui-theme';
 import { Logger } from '@application-platform/shared-ui';
 import { translateSignal } from '@jsverse/transloco';
 
@@ -22,13 +16,17 @@ import { i18nTextModules } from './i18n/i18n';
 
 /** Builds the localized navigation and registers site-wide metadata. */
 @Component({
-	imports: [RouterOutlet, HeaderComponent, FooterComponent, LanguageToggleComponent],
+	imports: [RouterLink, RouterOutlet, HeaderComponent, LanguageToggleComponent],
 	selector: 'fpa-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
 	private readonly meta = inject(Meta);
+
+	protected readonly buildVersion = this.meta.getTag('name="homepage-version"')?.content ?? '';
+	protected readonly copyrightYear = new Date().getFullYear();
+	protected readonly imprintLabel = translateSignal(i18nTextModules.homepage.AppComponent.footer.lbl.Imprint);
 
 	private readonly homeLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.Home);
 	private readonly paintRackLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.PaintRack);

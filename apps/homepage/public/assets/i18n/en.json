@@ -1,6 +1,11 @@
 {
 	"homepage": {
 		"AppComponent": {
+			"footer": {
+				"lbl": {
+					"Imprint": "Legal notice"
+				}
+			},
 			"menu": {
 				"lbl": {
 					"Home": "Home",

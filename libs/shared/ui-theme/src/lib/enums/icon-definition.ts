@@ -6,6 +6,7 @@
 /** Available SVG icon resource identifiers. */
 export enum IconDefinition {
 	ATTENTION = 'theme/svg/attention',
+	AVATAR = 'theme/svg/avatar',
 	BRUSH = 'theme/svg/paintbrush',
 	CARET_DOWN = 'theme/svg/caret_down',
 	CARET_LEFT = 'theme/svg/caret_left',
@@ -21,6 +22,7 @@ export enum IconDefinition {
 	GERMAN_MONOCHROME = 'theme/svg/german_monochrome',
 	HOUSE = 'theme/svg/home',
 	LOCATION = 'theme/svg/location',
+	MAIL = 'theme/svg/mail',
 	NONE = '',
 	SEARCH = 'theme/svg/search',
 	TRASH_CAN = 'theme/svg/trash_can',

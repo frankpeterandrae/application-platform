@@ -31,6 +31,37 @@ Edit the `.tm` sources under each participating project's `src/textmodules` dire
 
 To start the development server run `nx serve homepage`. Open your browser and navigate to http://localhost:4200/. Happy coding!
 
+## Homepage-Impressum lokal
+
+Die [JSON-Vorlage](apps/homepage/impressum.example.json) nach
+`apps/homepage/impressum.json` kopieren und mit Testangaben ausfüllen.
+Das Feld `additionalInformation` bei Bedarf ausfüllen oder ganz weglassen.
+Ein unveränderter Platzhalter macht die Konfiguration ungültig.
+`npm run serve:homepage` starten und `http://127.0.0.1:4200/impressum` öffnen.
+Der Entwicklungsserver liest die Datei bei jeder Anfrage neu. Die lokale Datei
+wird von Git ignoriert und liegt außerhalb der Build-Assets.
+
+## Homepage-Impressum in Produktion
+
+1. [Die JSON-Vorlage](apps/homepage/impressum.example.json) außerhalb von
+   `apps/homepage/public` als `impressum.json` kopieren. Alle Platzhalter durch
+   die geprüften Angaben ersetzen. `address` enthält die Anschrift zeilenweise.
+   `additionalInformation` ist eine optionale Liste von Klartextabsätzen und
+   kann entfallen, wenn keine weiteren Angaben erforderlich sind. Vor der
+   Veröffentlichung Inhalt und rechtliche Anforderungen prüfen.
+2. Die UTF-8-Datei vor dem ersten Deployment per FTPS nach
+   `/html/impressum.json` hochladen. Sie muss unter
+   `https://frankpeterandrae.de/impressum.json` öffentlich erreichbar sein.
+   Der Browser lädt sie beim Aufruf von `/impressum` direkt vom Webserver.
+3. Für Änderungen die Datei auf dem Server ersetzen. Ein neuer Homepage-Build
+   ist dafür nicht erforderlich. Die Datei liegt außerhalb der Build-Assets
+   und ist beim regulären FTPS-Abgleich vom Upload und Löschen ausgeschlossen.
+
+Der Workflow validiert die öffentliche JSON-Datei unmittelbar vor dem Upload.
+Danach prüft er sie erneut und vergleicht die Version im HTML unter
+`/impressum` mit dem Release-Tag. Bei einem Fehler meldet der Workflow das
+Deployment als fehlgeschlagen.
+
 ## Generate code
 
 If you happen to use Nx plugins, you can leverage code generators that might come with it.

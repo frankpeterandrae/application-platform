@@ -4,6 +4,7 @@
  */
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 
@@ -21,15 +22,38 @@ describe('AppComponent', () => {
 			providers: [provideRouter([])]
 		});
 
+		TestBed.inject(Meta).addTag({ name: 'homepage-version', content: '1.2.3' });
 		fixture = TestBed.createComponent(AppComponent);
 		fixture.detectChanges();
 	});
+
+	afterEach(() => TestBed.inject(Meta).removeTag('name="homepage-version"'));
 
 	it('should render the application shell', () => {
 		expect(fixture.nativeElement.querySelector('theme-header')).not.toBeNull();
 		expect(fixture.nativeElement.querySelector('theme-language-toggle')).not.toBeNull();
 		expect(fixture.nativeElement.querySelector('router-outlet')).not.toBeNull();
-		expect(fixture.nativeElement.querySelector('theme-footer')).not.toBeNull();
+		expect(fixture.nativeElement.querySelector('footer')).not.toBeNull();
+	});
+
+	it('renders the legal notice link, copyright and build version in the footer', () => {
+		const footer = (fixture.nativeElement as HTMLElement).querySelector('footer');
+		expect(footer?.querySelector('a[href="/impressum"]')?.textContent?.trim()).toBe('Legal notice');
+		expect(footer?.textContent).toContain(`© 2024–${new Date().getFullYear()} Frank-Peter Andrä`);
+		expect(footer?.querySelector('.homepage-version + a[href="/impressum"]')?.previousElementSibling?.textContent).toContain(
+			'Version 1.2.3'
+		);
+	});
+
+	it('keeps the legal notice link available without build metadata', () => {
+		fixture.destroy();
+		TestBed.inject(Meta).removeTag('name="homepage-version"');
+		fixture = TestBed.createComponent(AppComponent);
+		fixture.detectChanges();
+
+		const footer = (fixture.nativeElement as HTMLElement).querySelector('footer');
+		expect(footer?.querySelector('a[href="/impressum"]')?.textContent?.trim()).toBe('Legal notice');
+		expect(footer?.querySelector('.homepage-version')).toBeNull();
 	});
 
 	it('renders navigation links in the active language', async () => {

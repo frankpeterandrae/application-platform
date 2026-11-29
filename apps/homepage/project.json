@@ -13,12 +13,14 @@
 			"options": {
 				"outputPath": "dist/apps/homepage",
 				"browser": "apps/homepage/src/main.ts",
+				"index": "tmp/versioning/homepage/index.html",
 				"tsConfig": "apps/homepage/tsconfig.app.json",
 				"inlineStyleLanguage": "scss",
 				"assets": [
 					{
 						"glob": "**/*",
-						"input": "apps/homepage/public"
+						"input": "apps/homepage/public",
+						"ignore": ["**/impressum.json"]
 					},
 					{
 						"glob": "**/*",
@@ -112,7 +114,8 @@
 					"buildTarget": "homepage:build:production"
 				},
 				"development": {
-					"buildTarget": "homepage:build:development"
+					"buildTarget": "homepage:build:development",
+					"proxyConfig": "apps/homepage/proxy.conf.mjs"
 				}
 			},
 			"dependsOn": ["version-metadata"]

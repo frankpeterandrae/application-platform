@@ -1,6 +1,11 @@
 {
 	"homepage": {
 		"AppComponent": {
+			"footer": {
+				"lbl": {
+					"Imprint": "Impressum"
+				}
+			},
 			"menu": {
 				"lbl": {
 					"Home": "Startseite",

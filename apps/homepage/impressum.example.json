@@ -1,0 +1,6 @@
+{
+	"name": "<Vollständiger Name>",
+	"address": ["<Straße und Hausnummer>", "<Postleitzahl und Ort>", "<Land>"],
+	"email": "<E-Mail-Adresse>",
+	"additionalInformation": ["<Weitere erforderliche Angaben>"]
+}
