@@ -9,6 +9,7 @@ import type { Translation } from '@jsverse/transloco';
 
 import { setupTestingModule } from '../../../test-setup';
 
+import { Scopes } from './scopes.enum';
 import { TranslocoHttpLoader } from './transloco.loader';
 
 describe('TranslocoHttpLoader', () => {
@@ -62,16 +63,22 @@ describe('TranslocoHttpLoader', () => {
 		await p;
 	});
 
-	it('should load scoped translations from the asset path', () => {
+	it.each([
+		[Scopes.THEME, '/assets/theme/i18n/de.json'],
+		[Scopes.STARMAP_MAP, '/assets/map/i18n/de.json'],
+		[Scopes.STARMAP_EDITOR, '/assets/editor/i18n/de.json'],
+		[Scopes.STREAM_OVERLAY, '/assets/stream-overlay/i18n/de.json'],
+		[Scopes.STREAM_DASHBOARD, '/assets/stream-dashboard/i18n/de.json']
+	])('should load scope %s from %s', (scope, path) => {
 		const mockTranslation: Translation = {
 			title: 'Theme'
 		};
 
-		loader.getTranslation('theme/i18n/de').subscribe((translation) => {
+		loader.getTranslation(`${scope}/de`).subscribe((translation) => {
 			expect(translation).toEqual(mockTranslation);
 		});
 
-		const req = httpMock.expectOne('/assets/theme/i18n/de.json');
+		const req = httpMock.expectOne(path);
 
 		expect(req.request.method).toBe('GET');
 

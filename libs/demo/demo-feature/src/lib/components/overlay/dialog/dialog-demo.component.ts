@@ -5,22 +5,22 @@
 
 import { Component, inject } from '@angular/core';
 import { ButtonComponent, DialogComponent, DialogService, DialogType } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
 /** Shows how a demo action opens an informational dialog. */
 @Component({
 	selector: 'demo-dialog',
-	imports: [TranslationPipe, ButtonComponent, DemoThemeContainerComponent],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [ButtonComponent, DemoThemeContainerComponent],
 	templateUrl: './dialog-demo.component.html'
 })
 export class DialogDemoComponent {
-	protected readonly exampleTexts = i18nTextModules['demo-feature'];
-	protected readonly translationScope = translationScope;
+	protected readonly basicLabel = translateSignal(i18nTextModules['demo-feature'].Examples.DialogDemo.Basic);
 
 	private readonly dialogService = inject(DialogService);
 

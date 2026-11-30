@@ -5,6 +5,7 @@
 
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Scopes } from '@application-platform/shared-ui';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -26,7 +27,7 @@ describe('HeaderComponent', () => {
 			imports: [HeaderComponent],
 			providerOverrides: [{ provide: StreamStateService, useValue: { title, subtitle } }]
 		});
-		await firstValueFrom(TestBed.inject(TranslocoService).load('streamOverlay/en'));
+		await firstValueFrom(TestBed.inject(TranslocoService).load(`${Scopes.STREAM_OVERLAY}/en`));
 	});
 
 	it('should not render title or subtitle when no stream state is available', () => {
@@ -34,6 +35,7 @@ describe('HeaderComponent', () => {
 
 		fixture.detectChanges();
 
+		expect(fixture.nativeElement.querySelector('img')?.getAttribute('alt')).toBe('Stream overlay header');
 		expect(fixture.nativeElement.querySelector('h1')).toBeNull();
 		expect(fixture.nativeElement.querySelector('h2')).toBeNull();
 	});

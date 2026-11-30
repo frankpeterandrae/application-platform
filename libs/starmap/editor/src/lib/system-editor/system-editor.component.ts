@@ -13,6 +13,7 @@ import {
 	SelectComponent,
 	SelectOption
 } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import {
 	JUMP_LINK_TYPES,
 	JumpLink,
@@ -22,10 +23,9 @@ import {
 	randomSpectralType,
 	StarSystem
 } from '@application-platform/starmap-domain';
-import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 
 type PlanetForm = FormGroup<{
 	id: FormControl<string>;
@@ -39,13 +39,25 @@ type PlanetForm = FormGroup<{
  */
 @Component({
 	selector: 'starmap-editor-system-editor',
-	providers: [provideTranslocoScope(translationScope)],
-	imports: [TranslocoPipe, FormsModule, ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
+	providers: [provideTranslocoScope(Scopes.STARMAP_EDITOR)],
+	imports: [FormsModule, ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
 	templateUrl: './system-editor.component.html',
 	styleUrl: './system-editor.component.scss'
 })
 export class SystemEditorComponent {
-	protected readonly texts = i18nTextModules['starmap-editor'];
+	protected readonly factionLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.Faction);
+	protected readonly starsLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.Stars);
+	protected readonly addStarLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.AddStar);
+	protected readonly spectralTypeLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.SpectralType);
+	protected readonly planetsLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.Planets);
+	protected readonly addPlanetLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.AddPlanet);
+	protected readonly typeLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.Type);
+	protected readonly classificationLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.Classification);
+	protected readonly jumpLinksLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.JumpLinks);
+	protected readonly destinationSystemLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.DestinationSystem);
+	protected readonly addJumpLinkLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.AddJumpLink);
+	protected readonly addConnectionLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.AddConnection);
+	protected readonly deleteSystemLabel = translateSignal(i18nTextModules['starmap-editor'].SystemEditor.DeleteSystem);
 
 	private readonly formBuilder = inject(FormBuilder);
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;

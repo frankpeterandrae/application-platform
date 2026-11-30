@@ -3,13 +3,13 @@
   ~ All rights reserved.
   -->
 <demo-theme [description]="description">
-	<h3 class="fpa-h2">{{ exampleTexts.Examples.DropdownDemo.Basic | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ basicLabel() }}</h3>
 	<div class="fpa-mb-2">
 		<theme-dropdown-select
 			[options]="options()"
 			[selected]="selectedValue()"
 			(selectionChange)="selectedValue.set($event)"
-			[placeholder]="exampleTexts.Examples.DropdownDemo.Person | fpaSharedUiTranslate: translationScope"
+			[placeholder]="personLabel()"
 		>
 		</theme-dropdown-select>
 		@if (selectedValue()) {
@@ -17,13 +17,13 @@
 		}
 	</div>
 
-	<h3 class="fpa-h2">{{ exampleTexts.Examples.DropdownDemo.Icons | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ iconsLabel() }}</h3>
 	<div class="fpa-mb-2">
 		<theme-dropdown-select
 			[options]="iconOptions()"
 			[selected]="selectedIcon()"
 			(selectionChange)="selectedIcon.set($event)"
-			[placeholder]="exampleTexts.Examples.DropdownDemo.Option | fpaSharedUiTranslate: translationScope"
+			[placeholder]="optionLabel()"
 		>
 		</theme-dropdown-select>
 		@if (selectedIcon()) {
@@ -31,14 +31,14 @@
 		}
 	</div>
 
-	<h3 class="fpa-h2">{{ exampleTexts.Examples.DropdownDemo.Disabled | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ disabledLabel() }}</h3>
 	<div class="fpa-mb-2">
-		<p>{{ exampleTexts.Examples.DropdownDemo.DisabledHint | fpaSharedUiTranslate: translationScope }}</p>
+		<p>{{ disabledHintLabel() }}</p>
 		<theme-dropdown-select
 			[options]="options()"
 			[selected]="selectedValue()"
 			(selectionChange)="selectedValue.set($event)"
-			[placeholder]="exampleTexts.Examples.DropdownDemo.Person | fpaSharedUiTranslate: translationScope"
+			[placeholder]="personLabel()"
 		>
 		</theme-dropdown-select>
 	</div>

@@ -38,7 +38,7 @@
 						</theme-card>
 					} @else {
 						<theme-card>
-							<p>{{ 'starmapEditor.' + texts.StarmapEditor.SelectObject | transloco }}</p>
+							<p>{{ selectObjectLabel() }}</p>
 						</theme-card>
 					}
 				</div>
@@ -78,7 +78,7 @@
 					<theme-button-bar [buttons]="toolbarButtons()" />
 				} @else {
 					<theme-button
-						[buttonText]="'starmapEditor.' + texts.StarmapEditor.FitToViewport | transloco"
+						[buttonText]="fitToViewportLabel()"
 						[color]="ButtonColorDefinition.PRIMARY"
 						(buttonClick)="fitToViewport()"
 					/>

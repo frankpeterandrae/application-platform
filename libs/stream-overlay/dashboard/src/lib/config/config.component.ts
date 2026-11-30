@@ -10,22 +10,39 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonColorDefinition, ButtonComponent, InputComponent } from '@application-platform/shared/ui-theme';
-import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 
 /** Lets an authorized operator configure the Twitch app and user grant. */
 @Component({
 	selector: 'stream-dashboard-config',
-	providers: [provideTranslocoScope(translationScope)],
-	imports: [TranslocoPipe, ReactiveFormsModule, DashboardContainerComponent, InputComponent, ButtonComponent],
+	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
+	imports: [ReactiveFormsModule, DashboardContainerComponent, InputComponent, ButtonComponent],
 	templateUrl: './config.component.html',
 	styleUrl: './config.component.scss'
 })
 export class ConfigComponent {
+	protected readonly configurationLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.Configuration);
+	protected readonly configKeyHelpLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.ConfigKeyHelp);
+	protected readonly configKeyLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.ConfigKey);
+	protected readonly twitchAppLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.TwitchApp);
+	protected readonly saveTwitchAppLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.SaveTwitchApp);
+	protected readonly twitchAccountLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.TwitchAccount);
+	protected readonly redirectHelpLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.RedirectHelp);
+	protected readonly permissionsLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.Permissions);
+	protected readonly readChatLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.ReadChat);
+	protected readonly sendChatLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.SendChat);
+	protected readonly alertsLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.Alerts);
+	protected readonly reconnectPermissionsLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.ReconnectPermissions);
+	protected readonly connectLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.Connect);
+	protected readonly enterTokenLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.EnterToken);
+	protected readonly refreshTokenLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.RefreshToken);
+	protected readonly saveTokenLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Config.SaveToken);
+
 	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
 
 	private readonly http = inject(HttpClient);
@@ -36,6 +53,7 @@ export class ConfigComponent {
 	protected readonly needsConfigKey = signal(false);
 	protected readonly redirectUri = signal('');
 	protected readonly message = signal(this.authorizationResult(inject(ActivatedRoute).snapshot.queryParamMap.get('twitch') ?? ''));
+	protected readonly messageLabel = translateSignal(this.message);
 	protected readonly configKey = new FormControl('', { nonNullable: true });
 	protected readonly appForm = new FormGroup({
 		clientId: new FormControl('', { nonNullable: true, validators: [Validators.required] }),

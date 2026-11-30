@@ -8,13 +8,13 @@ import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ButtonColorDefinition, ButtonComponent, InputComponent } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
-import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 
 /**
  * Allows editing transient stream information.
@@ -22,12 +22,18 @@ import { translationScope } from '../i18n/translation-scope';
 @Component({
 	selector: 'stream-dashboard-stream-info',
 	standalone: true,
-	providers: [provideTranslocoScope(translationScope)],
-	imports: [TranslocoPipe, ReactiveFormsModule, InputComponent, ButtonComponent, DashboardContainerComponent],
+	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
+	imports: [ReactiveFormsModule, InputComponent, ButtonComponent, DashboardContainerComponent],
 	templateUrl: './stream-info.component.html',
 	styleUrl: './stream-info.component.scss'
 })
 export class StreamInfoComponent {
+	protected readonly headingLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.Heading);
+	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.Title);
+	protected readonly exampleTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.ExampleTitle);
+	protected readonly loadTwitchTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.LoadTwitchTitle);
+	protected readonly subtitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.Subtitle);
+
 	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
 
 	private readonly http = inject(HttpClient);
@@ -37,6 +43,7 @@ export class StreamInfoComponent {
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly loadingTitle = signal(false);
 	protected readonly titleStatus = signal('');
+	protected readonly titleStatusLabel = translateSignal(this.titleStatus);
 	protected readonly form = new FormGroup({
 		title: new FormControl<string>(''),
 		subtitle: new FormControl<string>('')

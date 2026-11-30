@@ -4,10 +4,10 @@
  */
 
 import { KeyValuePipe, type KeyValue } from '@angular/common';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import type { ServerToClient } from '@application-platform/protocol';
 import { TurnoutState } from '@application-platform/z21-shared';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from './i18n/i18n';
 import { WsClientService } from './ws-client.service';
@@ -20,12 +20,12 @@ const TURNOUT_PULSE_MS = 200;
  */
 @Component({
 	selector: 'z21-app-root',
-	imports: [TranslocoPipe, KeyValuePipe],
+	imports: [KeyValuePipe],
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-	protected readonly texts = i18nTextModules['z21-ui'];
+	private readonly texts = i18nTextModules['z21-ui'].Z21;
 
 	protected readonly cvAddress = signal(29);
 	protected readonly cvValue = signal<number | null>(null);
@@ -33,6 +33,25 @@ export class AppComponent {
 
 	protected readonly ws = inject(WsClientService);
 	protected readonly store = inject(Z21UiStore);
+
+	protected readonly locomotiveLabel = translateSignal(this.texts.Locomotive);
+	protected readonly speedLabel = translateSignal(this.texts.Speed);
+	protected readonly stopLabel = translateSignal(this.texts.Stop);
+	protected readonly turnoutLabel = translateSignal(this.texts.Turnout);
+	protected readonly straightLabel = translateSignal(this.texts.Straight);
+	protected readonly divergingLabel = translateSignal(this.texts.Diverging);
+	protected readonly valueLabel = translateSignal(this.texts.Value);
+	protected readonly readLabel = translateSignal(this.texts.Read);
+	protected readonly writeLabel = translateSignal(this.texts.Write);
+	private readonly connectionStatus = translateSignal(
+		computed(() => (this.ws.status() === 'connected' ? this.texts.Connected : this.texts.Disconnected))
+	);
+	protected readonly connectionLabel = translateSignal(this.texts.Connection, { status: this.connectionStatus });
+	private readonly direction = translateSignal(computed(() => (this.store.dir() === 'FWD' ? this.texts.Forward : this.texts.Reverse)));
+	protected readonly directionLabel = translateSignal(this.texts.Direction, { direction: this.direction });
+	protected readonly powerLabel = translateSignal(computed(() => (this.store.powerOn() ? this.texts.PowerOn : this.texts.PowerOff)));
+	private readonly valueRequired = translateSignal(this.texts.ValueRequired);
+	protected readonly cvErrorLabel = computed(() => (this.cvError() === this.texts.ValueRequired ? this.valueRequired() : this.cvError()));
 
 	protected readonly TurnoutState = TurnoutState;
 
@@ -130,7 +149,7 @@ export class AppComponent {
 
 		const value = this.cvValue();
 		if (value === null) {
-			this.cvError.set(this.texts.Z21.ValueRequired);
+			this.cvError.set(this.texts.ValueRequired);
 			return;
 		}
 

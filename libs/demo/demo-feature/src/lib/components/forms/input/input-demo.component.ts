@@ -7,22 +7,27 @@ import { JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CardComponent, IconDefinition, InputComponent } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
 /** Displays input usage examples. */
 @Component({
 	selector: 'demo-input',
-	imports: [TranslationPipe, InputComponent, DemoThemeContainerComponent, ReactiveFormsModule, CardComponent, JsonPipe],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [InputComponent, DemoThemeContainerComponent, ReactiveFormsModule, CardComponent, JsonPipe],
 	templateUrl: './input-demo.component.html'
 })
 export class InputDemoComponent {
-	protected readonly exampleTexts = i18nTextModules['demo-feature'];
-	protected readonly translationScope = translationScope;
+	protected readonly basicLabel = translateSignal(i18nTextModules['demo-feature'].Examples.InputDemo.Basic);
+	protected readonly emailLabel = translateSignal(i18nTextModules['demo-feature'].Examples.InputDemo.Email);
+	protected readonly passwordLabel = translateSignal(i18nTextModules['demo-feature'].Examples.InputDemo.Password);
+	protected readonly iconLabel = translateSignal(i18nTextModules['demo-feature'].Examples.InputDemo.Icon);
+	protected readonly disabledLabel = translateSignal(i18nTextModules['demo-feature'].Examples.InputDemo.Disabled);
+	protected readonly valuesLabel = translateSignal(i18nTextModules['demo-feature'].Examples.InputDemo.Values);
 
 	protected readonly IconDefinition = IconDefinition;
 

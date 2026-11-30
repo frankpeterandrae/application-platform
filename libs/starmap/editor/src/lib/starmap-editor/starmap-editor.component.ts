@@ -5,7 +5,6 @@
 
 import { NgClass } from '@angular/common';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FeatureToggleService } from '@application-platform/config';
 import {
 	ButtonBarComponent,
@@ -17,15 +16,14 @@ import {
 	MenuItem,
 	SidebarComponent
 } from '@application-platform/shared/ui-theme';
-import { createFileName, FILE_PERSISTENCE } from '@application-platform/shared-ui';
+import { createFileName, FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
 import { StarMapFileService, StarMapStore } from '@application-platform/starmap-data-access';
 import { Nebula, randomSpectralType, StarSystem } from '@application-platform/starmap-domain';
 import { StarmapComponent } from '@application-platform/starmap-map';
 import { StarMap3dComponent } from '@application-platform/starmap-renderer-3d';
-import { provideTranslocoScope, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 import { NebulaEditorComponent } from '../nebula-editor/nebula-editor.component';
 import { SystemEditorComponent } from '../system-editor/system-editor.component';
 
@@ -49,9 +47,8 @@ type MapView = '2d' | '3d';
  */
 @Component({
 	selector: 'starmap-editor-container',
-	providers: [provideTranslocoScope(translationScope)],
+	providers: [provideTranslocoScope(Scopes.STARMAP_EDITOR)],
 	imports: [
-		TranslocoPipe,
 		CardComponent,
 		SystemEditorComponent,
 		NebulaEditorComponent,
@@ -66,6 +63,9 @@ type MapView = '2d' | '3d';
 	styleUrl: './starmap-editor.component.scss'
 })
 export class StarmapEditorComponent {
+	protected readonly selectObjectLabel = translateSignal(i18nTextModules['starmap-editor'].StarmapEditor.SelectObject);
+	protected readonly fitToViewportLabel = translateSignal(i18nTextModules['starmap-editor'].StarmapEditor.FitToViewport);
+
 	protected readonly texts = i18nTextModules['starmap-editor'];
 
 	protected readonly store = inject(StarMapStore);
@@ -205,18 +205,12 @@ export class StarmapEditorComponent {
 		}
 	];
 
-	private readonly toolbarLabels = toSignal(
-		inject(TranslocoService).selectTranslate<string[]>(
-			this.toolbarActions.map(({ key }) => key),
-			{},
-			translationScope
-		)
-	);
+	private readonly toolbarLabels = translateSignal(this.toolbarActions.map(({ key }) => key));
 
 	protected readonly toolbarButtons = computed<ButtonConfigModel[]>(() => {
 		const labels = this.toolbarLabels();
 		return this.toolbarActions.map(({ color, callback }, index) => ({
-			buttonText: labels?.[index] ?? '',
+			buttonText: labels.at(index) ?? '',
 			color,
 			callback
 		}));

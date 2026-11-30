@@ -6,22 +6,23 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { TreeViewComponent, type FolderItem, type LeafItem, type TreeItems } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
 /** Shows how selecting a tree node exposes its data to the caller. */
 @Component({
 	selector: 'demo-tree-view',
-	imports: [TreeViewComponent, DemoThemeContainerComponent, JsonPipe, TranslationPipe],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [TreeViewComponent, DemoThemeContainerComponent, JsonPipe],
 	templateUrl: './tree-view-demo.component.html'
 })
 export class TreeViewDemoComponent {
-	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
-	protected readonly translationScope = translationScope;
+	protected readonly titleLabel = translateSignal(i18nTextModules['demo-feature'].TreeView.lbl.Title);
+
 	protected readonly selectedItemContent = signal<unknown>(undefined);
 
 	protected readonly description: Description = {

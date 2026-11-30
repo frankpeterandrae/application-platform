@@ -3,13 +3,13 @@
   ~ All rights reserved.
   -->
 <demo-theme [description]="description">
-	<h2>{{ i18nTextModules.Colors.lbl.ColorsWithVariations | fpaSharedUiTranslate: translationScope }}</h2>
+	<h2>{{ colorsWithVariationsLabel() }}</h2>
 	<div class="color-container">
 		@for (color of colorsWithVariables; track color) {
 			<div class="color-row">
 				<div class="color-name">
 					{{ color }}
-					{{ i18nTextModules.Colors.lbl.Shades | fpaSharedUiTranslate: translationScope }}
+					{{ shadesLabel() }}
 				</div>
 				@for (shade of shades; track shade) {
 					<div class="color-shade">
@@ -28,7 +28,7 @@
 			<div class="color-row">
 				<div class="color-name">
 					{{ color }}
-					{{ i18nTextModules.Colors.lbl.Tints | fpaSharedUiTranslate: translationScope }}
+					{{ tintsLabel() }}
 				</div>
 				@for (tint of shades; track tint) {
 					<div class="color-shade">
@@ -47,7 +47,7 @@
 		}
 	</div>
 
-	<h2>{{ i18nTextModules.Colors.lbl.ColorsWithoutVariations | fpaSharedUiTranslate: translationScope }}</h2>
+	<h2>{{ colorsWithoutVariationsLabel() }}</h2>
 	<div class="color-container">
 		@for (color of colors; track color) {
 			<div class="color-row">

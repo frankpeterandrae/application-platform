@@ -4,31 +4,23 @@
   -->
 <stream-dashboard-container>
 	<section class="stream-info fpa-flex fpa-flex-column fpa-flex-grow-1 fpa-height-100 fpa-light-text">
-		<h1>{{ 'streamDashboard.' + texts.StreamInfo.Heading | transloco }}</h1>
+		<h1>{{ headingLabel() }}</h1>
 
 		<form [formGroup]="form" (ngSubmit)="apply()">
 			<div class="fpa-flex fpa-flex-column fpa-gap-1">
-				<theme-input
-					[label]="'streamDashboard.' + texts.StreamInfo.Title | transloco"
-					[placeholder]="'streamDashboard.' + texts.StreamInfo.ExampleTitle | transloco"
-					formControlName="title"
-				></theme-input>
+				<theme-input [label]="titleLabel()" [placeholder]="exampleTitleLabel()" formControlName="title"></theme-input>
 				<theme-button
 					[color]="ButtonColorDefinition.DEFAULT"
 					type="button"
-					[buttonText]="'streamDashboard.' + texts.StreamInfo.LoadTwitchTitle | transloco"
+					[buttonText]="loadTwitchTitleLabel()"
 					[disabled]="loadingTitle()"
 					(buttonClick)="loadTwitchTitle()"
 				></theme-button>
-				@if (titleStatus(); as status) {
-					<output>{{ 'streamDashboard.' + status | transloco }}</output>
+				@if (titleStatus()) {
+					<output>{{ titleStatusLabel() }}</output>
 				}
 
-				<theme-input
-					[label]="'streamDashboard.' + texts.StreamInfo.Subtitle | transloco"
-					placeholder="Grand Cathay - Sky Lantern"
-					formControlName="subtitle"
-				></theme-input>
+				<theme-input [label]="subtitleLabel()" placeholder="Grand Cathay - Sky Lantern" formControlName="subtitle"></theme-input>
 
 				<theme-button [color]="ButtonColorDefinition.PRIMARY" [type]="'submit'" [buttonText]="'Übernehmen'"></theme-button>
 			</div>

@@ -5,10 +5,10 @@
 
 import { Component, signal } from '@angular/core';
 import { DropdownOption, DropdownSelectComponent, IconDefinition } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
@@ -20,12 +20,17 @@ interface DemoOption {
 /** Shows object-valued and icon options, including a disabled option. */
 @Component({
 	selector: 'demo-dropdown-select',
-	imports: [TranslationPipe, DropdownSelectComponent, DemoThemeContainerComponent],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [DropdownSelectComponent, DemoThemeContainerComponent],
 	templateUrl: './dropdown-demo.component.html'
 })
 export class DropdownDemoComponent {
-	protected readonly exampleTexts = i18nTextModules['demo-feature'];
-	protected readonly translationScope = translationScope;
+	protected readonly basicLabel = translateSignal(i18nTextModules['demo-feature'].Examples.DropdownDemo.Basic);
+	protected readonly personLabel = translateSignal(i18nTextModules['demo-feature'].Examples.DropdownDemo.Person);
+	protected readonly iconsLabel = translateSignal(i18nTextModules['demo-feature'].Examples.DropdownDemo.Icons);
+	protected readonly optionLabel = translateSignal(i18nTextModules['demo-feature'].Examples.DropdownDemo.Option);
+	protected readonly disabledLabel = translateSignal(i18nTextModules['demo-feature'].Examples.DropdownDemo.Disabled);
+	protected readonly disabledHintLabel = translateSignal(i18nTextModules['demo-feature'].Examples.DropdownDemo.DisabledHint);
 
 	protected readonly selectedValue = signal<DemoOption | null>(null);
 

@@ -13,11 +13,11 @@ import {
 	SelectComponent,
 	SelectOption
 } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { Nebula, NebulaConnection, NebulaNode, NebulaType } from '@application-platform/starmap-domain';
-import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 
 type NebulaNodeForm = FormGroup<{
 	id: FormControl<string>;
@@ -47,13 +47,25 @@ type NebulaForm = FormGroup<{
  */
 @Component({
 	selector: 'starmap-editor-nebula-editor',
-	providers: [provideTranslocoScope(translationScope)],
-	imports: [TranslocoPipe, ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
+	providers: [provideTranslocoScope(Scopes.STARMAP_EDITOR)],
+	imports: [ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
 	templateUrl: './nebula-editor.component.html',
 	styleUrl: './nebula-editor.component.scss'
 })
 export class NebulaEditorComponent {
-	protected readonly texts = i18nTextModules['starmap-editor'];
+	protected readonly nebulaLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.Nebula);
+	protected readonly propertiesLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.Properties);
+	protected readonly appearanceLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.Appearance);
+	protected readonly colorLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.Color);
+	protected readonly opacityLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.Opacity);
+	protected readonly controlPointsLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.ControlPoints);
+	protected readonly addPointLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.AddPoint);
+	protected readonly connectionsLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.Connections);
+	protected readonly addConnectionLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.AddConnection);
+	protected readonly fromLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.From);
+	protected readonly toLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.To);
+	protected readonly saveLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.Save);
+	protected readonly deleteNebulaLabel = translateSignal(i18nTextModules['starmap-editor'].NebulaEditor.DeleteNebula);
 
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly IconDefinition = IconDefinition;

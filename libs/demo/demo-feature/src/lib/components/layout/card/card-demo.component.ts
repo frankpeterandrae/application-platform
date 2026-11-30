@@ -5,22 +5,32 @@
 
 import { Component } from '@angular/core';
 import { CardComponent } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
 /** Displays card usage examples. */
 @Component({
 	selector: 'demo-card',
-	imports: [TranslationPipe, CardComponent, DemoThemeContainerComponent],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [CardComponent, DemoThemeContainerComponent],
 	templateUrl: './card-demo.component.html'
 })
 export class CardDemoComponent {
-	protected readonly exampleTexts = i18nTextModules['demo-feature'];
-	protected readonly translationScope = translationScope;
+	protected readonly standardLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Standard);
+	protected readonly standardTitleLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.StandardTitle);
+	protected readonly invertedLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Inverted);
+	protected readonly invertedTitleLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.InvertedTitle);
+	protected readonly mixedLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Mixed);
+	protected readonly variousLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Various);
+	protected readonly introLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Intro);
+	protected readonly paragraphsLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Paragraphs);
+	protected readonly mediaLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Media);
+	protected readonly controlsLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Controls);
+	protected readonly listsLabel = translateSignal(i18nTextModules['demo-feature'].Examples.CardDemo.Lists);
 
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].Card.lbl.Title,

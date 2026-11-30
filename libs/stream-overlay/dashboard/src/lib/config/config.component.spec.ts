@@ -7,6 +7,9 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
+import { Scopes } from '@application-platform/shared-ui';
+import { TranslocoService } from '@jsverse/transloco';
+import { firstValueFrom } from 'rxjs';
 
 import { setupTestingModule } from '../../test-setup';
 
@@ -112,6 +115,20 @@ describe('ConfigComponent', () => {
 		fixture.detectChanges();
 		http.expectNone('/api/twitch/config/authorize');
 		expect(element.querySelector('output')?.textContent).toContain('mindestens eine Berechtigung');
+	});
+
+	it('updates an existing status message when the language changes', async () => {
+		element.querySelector<HTMLButtonElement>('fieldset button')!.click();
+		http.expectOne({ method: 'POST', url: '/api/twitch/config/authorize' }).flush(null, { status: 401, statusText: 'Unauthorized' });
+		fixture.detectChanges();
+		expect(element.querySelector('output')?.textContent).toContain('Konfigurationsschlüssel erforderlich');
+
+		const translations = TestBed.inject(TranslocoService);
+		await firstValueFrom(translations.load(`${Scopes.STREAM_DASHBOARD}/en`));
+		translations.setActiveLang('en');
+		fixture.detectChanges();
+
+		expect(element.querySelector('output')?.textContent).toContain('A configuration key is required');
 	});
 
 	it('saves trimmed app credentials and clears the fields on success', () => {

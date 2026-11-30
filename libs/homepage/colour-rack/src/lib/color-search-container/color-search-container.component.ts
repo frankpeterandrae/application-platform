@@ -16,13 +16,12 @@ import {
 	PaginationComponent,
 	SelectComponent
 } from '@application-platform/shared/ui-theme';
-import { LOGGER_SOURCE, TranslationDirective } from '@application-platform/shared-ui';
+import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
 
 import { ColorGridComponent } from '../color-grid/color-grid.component';
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 import type { Color, ColorTypeCode, RackColor } from '../models/color.model';
 import { ColorService } from '../services/color.service';
 
@@ -37,11 +36,17 @@ const rackColumns = 12;
 	templateUrl: './color-search-container.component.html',
 	styleUrl: './color-search-container.component.scss',
 	host: { class: 'fpa-block fpa-min-width-0 fpa-height-100 fpa-overflow-y-auto' },
-	imports: [ButtonComponent, ColorGridComponent, FormsModule, InputComponent, PaginationComponent, SelectComponent, TranslationDirective],
-	providers: [{ provide: LOGGER_SOURCE, useValue: 'ColorSearchContainerComponent' }, provideTranslocoScope(translationScope)],
+	imports: [ButtonComponent, ColorGridComponent, FormsModule, InputComponent, PaginationComponent, SelectComponent],
+	providers: [{ provide: LOGGER_SOURCE, useValue: 'ColorSearchContainerComponent' }, provideTranslocoScope(Scopes.COLOUR_RACK)],
 	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ColorSearchContainerComponent {
+	protected readonly descriptionLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Description);
+	protected readonly loadingLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Loading);
+	protected readonly loadErrorLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.LoadError);
+	protected readonly resultsLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Results);
+	protected readonly noResultsLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.NoResults);
+
 	private readonly meta = inject(Meta);
 	private readonly title = inject(Title);
 	private readonly colorService = inject(ColorService);
@@ -62,7 +67,6 @@ export class ColorSearchContainerComponent {
 		W: [PaintColorGroup.Washes]
 	};
 
-	protected readonly i18nTextModules = i18nTextModules['colour-rack'];
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly searchIcon = IconDefinition.SEARCH;
 	protected readonly rackTitle = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Title);

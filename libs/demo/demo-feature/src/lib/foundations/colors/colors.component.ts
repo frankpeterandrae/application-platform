@@ -6,25 +6,29 @@
 import { NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { TooltipDirective } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { DemoThemeContainerComponent } from '../../components/demo-theme-container.component';
 import { Description } from '../../components/description';
 import { i18nTextModules } from '../../i18n/i18n';
-import { translationScope } from '../../i18n/translation-scope';
 
 /**
  * Component representing a color palette with various shades.
  */
 @Component({
 	selector: 'demo-colors',
-	imports: [NgClass, TooltipDirective, DemoThemeContainerComponent, TranslationPipe],
-	providers: [TranslationPipe],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [NgClass, TooltipDirective, DemoThemeContainerComponent],
+
 	templateUrl: './colors.component.html',
 	styleUrl: './colors.component.scss'
 })
 export class ColorsComponent {
-	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
+	protected readonly colorsWithVariationsLabel = translateSignal(i18nTextModules['demo-feature'].Colors.lbl.ColorsWithVariations);
+	protected readonly shadesLabel = translateSignal(i18nTextModules['demo-feature'].Colors.lbl.Shades);
+	protected readonly tintsLabel = translateSignal(i18nTextModules['demo-feature'].Colors.lbl.Tints);
+	protected readonly colorsWithoutVariationsLabel = translateSignal(i18nTextModules['demo-feature'].Colors.lbl.ColorsWithoutVariations);
 
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].Colors.lbl.Title,
@@ -60,5 +64,4 @@ export class ColorsComponent {
 	];
 
 	protected readonly shades = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-	protected readonly translationScope = translationScope;
 }
