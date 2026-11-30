@@ -7,12 +7,12 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { IconDefinition } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 import { catchError, map, of } from 'rxjs';
 
 import { i18nTextModules } from '../../i18n/i18n';
-import { translationScope } from '../../i18n/translation-scope';
 
 import { IMPRESSUM_CONFIG_URL, ImpressumConfigValidator } from './impressum-config';
 
@@ -22,7 +22,7 @@ const labels = i18nTextModules['homepage-feature'].ImpressumComponent.lbl;
 @Component({
 	selector: 'homepage-feature-impressum',
 	imports: [FastSvgComponent],
-	providers: [provideTranslocoScope(translationScope)],
+	providers: [provideTranslocoScope(Scopes.HOMEPAGE_FEATURE)],
 	templateUrl: './impressum.component.html',
 	styleUrl: './impressum.component.scss'
 })

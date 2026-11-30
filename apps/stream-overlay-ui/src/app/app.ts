@@ -3,8 +3,12 @@
  * All rights reserved.
  */
 
-import { Component } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
+import { translateSignal } from '@jsverse/transloco';
+
+import { i18nTextModules } from './i18n/i18n';
 
 /**
  * Root component of the stream overlay UI application.
@@ -16,4 +20,16 @@ import { RouterModule } from '@angular/router';
 	selector: 'stream-overlay-root',
 	templateUrl: './app.html'
 })
-export class App {}
+export class App {
+	private readonly documentTitle = inject(Title);
+	private readonly appTitle = translateSignal(i18nTextModules['stream-overlay-ui'].App.Title);
+
+	constructor() {
+		effect(() => {
+			const title = this.appTitle();
+			if (title) {
+				this.documentTitle.setTitle(title);
+			}
+		});
+	}
+}

@@ -3,18 +3,18 @@
   ~ All rights reserved.
   -->
 <demo-theme [description]="description">
-	<h3 class="fpa-h2">{{ exampleTexts.Examples.ButtonDemo.Colors | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ colorsLabel() }}</h3>
 	<table class="fpa-paragraph">
 		<thead>
 			<tr>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Button.lbl.TableHeaderVariante | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderVarianteLabel() }}
 				</th>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Common.lbl.TableHeaderEnabled | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderEnabledLabel() }}
 				</th>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Common.lbl.TableHeaderDisabled | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderDisabledLabel() }}
 				</th>
 			</tr>
 		</thead>
@@ -66,7 +66,7 @@
 			</tr>
 			<tr>
 				<td class="fpa-small fpa-pr-2 fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
-					{{ exampleTexts.Examples.ButtonDemo.DefaultExplicit | fpaSharedUiTranslate: translationScope }}
+					{{ defaultExplicitLabel() }}
 				</td>
 				<td class="fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
 					<theme-button [color]="ButtonColorDefinition.DEFAULT" [buttonText]="'Default'"></theme-button>
@@ -78,7 +78,7 @@
 
 			<tr>
 				<td class="fpa-small fpa-pr-2 fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
-					{{ exampleTexts.Examples.ButtonDemo.DefaultImplicit | fpaSharedUiTranslate: translationScope }}
+					{{ defaultImplicitLabel() }}
 				</td>
 				<td class="fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
 					<theme-button [buttonText]="'Default'"></theme-button>
@@ -90,26 +90,26 @@
 		</tbody>
 	</table>
 
-	<h3 class="fpa-h2">{{ exampleTexts.Examples.ButtonDemo.Icons | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ iconsLabel() }}</h3>
 
 	<table class="fpa-paragraph">
 		<thead>
 			<tr>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Button.lbl.TableHeaderVariante | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderVarianteLabel() }}
 				</th>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Common.lbl.TableHeaderEnabled | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderEnabledLabel() }}
 				</th>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Common.lbl.TableHeaderDisabled | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderDisabledLabel() }}
 				</th>
 			</tr>
 		</thead>
 		<tbody>
 			<tr>
 				<td class="fpa-small fpa-pr-2 fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
-					{{ exampleTexts.Examples.ButtonDemo.LeadingIcon | fpaSharedUiTranslate: translationScope }}
+					{{ leadingIconLabel() }}
 				</td>
 				<td class="fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
 					<theme-button
@@ -129,7 +129,7 @@
 			</tr>
 			<tr>
 				<td class="fpa-small fpa-pr-2 fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
-					{{ exampleTexts.Examples.ButtonDemo.TrailingIcon | fpaSharedUiTranslate: translationScope }}
+					{{ trailingIconLabel() }}
 				</td>
 				<td class="fpa-py-1 fpa-border-bottom fpa-border-themed-divider">
 					<theme-button

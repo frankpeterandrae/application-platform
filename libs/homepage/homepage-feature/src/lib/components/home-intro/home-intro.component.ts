@@ -4,22 +4,26 @@
  */
 
 import { Component } from '@angular/core';
-import { BaseComponent, LOGGER_SOURCE, TranslationDirective, TranslationPipe } from '@application-platform/shared-ui';
+import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../i18n/i18n';
-import { translationScope } from '../../i18n/translation-scope';
 
 /** Displays the homepage hero content. */
 @Component({
 	selector: 'homepage-feature-intro',
 	templateUrl: './home-intro.component.html',
 	styleUrl: './home-intro.component.scss',
-	imports: [TranslationDirective, TranslationPipe],
-	providers: [{ provide: LOGGER_SOURCE, useValue: 'HomeIntroComponent' }, provideTranslocoScope(translationScope)]
+
+	providers: [{ provide: LOGGER_SOURCE, useValue: 'HomeIntroComponent' }, provideTranslocoScope(Scopes.HOMEPAGE_FEATURE)]
 })
 export class HomeIntroComponent extends BaseComponent {
-	protected readonly i18nTextModules = i18nTextModules['homepage-feature'];
+	protected readonly titleLabel = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.Title);
+	protected readonly paragraph2Label = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.Paragraph2);
+	protected readonly paragraph3Label = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.Paragraph3);
+	protected readonly quoteLabel = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.Quote);
+	protected readonly reworkHintLabel = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.ReworkHint);
+	protected readonly contactLabel = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.Contact);
 
 	protected readonly paragraph = translateSignal(i18nTextModules['homepage-feature'].HomeIntroComponent.lbl.Paragraph1);
 }

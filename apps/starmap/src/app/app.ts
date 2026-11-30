@@ -3,10 +3,13 @@
  * All rights reserved.
  */
 
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { STAR_MAP_WORKSPACE, StarMapFileService, StarMapStore } from '@application-platform/starmap-data-access';
+import { translateSignal } from '@jsverse/transloco';
 
+import { i18nTextModules } from './i18n/i18n';
 import { StarMapAutosaveService } from './persistence/star-map-autosave.service';
 
 /**
@@ -19,12 +22,21 @@ import { StarMapAutosaveService } from './persistence/star-map-autosave.service'
 	styleUrl: './app.scss'
 })
 export class App implements OnInit {
+	private readonly documentTitle = inject(Title);
+	private readonly appTitle = translateSignal(i18nTextModules.starmap.App.Title);
 	private readonly workspace = inject(STAR_MAP_WORKSPACE);
 	private readonly starMapFileService = inject(StarMapFileService);
 	private readonly store = inject(StarMapStore);
 	private readonly autosaveService = inject(StarMapAutosaveService);
 
-	protected title = 'starmap';
+	constructor() {
+		effect(() => {
+			const title = this.appTitle();
+			if (title) {
+				this.documentTitle.setTitle(title);
+			}
+		});
+	}
 
 	ngOnInit(): void {
 		void this.loadMap();

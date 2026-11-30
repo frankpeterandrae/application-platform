@@ -3,12 +3,7 @@
   ~ All rights reserved.
   -->
 
-<button
-	type="button"
-	class="fpa-button-no-style fpa-p-1"
-	[attr.aria-label]="ariaLabelKey() | fpaSharedUiTranslate: translationScope"
-	(click)="toggleLanguage()"
->
+<button type="button" class="fpa-button-no-style fpa-p-1" [attr.aria-label]="ariaLabel()" (click)="toggleLanguage()">
 	@if (language() === 'de') {
 		<span aria-hidden="true"><fast-svg [name]="IconDefinition.GERMAN" [size]="'22'" /></span>
 		<span aria-hidden="true"><fast-svg [name]="IconDefinition.ENGLISH_MONOCHROME" [size]="'16'" /></span>

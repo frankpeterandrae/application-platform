@@ -5,22 +5,26 @@
 
 import { Component } from '@angular/core';
 import { CheckboxColorDefinition, CheckboxGroupComponent } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
 /** Displays checkbox group usage examples. */
 @Component({
 	selector: 'demo-checkbox',
-	imports: [CheckboxGroupComponent, DemoThemeContainerComponent, TranslationPipe],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [CheckboxGroupComponent, DemoThemeContainerComponent],
 	templateUrl: './checkbox-demo.component.html'
 })
 export class CheckboxDemoComponent {
-	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
-	protected readonly translationScope = translationScope;
+	protected readonly colorVariationsLabel = translateSignal(i18nTextModules['demo-feature'].Common.lbl.ColorVariations);
+	protected readonly tableHeaderColorLabel = translateSignal(i18nTextModules['demo-feature'].Checkbox.lbl.TableHeaderColor);
+	protected readonly tableHeaderEnabledLabel = translateSignal(i18nTextModules['demo-feature'].Common.lbl.TableHeaderEnabled);
+	protected readonly tableHeaderDisabledLabel = translateSignal(i18nTextModules['demo-feature'].Common.lbl.TableHeaderDisabled);
+
 	protected readonly CheckboxColorDefinition = CheckboxColorDefinition;
 
 	protected readonly description: Description = {

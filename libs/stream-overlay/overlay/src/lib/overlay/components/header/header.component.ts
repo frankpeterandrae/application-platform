@@ -4,11 +4,11 @@
  */
 
 import { Component, inject } from '@angular/core';
+import { Scopes } from '@application-platform/shared-ui';
 import { StreamStateService, WebSocketService } from '@application-platform/stream-overlay-data-access';
-import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 
 /**
  * The header component for the stream overlay.
@@ -19,16 +19,16 @@ import { translationScope } from '../../../i18n/translation-scope';
 @Component({
 	selector: 'stream-overlay-header',
 	standalone: true,
-	providers: [provideTranslocoScope(translationScope), StreamStateService, WebSocketService],
-	imports: [TranslocoPipe],
+	providers: [provideTranslocoScope(Scopes.STREAM_OVERLAY), StreamStateService, WebSocketService],
 	templateUrl: './header.component.html',
 	styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
-	protected readonly texts = i18nTextModules['stream-overlay'];
+	protected readonly logoLabel = translateSignal(i18nTextModules['stream-overlay'].Header.Logo);
 
 	private readonly streamStateService = inject(StreamStateService);
 
 	protected readonly title = this.streamStateService.title;
 	protected readonly subtitle = this.streamStateService.subtitle;
+	protected readonly liveTitle = translateSignal(i18nTextModules['stream-overlay'].Header.Live, { title: this.title });
 }

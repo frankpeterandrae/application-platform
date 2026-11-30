@@ -7,11 +7,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { ɵSharedStylesHost } from '@angular/platform-browser';
 import { CardComponent, MenuItem, SidebarComponent } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
-import { translateSignal } from '@jsverse/transloco';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 import { PrismComponent } from '../shared/prism/prism.component';
 
 import { Description } from './description';
@@ -19,11 +18,16 @@ import { Description } from './description';
 /** Provides the shared layout and documentation sections for demo pages. */
 @Component({
 	selector: 'demo-theme',
-	imports: [NgTemplateOutlet, SidebarComponent, CardComponent, TranslationPipe, PrismComponent],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [NgTemplateOutlet, SidebarComponent, CardComponent, PrismComponent],
 	styleUrls: ['./demo-theme-container.component.scss'],
 	templateUrl: './demo-theme-container.component.html'
 })
 export class DemoThemeContainerComponent {
+	protected readonly usageLabel = translateSignal(i18nTextModules['demo-feature'].DemoThemeContainer.lbl.Usage);
+	protected readonly propsInterfaceLabel = translateSignal(i18nTextModules['demo-feature'].DemoThemeContainer.lbl.PropsInterface);
+	protected readonly optionalLabel = translateSignal(i18nTextModules['demo-feature'].DemoThemeContainer.lbl.Optional);
+
 	private readonly sharedStylesHost = inject(ɵSharedStylesHost);
 
 	public readonly description = input<Description>({ title: '', description: '' });
@@ -59,17 +63,26 @@ export class DemoThemeContainerComponent {
 		{ id: 'typography', key: i18nTextModules['demo-feature'].Typography.lbl.Title, route: '../typography' }
 	];
 
-	private readonly menuLabels = translateSignal<string[]>(
-		this.menuEntries.map(({ key }) => key),
-		{},
-		translationScope
-	);
+	private readonly menuLabels = translateSignal<string[]>(this.menuEntries.map(({ key }) => key));
 
 	protected readonly menuItems = computed<MenuItem[]>(() => {
 		const labels = this.menuLabels();
 		return this.menuEntries.map(({ id, route }, index) => ({ id, route, label: labels[index] ?? '' }));
 	});
 
-	protected readonly translationScope = translationScope;
-	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
+	private readonly descriptionKeys = computed(() => {
+		const { title, description, definition } = this.description();
+		const columnKeys =
+			definition?.rows.flatMap(({ columns }) =>
+				columns.filter(({ columntype }) => columntype === 'string').map(({ value }) => value)
+			) ?? [];
+		return [...new Set([title, description, ...columnKeys].filter((key): key is string => !!key))];
+	});
+
+	private readonly descriptionLabels = translateSignal(this.descriptionKeys);
+
+	protected readonly descriptionTranslations = computed(() => {
+		const labels = this.descriptionLabels();
+		return new Map(this.descriptionKeys().map((key, index) => [key, labels[index] ?? '']));
+	});
 }

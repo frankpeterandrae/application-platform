@@ -3,18 +3,18 @@
   ~ All rights reserved.
   -->
 <demo-theme [description]="description">
-	<h3 class="fpa-h2">{{ i18nTextModules.Common.lbl.ColorVariations | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ colorVariationsLabel() }}</h3>
 	<table class="fpa-paragraph">
 		<thead>
 			<tr>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Checkbox.lbl.TableHeaderColor | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderColorLabel() }}
 				</th>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Common.lbl.TableHeaderEnabled | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderEnabledLabel() }}
 				</th>
 				<th class="fpa-text-left fpa-border-bottom fpa-border-themed-divider">
-					{{ i18nTextModules.Common.lbl.TableHeaderDisabled | fpaSharedUiTranslate: translationScope }}
+					{{ tableHeaderDisabledLabel() }}
 				</th>
 			</tr>
 		</thead>

@@ -5,18 +5,17 @@
 
 import { Component, effect, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { BaseComponent, LOGGER_SOURCE } from '@application-platform/shared-ui';
+import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../i18n/i18n';
-import { translationScope } from '../../i18n/translation-scope';
 import { HomeIntroComponent } from '../home-intro/home-intro.component';
 
 /** Renders the homepage and configures its metadata. */
 @Component({
 	selector: 'homepage-feature-home',
 	imports: [HomeIntroComponent],
-	providers: [{ provide: LOGGER_SOURCE, useValue: 'HomeComponent' }, provideTranslocoScope(translationScope)],
+	providers: [{ provide: LOGGER_SOURCE, useValue: 'HomeComponent' }, provideTranslocoScope(Scopes.HOMEPAGE_FEATURE)],
 	templateUrl: './home.component.html'
 })
 export class HomeComponent extends BaseComponent {

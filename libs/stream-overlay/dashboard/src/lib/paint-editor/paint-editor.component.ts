@@ -17,14 +17,13 @@ import {
 	NotificationComponent,
 	SelectComponent
 } from '@application-platform/shared/ui-theme';
-import { PaintSwatchComponent } from '@application-platform/shared-ui';
+import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
-import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 
 type ColorGroupFilter = PaintColorGroup | 'unassigned' | undefined;
 type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
@@ -38,9 +37,8 @@ type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
  */
 @Component({
 	selector: 'stream-dashboard-paint-editor',
-	providers: [provideTranslocoScope(translationScope)],
+	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
 	imports: [
-		TranslocoPipe,
 		FastSvgComponent,
 		FormsModule,
 		ReactiveFormsModule,
@@ -55,7 +53,18 @@ type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
 	styleUrl: './paint-editor.component.scss'
 })
 export class PaintEditorComponent {
-	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
+	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Title);
+	protected readonly searchLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Search);
+	protected readonly noColorGroupLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.NoColorGroup);
+	protected readonly rangeLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Range);
+	protected readonly categoryLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Category);
+	protected readonly mainColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.MainColor);
+	protected readonly secondaryColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.SecondaryColor);
+	protected readonly matchColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.MatchColor);
+	protected readonly matchColorHintLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.MatchColorHint);
+	protected readonly savedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Saved);
+	protected readonly saveFailedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.SaveFailed);
+	protected readonly saveSuccessLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.SaveSuccess);
 
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	private readonly paintApiService = inject(PaintApiService);

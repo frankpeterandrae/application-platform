@@ -6,7 +6,7 @@
 	<div class="fpa-flex-grow-1 fpa-grid-12 fpa-grid-gutter fpa-light-text">
 		<aside class="fpa-flex fpa-flex-column fpa-height-100 fpa-grid-col-end-8">
 			<div class="sto-paint-editor__header">
-				<h1>{{ 'streamDashboard.' + texts.PaintEditor.Title | transloco }}</h1>
+				<h1>{{ titleLabel() }}</h1>
 
 				<div class="sto-paint-editor__actions">
 					<theme-button
@@ -53,7 +53,7 @@
 				(ngModelChange)="selectedColorGroup.set($event)"
 			></theme-select>
 
-			<theme-input [label]="'streamDashboard.' + texts.PaintEditor.Search | transloco" (valueChange)="searchTerm.set($event)" />
+			<theme-input [label]="searchLabel()" (valueChange)="searchTerm.set($event)" />
 
 			<div class="fpa-flex-1 fpa-grid-12 fpa-grid-gutter fpa-overflow-auto">
 				@for (paint of filteredPaints(); track paint.id) {
@@ -64,11 +64,7 @@
 						(click)="editPaint(paint)"
 					>
 						@if (!paint.colorGroups?.length) {
-							<span
-								class="sto-paint-editor-warning"
-								[title]="'streamDashboard.' + texts.PaintEditor.NoColorGroup | transloco"
-								[attr.aria-label]="'streamDashboard.' + texts.PaintEditor.NoColorGroup | transloco"
-							>
+							<span class="sto-paint-editor-warning" [title]="noColorGroupLabel()" [attr.aria-label]="noColorGroupLabel()">
 								<fast-svg [name]="IconDefinition.ATTENTION" [size]="'16'"></fast-svg>
 							</span>
 						}
@@ -112,9 +108,9 @@
 
 				<theme-input label="Name" formControlName="name" />
 
-				<theme-input [label]="'streamDashboard.' + texts.PaintEditor.Range | transloco" formControlName="range" />
+				<theme-input [label]="rangeLabel()" formControlName="range" />
 
-				<theme-input [label]="'streamDashboard.' + texts.PaintEditor.Category | transloco" formControlName="category" />
+				<theme-input [label]="categoryLabel()" formControlName="category" />
 
 				<theme-select
 					formControlName="colorGroups"
@@ -124,19 +120,19 @@
 					[multiple]="true"
 				></theme-select>
 
-				<theme-input [label]="'streamDashboard.' + texts.PaintEditor.MainColor | transloco" formControlName="mainColor" />
+				<theme-input [label]="mainColorLabel()" formControlName="mainColor" />
 
-				<theme-input [label]="'streamDashboard.' + texts.PaintEditor.SecondaryColor | transloco" formControlName="secondaryColor" />
+				<theme-input [label]="secondaryColorLabel()" formControlName="secondaryColor" />
 
 				<div class="sto-paint-editor__matches">
-					<label for="paint_match_color">{{ 'streamDashboard.' + texts.PaintEditor.MatchColor | transloco }}</label>
+					<label for="paint_match_color">{{ matchColorLabel() }}</label>
 					<textarea
 						id="paint_match_color"
 						formControlName="matchColor"
 						rows="3"
 						aria-describedby="paint_match_color_hint"
 					></textarea>
-					<small id="paint_match_color_hint">{{ 'streamDashboard.' + texts.PaintEditor.MatchColorHint | transloco }}</small>
+					<small id="paint_match_color_hint">{{ matchColorHintLabel() }}</small>
 				</div>
 
 				<theme-input label="Barcode" formControlName="barcode" />
@@ -160,19 +156,13 @@
 						></theme-button>
 					</div>
 					@if (saveStatus() === 'success') {
-						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{
-							'streamDashboard.' + texts.PaintEditor.Saved | transloco
-						}}</span>
+						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{ savedLabel() }}</span>
 					}
 					@if (saveStatus() === 'error') {
-						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{
-							'streamDashboard.' + texts.PaintEditor.SaveFailed | transloco
-						}}</span>
+						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{ saveFailedLabel() }}</span>
 					}
 					@if (saveStatus() === 'deleted') {
-						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{
-							'streamDashboard.' + texts.PaintEditor.SaveSuccess | transloco
-						}}</span>
+						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{ saveSuccessLabel() }}</span>
 					}
 				</div>
 			</form>

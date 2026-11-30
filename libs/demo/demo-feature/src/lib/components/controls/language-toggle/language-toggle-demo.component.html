@@ -4,15 +4,15 @@
   -->
 <demo-theme [description]="description">
 	<div class="fpa-mt-2">
-		<h3>{{ exampleTexts.Examples.LanguageToggleDemo.Title | fpaSharedUiTranslate: translationScope }}</h3>
-		<p>{{ exampleTexts.Examples.LanguageToggleDemo.Instructions | fpaSharedUiTranslate: translationScope }}</p>
+		<h3>{{ titleLabel() }}</h3>
+		<p>{{ instructionsLabel() }}</p>
 		<theme-language-toggle></theme-language-toggle>
-		<h3 class="fpa-mt-3">{{ exampleTexts.Examples.LanguageToggleDemo.Features | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-mt-3">{{ featuresLabel() }}</h3>
 		<ul>
-			<li>{{ exampleTexts.Examples.LanguageToggleDemo.Languages | fpaSharedUiTranslate: translationScope }}</li>
-			<li>{{ exampleTexts.Examples.LanguageToggleDemo.Flag | fpaSharedUiTranslate: translationScope }}</li>
-			<li>{{ exampleTexts.Examples.LanguageToggleDemo.Preference | fpaSharedUiTranslate: translationScope }}</li>
-			<li>{{ exampleTexts.Examples.LanguageToggleDemo.Updates | fpaSharedUiTranslate: translationScope }}</li>
+			<li>{{ languagesLabel() }}</li>
+			<li>{{ flagLabel() }}</li>
+			<li>{{ preferenceLabel() }}</li>
+			<li>{{ updatesLabel() }}</li>
 		</ul>
 	</div>
 </demo-theme>

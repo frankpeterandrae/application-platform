@@ -5,10 +5,10 @@
 
 import { Component } from '@angular/core';
 import { ButtonColorDefinition, ButtonComponent, IconDefinition } from '@application-platform/shared/ui-theme';
-import { TranslationPipe } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';
-import { translationScope } from '../../../i18n/translation-scope';
 import { DemoThemeContainerComponent } from '../../demo-theme-container.component';
 import { Description } from '../../description';
 
@@ -17,16 +17,23 @@ import { Description } from '../../description';
  */
 @Component({
 	selector: 'demo-button',
-	imports: [ButtonComponent, DemoThemeContainerComponent, TranslationPipe],
+	providers: [provideTranslocoScope(Scopes.DEMO_FEATURE)],
+	imports: [ButtonComponent, DemoThemeContainerComponent],
 	templateUrl: './button-demo.component.html'
 })
 export class ButtonDemoComponent {
-	protected readonly exampleTexts = i18nTextModules['demo-feature'];
+	protected readonly colorsLabel = translateSignal(i18nTextModules['demo-feature'].Examples.ButtonDemo.Colors);
+	protected readonly tableHeaderVarianteLabel = translateSignal(i18nTextModules['demo-feature'].Button.lbl.TableHeaderVariante);
+	protected readonly tableHeaderEnabledLabel = translateSignal(i18nTextModules['demo-feature'].Common.lbl.TableHeaderEnabled);
+	protected readonly tableHeaderDisabledLabel = translateSignal(i18nTextModules['demo-feature'].Common.lbl.TableHeaderDisabled);
+	protected readonly defaultExplicitLabel = translateSignal(i18nTextModules['demo-feature'].Examples.ButtonDemo.DefaultExplicit);
+	protected readonly defaultImplicitLabel = translateSignal(i18nTextModules['demo-feature'].Examples.ButtonDemo.DefaultImplicit);
+	protected readonly iconsLabel = translateSignal(i18nTextModules['demo-feature'].Examples.ButtonDemo.Icons);
+	protected readonly leadingIconLabel = translateSignal(i18nTextModules['demo-feature'].Examples.ButtonDemo.LeadingIcon);
+	protected readonly trailingIconLabel = translateSignal(i18nTextModules['demo-feature'].Examples.ButtonDemo.TrailingIcon);
 
-	protected readonly i18nTextModules = i18nTextModules['demo-feature'];
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly IconDefinition = IconDefinition;
-	protected readonly translationScope = translationScope;
 
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].Button.lbl.Title,

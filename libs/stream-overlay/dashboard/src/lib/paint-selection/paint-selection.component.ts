@@ -7,15 +7,14 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { PaintId } from '@application-platform/paint';
 import { PaintSelector, PaintSelectorSlot } from '@application-platform/paint-selector';
-import { PaintSwatchComponent } from '@application-platform/shared-ui';
+import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
 import { PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
-import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { forkJoin } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
-import { translationScope } from '../i18n/translation-scope';
 
 /**
  * Provides the paint selection interface for the stream overlay dashboard.
@@ -28,12 +27,13 @@ import { translationScope } from '../i18n/translation-scope';
 	selector: 'stream-dashboard-root',
 	standalone: true,
 	templateUrl: './paint-selection.component.html',
-	providers: [provideTranslocoScope(translationScope)],
-	imports: [TranslocoPipe, DashboardContainerComponent, PaintSwatchComponent],
+	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
+	imports: [DashboardContainerComponent, PaintSwatchComponent],
 	styleUrl: './paint-selection.component.scss'
 })
 export class PaintSelectionComponent {
-	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
+	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.Title);
+	protected readonly introLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.Intro);
 
 	private readonly paintApiService = inject(PaintApiService);
 	private readonly paintService = inject(PaintService);

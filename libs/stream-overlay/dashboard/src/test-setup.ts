@@ -6,6 +6,7 @@
 // Ensure the Angular JIT compiler is loaded for tests that require runtime compilation fallback.
 import '@angular/compiler';
 import { TestBed, type TestModuleMetadata } from '@angular/core/testing';
+import { Scopes } from '@application-platform/shared-ui';
 import { setupTestingModule as sharedSetup } from '@application-platform/testing';
 import '@application-platform/testing/analog';
 import { TranslocoService } from '@jsverse/transloco';
@@ -23,8 +24,8 @@ import en from './assets/i18n/en.json';
 export async function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
 	await sharedSetup(
 		{ imports, providers, declarations },
-		{ en, de, 'streamDashboard/en': en, 'streamDashboard/de': de },
+		{ en, de, [`${Scopes.STREAM_DASHBOARD}/en`]: en, [`${Scopes.STREAM_DASHBOARD}/de`]: de },
 		{ defaultLang: 'de' }
 	);
-	await firstValueFrom(TestBed.inject(TranslocoService).load('streamDashboard/de'));
+	await firstValueFrom(TestBed.inject(TranslocoService).load(`${Scopes.STREAM_DASHBOARD}/de`));
 }

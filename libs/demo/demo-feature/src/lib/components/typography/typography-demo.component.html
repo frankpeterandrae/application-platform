@@ -3,7 +3,7 @@
   ~ All rights reserved.
   -->
 <demo-theme [description]="description">
-	<h3 class="fpa-h2">{{ exampleTexts.Examples.TypographyDemo.Headings | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ headingsLabel() }}</h3>
 	<div class="fpa-py-05 fpa-grid-12">
 		<div class="fpa-grid-col-end-2">
 			<small class="fpa-text-uppercase fpa-font-weight-bold">Heading 1</small>
@@ -64,13 +64,11 @@
 		</div>
 	</div>
 
-	<h3 class="fpa-h2">{{ exampleTexts.Examples.TypographyDemo.Styles | fpaSharedUiTranslate: translationScope }}</h3>
+	<h3 class="fpa-h2">{{ stylesLabel() }}</h3>
 
 	<div class="fpa-py-05 fpa-grid-12">
 		<div class="fpa-grid-col-end-2">
-			<small class="fpa-text-uppercase fpa-font-weight-bold">{{
-				exampleTexts.Examples.TypographyDemo.Lead | fpaSharedUiTranslate: translationScope
-			}}</small>
+			<small class="fpa-text-uppercase fpa-font-weight-bold">{{ leadLabel() }}</small>
 		</div>
 
 		<div class="fpa-grid-col-end-10">
@@ -83,9 +81,7 @@
 
 	<div class="fpa-py-05 fpa-grid-12">
 		<div class="fpa-grid-col-end-2">
-			<small class="fpa-text-uppercase fpa-font-weight-bold">{{
-				exampleTexts.Examples.TypographyDemo.Paragraph | fpaSharedUiTranslate: translationScope
-			}}</small>
+			<small class="fpa-text-uppercase fpa-font-weight-bold">{{ paragraphLabel() }}</small>
 		</div>
 
 		<div class="fpa-grid-col-end-10">
@@ -98,9 +94,7 @@
 
 	<div class="fpa-py-05 fpa-grid-12">
 		<div class="fpa-grid-col-end-2">
-			<small class="fpa-text-uppercase fpa-font-weight-bold">{{
-				exampleTexts.Examples.TypographyDemo.Small | fpaSharedUiTranslate: translationScope
-			}}</small>
+			<small class="fpa-text-uppercase fpa-font-weight-bold">{{ smallLabel() }}</small>
 		</div>
 
 		<div class="fpa-grid-col-end-10">
@@ -113,9 +107,7 @@
 
 	<div class="fpa-py-05 fpa-grid-12">
 		<div class="fpa-grid-col-end-2">
-			<small class="fpa-text-uppercase fpa-font-weight-bold">{{
-				exampleTexts.Examples.TypographyDemo.Tiny | fpaSharedUiTranslate: translationScope
-			}}</small>
+			<small class="fpa-text-uppercase fpa-font-weight-bold">{{ tinyLabel() }}</small>
 		</div>
 
 		<div class="fpa-grid-col-end-10">

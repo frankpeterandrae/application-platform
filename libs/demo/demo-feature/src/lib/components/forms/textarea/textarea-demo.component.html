@@ -4,7 +4,7 @@
   -->
 <demo-theme [description]="description">
 	<form [formGroup]="demoForm">
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.TextareaDemo.Basic | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ basicLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-textarea
 				[label]="'Comments'"
@@ -14,7 +14,7 @@
 			</theme-textarea>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.TextareaDemo.Description | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ descriptionLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-textarea
 				[label]="'Description'"
@@ -24,12 +24,12 @@
 			</theme-textarea>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.TextareaDemo.Disabled | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ disabledLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-textarea [label]="'Disabled Field'" [formControl]="demoForm.controls.disabledTextarea"> </theme-textarea>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.TextareaDemo.Values | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ valuesLabel() }}</h3>
 		<theme-card>
 			<pre class="fpa-small">{{ demoForm.value | json }}</pre>
 		</theme-card>

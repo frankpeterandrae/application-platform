@@ -10,7 +10,7 @@
 		<div class="fpa-grid-2 fpa-gap-1">
 			<theme-input label="Name" formControlName="name" [darkText]="true" />
 
-			<theme-input [label]="'starmapEditor.' + texts.SystemEditor.Faction | transloco" formControlName="faction" [darkText]="true" />
+			<theme-input [label]="factionLabel()" formControlName="faction" [darkText]="true" />
 		</div>
 	</section>
 
@@ -28,24 +28,15 @@
 
 	<section class="editor-section">
 		<div class="section-header">
-			<h3>{{ 'starmapEditor.' + texts.SystemEditor.Stars | transloco }}</h3>
+			<h3>{{ starsLabel() }}</h3>
 
-			<theme-button
-				[buttonText]="'starmapEditor.' + texts.SystemEditor.AddStar | transloco"
-				[color]="ButtonColorDefinition.PRIMARY"
-				(buttonClick)="addStar()"
-			/>
+			<theme-button [buttonText]="addStarLabel()" [color]="ButtonColorDefinition.PRIMARY" (buttonClick)="addStar()" />
 		</div>
 
 		<div class="editor-list" formArrayName="stars">
 			@for (star of stars.controls; track $index; let index = $index) {
 				<div class="editor-list-item fpa-flex fpa-flex-align-items-center">
-					<theme-input
-						class="fpa-flex-grow-1"
-						[label]="'starmapEditor.' + texts.SystemEditor.SpectralType | transloco"
-						[formControlName]="index"
-						[darkText]="true"
-					/>
+					<theme-input class="fpa-flex-grow-1" [label]="spectralTypeLabel()" [formControlName]="index" [darkText]="true" />
 
 					<div class="item-actions">
 						<theme-button
@@ -67,13 +58,9 @@
 
 	<section class="editor-section">
 		<div class="section-header">
-			<h3>{{ 'starmapEditor.' + texts.SystemEditor.Planets | transloco }}</h3>
+			<h3>{{ planetsLabel() }}</h3>
 
-			<theme-button
-				[buttonText]="'starmapEditor.' + texts.SystemEditor.AddPlanet | transloco"
-				[color]="ButtonColorDefinition.PRIMARY"
-				(buttonClick)="addPlanet()"
-			/>
+			<theme-button [buttonText]="addPlanetLabel()" [color]="ButtonColorDefinition.PRIMARY" (buttonClick)="addPlanet()" />
 		</div>
 
 		<div class="editor-list" formArrayName="planets">
@@ -84,7 +71,7 @@
 						<div class="fpa-grid-4 fpa-gap-1">
 							<theme-select
 								class="fpa-grid-col-end-2"
-								[label]="'starmapEditor.' + texts.SystemEditor.Type | transloco"
+								[label]="typeLabel()"
 								[options]="planetTypeOptions"
 								[emptySelection]="false"
 								formControlName="type"
@@ -93,7 +80,7 @@
 
 							<theme-input
 								class="fpa-grid-col-end-2"
-								[label]="'starmapEditor.' + texts.SystemEditor.Classification | transloco"
+								[label]="classificationLabel()"
 								formControlName="classification"
 								[darkText]="true"
 							/>
@@ -113,14 +100,14 @@
 	</section>
 
 	<section class="editor-section">
-		<h3>{{ 'starmapEditor.' + texts.SystemEditor.JumpLinks | transloco }}</h3>
+		<h3>{{ jumpLinksLabel() }}</h3>
 
 		<div class="editor-list">
 			@for (link of systemJumpLinks(); track link.id) {
 				<div class="fpa-grid-5 fpa-gap-1">
 					<theme-select
 						class="fpa-grid-col-end-2"
-						[label]="'starmapEditor.' + texts.SystemEditor.DestinationSystem | transloco"
+						[label]="destinationSystemLabel()"
 						[options]="availableTargetOptionsFor(link)"
 						[emptySelection]="false"
 						[ngModel]="otherSystemId(link)"
@@ -152,11 +139,11 @@
 		</div>
 
 		<div class="new-jump-link" [formGroup]="jumpLinkForm">
-			<h4>{{ 'starmapEditor.' + texts.SystemEditor.AddJumpLink | transloco }}</h4>
+			<h4>{{ addJumpLinkLabel() }}</h4>
 
 			<div class="">
 				<theme-select
-					[label]="'starmapEditor.' + texts.SystemEditor.DestinationSystem | transloco"
+					[label]="destinationSystemLabel()"
 					[options]="availableJumpTargetOptions()"
 					[emptySelection]="false"
 					formControlName="targetSystemId"
@@ -173,7 +160,7 @@
 			</div>
 
 			<theme-button
-				[buttonText]="'starmapEditor.' + texts.SystemEditor.AddConnection | transloco"
+				[buttonText]="addConnectionLabel()"
 				[color]="ButtonColorDefinition.PRIMARY"
 				[disabled]="jumpLinkForm.invalid"
 				(buttonClick)="addJumpLink()"
@@ -183,7 +170,7 @@
 
 	<div class="editor-actions">
 		<theme-button
-			[buttonText]="'starmapEditor.' + texts.SystemEditor.DeleteSystem | transloco"
+			[buttonText]="deleteSystemLabel()"
 			[color]="ButtonColorDefinition.DANGER"
 			(buttonClick)="systemDeleted.emit(system().id)"
 		/>

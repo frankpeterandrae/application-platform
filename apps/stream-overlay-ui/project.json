@@ -31,6 +31,11 @@
 						"output": "assets/stream-overlay"
 					},
 					{
+						"glob": "*.json",
+						"input": "libs/stream-overlay/dashboard/src/assets/i18n",
+						"output": "assets/stream-dashboard/i18n"
+					},
+					{
 						"glob": "version.json",
 						"input": "tmp/versioning/stream-overlay-ui",
 						"output": "/"

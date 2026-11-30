@@ -5,15 +5,15 @@
 
 <div class="fpa-content fpa-height-auto">
 	<h1>{{ rackTitle() }}</h1>
-	<p [fpaSharedUiTranslate]="i18nTextModules.ColorSearchContainer.lbl.Description"></p>
+	<p>{{ descriptionLabel() }}</p>
 	<h2>{{ rackBrand() }}</h2>
 
 	@switch (state().status) {
 		@case ('loading') {
-			<output class="fpa-block" [fpaSharedUiTranslate]="i18nTextModules.ColorSearchContainer.lbl.Loading"></output>
+			<output class="fpa-block">{{ loadingLabel() }}</output>
 		}
 		@case ('error') {
-			<p role="alert" [fpaSharedUiTranslate]="i18nTextModules.ColorSearchContainer.lbl.LoadError"></p>
+			<p role="alert">{{ loadErrorLabel() }}</p>
 			<theme-button [color]="ButtonColorDefinition.PRIMARY" [buttonText]="retryLabel()" (buttonClick)="retry()" />
 		}
 		@case ('ready') {
@@ -36,9 +36,9 @@
 			</div>
 			<output #resultsStatus class="fpa-block" for="paint-rack-search" tabindex="-1">
 				@if (matches().length) {
-					<span [fpaSharedUiTranslate]="i18nTextModules.ColorSearchContainer.lbl.Results"></span> {{ matches().length }}
+					<span>{{ resultsLabel() }}</span> {{ matches().length }}
 				} @else {
-					<span [fpaSharedUiTranslate]="i18nTextModules.ColorSearchContainer.lbl.NoResults"></span>
+					<span>{{ noResultsLabel() }}</span>
 				}
 			</output>
 			@if (pageCount() > 1) {

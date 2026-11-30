@@ -5,6 +5,7 @@
 
 import '@angular/compiler';
 import { TestBed, type TestModuleMetadata } from '@angular/core/testing';
+import { Scopes } from '@application-platform/shared-ui';
 import { setupTestingModule as sharedSetup } from '@application-platform/testing';
 import '@application-platform/testing/analog';
 import { TranslocoService } from '@jsverse/transloco';
@@ -12,7 +13,6 @@ import { firstValueFrom } from 'rxjs';
 
 import de from './assets/i18n/de.json';
 import en from './assets/i18n/en.json';
-import { translationScope } from './lib/i18n/translation-scope';
 
 /**
  * Sets up the shared Angular test environment for this library.
@@ -21,7 +21,7 @@ import { translationScope } from './lib/i18n/translation-scope';
  * @returns A promise that resolves when the testing module has been compiled.
  */
 export async function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
-	const englishScope = `${translationScope.scope}/en`;
+	const englishScope = `${Scopes.THEME}/en`;
 	await sharedSetup({ imports, providers, declarations }, { en, de, [englishScope]: en });
 	await firstValueFrom(TestBed.inject(TranslocoService).load(englishScope));
 }

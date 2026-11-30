@@ -4,7 +4,7 @@
   -->
 <demo-theme [description]="description">
 	<form [formGroup]="demoForm">
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.InputDemo.Basic | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ basicLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-input
 				[label]="'Username'"
@@ -15,7 +15,7 @@
 			</theme-input>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.InputDemo.Email | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ emailLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-input
 				[label]="'Email Address'"
@@ -27,7 +27,7 @@
 			</theme-input>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.InputDemo.Password | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ passwordLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-input
 				[label]="'Password'"
@@ -39,7 +39,7 @@
 			</theme-input>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.InputDemo.Icon | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ iconLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-input
 				[label]="'Search'"
@@ -52,13 +52,13 @@
 			</theme-input>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.InputDemo.Disabled | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ disabledLabel() }}</h3>
 		<div class="fpa-mb-2">
 			<theme-input [label]="'Disabled Field'" [type]="'text'" [disabled]="true" [formControl]="demoForm.controls.disabledInput">
 			</theme-input>
 		</div>
 
-		<h3 class="fpa-h2">{{ exampleTexts.Examples.InputDemo.Values | fpaSharedUiTranslate: translationScope }}</h3>
+		<h3 class="fpa-h2">{{ valuesLabel() }}</h3>
 		<theme-card>
 			<pre class="fpa-small">{{ demoForm.value | json }}</pre>
 		</theme-card>
