@@ -3,5 +3,6 @@
  * All rights reserved.
  */
 
-@use 'palettes/z21' as *;
+@use 'palettes/z21' as palette;
 @use '../styles';
+@include palette.tokens;

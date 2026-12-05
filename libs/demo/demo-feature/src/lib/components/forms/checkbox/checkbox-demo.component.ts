@@ -30,7 +30,7 @@ export class CheckboxDemoComponent {
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].Checkbox.lbl.Title,
 		description: i18nTextModules['demo-feature'].Checkbox.lbl.Description,
-		usage: String.raw`<theme-checkbox-group\n\t[label]="'My Checkbox Group'"\n\t[checkboxes]="checkboxes"\n></theme-checkbox-group>`,
+		usage: `<theme-checkbox-group\n\t[label]="'My Checkbox Group'"\n\t[checkboxes]="checkboxes"\n></theme-checkbox-group>`,
 		definition: {
 			span: 12,
 			rows: [

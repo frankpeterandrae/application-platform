@@ -5,7 +5,7 @@
 
 .theme-tree-view-folder-children {
 	padding-left: 1.5rem;
-	border-left: 1px dotted #1c2427;
+	border-left: 1px dotted var(--fpa-border);
 	position: relative;
 }
 
@@ -15,5 +15,5 @@
 	position: absolute;
 	left: 0;
 	width: 1.5rem;
-	border-bottom: 1px dotted #1c2427;
+	border-bottom: 1px dotted var(--fpa-border);
 }

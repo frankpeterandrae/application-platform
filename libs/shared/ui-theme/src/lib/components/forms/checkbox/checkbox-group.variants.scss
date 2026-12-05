@@ -3,11 +3,9 @@
  * All rights reserved.
  */
 
-@use '../../../theme/base/variables';
-
-$default-primary-color: variables.$main-band;
-$default-secondary-color: variables.$light-accent;
-$default-check-color: variables.$info;
+$default-primary-color: var(--fpa-primary);
+$default-secondary-color: var(--fpa-border);
+$default-check-color: var(--fpa-on-accent);
 
 @mixin checkbox-color-variation(
 	$primary-color: $default-primary-color,
@@ -30,7 +28,7 @@ $default-check-color: variables.$info;
 			}
 
 			&:hover span:first-child {
-				border-color: $primary-color;
+				border-color: var(--fpa-accent-text);
 			}
 		}
 
@@ -43,38 +41,38 @@ $default-check-color: variables.$info;
 
 @include checkbox-color-variation;
 @include checkbox-color-variation(
-	$primary-color: variables.$light-shades,
-	$secondary-color: variables.$info,
-	$check-color: variables.$info,
+	$primary-color: var(--fpa-raised),
+	$secondary-color: var(--fpa-border),
+	$check-color: var(--fpa-text),
 	$variation-name: 'light-shades'
 );
 @include checkbox-color-variation(
-	$primary-color: variables.$light-accent,
-	$secondary-color: variables.$warning,
-	$check-color: variables.$info,
+	$primary-color: var(--fpa-primary),
+	$secondary-color: var(--fpa-warning),
+	$check-color: var(--fpa-on-accent),
 	$variation-name: 'light-accent'
 );
 @include checkbox-color-variation(
-	$primary-color: variables.$main-band,
-	$secondary-color: variables.$main-band,
-	$check-color: variables.$info,
+	$primary-color: var(--fpa-primary),
+	$secondary-color: var(--fpa-primary),
+	$check-color: var(--fpa-on-accent),
 	$variation-name: 'main-band'
 );
 @include checkbox-color-variation(
-	$primary-color: variables.$dark-accent,
-	$secondary-color: variables.$dark-accent,
-	$check-color: variables.$info,
+	$primary-color: var(--fpa-border),
+	$secondary-color: var(--fpa-border),
+	$check-color: var(--fpa-background),
 	$variation-name: 'dark-accent'
 );
 @include checkbox-color-variation(
-	$primary-color: variables.$dark-shades,
-	$secondary-color: variables.$dark-shades,
-	$check-color: variables.$info,
+	$primary-color: var(--fpa-text),
+	$secondary-color: var(--fpa-text),
+	$check-color: var(--fpa-background),
 	$variation-name: 'dark-shades'
 );
 @include checkbox-color-variation(
-	$primary-color: variables.$success,
-	$secondary-color: variables.$success,
-	$check-color: variables.$info,
+	$primary-color: var(--fpa-success),
+	$secondary-color: var(--fpa-success),
+	$check-color: var(--fpa-on-accent),
 	$variation-name: 'success'
 );

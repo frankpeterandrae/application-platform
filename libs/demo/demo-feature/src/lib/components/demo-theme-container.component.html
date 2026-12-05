@@ -52,7 +52,7 @@
 							@for (column of row.columns; track column) {
 								@if (column.columntype === 'code') {
 									<span class="fpa-grid-col-end-{{ column.span }}"
-										><code [innerHTML]="column.value" class="badge fpa-bg-main-band fpa-light-text"></code
+										><code [innerHTML]="column.value" class="badge fpa-bg-main-band fpa-on-accent"></code
 									></span>
 								} @else {
 									<span class="fpa-small fpa-grid-col-end-{{ column.span }}">

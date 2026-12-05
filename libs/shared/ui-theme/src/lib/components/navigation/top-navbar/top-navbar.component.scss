@@ -3,15 +3,13 @@
  * All rights reserved.
  */
 
-@use '../../../theme/base/variables';
-
 a {
 	display: inline-block;
-	color: variables.$light-text;
+	color: var(--fpa-text);
 }
 
 .link-active {
-	background-color: rgb(255 255 255 / 10%);
+	background-color: var(--fpa-active);
 }
 
 .nav-backdrop {
@@ -48,10 +46,6 @@ a {
 
 			a {
 				min-width: 160px;
-			}
-
-			.fpa-light-text {
-				color: variables.$dark-text;
 			}
 		}
 

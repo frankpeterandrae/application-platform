@@ -5,15 +5,11 @@
 
 @use '../base/prefix';
 @use '../base/variables';
-@use '../foundations/colors';
 
 html,
 body {
 	height: 100%;
 	font-family: variables.$font-family;
-
-	@extend %#{prefix.$prefix}bg-dark-shades;
-	@extend %#{prefix.$prefix}light-text;
 }
 
 @each $name, $width in variables.$breakpoints {

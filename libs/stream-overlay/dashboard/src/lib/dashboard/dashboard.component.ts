@@ -5,7 +5,7 @@
 
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CardComponent } from '@application-platform/shared/ui-theme';
+import { CardComponent, ThemeModeSelectComponent } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
 import { WebSocketService } from '@application-platform/stream-overlay-data-access';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
@@ -21,7 +21,7 @@ import { i18nTextModules } from '../i18n/i18n';
 @Component({
 	selector: 'stream-dashboard-root',
 	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
-	imports: [RouterLink, CardComponent],
+	imports: [RouterLink, CardComponent, ThemeModeSelectComponent],
 	standalone: true,
 	templateUrl: './dashboard.component.html',
 	styleUrl: './dashboard.component.scss'

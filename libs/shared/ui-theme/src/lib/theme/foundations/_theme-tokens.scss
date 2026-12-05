@@ -1,0 +1,61 @@
+/*!
+ * Copyright (c) 2024-2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+@use 'sass:color';
+@use 'sass:map';
+
+$light-status: (
+	info: #245b8a,
+	success: #206341,
+	warning: #754b00,
+	danger: #a32020
+);
+$dark-status: (
+	info: #8bc6f4,
+	success: #7dd9a5,
+	warning: #f7c565,
+	danger: #ff9990
+);
+
+@mixin mode($palette, $status, $scheme, $on-accent, $state-mix) {
+	color-scheme: $scheme;
+
+	@each $token, $value in map.merge($palette, $status) {
+		--fpa-#{$token}: #{$value};
+	}
+
+	--fpa-on-accent: #{$on-accent};
+	--fpa-accent-text: #{color.mix($state-mix, map.get($palette, primary), 48%)};
+	--fpa-focus: var(--fpa-accent-text);
+	--fpa-hover: color-mix(in srgb, var(--fpa-surface), var(--fpa-text) 10%);
+	--fpa-active: color-mix(in srgb, var(--fpa-surface), var(--fpa-text) 16%);
+	--fpa-disabled: var(--fpa-raised);
+	--fpa-disabled-text: color-mix(in srgb, var(--fpa-text), var(--fpa-raised) 35%);
+	--fpa-state-mix: #{$state-mix};
+}
+
+@mixin theme($light, $dark) {
+	:root,
+	:root[data-theme-mode='light'] {
+		@include mode($light, $light-status, light, #fff, #000);
+
+		// Explicit light and dark utilities use the same colours in either appearance.
+		--fpa-light-surface: #{map.get($light, surface)};
+		--fpa-light-raised: #{map.get($light, raised)};
+		--fpa-dark-surface: #{map.get($dark, background)};
+		--fpa-dark-raised: #{map.get($dark, raised)};
+		--fpa-dark-text: #{map.get($light, text)};
+	}
+
+	.fpa-dark-surface,
+	:root[data-theme-mode='dark'] {
+		@include mode($dark, $dark-status, dark, #101014, #fff);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			@include mode($dark, $dark-status, dark, #101014, #fff);
+		}
+	}
+}

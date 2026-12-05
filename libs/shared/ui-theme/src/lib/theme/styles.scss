@@ -7,7 +7,7 @@
 // Foundations
 @use './foundations/border';
 @use './foundations/border-themed';
-@use './foundations/colors';
+@use './foundations/focus';
 @use './foundations/fonts';
 @use './foundations/typography';
 
@@ -32,4 +32,8 @@
 @use './layout/spacing';
 
 // Native elements
+@use './elements/body';
 @use './elements/lists';
+
+// Colour utilities override component defaults.
+@use './foundations/colors';

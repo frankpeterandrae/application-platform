@@ -36,7 +36,7 @@ export class TextareaDemoComponent {
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].Textarea.lbl.Title,
 		description: i18nTextModules['demo-feature'].Textarea.lbl.Description,
-		usage: String.raw`<theme-textarea\n\t[label]="'Comments'"\n\t[placeholder]="'Enter your comments...'"\n\t[formControl]="commentControl"\n></theme-textarea>`,
+		usage: `<theme-textarea\n\t[label]="'Comments'"\n\t[placeholder]="'Enter your comments...'"\n\t[formControl]="commentControl"\n></theme-textarea>`,
 		definition: {
 			span: 12,
 			rows: [

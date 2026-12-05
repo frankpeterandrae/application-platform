@@ -4,34 +4,28 @@
  */
 
 @use '../base/prefix';
-@use '../base/variables';
 @use '../base/utility';
+@use 'sass:map';
 
 $colors: (
-	main-band-highlight: variables.$main-band-highlight,
-	main-band: variables.$main-band,
-	danger: variables.$danger,
-	default: variables.$default,
-	dark-shades-highlight: variables.$dark-shades-highlight,
-	dark-shades: variables.$dark-shades,
-	info: variables.$info,
-	light-shades-highlight: variables.$light-shades-highlight,
-	light-shades: variables.$light-shades,
-	primary: variables.$primary,
-	light-accent-highlight: variables.$light-accent-highlight,
-	light-accent: variables.$light-accent,
-	dark-accent-highlight: variables.$dark-accent-highlight,
-	dark-accent: variables.$dark-accent,
-	success: variables.$success,
-	warning: variables.$warning
+	main-band-highlight: var(--fpa-accent-text),
+	main-band: var(--fpa-primary),
+	danger: var(--fpa-danger),
+	default: var(--fpa-raised),
+	dark-shades-highlight: var(--fpa-dark-raised),
+	dark-shades: var(--fpa-dark-surface),
+	info: var(--fpa-info),
+	light-shades-highlight: var(--fpa-light-raised),
+	light-shades: var(--fpa-light-surface),
+	primary: var(--fpa-primary),
+	light-accent-highlight: var(--fpa-accent-text),
+	light-accent: var(--fpa-accent-text),
+	dark-accent-highlight: var(--fpa-border),
+	dark-accent: var(--fpa-border),
+	success: var(--fpa-success),
+	warning: var(--fpa-warning)
 );
-$colors-with-variants: (
-	light-shades: variables.$light-shades,
-	light-accent: variables.$light-accent,
-	main-band: variables.$main-band,
-	dark-accent: variables.$dark-accent,
-	dark-shades: variables.$dark-shades
-);
+$colors-with-variants: light-shades, light-accent, main-band, dark-accent, dark-shades;
 
 @each $name, $color in $colors {
 	.#{prefix.$prefix}bg-#{'' + $name},
@@ -47,7 +41,9 @@ $colors-with-variants: (
 $shades-count: 9;
 $tints-count: 9;
 
-@each $name, $color in $colors-with-variants {
+@each $name in $colors-with-variants {
+	$color: map.get($colors, $name);
+
 	@for $i from 1 through $tints-count {
 		.#{prefix.$prefix}bg-#{'' + $name}-t#{$i} {
 			background-color: utility.tint($color, $i);
@@ -75,32 +71,54 @@ $tints-count: 9;
 
 // text colors
 
+.#{prefix.$prefix}surface {
+	background-color: var(--fpa-surface);
+	color: var(--fpa-text);
+}
+
+.#{prefix.$prefix}raised {
+	background-color: var(--fpa-raised);
+	color: var(--fpa-text);
+}
+
+.#{prefix.$prefix}text {
+	color: var(--fpa-text);
+}
+
+.#{prefix.$prefix}accent-text {
+	color: var(--fpa-accent-text);
+}
+
+.#{prefix.$prefix}on-accent {
+	color: var(--fpa-on-accent);
+}
+
 .#{prefix.$prefix}light-text,
 %#{prefix.$prefix}light-text {
-	color: variables.$light-text;
+	color: var(--fpa-light-surface);
 }
 
 .#{prefix.$prefix}dark-text,
 %#{prefix.$prefix}dark-text {
-	color: variables.$dark-text;
+	color: var(--fpa-dark-text);
 }
 
 .#{prefix.$prefix}text-shadow-light {
-	-webkit-text-stroke: 2px variables.$light-shades;
+	-webkit-text-stroke: 2px var(--fpa-light-surface);
 	paint-order: stroke fill;
 }
 
 .#{prefix.$prefix}text-shadow-light-small {
-	-webkit-text-stroke: 1px variables.$light-shades;
+	-webkit-text-stroke: 1px var(--fpa-light-surface);
 	paint-order: stroke fill;
 }
 
 .#{prefix.$prefix}text-shadow-dark {
-	-webkit-text-stroke: 2px variables.$dark-shades;
+	-webkit-text-stroke: 2px var(--fpa-dark-surface);
 	paint-order: stroke fill;
 }
 
 .#{prefix.$prefix}text-shadow-dark-small {
-	-webkit-text-stroke: 1px variables.$dark-shades;
+	-webkit-text-stroke: 1px var(--fpa-dark-surface);
 	paint-order: stroke fill;
 }

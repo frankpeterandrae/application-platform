@@ -6,6 +6,7 @@
 <div class="fpa-flex fpa-flex-column fpa-height-100">
 	<theme-header class="fpa-flex-shrink-1" [menuItems]="menuItems()">
 		<theme-language-toggle></theme-language-toggle>
+		<theme-mode-select class="fpa-ml-1" />
 	</theme-header>
 
 	<div class="fpa-grid-12 fpa-overflow-y-hidden fpa-flex-1">
@@ -13,9 +14,7 @@
 			<router-outlet></router-outlet>
 		</div>
 	</div>
-	<footer
-		class="homepage-footer fpa-flex fpa-flex-wrap fpa-flex-align-items-baseline fpa-gap-05 fpa-px-1 fpa-py-05 fpa-bg-dark-shades-s2 fpa-dark-accent"
-	>
+	<footer class="homepage-footer fpa-flex fpa-flex-wrap fpa-flex-align-items-baseline fpa-gap-05 fpa-px-1 fpa-py-05 fpa-surface">
 		<span>© 2024–{{ copyrightYear }} Frank-Peter Andrä</span>
 		<div class="homepage-footer-meta fpa-flex fpa-flex-align-items-baseline fpa-gap-05">
 			@if (buildVersion) {

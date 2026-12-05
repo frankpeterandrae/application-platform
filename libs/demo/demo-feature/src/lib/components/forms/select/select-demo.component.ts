@@ -46,7 +46,7 @@ export class SelectDemoComponent {
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].Select.lbl.Title,
 		description: i18nTextModules['demo-feature'].Select.lbl.Description,
-		usage: String.raw`<theme-select\n\t[label]="'Select Country'"\n\t[options]="countryOptions"\n\t[formControl]="countryControl"\n></theme-select>`,
+		usage: `<theme-select\n\t[label]="'Select Country'"\n\t[options]="countryOptions"\n\t[formControl]="countryControl"\n></theme-select>`,
 		language: 'html',
 		definition: {
 			span: 12,

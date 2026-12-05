@@ -8,8 +8,9 @@
 
 .#{prefix.$prefix}tooltip {
 	position: absolute;
-	background-color: variables.$dark-accent;
-	color: variables.$dark-text;
+	background-color: var(--fpa-raised);
+	color: var(--fpa-text);
+	border: 1px solid var(--fpa-border);
 	padding: 5px;
 	border-radius: variables.$border-radius;
 	white-space: nowrap;

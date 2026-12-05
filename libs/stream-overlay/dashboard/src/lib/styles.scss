@@ -8,5 +8,6 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	background: var(--primary-bg-color, transparent);
+	background: var(--fpa-background, transparent);
+	color: var(--fpa-text);
 }

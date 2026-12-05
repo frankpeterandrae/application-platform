@@ -4,8 +4,6 @@
  */
 
 @use '../base/prefix';
-@use '../foundations/colors';
-@use '../base/variables';
 
 .#{prefix.$prefix}floating-label {
 	position: absolute;
@@ -19,7 +17,7 @@
 	}
 
 	&.#{prefix.$prefix}is-focused {
-		color: variables.$main-band;
+		color: var(--fpa-accent-text);
 	}
 }
 

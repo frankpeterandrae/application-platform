@@ -26,7 +26,7 @@
 						"output": "/"
 					}
 				],
-				"styles": ["apps/z21-ui/src/styles.scss"]
+				"styles": ["apps/z21-ui/src/styles.scss", "libs/shared/ui-theme/src/lib/theme/themes/z21-theme.scss"]
 			},
 			"configurations": {
 				"production": {

@@ -78,7 +78,7 @@ describe('ColorDetailsComponent', () => {
 		expect(text).toContain('2');
 		expect(text).toContain('987654321');
 		expect(text).toContain('3 - 4');
-		expect(fixture.nativeElement.querySelector('dialog.fpa-bg-dark-shades-t3.fpa-light-text')).toBeTruthy();
+		expect(fixture.nativeElement.querySelector('dialog.fpa-raised.fpa-dark-surface')).toBeTruthy();
 		expect(fixture.nativeElement.querySelector('fpa-shared-ui-paint-swatch svg radialGradient')).toBeTruthy();
 	});
 

@@ -1,3 +1,14 @@
+/*!
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
 body {
 	margin: 0;
+}
+
+// OBS widgets share the application shell and need a transparent page.
+html,
+html body {
+	background: transparent;
 }

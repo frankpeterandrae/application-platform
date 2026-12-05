@@ -4,7 +4,6 @@
  */
 
 @use '../../../theme/base/prefix';
-@use '../../../theme/base/variables';
 
 .#{prefix.$prefix}select-group {
 	position: relative;
@@ -54,37 +53,19 @@
 	transition: 0.2s ease;
 	background-color: transparent;
 	text-align: left;
-	color: variables.$light-text;
-
-	&.#{prefix.$prefix}dark-text {
-		color: variables.$dark-text;
-	}
-
-	&:focus {
-		outline: none;
-		box-shadow: none;
-	}
+	color: var(--fpa-text);
 }
 
 .#{prefix.$prefix}select-group-dynamic {
 	.#{prefix.$prefix}select {
 		background-image:
-			linear-gradient(0deg, variables.$main-band 2px, transparent 0),
-			linear-gradient(0deg, variables.$light-shades 1px, transparent 0);
+			linear-gradient(0deg, var(--fpa-focus) 2px, transparent 0), linear-gradient(0deg, var(--fpa-border) 1px, transparent 0);
 		background-repeat: no-repeat, no-repeat;
 		background-position: bottom, bottom;
 		background-size:
 			0 100%,
 			100% 100%;
 		transition: background-size 0.2s ease;
-	}
-
-	&.#{prefix.$prefix}dark-text {
-		.#{prefix.$prefix}select {
-			background-image:
-				linear-gradient(0deg, variables.$main-band 2px, transparent 0),
-				linear-gradient(0deg, variables.$dark-shades 1px, transparent 0);
-		}
 	}
 
 	&.#{prefix.$prefix}select-group-open,
@@ -128,16 +109,12 @@
 	min-width: 0;
 	max-height: 16rem;
 	overflow-y: auto;
-	background-color: variables.$dark-shades;
+	background-color: var(--fpa-raised);
 	border-radius: 0.25rem;
 	box-shadow:
 		0 2px 4px rgb(0 0 0 / 20%),
 		0 4px 8px rgb(0 0 0 / 14%);
 	padding: 0.25rem 0;
-
-	&.#{prefix.$prefix}dark-text {
-		background-color: variables.$light-shades;
-	}
 }
 
 .#{prefix.$prefix}select-option {
@@ -149,7 +126,7 @@
 	font-family: inherit;
 	font-size: 0.875rem;
 	line-height: 1.25rem;
-	color: variables.$light-text;
+	color: var(--fpa-text);
 	text-align: left;
 	background-color: transparent;
 	border: 0;
@@ -158,32 +135,17 @@
 	&:hover,
 	&:focus,
 	&.#{prefix.$prefix}select-option-active {
-		background-color: rgb(255 255 255 / 8%);
-		outline: none;
+		background-color: var(--fpa-hover);
+		outline: 2px solid var(--fpa-focus);
+		outline-offset: -2px;
 	}
 
 	&-selected {
-		background-color: rgb(255 255 255 / 12%);
+		background-color: var(--fpa-active);
 	}
 
 	&-empty {
 		min-height: 2rem;
-	}
-}
-
-.#{prefix.$prefix}select-panel.#{prefix.$prefix}dark-text {
-	.#{prefix.$prefix}select-option {
-		color: variables.$dark-text;
-
-		&:hover,
-		&:focus,
-		&.#{prefix.$prefix}select-option-active {
-			background-color: rgb(0 0 0 / 8%);
-		}
-
-		&-selected {
-			background-color: rgb(0 0 0 / 12%);
-		}
 	}
 }
 
@@ -194,19 +156,11 @@
 	width: 1rem;
 	min-width: 1rem;
 	font-weight: 700;
-	color: variables.$main-band;
+	color: var(--fpa-accent-text);
 }
 
 %background-image {
 	background-image:
-		linear-gradient(0deg, variables.$main-band 2px, rgb(156 39 176 / 0%) 0),
-		linear-gradient(0deg, variables.$light-shades 1px, hsl(0deg 0% 82% / 0%) 0);
-	border-radius: 0 !important;
-}
-
-%background-image-dark {
-	background-image:
-		linear-gradient(0deg, variables.$main-band 2px, rgb(156 39 176 / 0%) 0),
-		linear-gradient(0deg, variables.$dark-shades 1px, hsl(0deg 0% 82% / 0%) 0);
+		linear-gradient(0deg, var(--fpa-focus) 2px, transparent 0), linear-gradient(0deg, var(--fpa-border) 1px, transparent 0);
 	border-radius: 0 !important;
 }

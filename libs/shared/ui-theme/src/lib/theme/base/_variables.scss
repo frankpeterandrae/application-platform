@@ -3,29 +3,6 @@
  * All rights reserved.
  */
 
-@use './utility';
-
-// base colors
-$light-shades: #f0e8e6 !default;
-$light-shades-highlight: #f1eae9 !default;
-$light-accent: #e8a554 !default;
-$light-accent-highlight: #ebae66 !default;
-$main-band: #c93642 !default;
-$main-band-highlight: #cf4d56 !default;
-$dark-accent: #968e8b !default;
-$dark-accent-highlight: #a09a97 !default;
-$dark-shades: #2b222d !default;
-$dark-shades-highlight: #413942 !default;
-$default: #999 !default;
-$primary: #c93642 !default;
-$info: #0f0d0f !default;
-$success: #728b4c !default;
-$warning: #ef7b14 !default;
-$danger: #c93642 !default;
-
-// text colors
-$light-text: utility.tint($light-shades, 8);
-$dark-text: utility.shade($dark-shades, 8);
 $font-family: 'Lato', 'Helvetica', 'Arial', sans-serif;
 
 // standard radius
@@ -56,19 +33,4 @@ $breakpoints: (
 	xl: $full-hd,
 	xxl: $ultra-wide,
 	xxxl: $ultra-ultra-wide
-);
-$stroke-colors: (
-	primary: $main-band,
-	secondary: utility.tint($dark-accent, 2),
-	secondary-hover: utility.tint($dark-accent, 2),
-	tertiary: $dark-shades,
-	success: $success,
-	warning: $warning,
-	error: $danger,
-	active: $light-accent,
-	active-disabled: utility.tint($light-accent, 8),
-	info: utility.tint($info, 6),
-	disabled: utility.tint($dark-accent, 6),
-	divider: utility.tint($dark-accent, 8),
-	buttonbar-border: utility.tint($dark-accent, 7)
 );
