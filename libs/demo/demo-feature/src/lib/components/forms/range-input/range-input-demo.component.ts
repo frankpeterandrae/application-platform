@@ -37,7 +37,7 @@ export class RangeInputDemoComponent {
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].RangeInput.lbl.Title,
 		description: i18nTextModules['demo-feature'].RangeInput.lbl.Description,
-		usage: String.raw`<theme-range-input\n\t[label]="'Price Range'"\n\t[formControl]="priceRangeControl"\n></theme-range-input>`,
+		usage: `<theme-range-input\n\t[label]="'Price Range'"\n\t[formControl]="priceRangeControl"\n></theme-range-input>`,
 		language: 'html',
 		definition: {
 			span: 12,

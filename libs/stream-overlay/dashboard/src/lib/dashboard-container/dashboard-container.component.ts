@@ -4,14 +4,14 @@
  */
 
 import { Component } from '@angular/core';
-import { MenuItem, SidebarComponent } from '@application-platform/shared/ui-theme';
+import { MenuItem, SidebarComponent, ThemeModeSelectComponent } from '@application-platform/shared/ui-theme';
 
 /**
  * Provides the shared dashboard layout and sidebar navigation.
  */
 @Component({
 	selector: 'stream-dashboard-container',
-	imports: [SidebarComponent],
+	imports: [SidebarComponent, ThemeModeSelectComponent],
 	templateUrl: './dashboard-container.component.html'
 })
 export class DashboardContainerComponent {

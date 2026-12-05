@@ -3,87 +3,46 @@
  * All rights reserved.
  */
 @use '../../../theme/base/prefix';
-@use '../../../theme/base/variables';
-@use '../../../theme/base/utility';
-
-// Reusable text color mixin to avoid selector expansion from @extend.
-@mixin button-text-color($color) {
-	color: $color;
-}
 
 .#{prefix.$prefix}default {
-	background-color: #{variables.$default};
+	background: var(--fpa-raised);
+	color: var(--fpa-text);
+	box-shadow: inset 0 0 0 1px var(--fpa-border);
 
-	&:hover:not(:disabled),
-	&.active:not(:disabled) {
-		background: utility.tint(variables.$default, 2);
+	&:hover:not(:disabled) {
+		background: var(--fpa-hover);
 	}
 
-	@include button-text-color(variables.$dark-text);
-}
-
-.#{prefix.$prefix}primary {
-	background-color: #{variables.$primary};
-
-	&:hover:not(:disabled),
+	&:active:not(:disabled),
 	&.active:not(:disabled) {
-		background: utility.tint(variables.$primary, 2);
+		background: var(--fpa-active);
 	}
-
-	@include button-text-color(variables.$light-text);
 }
 
-.#{prefix.$prefix}info {
-	background-color: #{variables.$info};
+@each $variant in primary, info, success, warning, danger {
+	.#{prefix.$prefix}#{$variant} {
+		background-color: var(--fpa-#{$variant});
+		color: var(--fpa-on-accent);
 
-	&:hover:not(:disabled),
-	&.active:not(:disabled) {
-		background: utility.tint(variables.$info, 2);
+		&:hover:not(:disabled) {
+			background: color-mix(in srgb, var(--fpa-#{$variant}), var(--fpa-state-mix) 8%);
+		}
+
+		&:active:not(:disabled),
+		&.active:not(:disabled) {
+			background: color-mix(in srgb, var(--fpa-#{$variant}), var(--fpa-state-mix) 16%);
+		}
 	}
-
-	@include button-text-color(variables.$light-text);
-}
-
-.#{prefix.$prefix}success {
-	background-color: #{variables.$success};
-
-	&:hover:not(:disabled),
-	&.active:not(:disabled) {
-		background: utility.tint(variables.$success, 2);
-	}
-
-	@include button-text-color(variables.$light-text);
-}
-
-.#{prefix.$prefix}warning {
-	background-color: #{variables.$warning};
-
-	&:hover:not(:disabled),
-	&.active:not(:disabled) {
-		background: utility.tint(variables.$warning, 2);
-	}
-
-	@include button-text-color(variables.$light-text);
-}
-
-.#{prefix.$prefix}danger {
-	background-color: #{variables.$danger};
-
-	&:hover:not(:disabled),
-	&.active:not(:disabled) {
-		background: utility.tint(variables.$danger, 2);
-	}
-
-	@include button-text-color(variables.$light-text);
-}
-
-.#{prefix.$prefix}disabled {
-	background-color: variables.$default;
-	cursor: not-allowed;
 }
 
 .#{prefix.$prefix}no-color {
 	background-color: transparent;
+	color: var(--fpa-text);
+}
 
-	@include button-text-color(variables.$dark-text);
+.#{prefix.$prefix}button:disabled,
+.#{prefix.$prefix}disabled {
+	background: var(--fpa-disabled);
+	color: var(--fpa-disabled-text);
+	cursor: not-allowed;
 }

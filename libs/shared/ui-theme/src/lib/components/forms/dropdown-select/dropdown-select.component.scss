@@ -59,9 +59,9 @@
 	list-style: none;
 	padding: 8px;
 	border-radius: variables.$border-radius;
-	border: 1px solid variables.$light-shades;
-	backdrop-filter: blur(1rem);
-	box-shadow: 0 0.75rem 2rem variables.$dark-shades-highlight;
+	border: 1px solid var(--fpa-border);
+	background: var(--fpa-raised);
+	box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--fpa-dark-surface) 40%, transparent);
 	max-width: 90vw;
 	max-height: 60vh;
 	overflow: auto;
@@ -91,9 +91,9 @@
 */
 theme-button.selected {
 	::ng-deep button {
-		background: variables.$primary;
-		color: #fff;
-		border-color: variables.$primary;
+		background: var(--fpa-primary);
+		color: var(--fpa-on-accent);
+		border-color: var(--fpa-primary);
 	}
 }
 

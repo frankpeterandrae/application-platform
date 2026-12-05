@@ -53,6 +53,16 @@
 						"input": "libs/shared/ui-theme/src/lib/theme/themes/z21-theme.scss",
 						"inject": false,
 						"bundleName": "z21-theme"
+					},
+					{
+						"input": "libs/shared/ui-theme/src/lib/theme/themes/stream-overlay.scss",
+						"inject": false,
+						"bundleName": "stream-overlay-theme"
+					},
+					{
+						"input": "libs/shared/ui-theme/src/lib/theme/themes/starmap-theme.scss",
+						"inject": false,
+						"bundleName": "starmap-theme"
 					}
 				],
 				"scripts": []

@@ -6,7 +6,13 @@
 import { Component, computed, inject, type OnInit } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { HeaderComponent, IconDefinition, LanguageToggleComponent, type MenuItem } from '@application-platform/shared/ui-theme';
+import {
+	HeaderComponent,
+	IconDefinition,
+	LanguageToggleComponent,
+	type MenuItem,
+	ThemeModeSelectComponent
+} from '@application-platform/shared/ui-theme';
 import { Logger } from '@application-platform/shared-ui';
 import { translateSignal } from '@jsverse/transloco';
 
@@ -16,7 +22,7 @@ import { i18nTextModules } from './i18n/i18n';
 
 /** Builds the localized navigation and registers site-wide metadata. */
 @Component({
-	imports: [RouterLink, RouterOutlet, HeaderComponent, LanguageToggleComponent],
+	imports: [RouterLink, RouterOutlet, HeaderComponent, LanguageToggleComponent, ThemeModeSelectComponent],
 	selector: 'fpa-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']

@@ -6,11 +6,8 @@
 <div class="fpa-pos-fix fpa-back-drop" (click)="close()" (keydown.escape)="close()" aria-hidden="true"></div>
 
 <dialog
-	class="fpa-flex fpa-flex-column fpa-box-shadow fpa-p-1 dialog-container"
-	[class.fpa-bg-light-shades]="!darkSurface()"
-	[class.fpa-dark-text]="!darkSurface()"
-	[class.fpa-bg-dark-shades-t3]="darkSurface()"
-	[class.fpa-light-text]="darkSurface()"
+	class="fpa-flex fpa-flex-column fpa-box-shadow fpa-p-1 dialog-container fpa-raised"
+	[class.fpa-dark-surface]="darkSurface()"
 	[class.dialog-dark-surface]="darkSurface()"
 	aria-labelledby="dialog-title"
 >

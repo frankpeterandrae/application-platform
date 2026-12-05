@@ -1,0 +1,15 @@
+<!--
+  ~ Copyright (c) 2026. Frank-Peter André
+  ~ All rights reserved.
+  -->
+
+@if (isLocalhost) {
+	<label>
+		Farbmodus
+		<select #select [value]="mode()" (change)="setMode(select.value)">
+			<option value="system">System</option>
+			<option value="light">Hell</option>
+			<option value="dark">Dunkel</option>
+		</select>
+	</label>
+}

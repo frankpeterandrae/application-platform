@@ -3,11 +3,6 @@
  * All rights reserved.
  */
 
-@use 'palettes/stream-overlay' as *;
+@use 'palettes/stream-overlay' as palette;
 @use '../styles';
-@use '../base/variables';
-
-html,
-body {
-	background: transparent;
-}
+@include palette.tokens;

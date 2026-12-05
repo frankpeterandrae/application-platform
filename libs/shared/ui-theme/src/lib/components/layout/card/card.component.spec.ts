@@ -40,8 +40,7 @@ describe('CardComponent', () => {
 
 		const card: HTMLElement = fixture.nativeElement.querySelector('.card-border');
 
-		expect(card.classList).toContain('fpa-dark-text');
-		expect(card.classList).toContain('fpa-bg-light-shades');
+		expect(card.classList).toContain('fpa-surface');
 	});
 
 	it('should render the inverted color scheme', () => {
@@ -50,8 +49,7 @@ describe('CardComponent', () => {
 
 		const card: HTMLElement = fixture.nativeElement.querySelector('.card-border');
 
-		expect(card.classList).toContain('fpa-light-text');
-		expect(card.classList).toContain('fpa-bg-dark-shades-s3');
+		expect(card.classList).toContain('fpa-raised');
 	});
 
 	it('should project content into the card', () => {

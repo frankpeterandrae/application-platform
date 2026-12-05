@@ -4,7 +4,7 @@
   -->
 
 <stream-dashboard-container>
-	<section class="fpa-flex fpa-flex-column fpa-flex-grow-1 fpa-height-100 fpa-light-text">
+	<section class="fpa-flex fpa-flex-column fpa-flex-grow-1 fpa-height-100">
 		<header>
 			<h1>{{ titleLabel() }}</h1>
 
@@ -17,7 +17,7 @@
 					@case ('paint') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-flex-column"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-flex-column"
 							(click)="press(slot.index)"
 						>
 							<span class="sto-paint-selection__color">
@@ -33,7 +33,7 @@
 					@case ('brand') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
 							(click)="press(slot.index)"
 						>
 							{{ slot.button.label }}
@@ -43,7 +43,7 @@
 					@case ('home') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
 							(click)="press(slot.index)"
 						>
 							{{ slot.button.label }}
@@ -53,7 +53,7 @@
 					@case ('clear') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
 							(click)="press(slot.index)"
 						>
 							{{ slot.button.label }}
@@ -63,7 +63,7 @@
 					@case ('back') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
 							(click)="press(slot.index)"
 						>
 							{{ slot.button.label }}
@@ -73,7 +73,7 @@
 					@case ('next') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-font-weight-bold"
 							(click)="press(slot.index)"
 						>
 							{{ slot.button.label }}
@@ -89,7 +89,7 @@
 					@case ('color') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
 							(click)="press(slot.index)"
 						>
 							<span class="sto-paint-selection__color">
@@ -103,7 +103,7 @@
 					@case ('range') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
 							(click)="press(slot.index)"
 						>
 							{{ slot.button.label }}
@@ -113,7 +113,7 @@
 					@case ('category') {
 						<button
 							type="button"
-							class="fpa-bg-light-shades fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
+							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer"
 							(click)="press(slot.index)"
 						>
 							{{ slot.button.label }}

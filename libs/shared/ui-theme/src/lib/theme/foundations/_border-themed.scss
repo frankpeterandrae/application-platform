@@ -4,13 +4,25 @@
  */
 
 @use '../base/prefix';
-@use '../base/variables';
-@use 'sass:map';
 
-$stroke-color-names: map.keys(variables.$stroke-colors);
+$stroke-colors: (
+	primary: var(--fpa-primary),
+	secondary: var(--fpa-border),
+	secondary-hover: var(--fpa-border),
+	tertiary: var(--fpa-text),
+	success: var(--fpa-success),
+	warning: var(--fpa-warning),
+	error: var(--fpa-danger),
+	active: var(--fpa-focus),
+	active-disabled: var(--fpa-disabled-text),
+	info: var(--fpa-info),
+	disabled: var(--fpa-disabled-text),
+	divider: var(--fpa-border),
+	buttonbar-border: var(--fpa-border)
+);
 
-@each $color-name in $stroke-color-names {
+@each $color-name, $color in $stroke-colors {
 	.#{prefix.$prefix}border-themed-#{$color-name} {
-		border-color: map.get(variables.$stroke-colors, $color-name);
+		border-color: $color;
 	}
 }

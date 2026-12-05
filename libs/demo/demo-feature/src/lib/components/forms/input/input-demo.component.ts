@@ -42,7 +42,7 @@ export class InputDemoComponent {
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].Input.lbl.Title,
 		description: i18nTextModules['demo-feature'].Input.lbl.Description,
-		usage: String.raw`<theme-input\n\t[label]="'Email'"\n\t[type]="'email'"\n\t[placeholder]="'Enter your email'"\n\t[icon]="IconDefinition.SEARCH"\n\t[disabled]="false"\n\t[formControl]="emailControl"\n></theme-input>`,
+		usage: `<theme-input\n\t[label]="'Email'"\n\t[type]="'email'"\n\t[placeholder]="'Enter your email'"\n\t[icon]="IconDefinition.SEARCH"\n\t[disabled]="false"\n\t[formControl]="emailControl"\n></theme-input>`,
 		definition: {
 			span: 12,
 			rows: [

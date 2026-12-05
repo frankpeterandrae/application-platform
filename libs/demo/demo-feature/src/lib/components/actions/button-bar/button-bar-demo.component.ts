@@ -75,7 +75,7 @@ export class ButtonBarDemoComponent {
 	protected readonly description: Description = {
 		title: i18nTextModules['demo-feature'].ButtonBar.lbl.Title,
 		description: i18nTextModules['demo-feature'].ButtonBar.lbl.Description,
-		usage: String.raw`<theme-button-bar\n\t[buttons]="[\n\t\t{\n\t\t\tbuttonText: 'Cancel',\n\t\t\tcolor: ButtonColorDefinition.DEFAULT,\n\t\t\tcallback: () => handleCancel()\n\t\t},\n\t\t{\n\t\t\tbuttonText: 'Save',\n\t\t\tcolor: ButtonColorDefinition.PRIMARY,\n\t\t\ticon: IconDefinition.CHECK,\n\t\t\tcallback: () => handleSave()\n\t\t}\n\t]"\n></theme-button-bar>`,
+		usage: `<theme-button-bar\n\t[buttons]="[\n\t\t{\n\t\t\tbuttonText: 'Cancel',\n\t\t\tcolor: ButtonColorDefinition.DEFAULT,\n\t\t\tcallback: () => handleCancel()\n\t\t},\n\t\t{\n\t\t\tbuttonText: 'Save',\n\t\t\tcolor: ButtonColorDefinition.PRIMARY,\n\t\t\ticon: IconDefinition.CHECK,\n\t\t\tcallback: () => handleSave()\n\t\t}\n\t]"\n></theme-button-bar>`,
 		definition: {
 			span: 12,
 			rows: [

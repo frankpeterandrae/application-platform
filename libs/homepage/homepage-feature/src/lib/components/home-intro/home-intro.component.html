@@ -7,17 +7,17 @@
 	<h1 class="fpa-flex-align-self-center fpa-my-3 fpa-dark-text fpa-text-shadow-light-small">
 		{{ titleLabel() }}
 	</h1>
-	<div class="fpa-flex-align-self-start fpa-width-100 fpa-p-1 fpa-my-3 fpa-width-md-50">
-		<p class="fpa-my-2 fpa-text-shadow-dark" [innerHTML]="paragraph()"></p>
-		<p class="fpa-my-2 fpa-text-shadow-dark">{{ paragraph2Label() }}</p>
-		<p class="fpa-my-2 fpa-text-shadow-dark">{{ paragraph3Label() }}</p>
-		<p class="fpa-my-4 fpa-text-shadow-dark">
+	<div class="fpa-flex-align-self-start fpa-width-100 fpa-p-1 fpa-my-3 fpa-width-md-50 fpa-light-text fpa-text-shadow-dark-small">
+		<p class="fpa-my-2" [innerHTML]="paragraph()"></p>
+		<p class="fpa-my-2">{{ paragraph2Label() }}</p>
+		<p class="fpa-my-2">{{ paragraph3Label() }}</p>
+		<p class="fpa-my-4">
 			„<span>{{ quoteLabel() }}</span
 			>“
 		</p>
-		<p class="fpa-text-shadow-dark fpa-tiny">{{ reworkHintLabel() }}</p>
-		<p class="fpa-text-shadow-dark fpa-tiny">
-			<span>{{ contactLabel() }}</span>
+		<p class="fpa-light-text fpa-text-shadow-dark-small fpa-tiny">{{ reworkHintLabel() }}</p>
+		<p class="fpa-light-text fpa-text-shadow-dark-small fpa-tiny">
+			<span>{{ contactLabel() }}</span>&nbsp;
 			<a class="fpa-link" href="mailto:admin@frankpeterandrae.de"><span class="fpa-mail">admin&#64;frankpeterandrae.de</span></a
 			>.
 		</p>

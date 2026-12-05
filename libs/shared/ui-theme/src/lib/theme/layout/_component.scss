@@ -3,13 +3,13 @@
  * All rights reserved.
  */
 @use '../base/prefix';
-@use '../foundations/colors';
 @use './flex';
 @use './dimension';
 @use './spacing';
 
 .fpa-content {
-	@extend %#{prefix.$prefix}bg-dark-shades;
+	background: var(--fpa-background);
+
 	@extend %#{prefix.$prefix}flex;
 	@extend %#{prefix.$prefix}flex-column;
 	@extend %#{prefix.$prefix}height-100;

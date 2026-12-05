@@ -3,8 +3,8 @@
   ~ All rights reserved.
   -->
 
-<div class="fpa-flex fpa-flex-row fpa-flex-justify-space-between fpa-bg-main-band fpa-box-shadow">
-	<nav class="fpa-flex fpa-flex-row fpa-bg-main-band fpa-p-1 navbar">
+<div class="fpa-flex fpa-flex-row fpa-flex-justify-space-between fpa-surface fpa-box-shadow">
+	<nav class="fpa-flex fpa-flex-row fpa-surface fpa-p-1 navbar">
 		@for (navigationItem of menuItems(); track navigationItem.id) {
 			<ng-container [ngTemplateOutlet]="navList" [ngTemplateOutletContext]="{ navigationItem }"></ng-container>
 		}
@@ -23,7 +23,7 @@
 		@if (navigationItem.children?.length) {
 			<div class="nav-dropdown">
 				<button
-					class="nav-dropdown fpa-button-no-style fpa-p-1 fpa-light-text fpa-link"
+					class="nav-dropdown fpa-button-no-style fpa-p-1 fpa-text fpa-link"
 					[class.link-active]="router.url.includes(navigationItem.route)"
 					(click)="toggleNavigation(navigationItem.route)"
 					(keyup.enter)="toggleNavigation(navigationItem.route)"
@@ -32,10 +32,7 @@
 				>
 					<span>{{ navigationItem.label }}</span>
 				</button>
-				<div
-					class="dropdown-content fpa-bg-light-shades fpa-dark-text"
-					[ngClass]="{ 'nav-show-dropdown': showDropdown[navigationItem.route] }"
-				>
+				<div class="dropdown-content fpa-raised" [ngClass]="{ 'nav-show-dropdown': showDropdown[navigationItem.route] }">
 					@for (navigationItemChild of navigationItem.children ?? []; track navigationItemChild.id) {
 						<ng-container
 							[ngTemplateOutlet]="navList"
@@ -49,7 +46,7 @@
 			</div>
 		} @else if (navigationItem.route) {
 			<a
-				class="fpa-p-1 fpa-light-text fpa-link"
+				class="fpa-p-1 fpa-text fpa-link"
 				[routerLink]="navigationItem.route"
 				[class.link-active]="router.url === navigationItem.route"
 				(click)="resetDropdowns()"

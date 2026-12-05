@@ -5,8 +5,15 @@
 
 .checkbox-wrapper {
 	input[type='checkbox'] {
-		display: none;
-		visibility: hidden;
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		clip-path: inset(50%);
+	}
+
+	.inp-cbx:focus-visible + .cbx span:first-child {
+		outline: 2px solid var(--fpa-focus);
+		outline-offset: 2px;
 	}
 
 	.cbx {

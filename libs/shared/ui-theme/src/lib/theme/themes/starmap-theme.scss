@@ -3,5 +3,6 @@
  * All rights reserved.
  */
 
-@use 'palettes/starmap' as *;
+@use 'palettes/starmap' as palette;
 @use '../styles';
+@include palette.tokens;

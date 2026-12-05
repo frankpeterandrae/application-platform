@@ -3,15 +3,14 @@
  * All rights reserved.
  */
 
-@use 'sass:color';
 @use 'sass:math';
 
 @function shade($color, $percentage) {
-	@return color.mix(black, $color, $percentage * 9%);
+	@return color-mix(in srgb, $color, black #{$percentage * 9%});
 }
 
 @function tint($color, $percentage) {
-	@return color.mix(white, $color, $percentage * 9%);
+	@return color-mix(in srgb, $color, white #{$percentage * 9%});
 }
 
 @function calc-unit($size) {

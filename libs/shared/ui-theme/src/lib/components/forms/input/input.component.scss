@@ -3,14 +3,9 @@
  * All rights reserved.
  */
 @use '../../../theme/base/prefix';
-@use '../../../theme/base/variables';
 
 input {
-	color: variables.$light-text;
-
-	&.#{prefix.$prefix}dark-text {
-		color: variables.$dark-text;
-	}
+	color: var(--fpa-text);
 }
 
 .#{prefix.$prefix}input-group {
@@ -45,10 +40,6 @@ input {
 	&.#{prefix.$prefix}input-group-dynamic {
 		.#{prefix.$prefix}input {
 			@extend %background-image;
-
-			&.#{prefix.$prefix}dark-text {
-				@extend %background-image-dark;
-			}
 
 			background:
 				no-repeat bottom,
@@ -89,24 +80,11 @@ input {
 	border: none;
 	border-radius: 0.375rem;
 	transition: 0.2s ease;
-
-	&:focus {
-		outline: none;
-		box-shadow: none;
-	}
 }
 
 %background-image {
 	background-image:
-		linear-gradient(0deg, variables.$main-band 2px, rgb(156 39 176 / 0%) 0),
-		linear-gradient(0deg, variables.$light-shades 1px, hsl(0deg 0% 82% / 0%) 0);
-	border-radius: 0 !important;
-}
-
-%background-image-dark {
-	background-image:
-		linear-gradient(0deg, variables.$main-band 2px, rgb(156 39 176 / 0%) 0),
-		linear-gradient(0deg, variables.$dark-shades 1px, hsl(0deg 0% 82% / 0%) 0);
+		linear-gradient(0deg, var(--fpa-focus) 2px, transparent 0), linear-gradient(0deg, var(--fpa-border) 1px, transparent 0);
 	border-radius: 0 !important;
 }
 
@@ -118,7 +96,7 @@ input {
 	font-size: 0.875rem;
 	font-weight: 400;
 	line-height: 1.5rem;
-	color: variables.$dark-shades;
+	color: var(--fpa-raised);
 	text-align: center;
 	white-space: nowrap;
 	background-color: transparent;

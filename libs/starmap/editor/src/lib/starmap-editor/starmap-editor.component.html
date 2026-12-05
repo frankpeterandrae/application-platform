@@ -52,7 +52,7 @@
 				'fpa-grid-col-end-12': !editorOpen() || mapView() === '3d'
 			}"
 		>
-			<div class="fpa-flex fpa-gap-1">
+			<div class="fpa-flex fpa-flex-wrap fpa-flex-align-items-center fpa-gap-1">
 				@if (mapView() === '2d') {
 					<theme-button
 						(buttonClick)="toggleEditor()"
@@ -83,6 +83,7 @@
 						(buttonClick)="fitToViewport()"
 					/>
 				}
+				<theme-mode-select />
 			</div>
 
 			@if (mapView() === '2d') {

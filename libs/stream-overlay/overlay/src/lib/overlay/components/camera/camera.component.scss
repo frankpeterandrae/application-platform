@@ -11,7 +11,7 @@
 
 	@include mixins.segmented-border(
 		$segments: top top-left left top-right right bottom bottom-right bottom-left,
-		$corner: min(25px, 50vmin),
+		$corner: min(144px, 50vmin),
 		$width: 2px,
 		$color: mixins.$sto-border
 	);

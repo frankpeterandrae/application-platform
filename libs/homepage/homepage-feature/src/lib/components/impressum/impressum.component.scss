@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-@use '../../../../../../shared/ui-theme/src/lib/theme/themes/palettes/homepage' as theme;
+@use '../../../../../../shared/ui-theme/src/lib/theme/base/variables';
 
 :host {
 	display: block;
@@ -23,7 +23,7 @@
 		display: block;
 		inline-size: 2.75rem;
 		margin-block-start: 1rem;
-		border-block-end: 2px solid theme.$light-accent;
+		border-block-end: 2px solid var(--fpa-accent-text);
 		content: '';
 	}
 }
@@ -36,7 +36,7 @@
 	section + section {
 		margin-block-start: 1.5rem;
 		padding-block-start: 1.5rem;
-		border-block-start: 1px solid rgba(theme.$dark-accent, 0.4);
+		border-block-start: 1px solid var(--fpa-border);
 	}
 
 	p + p {
@@ -48,13 +48,13 @@
 	}
 }
 
-@media (min-width: theme.$tablet-landscape) {
+@media (min-width: variables.$tablet-landscape) {
 	.impressum {
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	}
 
 	.impressum-details {
 		padding-inline-start: 3rem;
-		border-inline-start: 1px solid rgba(theme.$dark-accent, 0.4);
+		border-inline-start: 1px solid var(--fpa-border);
 	}
 }

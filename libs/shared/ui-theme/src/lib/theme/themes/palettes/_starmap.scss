@@ -2,22 +2,25 @@
  * Copyright (c) 2026. Frank-Peter Andrä
  * All rights reserved.
  */
+@use '../../foundations/theme-tokens';
 
-@forward '../../base/variables' with (
-	$light-shades: #d8e3e8,
-	$light-shades-highlight: #e6eef1,
-	$light-accent: #c9a86a,
-	$light-accent-highlight: #d7b97d,
-	$main-band: #4fa3b8,
-	$main-band-highlight: #68b4c6,
-	$dark-accent: #52636d,
-	$dark-accent-highlight: #667984,
-	$dark-shades: #10171d,
-	$dark-shades-highlight: #1b2831,
-	$default: #87949b,
-	$primary: #4fa3b8,
-	$info: #6c93ad,
-	$success: #6f9f7a,
-	$warning: #d39a54,
-	$danger: #c75c62
-);
+@mixin tokens {
+	@include theme-tokens.theme(
+		(
+			background: #f8f4ef,
+			surface: #ffffff,
+			raised: #eee5db,
+			primary: #81461e,
+			text: #34281e,
+			border: #876f5b
+		),
+		(
+			background: #1c1b1a,
+			surface: #282624,
+			raised: #363330,
+			primary: #d49b65,
+			text: #f0ebe5,
+			border: #a49281
+		)
+	);
+}

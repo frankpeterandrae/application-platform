@@ -11,14 +11,15 @@ import {
 	DropdownSelectComponent,
 	FooterComponent,
 	HeaderComponent,
-	IconDefinition
+	IconDefinition,
+	ThemeModeSelectComponent
 } from '@application-platform/shared/ui-theme';
 
-type Theme = 'homepage' | 'z21';
+type Theme = 'homepage' | 'z21' | 'stream-overlay' | 'starmap';
 
-/** Lets users preview the demo routes with either application theme. */
+/** Lets users preview the demo routes with any application theme. */
 @Component({
-	imports: [RouterOutlet, HeaderComponent, DropdownSelectComponent, FooterComponent],
+	imports: [RouterOutlet, HeaderComponent, DropdownSelectComponent, FooterComponent, ThemeModeSelectComponent],
 	selector: 'demo-root',
 	templateUrl: './app.component.html'
 })
@@ -30,7 +31,9 @@ export class AppComponent {
 
 	protected readonly themeOptions: DropdownOption<Theme>[] = [
 		{ value: 'homepage', label: 'Homepage', icon: IconDefinition.COMPUTER },
-		{ value: 'z21', label: 'Z21', icon: IconDefinition.Z21 }
+		{ value: 'z21', label: 'Z21', icon: IconDefinition.Z21 },
+		{ value: 'stream-overlay', label: 'Stream-App' },
+		{ value: 'starmap', label: 'Starmap' }
 	];
 
 	constructor() {

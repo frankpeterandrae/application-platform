@@ -3,14 +3,13 @@
  * All rights reserved.
  */
 @use '../base/prefix';
-@use '../base/variables';
 
 .#{prefix.$prefix}link {
 	text-decoration: none;
-	color: variables.$light-accent;
+	color: var(--fpa-accent-text);
 	transition: color 0.3s;
 
 	&:hover {
-		color: variables.$light-accent-highlight;
+		color: var(--fpa-text);
 	}
 }
