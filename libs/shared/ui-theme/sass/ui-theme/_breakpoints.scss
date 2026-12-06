@@ -1,0 +1,5 @@
+// Copyright (c) 2026. Frank-Peter Andrä
+// All rights reserved.
+
+@forward '../../src/lib/theme/base/variables' show $small-mobile, $tablet-portrait, $tablet-landscape, $desktop, $full-hd, $ultra-wide,
+	$ultra-ultra-wide, $breakpoints;

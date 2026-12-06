@@ -5,6 +5,7 @@
 	"prefix": "stream-overlay",
 	"sourceRoot": "apps/stream-overlay-ui/src",
 	"tags": ["platform:browser", "scope:stream", "type:ui-app", "release:app"],
+	"implicitDependencies": ["shared-ui-theme"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -15,6 +16,9 @@
 				"browser": "apps/stream-overlay-ui/src/main.ts",
 				"tsConfig": "apps/stream-overlay-ui/tsconfig.app.json",
 				"inlineStyleLanguage": "scss",
+				"stylePreprocessorOptions": {
+					"includePaths": ["libs/shared/ui-theme/sass"]
+				},
 				"assets": [
 					{
 						"glob": "**/*",

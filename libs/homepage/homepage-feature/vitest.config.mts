@@ -13,6 +13,11 @@ export default defineConfig({
 	cacheDir: resolve(process.cwd(), 'node_modules/.vite/libs/homepage/homepage-feature'),
 	plugins: [angular()],
 	resolve: { tsconfigPaths: true },
+	css: {
+		preprocessorOptions: {
+			scss: { loadPaths: [resolve(import.meta.dirname, '../../shared/ui-theme/sass')] }
+		}
+	},
 	test: {
 		environment: 'jsdom',
 		globals: true,
