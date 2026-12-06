@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="How to use" />
+
+# Storybook nutzen
+
+Starte den Entwicklungsserver mit `npm run nx -- run ui-storybook:storybook --open`. Wähle eine Story aus und ändere ihre Eingaben unter **Controls**. In der Toolbar kannst du das Anwendungstheme und den Hell-/Dunkelmodus umschalten. Das Panel **Code** zeigt ein Angular-Template für die Ausgangsvariante der Story. Unter **Docs** findest du die Komponentenreferenz.
+
+## Button in Angular
+
+Importiere `ButtonComponent` aus `@application-platform/shared/ui-theme` und füge ihn zu den `imports` deiner Standalone-Komponente hinzu. Setze `buttonText` auf die sichtbare Beschriftung und binde deine Aktion an `buttonClick`.
+
+```html
+<theme-button buttonText="Speichern" (buttonClick)="save()" />
+```
+
+Mit `[disabled]="saving()"` kannst du den Button während des Speicherns deaktivieren. Die Varianten unter **Actions → Button** zeigen die Darstellung mit und ohne Icon.
+
+Für Bindungen wie `[color]="ButtonColorDefinition.PRIMARY"` oder `[icon]="IconDefinition.CHECK"` importierst du die Enums aus derselben Bibliothek und stellst sie im Template über `protected readonly ButtonColorDefinition = ButtonColorDefinition;` und `protected readonly IconDefinition = IconDefinition;` bereit.
+
+## Input in Angular
+
+Füge `InputComponent` aus `@application-platform/shared/ui-theme` und `ReactiveFormsModule` aus `@angular/forms` zu den `imports` hinzu. Lege in der Komponentenklasse ein `FormControl` an.
+
+```ts
+readonly search = new FormControl('', { nonNullable: true });
+```
+
+```html
+<theme-input id="catalog-search" label="Suche" [formControl]="search" />
+```
+
+Vergib pro Eingabefeld eine eindeutige `id`, damit das Label mit dem Feld verknüpft wird. Unter **Forms → Input** findest du leere, ausgefüllte und deaktivierte Beispiele. Für ein vorausgefülltes Feld gibst du den Startwert beim Erzeugen des `FormControl` an, etwa `new FormControl('Watercolour', { nonNullable: true })`.
+
+## Testergebnisse lesen
+
+- **Accessibility** zeigt axe-Befunde für die ausgewählte Story. Öffne einen Verstoß, um die Regel und das betroffene Element zu sehen. Unter **Incomplete** stehen Befunde zur manuellen Prüfung.
+- **Visual Tests → Run visual tests** vergleicht neue Screenshots fester Button- und Input-Zustände mit den gespeicherten Referenzbildern. Bei einer Abweichung öffnest du den fehlgeschlagenen Test im Bericht und vergleichst **Expected**, **Actual** und **Diff**. So erkennst du etwa, ob sich ein Abstand, eine Farbe oder die Position eines Icons geändert hat.
+- **ARIA-Snapshots** prüfen im selben Bericht die zugängliche Struktur, etwa den Namen eines Buttons oder den deaktivierten Zustand eines Eingabefelds.
+- **Component tests → Coverage → Run tests** misst, welche Teile des Button- und Input-Codes die Storybook-Tests ausgeführt haben.
+
+Wenn eine sichtbare Änderung beabsichtigt ist, prüfe die Differenz und aktualisiere die Referenzbilder mit `npm run nx -- run ui-storybook:visual-test --update-snapshots=changed`. Die vorhandenen Referenzbilder stammen aus Chromium unter Windows.

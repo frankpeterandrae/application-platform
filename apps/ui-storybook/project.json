@@ -1,0 +1,53 @@
+{
+	"name": "ui-storybook",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "application",
+	"tags": ["type:ui-app", "scope:demo", "platform:browser"],
+	"targets": {
+		"typecheck": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsc -p apps/ui-storybook/tsconfig.json --noEmit"
+			}
+		},
+		"storybook": {
+			"executor": "nx:run-commands",
+			"continuous": true,
+			"options": {
+				"command": "storybook dev --config-dir apps/ui-storybook/.storybook --host 127.0.0.1 --port 6006"
+			}
+		},
+		"build-storybook": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": ["default", "^default", "{workspaceRoot}/tsconfig.base.json"],
+			"outputs": ["{workspaceRoot}/dist/storybook/ui"],
+			"options": {
+				"command": "storybook build --config-dir apps/ui-storybook/.storybook --output-dir dist/storybook/ui"
+			}
+		},
+		"serve-static": {
+			"executor": "@nx/web:file-server",
+			"continuous": true,
+			"options": {
+				"buildTarget": "ui-storybook:build-storybook",
+				"staticFilePath": "dist/storybook/ui",
+				"host": "127.0.0.1",
+				"port": 6007,
+				"watch": false
+			}
+		},
+		"visual-test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "playwright test --config apps/ui-storybook/playwright.config.mts"
+			}
+		},
+		"test-storybook": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "vitest run --config apps/ui-storybook/vitest.config.mts --coverage"
+			}
+		}
+	}
+}
