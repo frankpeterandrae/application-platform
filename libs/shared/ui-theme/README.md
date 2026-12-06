@@ -1,5 +1,26 @@
 # shared-ui-theme
 
+Component styles can use the public Sass module `ui-theme/breakpoints` for
+compile-time media queries.
+
+```scss
+@use 'ui-theme/breakpoints';
+
+@media (min-width: breakpoints.$tablet-landscape) {
+	// Responsive component styles.
+}
+```
+
+Add `libs/shared/ui-theme/sass` to the Angular build's
+`stylePreprocessorOptions.includePaths` and to Vite's
+`css.preprocessorOptions.scss.loadPaths` when testing components with Vite
+directly. Angular unit tests inherit the build's include paths. Declare an Nx
+`implicitDependencies` entry for `shared-ui-theme` when a project consumes
+only its styles and Nx has no existing dependency on the library.
+
+Use the CSS custom properties below for runtime theme values. Keep palette
+imports inside the application theme stylesheets.
+
 Each application loads one global Sass entry from `src/lib/theme/themes`. The
 Demo App loads the same entries as non-injected bundles and switches the active
 stylesheet to preview Homepage, Z21, Stream-App and Starmap.

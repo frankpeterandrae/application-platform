@@ -5,6 +5,7 @@
 	"prefix": "app",
 	"sourceRoot": "apps/demo/src",
 	"tags": ["type:ui-app", "scope:demo", "platform:browser", "release:app"],
+	"implicitDependencies": ["shared-ui-theme"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -16,6 +17,9 @@
 				"browser": "apps/demo/src/main.ts",
 				"tsConfig": "apps/demo/tsconfig.app.json",
 				"inlineStyleLanguage": "scss",
+				"stylePreprocessorOptions": {
+					"includePaths": ["libs/shared/ui-theme/sass"]
+				},
 				"assets": [
 					{
 						"glob": "**/*",

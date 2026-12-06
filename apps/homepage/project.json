@@ -5,6 +5,7 @@
 	"prefix": "fpa",
 	"sourceRoot": "apps/homepage/src",
 	"tags": ["type:ui-app", "scope:homepage", "platform:browser", "release:app"],
+	"implicitDependencies": ["shared-ui-theme"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -16,6 +17,9 @@
 				"index": "tmp/versioning/homepage/index.html",
 				"tsConfig": "apps/homepage/tsconfig.app.json",
 				"inlineStyleLanguage": "scss",
+				"stylePreprocessorOptions": {
+					"includePaths": ["libs/shared/ui-theme/sass"]
+				},
 				"assets": [
 					{
 						"glob": "**/*",

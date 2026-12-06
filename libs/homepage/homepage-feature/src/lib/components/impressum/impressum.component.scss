@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-@use '../../../../../../shared/ui-theme/src/lib/theme/base/variables';
+@use 'ui-theme/breakpoints';
 
 :host {
 	display: block;
@@ -48,7 +48,7 @@
 	}
 }
 
-@media (min-width: variables.$tablet-landscape) {
+@media (min-width: breakpoints.$tablet-landscape) {
 	.impressum {
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	}

@@ -5,6 +5,7 @@
 	"prefix": "starmap",
 	"sourceRoot": "apps/starmap/src",
 	"tags": ["type:ui-app", "scope:starmap", "platform:browser", "release:app"],
+	"implicitDependencies": ["shared-ui-theme"],
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -15,6 +16,9 @@
 				"browser": "apps/starmap/src/main.ts",
 				"tsConfig": "apps/starmap/tsconfig.app.json",
 				"inlineStyleLanguage": "scss",
+				"stylePreprocessorOptions": {
+					"includePaths": ["libs/shared/ui-theme/sass"]
+				},
 				"assets": [
 					{
 						"glob": "**/*",

@@ -1,6 +1,6 @@
 {
 	"extends": ["../../../.stylelintrc.json"],
-	"ignoreFiles": ["!**/*"],
+	"ignoreFiles": ["!**/*", "src/lib/theme/styles.css"],
 	"overrides": [
 		{
 			"files": ["**/*.css"],
