@@ -7,6 +7,7 @@ import path from 'node:path';
 
 import {
 	PaintBrandRepository,
+	PaintNfcTagRepository,
 	PaintRecentSelectionRepository,
 	PaintRepository,
 	PaintSnapshotService
@@ -16,6 +17,7 @@ import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../database/database.module';
 import { DatabaseService } from '../database/database.service';
 
+import { PaintNfcTagChangesService } from './paint-nfc-tag-changes.service';
 import { PaintController } from './paint.controller';
 
 /**
@@ -28,6 +30,7 @@ import { PaintController } from './paint.controller';
 	imports: [DatabaseModule],
 	controllers: [PaintController],
 	providers: [
+		PaintNfcTagChangesService,
 		{
 			provide: PaintSnapshotService,
 			inject: [DatabaseService],
@@ -50,12 +53,18 @@ import { PaintController } from './paint.controller';
 				new PaintBrandRepository(databaseService.db, paintSnapshotService)
 		},
 		{
+			provide: PaintNfcTagRepository,
+			inject: [DatabaseService, PaintSnapshotService],
+			useFactory: (databaseService: DatabaseService, paintSnapshotService: PaintSnapshotService): PaintNfcTagRepository =>
+				new PaintNfcTagRepository(databaseService.db, paintSnapshotService)
+		},
+		{
 			provide: PaintRecentSelectionRepository,
 			inject: [DatabaseService],
 			useFactory: (databaseService: DatabaseService): PaintRecentSelectionRepository =>
 				new PaintRecentSelectionRepository(databaseService.db)
 		}
 	],
-	exports: [PaintRepository, PaintBrandRepository, PaintRecentSelectionRepository]
+	exports: [PaintRepository, PaintBrandRepository, PaintNfcTagRepository, PaintRecentSelectionRepository, PaintNfcTagChangesService]
 })
 export class PaintDataModule {}

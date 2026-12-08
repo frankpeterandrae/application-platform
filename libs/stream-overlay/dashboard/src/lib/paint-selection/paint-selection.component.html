@@ -18,14 +18,25 @@
 						<button
 							type="button"
 							class="fpa-surface fpa-flex fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-075 fpa-text-center fpa-cursor-pointer fpa-flex-column"
+							[attr.aria-label]="hasNfcTags(slot.button.paint.id) ? slot.button.label + ', ' + nfcAssignedLabel() : null"
 							(click)="press(slot.index)"
 						>
 							<span class="sto-paint-selection__color">
 								<fpa-shared-ui-paint-swatch [paint]="slot.button.paint" />
 							</span>
 
-							<span>
+							<span class="fpa-flex fpa-flex-align-items-center fpa-gap-05">
 								{{ slot.button.label }}
+
+								@if (hasNfcTags(slot.button.paint.id)) {
+									<span
+										class="fpa-flex fpa-flex-align-items-center fpa-flex-shrink-0"
+										[title]="nfcAssignedLabel()"
+										aria-hidden="true"
+									>
+										<fast-svg [name]="IconDefinition.NFC" [size]="'16'" />
+									</span>
+								}
 							</span>
 						</button>
 					}

@@ -58,41 +58,92 @@ export const i18nTextModules = {
 				Title: 'stream-overlay-dashboard.Dashboard.lbl.Title'
 			}
 		},
+		NfcStatus: {
+			lbl: {
+				Connected: 'stream-overlay-dashboard.NfcStatus.lbl.Connected',
+				Disabled: 'stream-overlay-dashboard.NfcStatus.lbl.Disabled',
+				Disconnected: 'stream-overlay-dashboard.NfcStatus.lbl.Disconnected',
+				Error: 'stream-overlay-dashboard.NfcStatus.lbl.Error',
+				Unavailable: 'stream-overlay-dashboard.NfcStatus.lbl.Unavailable'
+			}
+		},
+		NfcTagEditor: {
+			lbl: {
+				Active: 'stream-overlay-dashboard.NfcTagEditor.lbl.Active',
+				Cancel: 'stream-overlay-dashboard.NfcTagEditor.lbl.Cancel',
+				Confirm: 'stream-overlay-dashboard.NfcTagEditor.lbl.Confirm',
+				Inactive: 'stream-overlay-dashboard.NfcTagEditor.lbl.Inactive',
+				Occupied: 'stream-overlay-dashboard.NfcTagEditor.lbl.Occupied',
+				ReassignTitle: 'stream-overlay-dashboard.NfcTagEditor.lbl.ReassignTitle',
+				Remove: 'stream-overlay-dashboard.NfcTagEditor.lbl.Remove',
+				RemoveTitle: 'stream-overlay-dashboard.NfcTagEditor.lbl.RemoveTitle',
+				Title: 'stream-overlay-dashboard.NfcTagEditor.lbl.Title'
+			},
+			msg: {
+				AlreadyAssigned: 'stream-overlay-dashboard.NfcTagEditor.msg.AlreadyAssigned',
+				Assigned: 'stream-overlay-dashboard.NfcTagEditor.msg.Assigned',
+				Empty: 'stream-overlay-dashboard.NfcTagEditor.msg.Empty',
+				LearningFailed: 'stream-overlay-dashboard.NfcTagEditor.msg.LearningFailed',
+				OperationFailed: 'stream-overlay-dashboard.NfcTagEditor.msg.OperationFailed',
+				PersistenceHint: 'stream-overlay-dashboard.NfcTagEditor.msg.PersistenceHint',
+				ReassignConfirmation: 'stream-overlay-dashboard.NfcTagEditor.msg.ReassignConfirmation',
+				Reassigned: 'stream-overlay-dashboard.NfcTagEditor.msg.Reassigned',
+				RemoveConfirmation: 'stream-overlay-dashboard.NfcTagEditor.msg.RemoveConfirmation',
+				Removed: 'stream-overlay-dashboard.NfcTagEditor.msg.Removed',
+				ScanHint: 'stream-overlay-dashboard.NfcTagEditor.msg.ScanHint',
+				Unavailable: 'stream-overlay-dashboard.NfcTagEditor.msg.Unavailable'
+			}
+		},
 		PaintEditor: {
 			lbl: {
-				Barcode: 'stream-overlay-dashboard.PaintEditor.lbl.Barcode',
 				Brand: 'stream-overlay-dashboard.PaintEditor.lbl.Brand',
-				Cancel: 'stream-overlay-dashboard.PaintEditor.lbl.Cancel',
-				Category: 'stream-overlay-dashboard.PaintEditor.lbl.Category',
 				ColorGroup: 'stream-overlay-dashboard.PaintEditor.lbl.ColorGroup',
-				ColorGroups: 'stream-overlay-dashboard.PaintEditor.lbl.ColorGroups',
-				Delete: 'stream-overlay-dashboard.PaintEditor.lbl.Delete',
-				DeleteTitle: 'stream-overlay-dashboard.PaintEditor.lbl.DeleteTitle',
 				Export: 'stream-overlay-dashboard.PaintEditor.lbl.Export',
-				MainColor: 'stream-overlay-dashboard.PaintEditor.lbl.MainColor',
-				MatchColor: 'stream-overlay-dashboard.PaintEditor.lbl.MatchColor',
-				MatchColorHint: 'stream-overlay-dashboard.PaintEditor.lbl.MatchColorHint',
-				Name: 'stream-overlay-dashboard.PaintEditor.lbl.Name',
 				NewPaint: 'stream-overlay-dashboard.PaintEditor.lbl.NewPaint',
+				NfcAssigned: 'stream-overlay-dashboard.PaintEditor.lbl.NfcAssigned',
+				NfcFilter: 'stream-overlay-dashboard.PaintEditor.lbl.NfcFilter',
+				NfcFilterAll: 'stream-overlay-dashboard.PaintEditor.lbl.NfcFilterAll',
+				NfcFilterAssigned: 'stream-overlay-dashboard.PaintEditor.lbl.NfcFilterAssigned',
+				NfcFilterUnassigned: 'stream-overlay-dashboard.PaintEditor.lbl.NfcFilterUnassigned',
 				NoColorGroup: 'stream-overlay-dashboard.PaintEditor.lbl.NoColorGroup',
-				Range: 'stream-overlay-dashboard.PaintEditor.lbl.Range',
-				Save: 'stream-overlay-dashboard.PaintEditor.lbl.Save',
+				Retry: 'stream-overlay-dashboard.PaintEditor.lbl.Retry',
 				Search: 'stream-overlay-dashboard.PaintEditor.lbl.Search',
-				SecondaryColor: 'stream-overlay-dashboard.PaintEditor.lbl.SecondaryColor',
-				Sku: 'stream-overlay-dashboard.PaintEditor.lbl.Sku',
 				Title: 'stream-overlay-dashboard.PaintEditor.lbl.Title',
 				Unassigned: 'stream-overlay-dashboard.PaintEditor.lbl.Unassigned'
 			},
 			msg: {
-				DeleteConfirmation: 'stream-overlay-dashboard.PaintEditor.msg.DeleteConfirmation',
-				Deleted: 'stream-overlay-dashboard.PaintEditor.msg.Deleted',
-				DeleteFailed: 'stream-overlay-dashboard.PaintEditor.msg.DeleteFailed',
 				ExportFailed: 'stream-overlay-dashboard.PaintEditor.msg.ExportFailed',
 				ExportPending: 'stream-overlay-dashboard.PaintEditor.msg.ExportPending',
 				ExportSuccess: 'stream-overlay-dashboard.PaintEditor.msg.ExportSuccess',
-				Saved: 'stream-overlay-dashboard.PaintEditor.msg.Saved',
-				SaveFailed: 'stream-overlay-dashboard.PaintEditor.msg.SaveFailed',
+				NfcTagsLoadFailed: 'stream-overlay-dashboard.PaintEditor.msg.NfcTagsLoadFailed',
+				NfcTagsLoading: 'stream-overlay-dashboard.PaintEditor.msg.NfcTagsLoading',
 				SaveSuccess: 'stream-overlay-dashboard.PaintEditor.msg.SaveSuccess'
+			}
+		},
+		PaintEditorDialog: {
+			lbl: {
+				Barcode: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Barcode',
+				Brand: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Brand',
+				Cancel: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Cancel',
+				Category: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Category',
+				ColorGroups: 'stream-overlay-dashboard.PaintEditorDialog.lbl.ColorGroups',
+				Delete: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Delete',
+				DeleteTitle: 'stream-overlay-dashboard.PaintEditorDialog.lbl.DeleteTitle',
+				MainColor: 'stream-overlay-dashboard.PaintEditorDialog.lbl.MainColor',
+				MatchColor: 'stream-overlay-dashboard.PaintEditorDialog.lbl.MatchColor',
+				MatchColorHint: 'stream-overlay-dashboard.PaintEditorDialog.lbl.MatchColorHint',
+				Name: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Name',
+				Range: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Range',
+				Save: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Save',
+				SecondaryColor: 'stream-overlay-dashboard.PaintEditorDialog.lbl.SecondaryColor',
+				Sku: 'stream-overlay-dashboard.PaintEditorDialog.lbl.Sku'
+			},
+			msg: {
+				DeleteConfirmation: 'stream-overlay-dashboard.PaintEditorDialog.msg.DeleteConfirmation',
+				Deleted: 'stream-overlay-dashboard.PaintEditorDialog.msg.Deleted',
+				DeleteFailed: 'stream-overlay-dashboard.PaintEditorDialog.msg.DeleteFailed',
+				Saved: 'stream-overlay-dashboard.PaintEditorDialog.msg.Saved',
+				SaveFailed: 'stream-overlay-dashboard.PaintEditorDialog.msg.SaveFailed'
 			}
 		},
 		PaintSelection: {

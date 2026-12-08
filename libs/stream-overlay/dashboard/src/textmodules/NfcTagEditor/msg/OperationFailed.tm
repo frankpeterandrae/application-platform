@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><textmodules:TextModule xmlns:textmodules="http://your.namespace.uri" xmlns:xmi="http://www.omg/org/XMI" xmi:version="2.0">
+    <translation language="DE" oneTimeComment="" state="Translated">
+        <text>NFC-Zuordnung konnte nicht geändert werden.</text>
+    </translation>
+    <translation language="EN" oneTimeComment="" state="Translated">
+        <text>Failed to change NFC association.</text>
+    </translation>
+    <version>0.2.1</version>
+    <metadata>
+        <defaultText>NFC-Zuordnung konnte nicht geändert werden.</defaultText>
+        <usage>TextLabel</usage>
+        <usageDescription>NFC Tag Editor: OperationFailed</usageDescription>
+    </metadata>
+</textmodules:TextModule>

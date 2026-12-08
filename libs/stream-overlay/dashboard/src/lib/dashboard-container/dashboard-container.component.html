@@ -9,5 +9,8 @@
 		<div class="fpa-flex fpa-flex-grow-1 fpa-overflow-y-auto fpa-m-1">
 			<ng-content></ng-content>
 		</div>
+		<theme-footer>
+			<theme-status-indicator [active]="nfcStatus.active()" [color]="nfcStatus.color()" [label]="nfcStatus.label()" />
+		</theme-footer>
 	</div>
 </div>

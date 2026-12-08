@@ -8,11 +8,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { PaintId } from '@application-platform/paint';
 import { PaintSelector, PaintSelectorSlot } from '@application-platform/paint-selector';
-import { NotificationService } from '@application-platform/shared/ui-theme';
+import { IconDefinition, NotificationService } from '@application-platform/shared/ui-theme';
 import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
-import { PaintService } from '@application-platform/stream-overlay-data-access';
+import { NfcTagService, PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { provideTranslocoScope, translateSignal, TranslocoService } from '@jsverse/transloco';
+import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 import { forkJoin, take } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
@@ -30,12 +31,14 @@ import { i18nTextModules } from '../i18n/i18n';
 	standalone: true,
 	templateUrl: './paint-selection.component.html',
 	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
-	imports: [DashboardContainerComponent, PaintSwatchComponent],
+	imports: [DashboardContainerComponent, PaintSwatchComponent, FastSvgComponent],
 	styleUrl: './paint-selection.component.scss'
 })
 export class PaintSelectionComponent {
+	protected readonly IconDefinition = IconDefinition;
 	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.lbl.Title);
 	protected readonly introLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.lbl.Intro);
+	protected readonly nfcAssignedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NfcAssigned);
 
 	private readonly paintApiService = inject(PaintApiService);
 	private readonly paintService = inject(PaintService);
@@ -43,12 +46,16 @@ export class PaintSelectionComponent {
 	private readonly notificationService = inject(NotificationService);
 	private readonly translocoService = inject(TranslocoService);
 	private readonly destroyRef = inject(DestroyRef);
+	private readonly nfcTagService = inject(NfcTagService);
 
 	private selector?: PaintSelector;
 
 	private recentPaintIds: PaintId[] = [];
 
 	protected readonly slots = signal<PaintSelectorSlot[]>([]);
+	protected hasNfcTags(paintId: PaintId): boolean {
+		return this.nfcTagService.hasTags(paintId) === true;
+	}
 
 	constructor() {
 		forkJoin({

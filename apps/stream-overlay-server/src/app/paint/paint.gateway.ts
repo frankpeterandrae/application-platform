@@ -2,22 +2,24 @@
  * Copyright (c) 2026. Frank-Peter Andrä
  * All rights reserved.
  */
-import { Paint } from '@application-platform/paint';
-import { PaintRecentSelectionRepository } from '@application-platform/paint-data-access';
+
+import type { Paint } from '@application-platform/paint';
 import { PaintEvent } from '@application-platform/paint-protocol';
-import { Logger } from '@nestjs/common';
+import { Logger, OnModuleDestroy } from '@nestjs/common';
 import {
 	ConnectedSocket,
 	MessageBody,
 	OnGatewayConnection,
 	OnGatewayDisconnect,
+	OnGatewayInit,
 	SubscribeMessage,
 	WebSocketGateway,
 	WebSocketServer
 } from '@nestjs/websockets';
+import { Subscription } from 'rxjs';
 import { WebSocket, WebSocketServer as WsServer } from 'ws';
 
-import { PaintStateService } from './paint-state.service';
+import { PaintSelectionService } from './paint-selection.service';
 
 interface WebSocketMessage<T> {
 	event: string;
@@ -30,36 +32,47 @@ interface WebSocketMessage<T> {
 @WebSocketGateway({
 	path: '/ws'
 })
-export class PaintGateway implements OnGatewayConnection, OnGatewayDisconnect {
+export class PaintGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnModuleDestroy {
 	private readonly logger = new Logger(PaintGateway.name);
+
+	private subscription: Subscription | undefined;
 
 	@WebSocketServer()
 	private readonly server!: WsServer;
 
-	constructor(
-		private readonly paintStateService: PaintStateService,
-		private readonly recentPaintRepository: PaintRecentSelectionRepository
-	) {}
+	constructor(private readonly paintSelectionService: PaintSelectionService) {}
+
+	/**
+	 * Subscribes to paint selection changes after gateway initialization.
+	 */
+	public afterInit(): void {
+		this.subscription?.unsubscribe();
+
+		this.subscription = this.paintSelectionService.paintChanged$.subscribe((paint) => {
+			this.broadcast({
+				event: PaintEvent.Changed,
+				data: paint
+			});
+		});
+	}
+
+	/**
+	 * Releases the paint selection subscription.
+	 */
+	public onModuleDestroy(): void {
+		this.subscription?.unsubscribe();
+		this.subscription = undefined;
+	}
 
 	/**
 	 * Handles a newly connected WebSocket client.
-	 *
-	 * Sends the current paint to the client when one is available.
 	 *
 	 * @param client The connected WebSocket client.
 	 */
 	public handleConnection(client: WebSocket): void {
 		this.logger.log('Client connected to PaintGateway');
-		const currentPaint = this.paintStateService.getCurrentPaint();
 
-		if (currentPaint) {
-			client.send(
-				JSON.stringify({
-					event: 'paint.changed',
-					data: currentPaint
-				})
-			);
-		}
+		this.handleGetCurrent(client);
 	}
 
 	/**
@@ -72,36 +85,21 @@ export class PaintGateway implements OnGatewayConnection, OnGatewayDisconnect {
 	/**
 	 * Handles a paint selection received from a WebSocket client.
 	 *
-	 * Updates the current paint, records it as a recent selection and broadcasts
-	 * the change to connected clients.
-	 *
 	 * @param paint The selected paint.
 	 */
 	@SubscribeMessage(PaintEvent.Select)
 	public handlePaintSelect(@MessageBody() paint: Paint): void {
 		this.logger.debug(`Received paint selection: ${JSON.stringify(paint)}`);
 
-		this.paintStateService.setCurrentPaint(paint);
-
-		this.recentPaintRepository.select(paint.id);
-
-		this.broadcast({
-			event: PaintEvent.Changed,
-			data: paint
-		});
+		this.paintSelectionService.select(paint);
 	}
 
 	/**
-	 * Handles a request to clear the current paint selection from a WebSocket client.
+	 * Handles a request to clear the current paint selection.
 	 */
 	@SubscribeMessage(PaintEvent.Clear)
 	public handleClearPaint(): void {
-		this.paintStateService.clearCurrentPaint();
-
-		this.broadcast({
-			event: PaintEvent.Changed,
-			data: undefined
-		});
+		this.paintSelectionService.clear();
 	}
 
 	/**
@@ -111,7 +109,7 @@ export class PaintGateway implements OnGatewayConnection, OnGatewayDisconnect {
 	 */
 	@SubscribeMessage(PaintEvent.GetCurrent)
 	public handleGetCurrent(@ConnectedSocket() client: WebSocket): void {
-		const currentPaint = this.paintStateService.getCurrentPaint();
+		const currentPaint = this.paintSelectionService.getCurrentPaint();
 
 		if (!currentPaint) {
 			return;
@@ -135,8 +133,14 @@ export class PaintGateway implements OnGatewayConnection, OnGatewayDisconnect {
 		const payload = JSON.stringify(message);
 
 		for (const client of this.server.clients) {
-			if (client.readyState === WebSocket.OPEN) {
+			if (client.readyState !== WebSocket.OPEN) {
+				continue;
+			}
+
+			try {
 				client.send(payload);
+			} catch (error) {
+				this.logger.error('Failed to broadcast paint change.', error);
 			}
 		}
 	}

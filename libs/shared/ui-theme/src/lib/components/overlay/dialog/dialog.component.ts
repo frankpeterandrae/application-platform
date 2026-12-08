@@ -19,7 +19,10 @@ import { DIALOG_DATA } from './dialog-tokens';
 	selector: 'theme-dialog',
 	imports: [ButtonComponent],
 	templateUrl: './dialog.component.html',
-	styleUrls: ['./dialog.component.scss']
+	styleUrls: ['./dialog.component.scss'],
+	host: {
+		class: 'fpa-block fpa-width-100'
+	}
 })
 export class DialogComponent {
 	private readonly overlayRef = inject(OverlayRef);

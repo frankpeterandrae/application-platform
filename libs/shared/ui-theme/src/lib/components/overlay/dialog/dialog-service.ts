@@ -6,7 +6,6 @@
 import { type OverlayConfig, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { type ComponentType, ComponentPortal } from '@angular/cdk/portal';
 import { inject, Injectable, Injector } from '@angular/core';
-import { tap } from 'rxjs/operators';
 
 import type { DialogConfigModel } from '../../../model';
 
@@ -34,34 +33,36 @@ export class DialogService {
 			backdropClass: 'dark-backdrop',
 			panelClass: 'dialog-panel',
 			positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
-			maxWidth: '90vw'
+			width: data.settings.width ?? '50vw',
+			maxWidth: data.settings.maxWidth ?? '90vw',
+			maxHeight: data.settings.maxHeight ?? '90dvh'
 		};
+
 		const overlayRef = this.overlay.create(config);
 
 		const customInjector = Injector.create({
 			providers: [
-				{ provide: DIALOG_DATA, useValue: data },
-				{ provide: OverlayRef, useValue: overlayRef }
+				{
+					provide: DIALOG_DATA,
+					useValue: data
+				},
+				{
+					provide: OverlayRef,
+					useValue: overlayRef
+				}
 			],
 			parent: this.injector
 		});
 
 		const componentPortal = new ComponentPortal(component, null, customInjector);
+
 		overlayRef.attach(componentPortal);
 
-		// The following intentionally calls a void-returning dispose() inside the
-		// observable pipeline; silence the confusing-void-expression rule for this
-		// line because we explicitly want the side-effect and do not need the
-		// Subscription object.
-
-		overlayRef
-			.backdropClick()
-			.pipe(
-				tap(() => {
-					overlayRef.dispose();
-				})
-			)
-			.subscribe();
+		if (data.settings.closeOnBackdrop !== false) {
+			overlayRef.backdropClick().subscribe(() => {
+				overlayRef.dispose();
+			});
+		}
 
 		return overlayRef;
 	}

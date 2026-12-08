@@ -3,14 +3,15 @@
  * All rights reserved.
  */
 
-import { TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import type { Paint, PaintBrandDefinition } from '@application-platform/paint';
+import { type Paint, type PaintBrandDefinition, type PaintId } from '@application-platform/paint';
 import { NotificationService } from '@application-platform/shared/ui-theme';
-import { PaintService } from '@application-platform/stream-overlay-data-access';
+import { NfcTagService, PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { of, Subject, throwError } from 'rxjs';
-import { vi } from 'vitest';
+import { assert, vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';
 
@@ -61,6 +62,14 @@ describe('PaintSelectionComponent', () => {
 		error: vi.fn()
 	};
 
+	const assignedPaintIds = signal<ReadonlySet<PaintId>>(new Set<PaintId>());
+
+	const nfcAvailable = signal(true);
+
+	const nfcTagService = {
+		hasTags: (paintId: PaintId): boolean | undefined => (nfcAvailable() ? assignedPaintIds().has(paintId) : undefined)
+	};
+
 	beforeEach(async () => {
 		vi.clearAllMocks();
 
@@ -69,6 +78,8 @@ describe('PaintSelectionComponent', () => {
 		paintApiService.getPaints.mockReturnValue(of(paints));
 
 		paintApiService.getRecentPaints.mockReturnValue(of([]));
+		assignedPaintIds.set(new Set<PaintId>());
+		nfcAvailable.set(true);
 
 		await setupTestingModule({
 			imports: [PaintSelectionComponent],
@@ -92,6 +103,10 @@ describe('PaintSelectionComponent', () => {
 				{
 					provide: NotificationService,
 					useValue: notificationService
+				},
+				{
+					provide: NfcTagService,
+					useValue: nfcTagService
 				}
 			]
 		});
@@ -274,5 +289,108 @@ describe('PaintSelectionComponent', () => {
 		response.error(new Error('Request failed'));
 
 		expect(notificationService.error).not.toHaveBeenCalled();
+	});
+
+	describe('NFC indicators', () => {
+		let fixture: ComponentFixture<PaintSelectionComponent>;
+		let element: HTMLElement;
+
+		const nfcIndicatorSelector = '[title="NFC-Tag zugeordnet"]';
+
+		beforeEach(() => {
+			paintApiService.getRecentPaints.mockReturnValue(of(['citadel:A', 'citadel:B']));
+
+			assignedPaintIds.set(new Set<PaintId>(['citadel:A']));
+
+			fixture = TestBed.createComponent(PaintSelectionComponent);
+
+			element = fixture.nativeElement as HTMLElement;
+
+			fixture.detectChanges();
+		});
+
+		function getPaintButton(name: string): HTMLButtonElement {
+			const button = Array.from(element.querySelectorAll<HTMLButtonElement>('button')).find((item) =>
+				item.textContent?.includes(name)
+			);
+
+			assert(button);
+
+			return button;
+		}
+
+		it('should display an NFC indicator for a paint with an assigned tag', () => {
+			const button = getPaintButton('Paint A');
+
+			expect(button.querySelector(nfcIndicatorSelector)).not.toBeNull();
+		});
+
+		it('should not display an NFC indicator for a paint without an assigned tag', () => {
+			const button = getPaintButton('Paint B');
+
+			expect(button.querySelector(nfcIndicatorSelector)).toBeNull();
+		});
+
+		it('should display an NFC indicator when a tag is assigned', () => {
+			assignedPaintIds.set(new Set<PaintId>(['citadel:A', 'citadel:B']));
+
+			fixture.detectChanges();
+
+			expect(getPaintButton('Paint B').querySelector(nfcIndicatorSelector)).not.toBeNull();
+		});
+
+		it('should remove the NFC indicator when the association is deleted', () => {
+			assignedPaintIds.set(new Set<PaintId>());
+
+			fixture.detectChanges();
+
+			expect(element.querySelectorAll(nfcIndicatorSelector)).toHaveLength(0);
+		});
+
+		it('should update indicators when a tag is reassigned', () => {
+			assignedPaintIds.set(new Set<PaintId>(['citadel:B']));
+
+			fixture.detectChanges();
+
+			expect(getPaintButton('Paint A').querySelector(nfcIndicatorSelector)).toBeNull();
+
+			expect(getPaintButton('Paint B').querySelector(nfcIndicatorSelector)).not.toBeNull();
+		});
+
+		it('should hide NFC indicators when association data is unavailable', () => {
+			nfcAvailable.set(false);
+
+			fixture.detectChanges();
+
+			expect(element.querySelectorAll(nfcIndicatorSelector)).toHaveLength(0);
+		});
+
+		it('should restore NFC indicators when association data becomes available', () => {
+			nfcAvailable.set(false);
+
+			fixture.detectChanges();
+
+			expect(element.querySelectorAll(nfcIndicatorSelector)).toHaveLength(0);
+
+			nfcAvailable.set(true);
+
+			fixture.detectChanges();
+
+			expect(element.querySelectorAll(nfcIndicatorSelector)).toHaveLength(1);
+		});
+
+		it('should still select a paint with an NFC indicator', () => {
+			getPaintButton('Paint A').click();
+
+			fixture.detectChanges();
+
+			expect(paintService.selectPaint).toHaveBeenCalledExactlyOnceWith(paints[1]);
+		});
+
+		it('should include the NFC association in the accessible button name', () => {
+			const button = getPaintButton('Paint A');
+
+			expect(button.getAttribute('aria-label')).toBe('Paint A, NFC-Tag zugeordnet');
+		});
 	});
 });

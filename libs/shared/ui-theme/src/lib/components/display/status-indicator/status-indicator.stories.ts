@@ -6,6 +6,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
+import { ThemeColorDefinition } from '../../../enums';
+
 import { StatusIndicatorComponent } from './status-indicator.component';
 
 const meta: Meta<StatusIndicatorComponent> = {
@@ -14,7 +16,7 @@ const meta: Meta<StatusIndicatorComponent> = {
 	tags: ['!autodocs'],
 	args: {
 		active: false,
-		color: 'var(--fpa-success)',
+		color: ThemeColorDefinition.SUCCESS,
 		label: 'Disconnected'
 	},
 	argTypes: {

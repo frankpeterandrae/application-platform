@@ -2,10 +2,11 @@
  * Copyright (c) 2024-2026. Frank-Peter Andrä
  * All rights reserved.
  */
-import type { Overlay, OverlayRef } from '@angular/cdk/overlay';
-import { Injector } from '@angular/core';
+
+import { Overlay, type OverlayRef } from '@angular/cdk/overlay';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { Subject } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../../../../test-setup';
@@ -13,82 +14,167 @@ import { type DialogConfigModel, DialogType } from '../../../model/dialog-config
 
 import { DialogService } from './dialog-service';
 
-// Local helper types for clearer, typed mocks in tests
-type MockOverlayRef = Partial<OverlayRef> & {
-	attach: (...args: any[]) => any;
-	backdropClick: (...args: any[]) => any;
-	dispose: (...args: any[]) => any;
-};
-
-type ComponentType = new (...args: any[]) => any;
+@Component({
+	template: ''
+})
+class TestDialogComponent {}
 
 describe('DialogService', () => {
 	let service: DialogService;
-	let overlay: Overlay;
-	let createSpy: ReturnType<typeof vi.spyOn>;
-	let attachSpy: ReturnType<typeof vi.spyOn>;
-	let backdropClickSpy: ReturnType<typeof vi.spyOn>;
+	let backdropClicks: Subject<MouseEvent>;
+
+	const overlayRef = {
+		attach: vi.fn(),
+		dispose: vi.fn(),
+		backdropClick: vi.fn()
+	};
+
+	const positionStrategy = {
+		global: () => ({
+			centerHorizontally: () => ({
+				centerVertically: () => ({})
+			})
+		})
+	};
+
+	const overlay = {
+		create: vi.fn(),
+		position: vi.fn()
+	};
+
+	const defaultData: DialogConfigModel<unknown> = {
+		componentData: undefined,
+		settings: {
+			title: 'Test Dialog',
+			type: DialogType.INFO
+		}
+	};
 
 	beforeEach(async () => {
-		// Create the mock overlay ref first so we can provide an Overlay that returns it
-		const mockOverlayRef: Partial<OverlayRef> = {
-			attach: vi.fn(),
-			backdropClick: vi.fn().mockReturnValue(of(void 0)),
-			dispose: vi.fn()
-		};
+		vi.resetAllMocks();
 
-		// Minimal mock for position() chain used in DialogService
-		const mockPositionStrategy = {
-			global: () => ({ centerHorizontally: () => ({ centerVertically: () => ({}) }) })
-		};
+		backdropClicks = new Subject<MouseEvent>();
 
-		const mockOverlay = {
-			create: vi.fn().mockReturnValue(mockOverlayRef as OverlayRef),
-			position: vi.fn().mockReturnValue(mockPositionStrategy)
-		};
+		overlayRef.backdropClick.mockReturnValue(backdropClicks.asObservable());
 
-		// Provide a mocked Overlay where create() returns our mockOverlayRef
-		const dialogTokens = await import('./dialog-tokens');
-		const overlayModule = await import('@angular/cdk/overlay');
-		// Use the shared testing setup so platform/location stubs are applied.
+		overlay.create.mockReturnValue(overlayRef);
+		overlay.position.mockReturnValue(positionStrategy);
+
 		await setupTestingModule({
 			providers: [
 				DialogService,
-				{ provide: overlayModule.Overlay, useValue: mockOverlay },
-				{ provide: dialogTokens.DIALOG_DATA, useValue: mockOverlayRef },
-				Injector
+				{
+					provide: Overlay,
+					useValue: overlay
+				}
 			]
 		});
 
 		service = TestBed.inject(DialogService);
-		overlay = TestBed.inject(overlayModule.Overlay);
-
-		createSpy = vi.spyOn(overlay, 'create');
-		attachSpy = vi.spyOn(mockOverlayRef as MockOverlayRef, 'attach');
-		backdropClickSpy = vi.spyOn(mockOverlayRef as MockOverlayRef, 'backdropClick');
 	});
 
 	it('should be created', () => {
 		expect(service).toBeTruthy();
 	});
 
-	it('should open a dialog and attach the component to the overlay', () => {
-		const mockComponent: ComponentType = class {} as unknown as ComponentType; // simple dummy component constructor
-		const mockData: DialogConfigModel<any> = {
-			settings: { title: 'Test Dialog', type: DialogType.INFO },
-			componentData: 'test data'
-		};
+	it('should create an overlay and attach the component', () => {
+		const result = service.open(TestDialogComponent, defaultData);
 
-		const overlayRef = service.open(mockComponent, mockData);
+		expect(overlay.create).toHaveBeenCalledOnce();
+		expect(overlayRef.attach).toHaveBeenCalledOnce();
 
-		// Verify that Overlay.create was called with the correct config
-		expect(createSpy).toHaveBeenCalled();
-		expect(overlayRef).toBeTruthy();
+		expect(result).toBe(overlayRef as unknown as OverlayRef);
+	});
 
-		// Verify that the component was attached to the overlay
-		expect(attachSpy).toHaveBeenCalled();
+	describe('dialog dimensions', () => {
+		it('should use the default dialog dimensions', () => {
+			service.open(TestDialogComponent, defaultData);
 
-		// Verify that backdropClick was subscribed to
-		expect(backdropClickSpy).toHaveBeenCalled();
+			expect(overlay.create).toHaveBeenCalledWith(
+				expect.objectContaining({
+					width: '50vw',
+					maxWidth: '90vw',
+					maxHeight: '90dvh'
+				})
+			);
+		});
+
+		it('should use the configured dialog dimensions', () => {
+			service.open(TestDialogComponent, {
+				...defaultData,
+				settings: {
+					...defaultData.settings,
+					width: '56rem',
+					maxWidth: '80vw',
+					maxHeight: '85dvh'
+				}
+			});
+
+			expect(overlay.create).toHaveBeenCalledWith(
+				expect.objectContaining({
+					width: '56rem',
+					maxWidth: '80vw',
+					maxHeight: '85dvh'
+				})
+			);
+		});
+
+		it('should preserve default limits when only width is configured', () => {
+			service.open(TestDialogComponent, {
+				...defaultData,
+				settings: {
+					...defaultData.settings,
+					width: '32rem'
+				}
+			});
+
+			expect(overlay.create).toHaveBeenCalledWith(
+				expect.objectContaining({
+					width: '32rem',
+					maxWidth: '90vw',
+					maxHeight: '90dvh'
+				})
+			);
+		});
+	});
+
+	describe('backdrop behavior', () => {
+		it('should close on backdrop click by default', () => {
+			service.open(TestDialogComponent, defaultData);
+
+			backdropClicks.next(new MouseEvent('click'));
+
+			expect(overlayRef.dispose).toHaveBeenCalledOnce();
+		});
+
+		it('should close on backdrop click when explicitly enabled', () => {
+			service.open(TestDialogComponent, {
+				...defaultData,
+				settings: {
+					...defaultData.settings,
+					closeOnBackdrop: true
+				}
+			});
+
+			backdropClicks.next(new MouseEvent('click'));
+
+			expect(overlayRef.dispose).toHaveBeenCalledOnce();
+		});
+
+		it('should remain open when backdrop closing is disabled', () => {
+			service.open(TestDialogComponent, {
+				...defaultData,
+				settings: {
+					...defaultData.settings,
+					closeOnBackdrop: false
+				}
+			});
+
+			backdropClicks.next(new MouseEvent('click'));
+
+			expect(overlayRef.dispose).not.toHaveBeenCalled();
+
+			expect(overlayRef.backdropClick).not.toHaveBeenCalled();
+		});
 	});
 });

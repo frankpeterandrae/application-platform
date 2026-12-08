@@ -22,7 +22,7 @@ body {
 	}
 
 	@media (min-width: #{$min-width}) {
-		#{prefix.$prefix}width#{$breakpoint-prefix}-100 {
+		.#{prefix.$prefix}width#{$breakpoint-prefix}-100 {
 			width: 100%;
 		}
 

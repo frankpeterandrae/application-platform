@@ -12,6 +12,8 @@ import {
 } from '@application-platform/paint-data-access';
 import { BadRequestException, Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Put, Query } from '@nestjs/common';
 
+import { PaintNfcTagChangesService } from './paint-nfc-tag-changes.service';
+
 /** Paint payload with nullable alternatives for clients that explicitly clear the field. */
 type PaintBody = Omit<Paint, 'matchColor'> & { matchColor?: NonNullable<Paint['matchColor']> | null };
 
@@ -24,7 +26,8 @@ export class PaintController {
 		private readonly paintRepository: PaintRepository,
 		private readonly paintBrandRepository: PaintBrandRepository,
 		private readonly paintRecentSelectionRepository: PaintRecentSelectionRepository,
-		private readonly paintSnapshotService: PaintSnapshotService
+		private readonly paintSnapshotService: PaintSnapshotService,
+		private readonly paintNfcTagChangesService: PaintNfcTagChangesService
 	) {}
 
 	/**
@@ -156,6 +159,7 @@ export class PaintController {
 	@Delete('paints/:id')
 	public deletePaint(@Param('id') id: PaintId): void {
 		this.paintRepository.delete(id);
+		this.paintNfcTagChangesService.notifyChanged();
 	}
 
 	/**

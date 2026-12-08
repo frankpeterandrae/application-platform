@@ -1,0 +1,113 @@
+<!--
+  ~ Copyright (c) 2026. Frank-Peter Andrä
+  ~ All rights reserved.
+  -->
+
+<dialog
+	open
+	aria-modal="true"
+	aria-labelledby="paint-editor-dialog-title"
+	class="fpa-raised fpa-box-shadow fpa-flex fpa-flex-column fpa-p-1 fpa-width-100 fpa-pos-rel fpa-m-0 fpa-border-0"
+	cdkTrapFocus
+	[cdkTrapFocusAutoCapture]="true"
+>
+	<header
+		class="fpa-flex fpa-flex-align-items-center fpa-flex-justify-space-between fpa-border-bottom fpa-border-themed-divider fpa-pb-1"
+	>
+		<h2 id="paint-editor-dialog-title">
+			{{ data.paint?.name ?? config.settings.title }}
+		</h2>
+	</header>
+
+	<form
+		id="paint-editor-form"
+		class="fpa-flex fpa-flex-column fpa-flex-1 fpa-overflow-y-auto"
+		[formGroup]="paintForm"
+		(ngSubmit)="save()"
+	>
+		<div class="fpa-grid-column-12 fpa-grid-gutter fpa-py-1">
+			<theme-select
+				class="fpa-grid-col-end-12 fpa-grid-col-end-sm-6"
+				formControlName="brand"
+				[id]="'paint_dialog_brand'"
+				[label]="brandLabel()"
+				[options]="brandOptions"
+				[emptySelection]="true"
+			/>
+
+			<theme-input class="fpa-grid-col-end-12 fpa-grid-col-end-sm-6" [label]="skuLabel()" formControlName="sku" />
+
+			<theme-input class="fpa-grid-col-end-12" [label]="nameLabel()" formControlName="name" />
+
+			<theme-input class="fpa-grid-col-end-12 fpa-grid-col-end-sm-6" [label]="rangeLabel()" formControlName="range" />
+
+			<theme-input class="fpa-grid-col-end-12 fpa-grid-col-end-sm-6" [label]="categoryLabel()" formControlName="category" />
+
+			<theme-select
+				class="fpa-grid-col-end-12"
+				formControlName="colorGroups"
+				[id]="'paint_dialog_color_groups'"
+				[label]="colorGroupsLabel()"
+				[options]="paintColorGroups"
+				[multiple]="true"
+			/>
+
+			<theme-input class="fpa-grid-col-end-12 fpa-grid-col-end-sm-6" [label]="mainColorLabel()" formControlName="mainColor" />
+
+			<theme-input
+				class="fpa-grid-col-end-12 fpa-grid-col-end-sm-6"
+				[label]="secondaryColorLabel()"
+				formControlName="secondaryColor"
+			/>
+
+			<div class="fpa-grid-col-end-12 fpa-flex fpa-flex-column fpa-gap-05">
+				<label for="paint_match_color">
+					{{ matchColorLabel() }}
+				</label>
+
+				<textarea id="paint_match_color" formControlName="matchColor" rows="3" aria-describedby="paint_match_color_hint"></textarea>
+
+				<small id="paint_match_color_hint">
+					{{ matchColorHintLabel() }}
+				</small>
+			</div>
+
+			<theme-input class="fpa-grid-col-end-12" [label]="barcodeLabel()" formControlName="barcode" />
+		</div>
+
+		@if (data.paint; as paint) {
+			<stream-dashboard-nfc-tag-editor [paint]="paint" [paints]="data.paints" [disabled]="saving() || confirmingDelete()" />
+		}
+	</form>
+
+	<footer
+		class="fpa-flex fpa-flex-align-items-center fpa-flex-justify-space-between fpa-flex-wrap fpa-gap-05 fpa-border-top fpa-border-themed-divider fpa-pt-1"
+	>
+		<div>
+			@if (!isNew) {
+				<theme-button
+					[color]="ButtonColorDefinition.DANGER"
+					[buttonText]="deleteLabel()"
+					[disabled]="busy()"
+					(buttonClick)="deletePaint()"
+				/>
+			}
+		</div>
+
+		<div class="fpa-flex fpa-gap-05">
+			<theme-button
+				[color]="ButtonColorDefinition.DEFAULT"
+				[buttonText]="cancelLabel()"
+				[disabled]="busy()"
+				(buttonClick)="close()"
+			/>
+
+			<theme-button
+				[color]="ButtonColorDefinition.PRIMARY"
+				[buttonText]="saveLabel()"
+				[disabled]="paintForm.invalid || busy()"
+				(buttonClick)="save()"
+			/>
+		</div>
+	</footer>
+</dialog>

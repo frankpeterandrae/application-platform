@@ -58,41 +58,92 @@
 				"Title": "Stream Dashboard"
 			}
 		},
+		"NfcStatus": {
+			"lbl": {
+				"Connected": "NFC verbunden",
+				"Disabled": "NFC deaktiviert",
+				"Disconnected": "NFC getrennt",
+				"Error": "NFC-Fehler",
+				"Unavailable": "NFC nicht verfügbar"
+			}
+		},
+		"NfcTagEditor": {
+			"lbl": {
+				"Active": "Anlernmodus aktiv",
+				"Cancel": "Abbrechen",
+				"Confirm": "Bestätigen",
+				"Inactive": "Anlernmodus inaktiv",
+				"Occupied": "Anlernmodus bereits belegt",
+				"ReassignTitle": "NFC-Tag neu zuordnen",
+				"Remove": "Entfernen",
+				"RemoveTitle": "NFC-Zuordnung entfernen",
+				"Title": "NFC-Tags"
+			},
+			"msg": {
+				"AlreadyAssigned": "NFC-Tag ist dieser Farbe bereits zugeordnet.",
+				"Assigned": "NFC-Tag erfolgreich zugeordnet.",
+				"Empty": "Keine NFC-Tags zugeordnet.",
+				"LearningFailed": "Anlernmodus konnte nicht aktiviert werden.",
+				"OperationFailed": "NFC-Zuordnung konnte nicht geändert werden.",
+				"PersistenceHint": "NFC-Zuordnungen werden sofort gespeichert.",
+				"ReassignConfirmation": "Soll der NFC-Tag „{{uid}}“ von „{{previousName}}“ zu „{{nextName}}“ umgeordnet werden?",
+				"Reassigned": "NFC-Tag erfolgreich neu zugeordnet.",
+				"RemoveConfirmation": "Soll die Zuordnung des NFC-Tags „{{uid}}“ wirklich entfernt werden?",
+				"Removed": "NFC-Zuordnung erfolgreich entfernt.",
+				"ScanHint": "NFC-Tag an den Leser halten.",
+				"Unavailable": "NFC-Zuordnungen nicht verfügbar."
+			}
+		},
 		"PaintEditor": {
+			"lbl": {
+				"Brand": "Hersteller",
+				"ColorGroup": "Farbgruppe",
+				"Export": "Farbdaten exportieren",
+				"NewPaint": "Neue Farbe",
+				"NfcAssigned": "NFC-Tag zugeordnet",
+				"NfcFilter": "NFC-Zuordnung",
+				"NfcFilterAll": "Alle",
+				"NfcFilterAssigned": "Mit NFC",
+				"NfcFilterUnassigned": "Ohne NFC",
+				"NoColorGroup": "Keine ColorGroup zugewiesen",
+				"Retry": "Erneut versuchen",
+				"Search": "Suche",
+				"Title": "Farbeditor",
+				"Unassigned": "Ohne Zuordnung"
+			},
+			"msg": {
+				"ExportFailed": "Export fehlgeschlagen.",
+				"ExportPending": "Export läuft …",
+				"ExportSuccess": "Farbdaten exportiert.",
+				"NfcTagsLoadFailed": "NFC-Zuordnungen konnten nicht geladen werden.",
+				"NfcTagsLoading": "NFC-Zuordnungen werden geladen …",
+				"SaveSuccess": "Erfolgreich gespeichert"
+			}
+		},
+		"PaintEditorDialog": {
 			"lbl": {
 				"Barcode": "Barcode",
 				"Brand": "Hersteller",
 				"Cancel": "Abbrechen",
 				"Category": "Kategorie",
-				"ColorGroup": "Farbgruppe",
 				"ColorGroups": "Farbgruppen",
 				"Delete": "Löschen",
 				"DeleteTitle": "Farbe löschen",
-				"Export": "Farbdaten exportieren",
 				"MainColor": "Hauptfarbe",
 				"MatchColor": "Alternativfarbe",
 				"MatchColorHint": "Eine Alternativfarbe pro Zeile, z. B. Word Bearers Red (GW).",
 				"Name": "Name",
-				"NewPaint": "Neue Farbe",
-				"NoColorGroup": "Keine ColorGroup zugewiesen",
 				"Range": "Sortiment",
 				"Save": "Speichern",
-				"Search": "Suche",
 				"SecondaryColor": "Sekundärfarbe",
-				"Sku": "SKU",
-				"Title": "Farbeditor",
-				"Unassigned": "Ohne Zuordnung"
+				"Sku": "SKU"
 			},
 			"msg": {
 				"DeleteConfirmation": "Soll \"{{name}}\" wirklich gelöscht werden?",
 				"Deleted": "Farbe erfolgreich gelöscht.",
 				"DeleteFailed": "Farbe konnte nicht gelöscht werden.",
-				"ExportFailed": "Export fehlgeschlagen.",
-				"ExportPending": "Export läuft …",
-				"ExportSuccess": "Farbdaten exportiert.",
 				"Saved": "Farbe erfolgreich gespeichert.",
-				"SaveFailed": "Farbe konnte nicht gespeichert werden.",
-				"SaveSuccess": "Erfolgreich gespeichert"
+				"SaveFailed": "Farbe konnte nicht gespeichert werden."
 			}
 		},
 		"PaintSelection": {

@@ -3,141 +3,100 @@
   ~ All rights reserved.
   -->
 <stream-dashboard-container>
-	<div class="fpa-flex-grow-1 fpa-grid-12 fpa-grid-gutter">
-		<aside class="fpa-flex fpa-flex-column fpa-height-100 fpa-grid-col-end-8">
-			<div class="sto-paint-editor__header">
-				<h1>{{ titleLabel() }}</h1>
+	<section class="fpa-flex fpa-flex-column fpa-flex-grow-1 fpa-height-100">
+		<div class="sto-paint-editor__header">
+			<h1>{{ titleLabel() }}</h1>
 
-				<div class="sto-paint-editor__actions">
-					<theme-button
-						[color]="ButtonColorDefinition.DEFAULT"
-						[buttonText]="exportLabel()"
-						[disabled]="isExporting()"
-						(buttonClick)="exportPaints()"
-					></theme-button>
-					<theme-button
-						[color]="ButtonColorDefinition.PRIMARY"
-						[buttonText]="newPaintLabel()"
-						(buttonClick)="createPaint()"
-					></theme-button>
-				</div>
+			<div class="sto-paint-editor__actions">
+				<theme-button
+					[color]="ButtonColorDefinition.DEFAULT"
+					[buttonText]="exportLabel()"
+					[disabled]="isExporting()"
+					(buttonClick)="exportPaints()"
+				></theme-button>
+				<theme-button
+					[color]="ButtonColorDefinition.PRIMARY"
+					[buttonText]="newPaintLabel()"
+					(buttonClick)="createPaint()"
+				></theme-button>
 			</div>
+		</div>
 
-			<theme-select
-				[id]="'brand_selection'"
-				[label]="brandLabel()"
-				[options]="brandOptions()"
-				[emptySelection]="true"
-				[ngModel]="selectedBrand()"
-				(ngModelChange)="selectedBrand.set($event)"
-			></theme-select>
+		<theme-select
+			[id]="'brand_selection'"
+			[label]="brandLabel()"
+			[options]="brandOptions()"
+			[emptySelection]="true"
+			[ngModel]="selectedBrand()"
+			(ngModelChange)="selectedBrand.set($event)"
+		></theme-select>
 
-			<theme-select
-				[id]="'color_group_filter'"
-				[label]="colorGroupLabel()"
-				[options]="colorGroupFilterOptions()"
-				[emptySelection]="true"
-				[ngModel]="selectedColorGroup()"
-				(ngModelChange)="selectedColorGroup.set($event)"
-			></theme-select>
+		<theme-select
+			[id]="'color_group_filter'"
+			[label]="colorGroupLabel()"
+			[options]="colorGroupFilterOptions()"
+			[emptySelection]="true"
+			[ngModel]="selectedColorGroup()"
+			(ngModelChange)="selectedColorGroup.set($event)"
+		></theme-select>
 
-			<theme-input [label]="searchLabel()" (valueChange)="searchTerm.set($event)" />
+		<theme-select
+			[id]="'nfc_filter'"
+			[label]="nfcFilterLabel()"
+			[options]="nfcFilterOptions()"
+			[emptySelection]="false"
+			[disabled]="!nfcTagsAvailable()"
+			[ngModel]="selectedNfcFilter()"
+			(ngModelChange)="selectedNfcFilter.set($event)"
+		/>
 
-			<div class="fpa-flex-1 fpa-grid-12 fpa-grid-gutter fpa-overflow-auto">
-				@for (paint of filteredPaints(); track paint.id) {
-					<button
-						type="button"
-						class="sto-paint-editor__item fpa-grid-col-end-2"
-						[class.sto-paint-editor__item--selected]="selectedPaint()?.id === paint.id"
-						(click)="editPaint(paint)"
-					>
-						@if (!paint.colorGroups?.length) {
-							<span class="sto-paint-editor-warning" [title]="noColorGroupLabel()" [attr.aria-label]="noColorGroupLabel()">
-								<fast-svg [name]="IconDefinition.ATTENTION" [size]="'16'"></fast-svg>
-							</span>
-						}
-						<span class="sto-paint-editor__color">
-							<fpa-shared-ui-paint-swatch [paint]="paint" />
-						</span>
+		@if (nfcTagsLoading()) {
+			<small>
+				<output>{{ nfcTagsLoadingLabel() }}</output>
+			</small>
+		}
 
-						<span>
-							<strong>{{ paint.name }}</strong>
-							<small>{{ paint.sku }}</small>
-						</span>
-					</button>
-				}
+		@if (nfcTagsError() !== null) {
+			<div class="fpa-flex fpa-flex-align-items-center fpa-gap-05">
+				<small role="alert">
+					{{ nfcTagsLoadFailedLabel() }}
+				</small>
+
+				<theme-button [color]="ButtonColorDefinition.DEFAULT" [buttonText]="retryLabel()" (buttonClick)="refreshNfcTags()" />
 			</div>
-		</aside>
+		}
 
-		<main class="fpa-grid-col-end-4">
-			<h2>
-				@if (isNew()) {
-					{{ newPaintLabel() }}
-				} @else {
-					{{ selectedPaint()?.name }}
-				}
-			</h2>
+		<theme-input [label]="searchLabel()" (valueChange)="searchTerm.set($event)" />
 
-			<form [formGroup]="paintForm" (ngSubmit)="save()">
-				<theme-select
-					formControlName="brand"
-					[id]="'brand_selection'"
-					[label]="brandLabel()"
-					[options]="brandOptions()"
-					[emptySelection]="true"
-				></theme-select>
-
-				<theme-input [label]="skuLabel()" formControlName="sku" />
-
-				<theme-input [label]="nameLabel()" formControlName="name" />
-
-				<theme-input [label]="rangeLabel()" formControlName="range" />
-
-				<theme-input [label]="categoryLabel()" formControlName="category" />
-
-				<theme-select
-					formControlName="colorGroups"
-					[id]="'color_groups'"
-					[label]="colorGroupsLabel()"
-					[options]="paintColorGroups"
-					[multiple]="true"
-				></theme-select>
-
-				<theme-input [label]="mainColorLabel()" formControlName="mainColor" />
-
-				<theme-input [label]="secondaryColorLabel()" formControlName="secondaryColor" />
-
-				<div class="sto-paint-editor__matches">
-					<label for="paint_match_color">{{ matchColorLabel() }}</label>
-					<textarea
-						id="paint_match_color"
-						formControlName="matchColor"
-						rows="3"
-						aria-describedby="paint_match_color_hint"
-					></textarea>
-					<small id="paint_match_color_hint">{{ matchColorHintLabel() }}</small>
-				</div>
-
-				<theme-input [label]="barcodeLabel()" formControlName="barcode" />
-
-				<div class="fpa-flex fpa-flex-justify-end fpa-pt-2">
-					@if (!isNew()) {
-						<theme-button
-							class="fpa-pr-1"
-							[color]="ButtonColorDefinition.WARNING"
-							[buttonText]="deleteLabel()"
-							(click)="deletePaint()"
-						></theme-button>
+		<div class="fpa-flex-1 fpa-grid-12 fpa-grid-gutter fpa-overflow-auto">
+			@for (paint of filteredPaints(); track paint.id) {
+				<button type="button" class="sto-paint-editor__item fpa-grid-col-end-2" (click)="editPaint(paint)">
+					@if (!paint.colorGroups?.length) {
+						<span class="sto-paint-editor-warning" [title]="noColorGroupLabel()" [attr.aria-label]="noColorGroupLabel()">
+							<fast-svg [name]="IconDefinition.ATTENTION" [size]="'16'"></fast-svg>
+						</span>
 					}
+					<span class="sto-paint-editor__color">
+						<fpa-shared-ui-paint-swatch [paint]="paint" />
+					</span>
 
-					<theme-button
-						[color]="ButtonColorDefinition.PRIMARY"
-						[buttonText]="saveLabel()"
-						[type]="'submit'"
-						[disabled]="paintForm.invalid"
-					></theme-button>
-				</div>
-			</form>
-		</main>
-	</div>
+					<span class="fpa-flex fpa-flex-column fpa-flex-grow-1">
+						<strong>{{ paint.name }}</strong>
+						<small>{{ paint.sku }}</small>
+					</span>
+
+					@if (hasNfcTags(paint.id)) {
+						<span
+							class="fpa-flex fpa-flex-align-items-center fpa-flex-shrink-0"
+							[title]="nfcAssignedLabel()"
+							[attr.aria-label]="hasNfcTags(paint.id) ? paint.name + ' ' + paint.sku + ', ' + nfcAssignedLabel() : null"
+							aria-hidden="true"
+						>
+							<fast-svg [name]="IconDefinition.NFC" [size]="'22'" />
+						</span>
+					}
+				</button>
+			}
+		</div>
+	</section>
 </stream-dashboard-container>
