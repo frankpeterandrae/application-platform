@@ -58,41 +58,92 @@
 				"Title": "Stream Dashboard"
 			}
 		},
+		"NfcStatus": {
+			"lbl": {
+				"Connected": "NFC connected",
+				"Disabled": "NFC disabled",
+				"Disconnected": "NFC disconnected",
+				"Error": "NFC error",
+				"Unavailable": "NFC unavailable"
+			}
+		},
+		"NfcTagEditor": {
+			"lbl": {
+				"Active": "Learning mode active",
+				"Cancel": "Cancel",
+				"Confirm": "Confirm",
+				"Inactive": "Learning mode inactive",
+				"Occupied": "Learning mode occupied",
+				"ReassignTitle": "Reassign NFC tag",
+				"Remove": "Remove",
+				"RemoveTitle": "Remove NFC association",
+				"Title": "NFC tags"
+			},
+			"msg": {
+				"AlreadyAssigned": "NFC tag is already assigned to this paint.",
+				"Assigned": "NFC tag assigned successfully.",
+				"Empty": "No NFC tags assigned.",
+				"LearningFailed": "Failed to activate learning mode.",
+				"OperationFailed": "Failed to change NFC association.",
+				"PersistenceHint": "NFC associations are saved immediately.",
+				"ReassignConfirmation": "Reassign NFC tag “{{uid}}” from “{{previousName}}” to “{{nextName}}”?",
+				"Reassigned": "NFC tag reassigned successfully.",
+				"RemoveConfirmation": "Remove the association of NFC tag “{{uid}}”?",
+				"Removed": "NFC association removed successfully.",
+				"ScanHint": "Hold an NFC tag near the reader.",
+				"Unavailable": "NFC associations unavailable."
+			}
+		},
 		"PaintEditor": {
+			"lbl": {
+				"Brand": "Manufacturer",
+				"ColorGroup": "Color group",
+				"Export": "Export paint data",
+				"NewPaint": "New paint",
+				"NfcAssigned": "NFC tag assigned",
+				"NfcFilter": "NFC association",
+				"NfcFilterAll": "All",
+				"NfcFilterAssigned": "NFC",
+				"NfcFilterUnassigned": "No NFC",
+				"NoColorGroup": "No color group assigned",
+				"Retry": "Retry",
+				"Search": "Search",
+				"Title": "Paint editor",
+				"Unassigned": "Unassigned"
+			},
+			"msg": {
+				"ExportFailed": "Export failed.",
+				"ExportPending": "Export in progress …",
+				"ExportSuccess": "Paint data exported.",
+				"NfcTagsLoadFailed": "Failed to load NFC tag associations.",
+				"NfcTagsLoading": "Loading NFC tag associations …",
+				"SaveSuccess": "Saved successfully"
+			}
+		},
+		"PaintEditorDialog": {
 			"lbl": {
 				"Barcode": "Barcode",
 				"Brand": "Manufacturer",
 				"Cancel": "Cancel",
 				"Category": "Category",
-				"ColorGroup": "Color group",
 				"ColorGroups": "Color groups",
 				"Delete": "Delete",
 				"DeleteTitle": "Delete paint",
-				"Export": "Export paint data",
 				"MainColor": "Main color",
 				"MatchColor": "Matching paint",
 				"MatchColorHint": "Enter one matching paint per line, e.g. Word Bearers Red (GW).",
 				"Name": "Name",
-				"NewPaint": "New paint",
-				"NoColorGroup": "No color group assigned",
 				"Range": "Range",
 				"Save": "Save",
-				"Search": "Search",
 				"SecondaryColor": "Secondary color",
-				"Sku": "SKU",
-				"Title": "Paint editor",
-				"Unassigned": "Unassigned"
+				"Sku": "SKU"
 			},
 			"msg": {
 				"DeleteConfirmation": "Do you really want to delete \"{{name}}\"?",
 				"Deleted": "Paint successfully deleted.",
 				"DeleteFailed": "Could not delete paint.",
-				"ExportFailed": "Export failed.",
-				"ExportPending": "Export in progress …",
-				"ExportSuccess": "Paint data exported.",
 				"Saved": "Paint successfully saved.",
-				"SaveFailed": "Could not save paint.",
-				"SaveSuccess": "Saved successfully"
+				"SaveFailed": "Could not save paint."
 			}
 		},
 		"PaintSelection": {

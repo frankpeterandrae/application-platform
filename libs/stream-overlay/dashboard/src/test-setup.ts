@@ -5,8 +5,10 @@
 
 // Ensure the Angular JIT compiler is loaded for tests that require runtime compilation fallback.
 import '@angular/compiler';
+import { signal } from '@angular/core';
 import { TestBed, type TestModuleMetadata } from '@angular/core/testing';
 import { Scopes } from '@application-platform/shared-ui';
+import { NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { setupTestingModule as sharedSetup } from '@application-platform/testing';
 import '@application-platform/testing/analog';
 import { TranslocoService } from '@jsverse/transloco';
@@ -22,6 +24,17 @@ import en from './assets/i18n/en.json';
  * @returns A promise that resolves when the testing module has been compiled.
  */
 export async function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
+	providers.unshift({
+		provide: NfcTagService,
+		useValue: {
+			available: signal(true).asReadonly(),
+			loading: signal(false).asReadonly(),
+			error: signal<string | null>(null).asReadonly(),
+			hasTags: () => false,
+			refresh: () => undefined
+		}
+	});
+
 	await sharedSetup(
 		{ imports, providers, declarations },
 		{ en, de, [`${Scopes.STREAM_DASHBOARD}/en`]: en, [`${Scopes.STREAM_DASHBOARD}/de`]: de },

@@ -4,10 +4,7 @@
  */
 
 import { Component } from '@angular/core';
-import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
-import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
-
-import { i18nTextModules } from '../../../i18n/i18n';
+import { LOGGER_SOURCE } from '@application-platform/shared-ui';
 
 /**
  * Displays the application footer.
@@ -15,10 +12,11 @@ import { i18nTextModules } from '../../../i18n/i18n';
 @Component({
 	selector: 'theme-footer',
 	templateUrl: './footer.component.html',
-	providers: [{ provide: LOGGER_SOURCE, useValue: 'FooterComponent' }, provideTranslocoScope(Scopes.THEME)]
+	host: {
+		class: 'fpa-block fpa-flex-shrink-0'
+	},
+	providers: [{ provide: LOGGER_SOURCE, useValue: 'FooterComponent' }]
 })
 export class FooterComponent {
-	protected readonly copyrightLabel = translateSignal(i18nTextModules['shared-ui-theme'].FooterComponent.lbl.Copyright);
-
-	public readonly i18nTextModules = i18nTextModules['shared-ui-theme'];
+	protected readonly copyrightYear = new Date().getFullYear();
 }

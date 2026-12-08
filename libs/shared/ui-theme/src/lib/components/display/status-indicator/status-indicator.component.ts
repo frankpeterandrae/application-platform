@@ -5,6 +5,8 @@
 
 import { Component, input } from '@angular/core';
 
+import { ThemeColorDefinition } from '../../../enums';
+
 /**
  * Displays an externally controlled LED with a visible status label.
  *
@@ -29,7 +31,7 @@ export class StatusIndicatorComponent {
 	public readonly active = input(false);
 
 	/** CSS color of the illuminated LED. */
-	public readonly color = input<string>('var(--fpa-success)');
+	public readonly color = input<string>(ThemeColorDefinition.SUCCESS);
 
 	/** Visible, already translated status description. */
 	public readonly label = input<string>('');

@@ -6,7 +6,7 @@
 import type { Db } from '@application-platform/data-db';
 import type { PaintBrandDefinition } from '@application-platform/paint';
 
-import type { PaintSnapshotService } from '../service/paint-snapshot.service';
+import type { PaintSnapshotService } from '../services/paint-snapshot.service';
 
 interface PaintBrandRow {
 	id: string;

@@ -1,0 +1,52 @@
+<!--
+  ~ Copyright (c) 2026. Frank-Peter Andrä
+  ~ All rights reserved.
+  -->
+
+<section class="fpa-flex fpa-flex-column fpa-gap-05 fpa-border-top fpa-border-themed-divider fpa-py-1">
+	<header class="fpa-flex fpa-flex-align-items-center fpa-flex-justify-space-between fpa-flex-wrap fpa-gap-05">
+		<h3>{{ titleLabel() }}</h3>
+
+		<small>
+			<output>
+				@if (active()) {
+					{{ activeLabel() }}
+				} @else if (occupied()) {
+					{{ occupiedLabel() }}
+				} @else {
+					{{ inactiveLabel() }}
+				}
+			</output>
+		</small>
+	</header>
+
+	@if (active()) {
+		<p>{{ scanHintLabel() }}</p>
+	}
+
+	<small>{{ persistenceHintLabel() }}</small>
+
+	@if (!available()) {
+		<p>
+			<output>{{ unavailableLabel() }}</output>
+		</p>
+	} @else if (tags().length === 0) {
+		<p>{{ emptyLabel() }}</p>
+	} @else {
+		<ul class="fpa-flex fpa-flex-column fpa-gap-05">
+			@for (tag of tags(); track tag.uid) {
+				<li class="fpa-surface fpa-flex fpa-flex-align-items-center fpa-flex-justify-space-between fpa-p-05">
+					<code>{{ tag.uid }}</code>
+
+					<theme-button
+						[color]="ButtonColorDefinition.DANGER"
+						[icon]="IconDefinition.TRASH_CAN"
+						[buttonText]="removeLabel()"
+						[disabled]="disabled() || busy()"
+						(buttonClick)="removeTag(tag)"
+					/>
+				</li>
+			}
+		</ul>
+	}
+</section>

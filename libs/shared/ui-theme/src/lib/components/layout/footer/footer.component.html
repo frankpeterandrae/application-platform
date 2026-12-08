@@ -3,6 +3,12 @@
   ~ All rights reserved.
   -->
 
-<footer class="fpa-surface">
-	&copy; 2024 Frank-Peter Andrä. <span>{{ copyrightLabel() }}</span>
+<footer
+	class="fpa-surface fpa-flex fpa-flex-align-items-center fpa-flex-justify-space-between fpa-flex-wrap fpa-gap-1 fpa-px-1 fpa-py-05 fpa-border-top fpa-border-themed-divider"
+>
+	<div class="fpa-flex fpa-flex-align-items-center fpa-flex-wrap fpa-gap-1">
+		<ng-content />
+	</div>
+
+	<div>&copy; 2024–{{ copyrightYear }} Frank-Peter Andrä</div>
 </footer>

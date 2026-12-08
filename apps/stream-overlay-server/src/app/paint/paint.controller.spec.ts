@@ -12,6 +12,7 @@ import type {
 } from '@application-platform/paint-data-access';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { PaintNfcTagChangesService } from './paint-nfc-tag-changes.service';
 import { PaintController } from './paint.controller';
 
 describe('PaintController', () => {
@@ -34,6 +35,10 @@ describe('PaintController', () => {
 
 	const paintRecentSelectionRepository = {
 		findRecent: vi.fn()
+	};
+
+	const paintNfcTagChangesService = {
+		notifyChanged: vi.fn()
 	};
 
 	const paintSnapshotService = { export: vi.fn() };
@@ -60,7 +65,8 @@ describe('PaintController', () => {
 			paintRepository as unknown as PaintRepository,
 			paintBrandRepository as unknown as PaintBrandRepository,
 			paintRecentSelectionRepository as unknown as PaintRecentSelectionRepository,
-			paintSnapshotService as unknown as PaintSnapshotService
+			paintSnapshotService as unknown as PaintSnapshotService,
+			paintNfcTagChangesService as unknown as PaintNfcTagChangesService
 		);
 	});
 
@@ -194,6 +200,24 @@ describe('PaintController', () => {
 				expect(paintRepository.update).not.toHaveBeenCalled();
 			}
 		);
+
+		it('should notify about potential NFC association changes after deleting a paint', () => {
+			controller.deletePaint(paint.id);
+
+			expect(paintNfcTagChangesService.notifyChanged).toHaveBeenCalledOnce();
+
+			expect(paintRepository.delete).toHaveBeenCalledBefore(paintNfcTagChangesService.notifyChanged);
+		});
+
+		it('should not notify about NFC changes when paint deletion fails', () => {
+			paintRepository.delete.mockImplementationOnce(() => {
+				throw new Error('Database error');
+			});
+
+			expect(() => controller.deletePaint(paint.id)).toThrow('Database error');
+
+			expect(paintNfcTagChangesService.notifyChanged).not.toHaveBeenCalled();
+		});
 	});
 
 	it('should return recent paint ids', () => {

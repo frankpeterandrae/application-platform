@@ -3,12 +3,19 @@
  * All rights reserved.
  */
 
-import { Component } from '@angular/core';
-import { MenuItem, SidebarComponent, ThemeModeSelectComponent } from '@application-platform/shared/ui-theme';
+import { Component, inject } from '@angular/core';
+import {
+	FooterComponent,
+	MenuItem,
+	SidebarComponent,
+	StatusIndicatorComponent,
+	ThemeModeSelectComponent
+} from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../i18n/i18n';
+import { NfcStatusIndicatorService } from '../services/nfc-status-indicator.service';
 
 /**
  * Provides the shared dashboard layout and sidebar navigation.
@@ -16,7 +23,7 @@ import { i18nTextModules } from '../i18n/i18n';
 @Component({
 	selector: 'stream-dashboard-container',
 	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
-	imports: [SidebarComponent, ThemeModeSelectComponent],
+	imports: [SidebarComponent, ThemeModeSelectComponent, FooterComponent, StatusIndicatorComponent],
 	templateUrl: './dashboard-container.component.html'
 })
 export class DashboardContainerComponent {
@@ -24,6 +31,8 @@ export class DashboardContainerComponent {
 	private readonly paintEditorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.PaintEditor);
 	private readonly streamInfoMenuLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.StreamInfoMenu);
 	private readonly configMenuLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.ConfigMenu);
+
+	protected readonly nfcStatus = inject(NfcStatusIndicatorService);
 
 	/**
 	 * Returns the menu items displayed in the dashboard sidebar.

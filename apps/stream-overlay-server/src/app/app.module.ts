@@ -5,9 +5,8 @@
 
 import { Module } from '@nestjs/common';
 
-import { PaintDataModule } from './paint/paint-data.module';
-import { PaintStateService } from './paint/paint-state.service';
-import { PaintGateway } from './paint/paint.gateway';
+import { NfcModule } from './nfc/nfc.module';
+import { PaintModule } from './paint/paint.module';
 import { StreamStateService } from './stream/stream-state.service';
 import { StreamGateway } from './stream/stream.gateway';
 import { TwitchModule } from './twitch/twitch.module';
@@ -16,8 +15,8 @@ import { TwitchModule } from './twitch/twitch.module';
  * Root module for the stream overlay server.
  */
 @Module({
-	imports: [PaintDataModule, TwitchModule],
+	imports: [PaintModule, TwitchModule, NfcModule],
 	controllers: [],
-	providers: [PaintGateway, PaintStateService, StreamGateway, StreamStateService]
+	providers: [StreamGateway, StreamStateService]
 })
 export class AppModule {}

@@ -17,6 +17,10 @@ interface DialogSettings {
 	content?: string;
 	acceptText?: string;
 	declineText?: string;
+	closeOnBackdrop?: boolean;
+	width?: string;
+	maxWidth?: string;
+	maxHeight?: string;
 	onClose?: () => void;
 	onAccept?: () => void;
 	onDecline?: () => void;

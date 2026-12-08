@@ -6,6 +6,7 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { setupTestingModule } from '../../../../test-setup';
+import { ThemeColorDefinition } from '../../../enums';
 
 import { StatusIndicatorComponent } from './status-indicator.component';
 
@@ -49,7 +50,7 @@ describe('StatusIndicatorComponent', () => {
 	});
 
 	it('should use the default color', () => {
-		expect(host.style.getPropertyValue('--fpa-status-indicator-color')).toBe('var(--fpa-success)');
+		expect(host.style.getPropertyValue('--fpa-status-indicator-color')).toBe(ThemeColorDefinition.SUCCESS);
 	});
 
 	it('should accept a custom color', () => {

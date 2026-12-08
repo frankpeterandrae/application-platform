@@ -3,16 +3,20 @@
  * All rights reserved.
  */
 
+import { signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import type { Paint } from '@application-platform/paint';
-import { DialogComponent, DialogService, DialogType, NotificationService } from '@application-platform/shared/ui-theme';
+import type { Paint, PaintId } from '@application-platform/paint';
+import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared/ui-theme';
+import { NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { of, Subject, throwError } from 'rxjs';
 import { assert, vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';
 
+import type { PaintEditorDialogData } from './paint-editor-dialog/paint-editor-dialog-data.model';
+import { PaintEditorDialogComponent } from './paint-editor-dialog/paint-editor-dialog.component';
 import { PaintEditorComponent } from './paint-editor.component';
 
 describe('PaintEditorComponent', () => {
@@ -32,10 +36,7 @@ describe('PaintEditorComponent', () => {
 	const paintApiService = {
 		getBrands: vi.fn(() => of([])),
 		getPaints: vi.fn(() => of([paint])),
-		exportPaints: vi.fn(),
-		createPaint: vi.fn(),
-		updatePaint: vi.fn(),
-		deletePaint: vi.fn()
+		exportPaints: vi.fn()
 	};
 
 	const notificationService = {
@@ -46,12 +47,49 @@ describe('PaintEditorComponent', () => {
 		dismiss: vi.fn()
 	};
 
+	const dialogRef = {
+		dispose: vi.fn(),
+		detachments: vi.fn(() => new Subject<void>())
+	};
+
 	const dialogService = {
-		open: vi.fn()
+		open: vi.fn((_component: unknown, _config: DialogConfigModel<PaintEditorDialogData>) => dialogRef)
+	};
+
+	const secondPaint: Paint = {
+		...paint,
+		id: 'two-thin-coats:21-04',
+		sku: '21-04',
+		name: 'Test Paint'
+	};
+
+	const nfcAvailable = signal(true);
+	const nfcLoading = signal(false);
+	const nfcError = signal<string | null>(null);
+
+	const assignedPaintIds = signal<ReadonlySet<PaintId>>(new Set<PaintId>());
+
+	const nfcTagService = {
+		available: nfcAvailable.asReadonly(),
+		loading: nfcLoading.asReadonly(),
+		error: nfcError.asReadonly(),
+
+		hasTags: (paintId: PaintId): boolean | undefined => {
+			return nfcAvailable() ? assignedPaintIds().has(paintId) : undefined;
+		},
+
+		refresh: vi.fn()
 	};
 
 	beforeEach(async () => {
 		vi.clearAllMocks();
+		nfcAvailable.set(true);
+		nfcLoading.set(false);
+		nfcError.set(null);
+
+		assignedPaintIds.set(new Set<PaintId>([paint.id]));
+
+		paintApiService.getPaints.mockReturnValue(of([paint, secondPaint]));
 
 		await setupTestingModule({
 			imports: [PaintEditorComponent],
@@ -71,6 +109,10 @@ describe('PaintEditorComponent', () => {
 				{
 					provide: ActivatedRoute,
 					useValue: {}
+				},
+				{
+					provide: NfcTagService,
+					useValue: nfcTagService
 				}
 			]
 		});
@@ -107,51 +149,9 @@ describe('PaintEditorComponent', () => {
 		fixture.detectChanges();
 	}
 
-	/**
-	 * Submits the paint form.
-	 */
-	function submitForm(): void {
-		const form = editor.querySelector('form');
-
-		assert(form);
-
-		form.dispatchEvent(new Event('submit'));
-		fixture.detectChanges();
-	}
-
 	it('should load brands and paints on creation', () => {
 		expect(paintApiService.getBrands).toHaveBeenCalledTimes(1);
 		expect(paintApiService.getPaints).toHaveBeenCalledTimes(1);
-	});
-
-	it('should load, add and clear alternative paints', () => {
-		paintApiService.updatePaint.mockReturnValue(of(paint));
-
-		selectPaint();
-
-		const input = editor.querySelector<HTMLTextAreaElement>('#paint_match_color');
-
-		assert(input);
-
-		expect(input.value).toBe('Word Bearers Red (GW)');
-
-		const submit = (value: string): void => {
-			input.value = value;
-			input.dispatchEvent(new Event('input'));
-			submitForm();
-		};
-
-		submit('Word Bearers Red (GW)\n\n Chaotic Red (AP) \nNocturnal Red (VGC)');
-		submit(' \n');
-
-		expect(paintApiService.updatePaint).toHaveBeenCalledTimes(2);
-
-		expect(paintApiService.updatePaint).toHaveBeenNthCalledWith(1, {
-			...paint,
-			matchColor: ['Word Bearers Red (GW)', 'Chaotic Red (AP)', 'Nocturnal Red (VGC)']
-		});
-
-		expect(paintApiService.updatePaint.mock.calls[1][0]).not.toHaveProperty('matchColor');
 	});
 
 	describe('exporting paints', () => {
@@ -235,164 +235,160 @@ describe('PaintEditorComponent', () => {
 		});
 	});
 
-	describe('updating paints', () => {
-		it('should notify about a successful update', () => {
-			paintApiService.updatePaint.mockReturnValueOnce(of(paint));
+	describe('NFC filter', () => {
+		function getPaintItems(): HTMLElement[] {
+			return Array.from(editor.querySelectorAll<HTMLElement>('.sto-paint-editor__item'));
+		}
 
-			selectPaint();
-			submitForm();
+		function setNfcFilter(value: 'all' | 'nfc' | 'no-nfc'): void {
+			const component = fixture.componentInstance as unknown as {
+				selectedNfcFilter: {
+					set: (value: 'all' | 'nfc' | 'no-nfc') => void;
+				};
+			};
 
-			expect(paintApiService.updatePaint).toHaveBeenCalledExactlyOnceWith(paint);
+			component.selectedNfcFilter.set(value);
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbe erfolgreich gespeichert.');
+			fixture.detectChanges();
+		}
 
-			expect(notificationService.error).not.toHaveBeenCalled();
+		it('should display all paints by default', () => {
+			expect(getPaintItems()).toHaveLength(2);
 		});
 
-		it('should notify about a failed update', () => {
-			paintApiService.updatePaint.mockReturnValueOnce(throwError(() => new Error('Update failed')));
+		it('should display only paints with NFC tags', () => {
+			setNfcFilter('nfc');
 
-			selectPaint();
-			submitForm();
+			expect(getPaintItems()).toHaveLength(1);
+			expect(getPaintItems()[0].textContent).toContain(paint.name);
+		});
 
-			expect(paintApiService.updatePaint).toHaveBeenCalledTimes(1);
+		it('should display only paints without NFC tags', () => {
+			setNfcFilter('no-nfc');
 
-			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith('Farbe konnte nicht gespeichert werden.');
+			expect(getPaintItems()).toHaveLength(1);
+			expect(getPaintItems()[0].textContent).toContain(secondPaint.name);
+		});
 
-			expect(notificationService.success).not.toHaveBeenCalled();
+		it('should update the filter after a tag association changes', () => {
+			setNfcFilter('no-nfc');
+
+			assignedPaintIds.set(new Set([paint.id, secondPaint.id]));
+
+			fixture.detectChanges();
+
+			expect(getPaintItems()).toHaveLength(0);
+		});
+
+		it('should not classify unavailable associations as no NFC', () => {
+			setNfcFilter('no-nfc');
+
+			nfcAvailable.set(false);
+			nfcLoading.set(true);
+
+			fixture.detectChanges();
+
+			expect(getPaintItems()).toHaveLength(0);
+		});
+
+		it('should display all paints when NFC associations are unavailable and the filter is inactive', () => {
+			nfcAvailable.set(false);
+
+			fixture.detectChanges();
+
+			expect(getPaintItems()).toHaveLength(2);
 		});
 	});
 
-	describe('creating paints', () => {
-		/**
-		 * Initializes the form with valid values for a new paint.
-		 */
-		function prepareNewPaint(): void {
-			getButton('Neue Farbe').click();
-
-			fixture.detectChanges();
-
-			const form = fixture.componentInstance['paintForm'];
-
-			form.patchValue({
-				brand: paint.brand,
-				sku: paint.sku,
-				name: paint.name,
-				mainColor: paint.mainColor,
-				matchColor: paint.matchColor?.join('\n') ?? '',
-				colorGroups: [...paint.colorGroups]
-			});
-
-			fixture.detectChanges();
+	describe('NFC indicator', () => {
+		function getNfcIndicators(): NodeListOf<Element> {
+			return editor.querySelectorAll('button [title="NFC-Tag zugeordnet"]');
 		}
 
-		it('should notify about a successfully created paint', () => {
-			paintApiService.createPaint.mockReturnValueOnce(of(paint));
-
-			prepareNewPaint();
-			submitForm();
-
-			expect(paintApiService.createPaint).toHaveBeenCalledExactlyOnceWith(paint);
-
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbe erfolgreich gespeichert.');
-
-			expect(notificationService.error).not.toHaveBeenCalled();
+		it('should display an NFC indicator for an assigned paint', () => {
+			expect(getNfcIndicators()).toHaveLength(1);
 		});
 
-		it('should notify about a failed creation', () => {
-			paintApiService.createPaint.mockReturnValueOnce(throwError(() => new Error('Creation failed')));
+		it('should remove the indicator after removing the association', () => {
+			assignedPaintIds.set(new Set());
 
-			prepareNewPaint();
-			submitForm();
+			fixture.detectChanges();
 
-			expect(paintApiService.createPaint).toHaveBeenCalledTimes(1);
-
-			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith('Farbe konnte nicht gespeichert werden.');
-
-			expect(notificationService.success).not.toHaveBeenCalled();
+			expect(getNfcIndicators()).toHaveLength(0);
 		});
 
-		it('should not submit an invalid form', () => {
-			submitForm();
+		it('should display an indicator after assigning another tag', () => {
+			assignedPaintIds.set(new Set([paint.id, secondPaint.id]));
 
-			expect(paintApiService.createPaint).not.toHaveBeenCalled();
-			expect(paintApiService.updatePaint).not.toHaveBeenCalled();
-			expect(notificationService.success).not.toHaveBeenCalled();
-			expect(notificationService.error).not.toHaveBeenCalled();
+			fixture.detectChanges();
+
+			expect(getNfcIndicators()).toHaveLength(2);
+		});
+
+		it('should hide indicators when association data is unavailable', () => {
+			nfcAvailable.set(false);
+
+			fixture.detectChanges();
+
+			expect(getNfcIndicators()).toHaveLength(0);
 		});
 	});
 
-	describe('deleting paints', () => {
-		/**
-		 * Opens the delete confirmation dialog for the selected paint.
-		 */
-		function openDeleteDialog(): void {
+	describe('paint editor dialog', () => {
+		it('should open the dialog for an existing paint', () => {
 			selectPaint();
 
-			getButton('Löschen').click();
-			fixture.detectChanges();
-		}
-
-		/**
-		 * Confirms deletion through the dialog callback.
-		 */
-		function confirmDeletion(): void {
-			const config = dialogService.open.mock.calls[0]?.[1];
-
-			assert(config?.settings.onAccept);
-
-			config.settings.onAccept();
-
-			fixture.detectChanges();
-		}
-
-		it('should request confirmation before deleting a paint', () => {
-			openDeleteDialog();
-
-			expect(dialogService.open).toHaveBeenCalledExactlyOnceWith(
-				DialogComponent,
+			expect(dialogService.open).toHaveBeenCalledWith(
+				PaintEditorDialogComponent,
 				expect.objectContaining({
-					componentData: paint,
+					componentData: expect.objectContaining({
+						paint
+					}),
 					settings: expect.objectContaining({
-						type: DialogType.CONFIRM,
-						title: 'Farbe löschen',
-						content: 'Soll "Berserker Red" wirklich gelöscht werden?',
-						acceptText: 'Löschen',
-						declineText: 'Abbrechen',
-						onAccept: expect.any(Function)
+						title: paint.name,
+						closeOnBackdrop: false
 					})
 				})
 			);
-
-			expect(paintApiService.deletePaint).not.toHaveBeenCalled();
-			expect(notificationService.success).not.toHaveBeenCalled();
-			expect(notificationService.error).not.toHaveBeenCalled();
 		});
 
-		it('should notify about a successfully deleted paint', () => {
-			paintApiService.deletePaint.mockReturnValueOnce(of(undefined));
+		it('should open the dialog for a new paint', () => {
+			getButton('Neue Farbe').click();
 
-			openDeleteDialog();
-			confirmDeletion();
-
-			expect(paintApiService.deletePaint).toHaveBeenCalledExactlyOnceWith(paint.id);
-
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbe erfolgreich gelöscht.');
-
-			expect(notificationService.error).not.toHaveBeenCalled();
+			expect(dialogService.open).toHaveBeenCalledWith(
+				PaintEditorDialogComponent,
+				expect.objectContaining({
+					componentData: expect.objectContaining({
+						paint: undefined
+					})
+				})
+			);
 		});
 
-		it('should notify about a failed deletion', () => {
-			paintApiService.deletePaint.mockReturnValueOnce(throwError(() => new Error('Deletion failed')));
+		it('should prevent multiple editor dialogs', () => {
+			selectPaint();
+			selectPaint();
 
-			openDeleteDialog();
-			confirmDeletion();
+			expect(dialogService.open).toHaveBeenCalledTimes(1);
+		});
 
-			expect(paintApiService.deletePaint).toHaveBeenCalledTimes(1);
+		it('should close the dialog when the catalog is destroyed', () => {
+			selectPaint();
 
-			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith('Farbe konnte nicht gelöscht werden.');
+			fixture.destroy();
 
-			expect(notificationService.success).not.toHaveBeenCalled();
+			expect(dialogRef.dispose).toHaveBeenCalledOnce();
+		});
+
+		it('should reload paints after the dialog changes the catalog', () => {
+			selectPaint();
+
+			const config = dialogService.open.mock.calls[0][1];
+
+			assert(config.componentData);
+			config.componentData.onChanged();
+
+			expect(paintApiService.getPaints).toHaveBeenCalledTimes(2);
 		});
 	});
 });

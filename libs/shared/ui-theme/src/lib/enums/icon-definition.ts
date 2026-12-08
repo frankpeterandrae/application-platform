@@ -25,6 +25,7 @@ export enum IconDefinition {
 	INFO = 'theme/svg/info',
 	LOCATION = 'theme/svg/location',
 	MAIL = 'theme/svg/mail',
+	NFC = 'theme/svg/nfc',
 	NONE = '',
 	SEARCH = 'theme/svg/search',
 	TRASH_CAN = 'theme/svg/trash_can',
