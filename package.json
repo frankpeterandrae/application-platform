@@ -63,6 +63,7 @@
 		"@tauri-apps/plugin-dialog": "^2.8.4",
 		"@tauri-apps/plugin-fs": "^2.7.1",
 		"better-sqlite3": "^13.2.0",
+		"nfc-pcsc": "^0.8.1",
 		"prismjs": "^1.30.0",
 		"reflect-metadata": "^0.2.2",
 		"rxjs": "~7.8.2",
