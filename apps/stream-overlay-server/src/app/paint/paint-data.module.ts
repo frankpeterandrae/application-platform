@@ -7,6 +7,7 @@ import path from 'node:path';
 
 import {
 	PaintBrandRepository,
+	PaintNfcTagRepository,
 	PaintRecentSelectionRepository,
 	PaintRepository,
 	PaintSnapshotService
@@ -50,12 +51,18 @@ import { PaintController } from './paint.controller';
 				new PaintBrandRepository(databaseService.db, paintSnapshotService)
 		},
 		{
+			provide: PaintNfcTagRepository,
+			inject: [DatabaseService, PaintSnapshotService],
+			useFactory: (databaseService: DatabaseService, paintSnapshotService: PaintSnapshotService): PaintNfcTagRepository =>
+				new PaintNfcTagRepository(databaseService.db, paintSnapshotService)
+		},
+		{
 			provide: PaintRecentSelectionRepository,
 			inject: [DatabaseService],
 			useFactory: (databaseService: DatabaseService): PaintRecentSelectionRepository =>
 				new PaintRecentSelectionRepository(databaseService.db)
 		}
 	],
-	exports: [PaintRepository, PaintBrandRepository, PaintRecentSelectionRepository]
+	exports: [PaintRepository, PaintBrandRepository, PaintNfcTagRepository, PaintRecentSelectionRepository]
 })
 export class PaintDataModule {}

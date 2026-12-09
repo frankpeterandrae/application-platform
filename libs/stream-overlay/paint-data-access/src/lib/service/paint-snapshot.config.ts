@@ -27,6 +27,9 @@ export const paintSnapshotConfig: DatabaseSnapshotConfig = {
 			orderBy: ['paint_id', 'name'],
 			clearWhenMissingIfImporting: 'paint'
 		},
+		paint_nfc_tag: {
+			orderBy: ['uid']
+		},
 		paint_recent_selection: {
 			export: false,
 			import: false

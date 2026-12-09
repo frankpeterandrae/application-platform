@@ -20,6 +20,7 @@ import { PaintRepository } from './paint.repository';
 const schemaDir = 'libs/stream-overlay/paint-data-access/src/lib/schema';
 const legacyMatchMigration = readFileSync(join(schemaDir, '004_paint_match.sql'), 'utf8');
 const matchNameMigration = readFileSync(join(schemaDir, '005_paint_match_names.sql'), 'utf8');
+const nfcTagMigration = readFileSync(join(schemaDir, '006_paint_nfc_tag.sql'), 'utf8');
 
 describe('PaintRepository', () => {
 	let db: Db;
@@ -49,6 +50,7 @@ describe('PaintRepository', () => {
 		createSchema(db);
 		db.exec(legacyMatchMigration);
 		db.exec(matchNameMigration);
+		db.exec(nfcTagMigration);
 
 		paintSnapshotService = {
 			markDirty
@@ -409,6 +411,35 @@ describe('PaintRepository', () => {
 			markDirty.mockClear();
 
 			repository.delete(paint.id);
+
+			expect(markDirty).toHaveBeenCalledTimes(1);
+		});
+
+		it('should cascade-delete NFC tags when deleting a paint', () => {
+			insertBrand(db, 'citadel');
+			repository.insert(paint);
+
+			db.prepare(
+				`
+				INSERT INTO paint_nfc_tag (uid, paint_id)
+				VALUES (?, ?)
+			`
+			).run('0431D66DD72A81', paint.id);
+
+			db.prepare(
+				`
+				INSERT INTO paint_nfc_tag (uid, paint_id)
+				VALUES (?, ?)
+			`
+			).run('0431D66DD72A82', paint.id);
+
+			markDirty.mockClear();
+
+			repository.delete(paint.id);
+
+			expect(repository.findById(paint.id)).toBeUndefined();
+
+			expect(db.prepare('SELECT * FROM paint_nfc_tag').all()).toEqual([]);
 
 			expect(markDirty).toHaveBeenCalledTimes(1);
 		});

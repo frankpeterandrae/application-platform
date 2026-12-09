@@ -4,6 +4,7 @@
  */
 
 export * from './lib/repository/paint-brand.repository';
+export * from './lib/repository/paint-nfc-tag.repository';
 export * from './lib/repository/paint-recent-selection.repository';
 export * from './lib/repository/paint.repository';
 export * from './lib/service/paint-snapshot.config';

@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import { normalizeNfcUid } from '@application-platform/paint';
 import { Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 
@@ -108,26 +109,30 @@ export class NfcService implements OnApplicationBootstrap, OnModuleDestroy {
 	}
 
 	private handleCard(readerName: string, rawUid: string): void {
-		const uid = rawUid
-			.trim()
-			.replace(/[\s:-]/g, '')
-			.toUpperCase();
+		let uid: string;
 
-		// ISO/IEC 14443 Type A UID lengths: 4, 7 or 10 bytes.
-		if (!/^(?:[0-9A-F]{8}|[0-9A-F]{14}|[0-9A-F]{20})$/.test(uid)) {
-			this.handleError(new Error('Invalid NFC tag UID.'));
+		try {
+			uid = normalizeNfcUid(rawUid);
+		} catch (error) {
+			this.handleError(error instanceof Error ? error : new Error(String(error)));
 			return;
 		}
 
 		const alreadyActive = this.status.value.activeUid === uid;
 
-		this.updateStatus({ state: 'connected', readerName, activeUid: uid, lastUid: uid, error: null });
+		this.updateStatus({
+			state: 'connected',
+			readerName,
+			activeUid: uid,
+			lastUid: uid,
+			error: null
+		});
 
 		if (alreadyActive) {
 			return;
 		}
 
-		this.logger.error(`NFC tag detected: ${uid}`);
+		this.logger.debug(`NFC tag detected: ${uid}`);
 		this.tagDetected.next(uid);
 	}
 
