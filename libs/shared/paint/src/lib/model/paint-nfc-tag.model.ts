@@ -12,3 +12,8 @@ export interface PaintNfcTag {
 	readonly uid: string;
 	readonly paintId: PaintId;
 }
+
+/**
+ * Payload for updating an existing NFC tag association.
+ */
+export type PaintNfcTagUpdate = Pick<PaintNfcTag, 'paintId'>;
