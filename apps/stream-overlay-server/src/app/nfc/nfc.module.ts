@@ -5,6 +5,9 @@
 
 import { Module } from '@nestjs/common';
 
+import { PaintModule } from '../paint/paint.module';
+
+import { NfcPaintSelectionService } from './nfc-paint-selection.service';
 import { NfcPcscReader } from './nfc-pcsc.reader';
 import { NfcReader } from './nfc-reader';
 import { NfcConfig } from './nfc.config';
@@ -15,10 +18,12 @@ import { NfcService } from './nfc.service';
  * Provides NFC reader integration.
  */
 @Module({
+	imports: [PaintModule],
 	controllers: [NfcController],
 	providers: [
 		NfcConfig,
 		NfcService,
+		NfcPaintSelectionService,
 		{
 			provide: NfcReader,
 			useClass: NfcPcscReader
