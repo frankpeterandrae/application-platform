@@ -5,11 +5,13 @@
 
 import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { PaintNfcTagRepository, PaintRepository } from '@application-platform/paint-data-access';
+import type { NfcStatus } from '@application-platform/paint-protocol';
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { PaintNfcTagChangesService } from '../paint/paint-nfc-tag-changes.service';
+
 import { NfcController } from './nfc.controller';
-import type { NfcStatus } from './nfc.model';
 import type { NfcService } from './nfc.service';
 
 const UID = '0431D66DD72A81';
@@ -58,6 +60,10 @@ describe('NfcController', () => {
 		getStatus: vi.fn()
 	};
 
+	const paintNfcTagChangesService = {
+		notifyChanged: vi.fn()
+	};
+
 	const paintNfcTagRepository = {
 		findAll: vi.fn(),
 		findByUid: vi.fn(),
@@ -79,7 +85,8 @@ describe('NfcController', () => {
 		controller = new NfcController(
 			nfcService as unknown as NfcService,
 			paintNfcTagRepository as unknown as PaintNfcTagRepository,
-			paintRepository as unknown as PaintRepository
+			paintRepository as unknown as PaintRepository,
+			paintNfcTagChangesService as unknown as PaintNfcTagChangesService
 		);
 	});
 
@@ -285,6 +292,32 @@ describe('NfcController', () => {
 
 			expect(() => controller.createTag(tag)).toThrow('Database error');
 		});
+
+		it('should notify subscribers after creating an association', () => {
+			controller.createTag(tag);
+
+			expect(paintNfcTagChangesService.notifyChanged).toHaveBeenCalledOnce();
+
+			expect(paintNfcTagRepository.insert).toHaveBeenCalledBefore(paintNfcTagChangesService.notifyChanged);
+		});
+
+		it('should not notify subscribers when creation fails', () => {
+			paintNfcTagRepository.insert.mockImplementationOnce(() => {
+				throw new Error('Database error');
+			});
+
+			expect(() => controller.createTag(tag)).toThrow('Database error');
+
+			expect(paintNfcTagChangesService.notifyChanged).not.toHaveBeenCalled();
+		});
+
+		it('should not notify subscribers for duplicate tags', () => {
+			paintNfcTagRepository.findByUid.mockReturnValue(tag);
+
+			expect(() => controller.createTag(tag)).toThrow(ConflictException);
+
+			expect(paintNfcTagChangesService.notifyChanged).not.toHaveBeenCalled();
+		});
 	});
 
 	describe('updateTag', () => {
@@ -388,6 +421,30 @@ describe('NfcController', () => {
 				})
 			).toThrow('Database error');
 		});
+
+		it('should notify subscribers after updating an association', () => {
+			controller.updateTag(UID, {
+				paintId: secondPaint.id
+			});
+
+			expect(paintNfcTagChangesService.notifyChanged).toHaveBeenCalledOnce();
+
+			expect(paintNfcTagRepository.update).toHaveBeenCalledBefore(paintNfcTagChangesService.notifyChanged);
+		});
+
+		it('should not notify subscribers when updating fails', () => {
+			paintNfcTagRepository.update.mockImplementationOnce(() => {
+				throw new Error('Database error');
+			});
+
+			expect(() =>
+				controller.updateTag(UID, {
+					paintId: secondPaint.id
+				})
+			).toThrow('Database error');
+
+			expect(paintNfcTagChangesService.notifyChanged).not.toHaveBeenCalled();
+		});
 	});
 
 	describe('deleteTag', () => {
@@ -427,6 +484,24 @@ describe('NfcController', () => {
 			});
 
 			expect(() => controller.deleteTag(UID)).toThrow('Database error');
+		});
+
+		it('should notify subscribers after deleting an association', () => {
+			controller.deleteTag(UID);
+
+			expect(paintNfcTagChangesService.notifyChanged).toHaveBeenCalledOnce();
+
+			expect(paintNfcTagRepository.delete).toHaveBeenCalledBefore(paintNfcTagChangesService.notifyChanged);
+		});
+
+		it('should not notify subscribers when deletion fails', () => {
+			paintNfcTagRepository.delete.mockImplementationOnce(() => {
+				throw new Error('Database error');
+			});
+
+			expect(() => controller.deleteTag(UID)).toThrow('Database error');
+
+			expect(paintNfcTagChangesService.notifyChanged).not.toHaveBeenCalled();
 		});
 	});
 });

@@ -3,4 +3,6 @@
  * All rights reserved.
  */
 
+export * from './lib/nfc-event.model';
+export * from './lib/nfc-status.model';
 export * from './lib/paint-event.model';

@@ -5,6 +5,7 @@
 
 import { normalizeNfcUid, PaintId, PaintNfcTag } from '@application-platform/paint';
 import { PaintNfcTagRepository, PaintRepository } from '@application-platform/paint-data-access';
+import { NfcStatus } from '@application-platform/paint-protocol';
 import {
 	BadRequestException,
 	Body,
@@ -21,7 +22,8 @@ import {
 	Query
 } from '@nestjs/common';
 
-import { NfcStatus } from './nfc.model';
+import { PaintNfcTagChangesService } from '../paint/paint-nfc-tag-changes.service';
+
 import { NfcService } from './nfc.service';
 
 /**
@@ -32,7 +34,8 @@ export class NfcController {
 	constructor(
 		private readonly nfcService: NfcService,
 		private readonly paintNfcTagRepository: PaintNfcTagRepository,
-		private readonly paintRepository: PaintRepository
+		private readonly paintRepository: PaintRepository,
+		private readonly paintNfcTagChangesService: PaintNfcTagChangesService
 	) {}
 
 	/**
@@ -95,6 +98,7 @@ export class NfcController {
 		};
 
 		this.paintNfcTagRepository.insert(tag);
+		this.paintNfcTagChangesService.notifyChanged();
 
 		return tag;
 	}
@@ -121,6 +125,7 @@ export class NfcController {
 		};
 
 		this.paintNfcTagRepository.update(tag);
+		this.paintNfcTagChangesService.notifyChanged();
 
 		return tag;
 	}
@@ -138,6 +143,7 @@ export class NfcController {
 		this.requireTag(normalizedUid);
 
 		this.paintNfcTagRepository.delete(normalizedUid);
+		this.paintNfcTagChangesService.notifyChanged();
 	}
 
 	private validateBody(body: unknown): Record<string, unknown> {

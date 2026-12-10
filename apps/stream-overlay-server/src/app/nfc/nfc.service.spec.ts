@@ -296,7 +296,7 @@ describe('NfcService', () => {
 	it('should return an independent status snapshot', () => {
 		const status = service.getStatus();
 
-		status.state = 'error';
+		Object.assign(status, { state: 'error' });
 
 		expect(service.getStatus().state).toBe('disabled');
 	});

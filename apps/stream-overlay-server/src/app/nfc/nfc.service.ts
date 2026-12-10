@@ -4,12 +4,13 @@
  */
 
 import { normalizeNfcUid } from '@application-platform/paint';
+import { NfcStatus } from '@application-platform/paint-protocol';
 import { Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 
 import { NfcReader } from './nfc-reader';
 import { NfcConfig } from './nfc.config';
-import { NfcReaderEvent, NfcStatus } from './nfc.model';
+import { NfcReaderEvent } from './nfc.model';
 
 /**
  * Manages NFC reader state and tag detection.

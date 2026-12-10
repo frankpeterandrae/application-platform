@@ -12,6 +12,7 @@ import { NfcPcscReader } from './nfc-pcsc.reader';
 import { NfcReader } from './nfc-reader';
 import { NfcConfig } from './nfc.config';
 import { NfcController } from './nfc.controller';
+import { NfcGateway } from './nfc.gateway';
 import { NfcService } from './nfc.service';
 
 /**
@@ -24,6 +25,7 @@ import { NfcService } from './nfc.service';
 		NfcConfig,
 		NfcService,
 		NfcPaintSelectionService,
+		NfcGateway,
 		{
 			provide: NfcReader,
 			useClass: NfcPcscReader
