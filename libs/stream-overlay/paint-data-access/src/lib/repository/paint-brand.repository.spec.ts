@@ -8,7 +8,7 @@ import type { PaintBrandDefinition } from '@application-platform/paint';
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { PaintSnapshotService } from '../service/paint-snapshot.service';
+import type { PaintSnapshotService } from '../services/paint-snapshot.service';
 
 import { PaintBrandRepository } from './paint-brand.repository';
 

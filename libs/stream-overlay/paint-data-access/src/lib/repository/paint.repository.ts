@@ -6,7 +6,7 @@
 import { type Db, withTx } from '@application-platform/data-db';
 import type { HexColor, Paint, PaintColorGroup, PaintId } from '@application-platform/paint';
 
-import type { PaintSnapshotService } from '../service/paint-snapshot.service';
+import type { PaintSnapshotService } from '../services/paint-snapshot.service';
 
 interface PaintRow {
 	id: PaintId;

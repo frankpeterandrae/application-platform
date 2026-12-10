@@ -12,8 +12,8 @@ import { type Paint, PaintColorGroup } from '@application-platform/paint';
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { paintSnapshotConfig } from '../service/paint-snapshot.config';
-import type { PaintSnapshotService } from '../service/paint-snapshot.service';
+import { paintSnapshotConfig } from '../services/paint-snapshot.config';
+import type { PaintSnapshotService } from '../services/paint-snapshot.service';
 
 import { PaintRepository } from './paint.repository';
 
