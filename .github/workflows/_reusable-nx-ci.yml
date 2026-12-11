@@ -150,6 +150,25 @@ jobs:
         if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_tests == 'true' }}
         run: npm run coverage:report
 
+      - name: Detect affected Storybook projects
+        id: affected-storybook
+        if: ${{ inputs.mode != 'main' && steps.ci-changes.outputs.run_ci == 'true' }}
+        shell: bash
+        run: |
+          projects=$(npx nx show projects \
+            --affected \
+            --with-target=test-storybook \
+            --base='${{ steps.affected-base.outputs.base }}' \
+            --head='${{ inputs.head }}')
+
+          echo "$projects"
+
+          if [ -n "$projects" ]; then
+            echo "has_storybook=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_storybook=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Detect affected E2E projects
         id: affected-e2e
         if: ${{ inputs.mode != 'main' && steps.ci-changes.outputs.run_ci == 'true' }}
@@ -170,15 +189,32 @@ jobs:
           fi
 
       - name: Cache Playwright browsers
-        if: ${{ inputs.mode == 'main' || steps.affected-e2e.outputs.has_e2e == 'true' }}
+        if: ${{ inputs.mode == 'main' || steps.affected-e2e.outputs.has_e2e == 'true' || steps.affected-storybook.outputs.has_storybook == 'true' }}
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-playwright-${{ (inputs.mode == 'main' || steps.affected-e2e.outputs.has_e2e == 'true') && 'all' || 'chromium' }}-${{ hashFiles('**/package-lock.json') }}
 
       - name: Install Playwright browsers and OS deps
-        if: ${{ inputs.mode == 'main' || steps.affected-e2e.outputs.has_e2e == 'true' }}
-        run: npx playwright install --with-deps chromium firefox webkit
+        if: ${{ inputs.mode == 'main' || steps.affected-e2e.outputs.has_e2e == 'true' || steps.affected-storybook.outputs.has_storybook == 'true' }}
+        run: |
+          if [ "${{ inputs.mode }}" = "main" ] || [ "${{ steps.affected-e2e.outputs.has_e2e }}" = "true" ]; then
+            npx playwright install --with-deps chromium firefox webkit
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Storybook Interaction and Accessibility Tests
+        if: ${{ inputs.mode == 'main' || steps.affected-storybook.outputs.has_storybook == 'true' }}
+        run: |
+          if [ "${{ inputs.mode }}" = "main" ]; then
+            npx nx run-many --target=test-storybook --all
+          else
+            npx nx affected \
+              --target=test-storybook \
+              --base='${{ steps.affected-base.outputs.base }}' \
+              --head='${{ inputs.head }}'
+          fi
 
       - name: E2E
         if: ${{ inputs.mode == 'main' || steps.affected-e2e.outputs.has_e2e == 'true' }}
@@ -200,6 +236,18 @@ jobs:
             npx nx run-many --target=build --all --configuration=ci
           else
             npx nx affected --target=build --base='${{ steps.affected-base.outputs.base }}' --head='${{ inputs.head }}' --configuration=ci
+          fi
+
+      - name: Build Storybook
+        if: ${{ inputs.mode == 'main' || steps.affected-storybook.outputs.has_storybook == 'true' }}
+        run: |
+          if [ "${{ inputs.mode }}" = "main" ]; then
+            npx nx run-many --target=build-storybook --all
+          else
+            npx nx affected \
+              --target=build-storybook \
+              --base='${{ steps.affected-base.outputs.base }}' \
+              --head='${{ inputs.head }}'
           fi
 
       - name: Validate Sonar secrets

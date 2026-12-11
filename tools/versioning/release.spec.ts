@@ -1,10 +1,10 @@
 import type { ProjectGraph } from '@nx/devkit';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { nextVersion, parseVersion } from './git-version';
 import { changeBump, graphDependencies, projectTouched } from './release-impact';
 
@@ -17,47 +17,156 @@ describe('application tags', () => {
 		expect(nextVersion('1.10.2', 'minor')).toBe('1.11.0');
 	});
 
-	it('builds from reachable per-app tags and identifies dirty input contents', () => {
-		const cwd = mkdtempSync(join(tmpdir(), 'app-versioning-'));
-		const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
-		const command = resolve('tools/versioning/build-metadata.ts');
-		const tsx = pathToFileURL(require.resolve('tsx')).href;
-		const metadata = () => {
-			execFileSync(process.execPath, ['--import', tsx, command, 'demo'], { cwd });
-			return JSON.parse(readFileSync(join(cwd, 'tmp/versioning/demo/version.json'), 'utf8'));
-		};
+	it('selects the highest reachable stable application tag', () => {
+		const { git, write, identity } = repository(false);
+		const sha = git('rev-parse', 'HEAD');
+		expect(identity().metadata.version).toBe('0.0.0-dev+g' + sha);
 
-		try {
-			git('init', '-b', 'main');
-			git('config', 'user.name', 'Versioning Test');
-			git('config', 'user.email', 'versioning@example.invalid');
-			writeFileSync(join(cwd, '.gitignore'), 'tmp/\n');
-			writeFileSync(join(cwd, 'app.txt'), 'first');
-			git('add', '.');
-			git('commit', '-m', 'feat: first');
-			const sha = git('rev-parse', 'HEAD');
-			expect(metadata().version).toBe('0.0.0-dev+g' + sha);
+		git('tag', 'sample@0.14.0');
+		git('tag', 'sample@2026.11.28+1');
+		expect(identity().metadata.version).toBe('0.14.0');
 
-			git('tag', 'demo@0.14.0');
-			git('tag', 'demo@2026.11.28+1');
-			expect(metadata()).toEqual({ app: 'demo', commit: sha, version: '0.14.0' });
+		git('switch', '-c', 'other');
+		write(source, 'other');
+		git('commit', '-am', 'fix: unrelated branch');
+		git('tag', 'sample@1.0.0');
+		git('switch', 'main');
+		expect(identity().metadata.version).toBe('0.14.0');
+	}, 15_000);
+});
 
-			writeFileSync(join(cwd, 'app.txt'), 'edit one');
-			const firstEdit = metadata().version;
-			writeFileSync(join(cwd, 'app.txt'), 'edit two');
-			expect(firstEdit).toContain('0.14.0-dev+g' + sha + '.dirty.');
-			expect(metadata().version).not.toBe(firstEdit);
+const source = 'apps/sample/src/main.ts';
+const story = 'libs/group/nested/src/example.stories.ts';
+const docs = 'apps/sample/docs/example.mdx';
 
-			git('switch', '-c', 'other');
-			git('commit', '-am', 'fix: unrelated branch');
-			git('tag', 'demo@1.0.0');
-			git('switch', 'main');
-			expect(metadata().version).toBe('0.14.0');
-			git('commit', '--allow-empty', '-m', 'ci: next commit');
-			expect(metadata().version).toBe('0.14.0-dev+g' + git('rev-parse', 'HEAD'));
-		} finally {
-			rmSync(cwd, { recursive: true, force: true });
+function repository(tagged = true) {
+	const cwd = mkdtempSync(join(tmpdir(), 'app-versioning-'));
+	onTestFinished(() => rmSync(cwd, { recursive: true, force: true, maxRetries: 3 }));
+
+	// Git hooks can export paths pointing at the caller's repository.
+	const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
+	const run = (command: string, ...args: string[]) => execFileSync(command, args, { cwd, env, encoding: 'utf8' }).trim();
+	const git = (...args: string[]) => run('git', ...args);
+	const write = (file: string, content: string) => {
+		mkdirSync(dirname(join(cwd, file)), { recursive: true });
+		writeFileSync(join(cwd, file), content);
+	};
+
+	git('init', '-b', 'main');
+	git('config', 'user.name', 'Versioning Test');
+	git('config', 'user.email', 'versioning@example.invalid');
+	git('config', 'core.autocrlf', 'false');
+	git('config', 'commit.gpgSign', 'false');
+	git('config', 'tag.gpgSign', 'false');
+	write('.gitignore', 'tmp/\n');
+	for (const file of [source, story, docs]) write(file, 'original');
+	git('add', '.');
+	git('commit', '-m', 'feat: first');
+	if (tagged) git('tag', 'sample@0.14.0');
+
+	const command = resolve('tools/versioning/build-metadata.ts');
+	const tsx = pathToFileURL(require.resolve('tsx')).href;
+	const cli = (arg: string) => run(process.execPath, '--import', tsx, command, arg);
+	const identity = () => {
+		cli('sample');
+		const metadata = JSON.parse(readFileSync(join(cwd, 'tmp/versioning/sample/version.json'), 'utf8'));
+		const key = cli('--cache-key');
+		const [state] = JSON.parse(key);
+		const commit = git('rev-parse', 'HEAD');
+		expect(metadata).toMatchObject({ app: 'sample', commit });
+		expect(state.commit).toBe(commit);
+		expect(Boolean(state.dirty)).toBe(metadata.version.includes('.dirty.'));
+		if (state.dirty) {
+			expect(state.dirty).toMatch(/^[a-f0-9]{64}$/);
+			expect(metadata.version).toBe('0.14.0-dev+g' + commit + '.dirty.' + state.dirty);
 		}
+		return { metadata, key };
+	};
+	return { git, write, identity, remove: (file: string) => rmSync(join(cwd, file)) };
+}
+
+describe('local build identity', () => {
+	describe.each([
+		{ file: story, added: 'apps/other/src/new.stories.ts' },
+		{ file: docs, added: 'libs/other/nested/docs/new.mdx' }
+	])('$file', ({ file, added }) => {
+		it.each(['edit', 'add', 'delete', 'rename', 'stage'])(
+			'ignores a local %s',
+			(action) => {
+				const { git, write, remove, identity } = repository();
+				const clean = identity();
+				expect(clean.metadata.version).toBe('0.14.0');
+				expect(JSON.parse(clean.key)[0]).toEqual({ commit: clean.metadata.commit });
+
+				switch (action) {
+					case 'edit':
+						write(file, 'edited');
+						break;
+					case 'add':
+						write(added, 'new');
+						break;
+					case 'delete':
+						remove(file);
+						break;
+					case 'rename':
+						git('mv', file, file.replace('example', 'renamed'));
+						break;
+					case 'stage':
+						write(file, 'staged');
+						git('add', file);
+						break;
+				}
+
+				expect(git('status', '--porcelain')).not.toBe('');
+				expect(identity()).toEqual(clean);
+			},
+			15_000
+		);
+	});
+
+	it.each([
+		[story, 'libs/group/nested/src/example.ts'],
+		[source, 'apps/sample/src/main.stories.ts']
+	])(
+		'detects a rename from %s to %s',
+		(from, to) => {
+			const { git, identity } = repository();
+			const clean = identity();
+			git('mv', from, to);
+			const changed = identity();
+			expect(changed.metadata.version).toContain('.dirty.');
+			expect(changed.key).not.toBe(clean.key);
+		},
+		15_000
+	);
+
+	it('hashes only the productive content in a mixed working tree', () => {
+		const { write, identity } = repository();
+		write(source, 'first edit');
+		const first = identity();
+		expect(first.metadata.version).toContain('.dirty.');
+		write(story, 'edited');
+		write(docs, 'edited');
+		write('libs/other/new.stories.ts', 'new');
+		write('apps/other/new.mdx', 'new');
+		expect(identity()).toEqual(first);
+
+		write(source, 'second edit');
+		const second = identity();
+		expect(second.metadata.version).not.toBe(first.metadata.version);
+		expect(second.key).not.toBe(first.key);
+	}, 15_000);
+
+	it('includes the full new HEAD even for a story-only commit', () => {
+		const { git, write, identity } = repository();
+		const clean = identity();
+		write(story, 'changed');
+		git('commit', '-am', 'docs: update example');
+		const next = identity();
+		const sha = git('rev-parse', 'HEAD');
+		expect(next.metadata.version).toBe('0.14.0-dev+g' + sha);
+		expect(JSON.parse(next.key)[0]).toEqual({ commit: sha });
+		expect(next.key).not.toBe(clean.key);
 	}, 15_000);
 });
 

@@ -1,0 +1,10 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+		"types": ["node", "vite/client"]
+	},
+	"include": ["../../global.d.ts", ".storybook/**/*.ts", "src/**/*.ts", "../../libs/**/*.stories.ts", "../../apps/**/*.stories.ts"],
+	"exclude": ["../../libs/**/*.spec.ts", "../../libs/**/*.test.ts", "storybook-static"]
+}

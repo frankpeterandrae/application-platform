@@ -10,7 +10,7 @@
 			{
 				"glob": "**/*",
 				"input": "{projectRoot}/src/assets",
-				"output": "assets"
+				"output": "assets/theme"
 			}
 		]
 	},

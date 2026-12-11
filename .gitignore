@@ -71,3 +71,6 @@ __screenshots__/
 /libs/stream-overlay/paint-data-access/data.__staging-*/
 **/styles.css
 **/src-tauri/target/
+
+
+**/storybook-static/

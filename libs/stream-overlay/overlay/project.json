@@ -5,6 +5,15 @@
 	"prefix": "stream-overlay",
 	"projectType": "library",
 	"tags": ["platform:browser", "scope:stream", "type:feature"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/src/assets",
+				"output": "assets/stream-overlay"
+			}
+		]
+	},
 	"targets": {
 		"test": {
 			"options": {

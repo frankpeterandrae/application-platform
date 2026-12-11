@@ -1,0 +1,30 @@
+{
+	"name": "storybook-nx-plugin",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "library",
+	"sourceRoot": "tools/nx-plugins/storybook/src",
+	"tags": ["type:util", "platform:node"],
+	"targets": {
+		"test": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"options": {
+				"command": "vitest run --config tools/nx-plugins/storybook/vitest.config.mts",
+				"forwardAllArgs": false
+			}
+		},
+		"typecheck": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": [
+				"default",
+				"{workspaceRoot}/tsconfig.tools.json",
+				"{workspaceRoot}/tsconfig.base.json",
+				"{workspaceRoot}/global.d.ts"
+			],
+			"options": {
+				"command": "tsc -p {projectRoot}/tsconfig.json --noEmit"
+			}
+		}
+	}
+}

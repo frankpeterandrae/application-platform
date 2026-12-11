@@ -1,0 +1,35 @@
+{
+	"name": "ui-storybook",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "application",
+	"sourceRoot": "apps/ui-storybook",
+	"tags": ["type:ui-app", "platform:browser"],
+	"implicitDependencies": ["storybook-nx-plugin"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/public",
+				"output": "/"
+			}
+		]
+	},
+	"targets": {
+		"build-storybook": {
+			"cache": true,
+			"inputs": ["storybook", "^storybook", "storybookGlobals"]
+		},
+		"typecheck": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": ["storybook", "^storybook", "storybookGlobals"],
+			"options": {
+				"command": "tsc -p {projectRoot}/tsconfig.storybook.json --noEmit"
+			}
+		},
+		"test-storybook": {
+			"cache": true,
+			"inputs": ["storybook", "^storybook", "storybookGlobals"]
+		}
+	}
+}

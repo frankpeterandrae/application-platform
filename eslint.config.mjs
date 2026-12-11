@@ -41,7 +41,8 @@ export default [
 			'global.d.ts',
 			'**/global.d.ts',
 			'scripts/**',
-			'**/src-tauri/target/**'
+			'**/src-tauri/target/**',
+			'**/storybook-static/**',
 		]
 	},
 

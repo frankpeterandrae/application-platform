@@ -6,6 +6,15 @@
 	"projectType": "library",
 	"tags": ["type:feature", "scope:homepage", "scope:demo", "platform:browser"],
 	"implicitDependencies": ["stream-overlay-paint-data-access"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/src/assets",
+				"output": "assets/colour-rack"
+			}
+		]
+	},
 	"targets": {
 		"export-assets": {
 			"executor": "nx:run-commands",

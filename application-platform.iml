@@ -44,6 +44,8 @@
       <sourceFolder url="file://$MODULE_DIR$/libs/stream-overlay/paint-data-access/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/libs/stream-overlay/paint-protocol/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/libs/stream-overlay/paint-selector/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/apps/streamdeck/paint-selector-plugin/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/apps/streamdeck/yamaha-tsr700/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.angular" />
       <excludeFolder url="file://$MODULE_DIR$/.github" />
       <excludeFolder url="file://$MODULE_DIR$/.husky" />
