@@ -5,6 +5,15 @@
 	"prefix": "starmap-map",
 	"projectType": "library",
 	"tags": ["type:feature", "scope:starmap", "platform:browser"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/src/assets",
+				"output": "assets/map"
+			}
+		]
+	},
 	"targets": {
 		"test": {
 			"options": {

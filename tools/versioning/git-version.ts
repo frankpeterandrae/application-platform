@@ -31,11 +31,15 @@ export function appTags(app: string, ref?: string): string[] {
 
 export function sourceState() {
 	const commit = git('rev-parse', 'HEAD');
-	const status = git('status', '--porcelain=v1', '-z', '--untracked-files=all');
+	// Match the Storybook exclusions in the Nx production input for both metadata and its cache key.
+	const paths = ['--', '.', ':(exclude,glob)**/*.stories.ts', ':(exclude,glob)**/*.mdx'];
+	const status = git('status', '--porcelain=v1', '-z', '--untracked-files=all', ...paths);
 	const hash = createHash('sha256').update(status);
 	if (status) {
-		hash.update(git('diff', '--no-ext-diff', '--binary', 'HEAD', '--'));
-		for (const file of git('ls-files', '-z', '--others', '--exclude-standard').split('\0').filter(Boolean)) {
+		hash.update(git('diff', '--no-ext-diff', '--binary', 'HEAD', ...paths));
+		for (const file of git('ls-files', '-z', '--others', '--exclude-standard', ...paths)
+			.split('\0')
+			.filter(Boolean)) {
 			const content = lstatSync(file).isSymbolicLink() ? readlinkSync(file) : readFileSync(file);
 			hash.update(JSON.stringify(file)).update(createHash('sha256').update(content).digest());
 		}

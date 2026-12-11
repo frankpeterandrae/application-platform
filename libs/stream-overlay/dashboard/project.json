@@ -5,6 +5,15 @@
 	"prefix": "lib",
 	"projectType": "library",
 	"tags": ["platform:browser", "scope:stream", "type:feature"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/src/assets",
+				"output": "assets/stream-dashboard"
+			}
+		]
+	},
 	"targets": {
 		"test": {
 			"options": {

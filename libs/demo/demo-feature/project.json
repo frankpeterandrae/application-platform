@@ -5,6 +5,15 @@
 	"prefix": "lib",
 	"projectType": "library",
 	"tags": ["type:feature", "scope:demo", "platform:browser"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/src/assets",
+				"output": "assets/demo-feature"
+			}
+		]
+	},
 	"targets": {
 		"test": {
 			"options": {

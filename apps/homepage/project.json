@@ -47,11 +47,6 @@
 						"output": "assets/homepage-feature"
 					},
 					{
-						"glob": "**/*.json",
-						"input": "tmp/generated/paints",
-						"output": "assets/paints"
-					},
-					{
 						"glob": "version.json",
 						"input": "tmp/versioning/homepage",
 						"output": "/"

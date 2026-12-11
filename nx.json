@@ -3,7 +3,9 @@
 	"targetDefaults": {
 		"lint": [
 			{
-				"filter": { "plugin": "@nx/eslint/plugin" },
+				"filter": {
+					"plugin": "@nx/eslint/plugin"
+				},
 				"outputs": ["{projectRoot}/{options.output-file}"]
 			}
 		],
@@ -77,6 +79,10 @@
 		"production": [
 			"default",
 			"!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
+			"!{projectRoot}/**/*.stories.ts",
+			"!{projectRoot}/**/*.mdx",
+			"!{projectRoot}/.storybook/**/*",
+			"!{projectRoot}/tsconfig.storybook.json",
 			"!{projectRoot}/tsconfig.spec.json",
 			"!{projectRoot}/src/test-setup.[jt]s",
 			"!{projectRoot}/test-setup.[jt]s",
@@ -91,6 +97,25 @@
 			"{workspaceRoot}/tools/versioning/version-rules.ts",
 			{
 				"runtime": "node --import tsx tools/versioning/build-metadata.ts --cache-key"
+			}
+		],
+		"storybook": [
+			"production",
+			"{projectRoot}/**/*.stories.ts",
+			"{projectRoot}/**/*.mdx",
+			"{projectRoot}/.storybook/**/*",
+			"{projectRoot}/tsconfig.storybook.json"
+		],
+		"storybookGlobals": [
+			"{workspaceRoot}/{apps,libs}/**/*.stories.ts",
+			"{workspaceRoot}/{apps,libs}/**/*.mdx",
+			"{workspaceRoot}/nx.json",
+			"{workspaceRoot}/tsconfig.base.json",
+			"{workspaceRoot}/tsconfig.tools.json",
+			"{workspaceRoot}/global.d.ts",
+			"{workspaceRoot}/tools/nx-plugins/storybook/**/*",
+			{
+				"runtime": "node --version"
 			}
 		]
 	},
@@ -154,6 +179,14 @@
 			"include": ["apps/z21-server-e2e/**/*"]
 		},
 		{
+			"plugin": "@nx/vitest",
+			"options": {
+				"testMode": "run",
+				"testTargetName": "test-storybook"
+			},
+			"include": ["apps/ui-storybook/**/*"]
+		},
+		{
 			"plugin": "@nx/webpack/plugin",
 			"options": {
 				"buildTargetName": "build",
@@ -161,6 +194,21 @@
 				"serveStaticTargetName": "serve-static",
 				"serveTargetName": "serve"
 			}
+		},
+		{
+			"plugin": "@nx/storybook/plugin",
+			"options": {
+				"serveStorybookTargetName": "storybook",
+				"buildStorybookTargetName": "build-storybook",
+				"testStorybookTargetName": "test-storybook",
+				"staticStorybookTargetName": "static-storybook",
+				"buildDepsTargetName": "build-deps",
+				"watchDepsTargetName": "watch-deps"
+			},
+			"include": ["apps/ui-storybook/**/*"]
+		},
+		{
+			"plugin": "./tools/nx-plugins/storybook/src/plugin.ts"
 		}
 	],
 	"neverConnectToCloud": true,

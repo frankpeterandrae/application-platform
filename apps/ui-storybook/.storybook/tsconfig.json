@@ -1,0 +1,14 @@
+{
+	"extends": "../../../tsconfig.base.json",
+	"compilerOptions": {
+		"types": ["node", "vite/client"],
+		"noEmit": false
+	},
+	"angularCompilerOptions": {
+		"strictInjectionParameters": true,
+		"strictInputAccessModifiers": true,
+		"strictTemplates": true
+	},
+	"include": ["../../../global.d.ts", "../src/**/*.ts", "../../../libs/**/*.stories.ts", "./**/*.ts"],
+	"exclude": ["../../../libs/**/*.spec.ts", "../../../libs/**/*.test.ts"]
+}

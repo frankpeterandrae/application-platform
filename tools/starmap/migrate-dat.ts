@@ -10,6 +10,8 @@ import type {
 	JumpLink,
 	JumpLinkStatus,
 	Nebula,
+	NebulaConnection,
+	NebulaNode,
 	NebulaType,
 	Planet,
 	PlanetType,
@@ -27,6 +29,8 @@ const PLANET_TYPES: PlanetType[] = ['terran', 'barren', 'gas_giant', 'ice', 'oce
 const JUMP_LINK_STATUSES: JumpLinkStatus[] = ['normal', 'caution', 'dangerous', 'blocked', 'lost'];
 
 const NEBULA_TYPES: NebulaType[] = ['cloud', 'outline', 'haze'];
+
+const DEFAULT_NEBULA_RADIUS = 2;
 
 function main(): void {
 	const [, , inputPath, outputPath, mapNameArg] = process.argv;
@@ -188,13 +192,17 @@ function parseLegacyDat(content: string, mapName: string): StarMap {
 
 			nebulaCounter++;
 
+			const nebulaId = createId('N', nebulaCounter);
+			const nodes = parseNebulaNodes(pointsLine, nebulaId);
+
 			nebulae.push({
-				id: createId('N', nebulaCounter),
+				id: nebulaId,
 				name,
 				style: parseNebulaType(styleLine.substring('Style:'.length).trim()),
 				color: colorLine.substring('Color:'.length).trim() as `#${string}`,
 				opacity: Number.parseFloat(opacityLine.substring('Opacity:'.length).trim()),
-				points: parseNebulaPoints(pointsLine)
+				nodes,
+				connections: createNebulaConnections(nodes)
 			});
 
 			continue;
@@ -240,19 +248,39 @@ function parseCoordinates(line: string): {
 	};
 }
 
-function parseNebulaPoints(line: string): {
-	x: number;
-	y: number;
-	z: number;
-}[] {
+function parseNebulaNodes(line: string, nebulaId: string): NebulaNode[] {
 	const content = line.substring('Points:'.length);
 	const regex = /\((-?\d+),\s*(-?\d+)\)/g;
 
-	return Array.from(content.matchAll(regex)).map(([, x, y]) => ({
-		x: Number(x),
-		y: Number(y),
-		z: 0
+	return Array.from(content.matchAll(regex), ([, x, y], index): NebulaNode => ({
+		id: `${nebulaId}-${createId('P', index + 1)}`,
+		position: {
+			x: Number(x),
+			y: Number(y),
+			z: 0
+		},
+		radius: DEFAULT_NEBULA_RADIUS
 	}));
+}
+
+function createNebulaConnections(nodes: readonly NebulaNode[]): NebulaConnection[] {
+	const connections: NebulaConnection[] = [];
+
+	for (let index = 1; index < nodes.length; index++) {
+		connections.push({
+			from: nodes[index - 1].id,
+			to: nodes[index].id
+		});
+	}
+
+	if (nodes.length > 2) {
+		connections.push({
+			from: nodes[nodes.length - 1].id,
+			to: nodes[0].id
+		});
+	}
+
+	return connections;
 }
 
 function parseQuotedValues(line: string, type: string, expectedCount: number): string[] {

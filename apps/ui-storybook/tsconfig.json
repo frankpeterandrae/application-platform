@@ -1,0 +1,10 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"files": [],
+	"include": ["../../../global.d.ts", "../src/**/*.ts", "../../../libs/**/*.stories.ts", "../../../apps/**/*.stories.ts", "./**/*.ts"],
+	"references": [
+		{
+			"path": "./tsconfig.storybook.json"
+		}
+	]
+}

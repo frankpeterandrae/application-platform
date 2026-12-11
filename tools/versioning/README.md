@@ -85,12 +85,32 @@ metadata. For development builds, both native manifests use the numeric
 core required by installer and plugin formats while `version.json` carries
 the full development version.
 
-A clean checkout at the app tag builds with the exact version. Other
-checkouts use `<base>-dev+g<full-sha>`; dirty checkouts append a content
-digest. Without a reachable tag, the base is `0.0.0`. This applies to
-source checkouts containing the versioned build targets. Generated inputs
-live under ignored `tmp/versioning`. Nx hashes Git HEAD, tags, and the
-dirty source state before it reuses a versioned build.
+### Git status, build identity and release impact
+
+- **Git dirty state** covers staged, unstaged and untracked changes reported
+  by Git. Release tagging requires a completely clean checkout, including
+  stories and documentation. Generated inputs live under ignored `tmp/versioning`.
+- **Build source state** combines the full HEAD SHA with a digest of local
+  changes when present. Both `version.json` and `build-metadata.ts --cache-key`
+  use `sourceState()`. The cache key also includes Git refs. Local changes to
+  `*.stories.ts` and `*.mdx` are excluded because Nx production inputs omit
+  those files. Editing them alone leaves the build identity unchanged, even
+  when the working tree already contains productive changes.
+- **Release impact** determines which applications need a version bump.
+  It considers committed changes since the relevant application tag,
+  product paths, dependencies and commit messages. Its filters serve a
+  different purpose from the local build digest.
+
+At the selected stable app tag, a build without a local digest uses the
+exact tagged version. Other builds use `<base>-dev+g<full-sha>` and append
+`.dirty.<digest>` when a digest exists. Without a reachable stable tag,
+the base is `0.0.0`. Every new commit changes the full SHA embedded in the
+metadata and the cache key, even if it only changes stories.
+
+MDX currently serves as non-production documentation. Before shipping MDX
+as product content, review the Git filters in `sourceState()`, Nx production
+and Storybook inputs, Storybook discovery and the release filters in
+`isProductPath()` and `release-impact.ts` together.
 
 ## Nx Release dry run
 

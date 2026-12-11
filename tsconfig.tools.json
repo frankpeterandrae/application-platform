@@ -1,7 +1,8 @@
 {
 	"extends": "./tsconfig.base.json",
 	"compilerOptions": {
-		// tools use the same strict settings as the base config but keep this file minimal
+		"allowImportingTsExtensions": true,
+		"noEmit": true
 	},
 	"include": ["global.d.ts", "tools/**/*", "vitest.setup.ts"]
 }
