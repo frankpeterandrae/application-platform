@@ -8,6 +8,7 @@ export * from './lib/components/actions/button/button.component';
 export * from './lib/components/controls/language-toggle/language-toggle.component';
 export * from './lib/components/controls/theme-mode-select.component';
 export * from './lib/components/display/image-loader/image-loader.component';
+export * from './lib/components/display/status-indicator/status-indicator.component';
 export * from './lib/components/display/tree-view/tree-view.component';
 export * from './lib/components/forms/checkbox/checkbox-config.model';
 export * from './lib/components/forms/checkbox/checkbox-group.component';
