@@ -1,0 +1,92 @@
+
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as StatusIndicatorStories from './status-indicator.stories';
+
+<Meta of={StatusIndicatorStories} />
+
+# Status Indicator
+
+A compact, presentational LED status indicator for status bars,
+footers and other user interfaces.
+
+The component is independent of application-specific services
+and does not interpret connection states or color meanings.
+
+## Default
+
+<Canvas of={StatusIndicatorStories.Active} />
+
+## Inputs
+
+<Controls of={StatusIndicatorStories.Active} />
+
+- `active`: Controls whether the LED is illuminated.
+- `color`: Defines the CSS color of the illuminated LED.
+- `label`: Optional visible, already translated status text.
+- `ariaLabel`: Accessible status description when no visible label is provided.
+
+## Usage
+
+```html
+<theme-status-indicator
+  [active]="connected()"
+  color="var(--fpa-success)"
+  [label]="connectionLabel()"
+/>
+```
+
+## Color and themes
+
+Use existing theme tokens wherever possible:
+
+- `var(--fpa-success)`
+- `var(--fpa-warning)`
+- `var(--fpa-danger)`
+- `var(--fpa-info)`
+
+Custom CSS colors are also supported.
+
+The active color does not define whether the LED is on or off.
+
+When inactive, the LED uses neutral theme colors and has
+no glow effect.
+
+## Accessibility
+
+The label must communicate the actual status without relying
+on the LED color.
+
+Good labels:
+- Connected
+- Disconnected
+- Track power on
+- Track power off
+
+Avoid labels that only describe the device:
+- NFC Reader
+- Track power
+
+The LED itself is decorative and hidden from assistive
+technologies.
+
+Status text changes are announced through a polite live region.
+
+## Without visible label
+
+<Canvas of={StatusIndicatorStories.ActiveWithoutLabel} />
+
+<Canvas of={StatusIndicatorStories.InactiveWithoutLabel} />
+
+When omitting the visible label, provide an accessible status
+description using `ariaLabel` unless the surrounding context
+already communicates the status.
+
+## Scope
+
+This component intentionally does not:
+- Connect to devices.
+- Subscribe to application services.
+- Interpret status values.
+- Translate its own label.
+- Assign semantic meanings to colors.

@@ -1,0 +1,53 @@
+/*!
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+:host {
+	--fpa-status-indicator-color: var(--fpa-success);
+
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+	color: var(--fpa-text);
+	font-size: 0.875rem;
+	line-height: 1.25;
+	vertical-align: middle;
+}
+
+.fpa-status-indicator-led {
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 0.625rem;
+	height: 0.625rem;
+	border: 1px solid var(--fpa-border);
+	border-radius: 50%;
+	background-color: var(--fpa-disabled);
+	box-shadow: none;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		box-shadow 150ms ease;
+}
+
+.fpa-status-indicator-label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+:host(.fpa-status-indicator-active) {
+	.fpa-status-indicator-led {
+		border-color: var(--fpa-status-indicator-color);
+		background-color: var(--fpa-status-indicator-color);
+		box-shadow:
+			0 0 0.25rem var(--fpa-status-indicator-color),
+			0 0 0.5rem color-mix(in srgb, var(--fpa-status-indicator-color) 45%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fpa-status-indicator-led {
+		transition: none;
+	}
+}
