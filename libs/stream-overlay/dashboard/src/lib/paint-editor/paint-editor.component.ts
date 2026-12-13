@@ -14,19 +14,19 @@ import {
 	DialogType,
 	IconDefinition,
 	InputComponent,
-	NotificationComponent,
+	NotificationService,
 	SelectComponent
 } from '@application-platform/shared/ui-theme';
 import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
+import { finalize } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
 
 type ColorGroupFilter = PaintColorGroup | 'unassigned' | undefined;
-type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
 
 /**
  * Provides the editor for creating, updating and deleting paints.
@@ -44,7 +44,6 @@ type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
 		ReactiveFormsModule,
 		ButtonComponent,
 		InputComponent,
-		NotificationComponent,
 		DashboardContainerComponent,
 		SelectComponent,
 		PaintSwatchComponent
@@ -53,23 +52,43 @@ type SaveStatus = 'idle' | 'success' | 'error' | 'deleted';
 	styleUrl: './paint-editor.component.scss'
 })
 export class PaintEditorComponent {
-	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Title);
-	protected readonly searchLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Search);
-	protected readonly noColorGroupLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.NoColorGroup);
-	protected readonly rangeLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Range);
-	protected readonly categoryLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Category);
-	protected readonly mainColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.MainColor);
-	protected readonly secondaryColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.SecondaryColor);
-	protected readonly matchColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.MatchColor);
-	protected readonly matchColorHintLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.MatchColorHint);
-	protected readonly savedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.Saved);
-	protected readonly saveFailedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.SaveFailed);
-	protected readonly saveSuccessLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.SaveSuccess);
+	protected readonly newPaintLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NewPaint);
+	protected readonly brandLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Brand);
+	protected readonly colorGroupLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.ColorGroup);
+	protected readonly colorGroupsLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.ColorGroups);
+	protected readonly skuLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Sku);
+	protected readonly nameLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Name);
+	protected readonly barcodeLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Barcode);
+	protected readonly deleteLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Delete);
+	protected readonly cancelLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Cancel);
+	protected readonly saveLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Save);
+	protected readonly unassignedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Unassigned);
+	protected readonly deleteTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.DeleteTitle);
+	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Title);
+	protected readonly searchLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Search);
+	protected readonly noColorGroupLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NoColorGroup);
+	protected readonly rangeLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Range);
+	protected readonly categoryLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Category);
+	protected readonly mainColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.MainColor);
+	protected readonly secondaryColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.SecondaryColor);
+	protected readonly matchColorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.MatchColor);
+	protected readonly matchColorHintLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.MatchColorHint);
+	protected readonly exportLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Export);
+
+	private readonly savedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.Saved);
+	private readonly saveFailedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.SaveFailed);
+	private readonly deletedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.Deleted);
+	private readonly deleteFailedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.DeleteFailed);
+	private readonly exportPendingLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.ExportPending);
+	private readonly exportSuccessLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.ExportSuccess);
+	private readonly exportFailedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.ExportFailed);
 
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
+
 	private readonly paintApiService = inject(PaintApiService);
 	private readonly formBuilder = inject(FormBuilder);
 	private readonly dialogService = inject(DialogService);
+	private readonly notificationService = inject(NotificationService);
 
 	protected readonly paints = signal<Paint[]>([]);
 
@@ -82,10 +101,14 @@ export class PaintEditorComponent {
 	protected readonly selectedBrand = signal<string | undefined>(undefined);
 	protected readonly selectedColorGroup = signal<ColorGroupFilter>(undefined);
 
+	private readonly deleteConfirmationLabel = translateSignal(
+		i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.DeleteConfirmation,
+		computed(() => ({ name: this.selectedPaint()?.name }))
+	);
 	protected readonly isNew = computed(() => this.selectedPaint() === undefined);
 
-	protected readonly saveStatus = signal<SaveStatus>('idle');
-	protected readonly exportStatus = signal<'idle' | 'pending' | 'success' | 'error'>('idle');
+	protected readonly isExporting = signal(false);
+
 	protected readonly filteredPaints = computed(() => {
 		const search = this.searchTerm().trim().toLowerCase();
 
@@ -112,16 +135,16 @@ export class PaintEditorComponent {
 		}))
 	);
 
-	protected readonly colorGroupFilterOptions = [
+	protected readonly colorGroupFilterOptions = computed(() => [
 		{
 			value: 'unassigned' as const,
-			label: 'Ohne Zuordnung'
+			label: this.unassignedLabel()
 		},
 		...paintColorGroups.map(({ id, label }) => ({
 			value: id,
 			label
 		}))
-	];
+	]);
 
 	protected readonly paintForm = this.formBuilder.nonNullable.group({
 		brand: ['', Validators.required],
@@ -142,13 +165,35 @@ export class PaintEditorComponent {
 
 	/**
 	 * Exports the paint data saved on the server.
+	 *
+	 * Displays a persistent notification while the export is running
+	 * and replaces it with a success or error notification afterwards.
 	 */
 	protected exportPaints(): void {
-		this.exportStatus.set('pending');
-		this.paintApiService.exportPaints().subscribe({
-			next: () => this.exportStatus.set('success'),
-			error: () => this.exportStatus.set('error')
-		});
+		if (this.isExporting()) {
+			return;
+		}
+
+		this.isExporting.set(true);
+
+		const notificationId = this.notificationService.info(this.exportPendingLabel(), { durationMs: null });
+
+		this.paintApiService
+			.exportPaints()
+			.pipe(
+				finalize(() => {
+					this.notificationService.dismiss(notificationId);
+					this.isExporting.set(false);
+				})
+			)
+			.subscribe({
+				next: () => {
+					this.notificationService.success(this.exportSuccessLabel());
+				},
+				error: () => {
+					this.notificationService.error(this.exportFailedLabel());
+				}
+			});
 	}
 
 	/**
@@ -223,10 +268,10 @@ export class PaintEditorComponent {
 				next: () => {
 					this.loadPaints();
 					this.selectedPaint.set(paint);
-					this.showSaveStatus('success');
+					this.notificationService.success(this.savedLabel());
 				},
 				error: () => {
-					this.showSaveStatus('error');
+					this.notificationService.error(this.saveFailedLabel());
 				}
 			});
 
@@ -241,10 +286,10 @@ export class PaintEditorComponent {
 			next: () => {
 				this.loadPaints();
 				this.editPaint(paint);
-				this.showSaveStatus('success');
+				this.notificationService.success(this.savedLabel());
 			},
 			error: () => {
-				this.showSaveStatus('error');
+				this.notificationService.error(this.saveFailedLabel());
 			}
 		});
 	}
@@ -262,11 +307,11 @@ export class PaintEditorComponent {
 		this.dialogService.open(DialogComponent, {
 			componentData: paint,
 			settings: {
-				title: 'Farbe löschen',
+				title: this.deleteTitleLabel(),
 				type: DialogType.CONFIRM,
-				content: `Soll "${paint.name}" wirklich gelöscht werden?`,
-				acceptText: 'Löschen',
-				declineText: 'Abbrechen',
+				content: this.deleteConfirmationLabel(),
+				acceptText: this.deleteLabel(),
+				declineText: this.cancelLabel(),
 				onAccept: () => this.confirmDeletePaint(paint)
 			}
 		});
@@ -277,16 +322,17 @@ export class PaintEditorComponent {
 			next: () => {
 				this.createPaint();
 				this.loadPaints();
-				this.showSaveStatus('deleted');
+				this.notificationService.success(this.deletedLabel());
 			},
 			error: () => {
-				this.showSaveStatus('error');
+				this.notificationService.error(this.deleteFailedLabel());
 			}
 		});
 	}
 
 	private createPaintFromForm(id: PaintId): Paint {
 		const value = this.paintForm.getRawValue();
+
 		const matchColor = value.matchColor
 			.split(/\r?\n/)
 			.map((name) => name.trim())
@@ -322,19 +368,12 @@ export class PaintEditorComponent {
 
 		this.loadPaints();
 	}
+
 	private loadPaints(): void {
 		this.paintApiService.getPaints().subscribe((paints) => {
 			paints.sort((a, b) => a.sku.localeCompare(b.sku));
 			return this.paints.set(paints);
 		});
-	}
-
-	private showSaveStatus(status: Exclude<SaveStatus, 'idle'>): void {
-		this.saveStatus.set(status);
-
-		setTimeout(() => {
-			this.saveStatus.set('idle');
-		}, 3000);
 	}
 
 	protected readonly IconDefinition = IconDefinition;

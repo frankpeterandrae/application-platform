@@ -1,0 +1,22 @@
+<!--
+  ~ Copyright (c) 2026. Frank-Peter Andrä
+  ~ All rights reserved.
+  -->
+
+@for (group of groups(); track group.position) {
+	<div
+		class="fpa-notification-stack"
+		[attr.data-position]="group.position"
+		[class.fpa-notification-stack-empty]="!group.notifications.length"
+	>
+		@for (notification of group.notifications; track notification.id) {
+			<theme-notification
+				[notification]="notification"
+				[closeLabel]="closeLabel()"
+				(dismissed)="notificationService.dismiss($event)"
+				(paused)="notificationService.pause($event)"
+				(resumed)="notificationService.resume($event)"
+			/>
+		}
+	</div>
+}

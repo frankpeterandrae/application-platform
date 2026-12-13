@@ -9,13 +9,21 @@
 			<p [innerHTML]="configKeyHelpLabel()"></p>
 			<theme-input id="twitch-config-key" [label]="configKeyLabel()" type="password" [formControl]="configKey"></theme-input>
 		}
-		<output>{{ messageLabel() }}</output>
+
+		@if (message()) {
+			<output>{{ messageLabel() }}</output>
+		}
 
 		<h2>{{ twitchAppLabel() }}</h2>
 		<form [formGroup]="appForm" (ngSubmit)="saveApp()" autocomplete="off">
 			<div class="fpa-flex fpa-flex-column fpa-gap-1">
-				<theme-input id="twitch-client-id" label="Client-ID" formControlName="clientId"></theme-input>
-				<theme-input id="twitch-client-secret" label="Client Secret" type="password" formControlName="clientSecret"></theme-input>
+				<theme-input id="twitch-client-id" [label]="clientIdLabel()" formControlName="clientId"></theme-input>
+				<theme-input
+					id="twitch-client-secret"
+					[label]="clientSecretLabel()"
+					type="password"
+					formControlName="clientSecret"
+				></theme-input>
 				<theme-button
 					[color]="ButtonColorDefinition.PRIMARY"
 					type="submit"

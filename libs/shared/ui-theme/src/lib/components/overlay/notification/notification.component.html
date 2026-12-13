@@ -2,13 +2,23 @@
   ~ Copyright (c) 2026. Frank-Peter Andrä
   ~ All rights reserved.
   -->
-<div
-	class="fpa-notification"
-	[class.fpa-notification--success]="tone() === 'success'"
-	[class.fpa-notification--error]="tone() === 'error'"
-	[class.fpa-notification--temporary]="displayDuration() !== null"
-	[style.animation-delay.ms]="displayDuration()"
-	[attr.role]="tone() === 'error' ? 'alert' : 'status'"
->
-	{{ message() }}
+
+<div class="fpa-notification">
+	<fast-svg class="fpa-notification-icon" [name]="icon()" [size]="'24'" aria-hidden="true" />
+
+	<div class="fpa-notification-content" [attr.role]="role()" aria-atomic="true">
+		@if (notification().title; as title) {
+			<div class="fpa-notification-title">
+				{{ title }}
+			</div>
+		}
+
+		<div class="fpa-notification-message">
+			{{ notification().message }}
+		</div>
+	</div>
+
+	<button type="button" class="fpa-notification-close" [attr.aria-label]="closeLabel()" (click)="dismiss()">
+		<fast-svg [name]="closeIcon" [size]="'16'" aria-hidden="true" />
+	</button>
 </div>

@@ -10,6 +10,11 @@
 				"SwitchToEnglish": "Switch to English",
 				"SwitchToGerman": "Switch to German"
 			}
+		},
+		"NotificationContainerComponent": {
+			"lbl": {
+				"CloseNotification": "Close notification"
+			}
 		}
 	}
 }

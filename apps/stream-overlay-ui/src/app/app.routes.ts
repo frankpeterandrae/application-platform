@@ -11,10 +11,12 @@ import type { Routes } from '@angular/router';
 export const appRoutes: Routes = [
 	{
 		path: 'dashboard',
+		data: { showNotifications: true },
 		loadChildren: () => import('@application-platform/stream-overlay-dashboard').then(({ dashboardRoutes }) => dashboardRoutes)
 	},
 	{
 		path: 'overlay',
+		data: { showNotifications: false },
 		loadChildren: () => import('@application-platform/stream-overlay').then(({ overlayRoutes }) => overlayRoutes)
 	},
 	{

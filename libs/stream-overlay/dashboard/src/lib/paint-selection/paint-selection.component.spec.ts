@@ -6,9 +6,10 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import type { Paint, PaintBrandDefinition } from '@application-platform/paint';
+import { NotificationService } from '@application-platform/shared/ui-theme';
 import { PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';
@@ -56,6 +57,10 @@ describe('PaintSelectionComponent', () => {
 		navigate: vi.fn()
 	};
 
+	const notificationService = {
+		error: vi.fn()
+	};
+
 	beforeEach(async () => {
 		vi.clearAllMocks();
 
@@ -83,6 +88,10 @@ describe('PaintSelectionComponent', () => {
 				{
 					provide: ActivatedRoute,
 					useValue: {}
+				},
+				{
+					provide: NotificationService,
+					useValue: notificationService
 				}
 			]
 		});
@@ -220,5 +229,50 @@ describe('PaintSelectionComponent', () => {
 
 		expect(recentIds).toHaveLength(8);
 		expect(recentIds[0]).toBe('citadel:8');
+	});
+
+	it.each(['getBrands', 'getPaints', 'getRecentPaints'] as const)('should notify when %s fails', (method) => {
+		paintApiService[method].mockReturnValueOnce(throwError(() => new Error('Request failed')));
+
+		const fixture = TestBed.createComponent(PaintSelectionComponent);
+
+		fixture.detectChanges();
+
+		expect(notificationService.error).toHaveBeenCalledExactlyOnceWith(
+			'Die Farbdaten konnten nicht geladen werden. Lade die Seite erneut oder prüfe die Verbindung zum Overlay-Server.'
+		);
+
+		expect(fixture.componentInstance['slots']()).toHaveLength(0);
+		expect(paintService.selectPaint).not.toHaveBeenCalled();
+	});
+
+	it('should not show an error notification when loading succeeds', () => {
+		const fixture = TestBed.createComponent(PaintSelectionComponent);
+
+		fixture.detectChanges();
+
+		expect(fixture.componentInstance['slots']().length).toBeGreaterThan(0);
+
+		expect(notificationService.error).not.toHaveBeenCalled();
+	});
+
+	it('should unsubscribe from pending requests when destroyed', () => {
+		const response = new Subject<Paint[]>();
+
+		paintApiService.getPaints.mockReturnValueOnce(response);
+
+		const fixture = TestBed.createComponent(PaintSelectionComponent);
+
+		fixture.detectChanges();
+
+		expect(response.observed).toBe(true);
+
+		fixture.destroy();
+
+		expect(response.observed).toBe(false);
+
+		response.error(new Error('Request failed'));
+
+		expect(notificationService.error).not.toHaveBeenCalled();
 	});
 });

@@ -6,6 +6,7 @@
 import { KeyValuePipe, type KeyValue } from '@angular/common';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import type { ServerToClient } from '@application-platform/protocol';
+import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
 import { TurnoutState } from '@application-platform/z21-shared';
 import { translateSignal } from '@jsverse/transloco';
 
@@ -20,7 +21,7 @@ const TURNOUT_PULSE_MS = 200;
  */
 @Component({
 	selector: 'z21-app-root',
-	imports: [KeyValuePipe],
+	imports: [KeyValuePipe, NotificationContainerComponent],
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']
 })

@@ -1,0 +1,91 @@
+/*!
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+:host {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	box-sizing: border-box;
+	padding: 1rem;
+	pointer-events: none;
+}
+
+.fpa-notification-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 26rem;
+	max-height: 100%;
+	min-height: 0;
+	min-width: 0;
+	overflow-y: auto;
+	pointer-events: auto;
+
+	&-empty {
+		display: none;
+	}
+
+	&[data-position^='top-'] {
+		grid-row: 1;
+		align-self: start;
+	}
+
+	&[data-position^='bottom-'] {
+		grid-row: 2;
+		align-self: end;
+	}
+
+	&[data-position$='-left'] {
+		grid-column: 1;
+		justify-self: start;
+	}
+
+	&[data-position$='-center'] {
+		grid-column: 2;
+		justify-self: center;
+	}
+
+	&[data-position$='-right'] {
+		grid-column: 3;
+		justify-self: end;
+	}
+}
+
+theme-notification {
+	flex-shrink: 0;
+}
+
+@media (width <= 767px) {
+	:host {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 0.5rem;
+	}
+
+	.fpa-notification-stack {
+		flex: 0 1 auto;
+		align-self: center;
+		max-width: 100%;
+
+		&[data-position] {
+			align-self: center;
+		}
+
+		&[data-position^='bottom-']:not(.fpa-notification-stack-empty) {
+			margin-top: auto;
+		}
+
+		&[data-position^='bottom-']:not(.fpa-notification-stack-empty) ~ &[data-position^='bottom-'] {
+			margin-top: 0;
+		}
+	}
+}
