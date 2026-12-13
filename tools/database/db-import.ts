@@ -5,28 +5,13 @@
 
 import path from 'node:path';
 
-import { importDatabaseSnapshot, openDb } from '../../libs/shared/data-db/src';
+import { openDb } from '../../libs/shared/data-db/src';
 
-import { paintSnapshotConfig } from '../../libs/stream-overlay/paint-data-access/src';
-
-type JsonRow = Record<string, unknown>;
-
-interface ImportTable {
-	readonly name: string;
-	readonly files: string[];
-}
-
-interface TableInfoRow {
-	readonly name: string;
-}
-
-interface ForeignKeyRow {
-	readonly table: string;
-}
+import { importPaintSnapshot, preparePaintDatabase } from '../../libs/stream-overlay/paint-data-access/src';
 
 const args = process.argv.slice(2);
 
-const dbPath = path.resolve(getArg('--db'));
+const dbPath = path.resolve(process.env['DB_PATH'] ?? getArg('--db'));
 
 const dataDir = path.resolve(getArg('--data'));
 
@@ -48,10 +33,13 @@ function getArg(name: string): string {
 }
 
 try {
-	db.prepare('DELETE FROM paint_recent_selection').run();
-	importDatabaseSnapshot(db, dataDir, paintSnapshotConfig);
-
-	console.log(`Datenbankimport erfolgreich: ${dbPath}`);
+	if (args.includes('--initialize')) {
+		preparePaintDatabase(db, path.resolve(getArg('--migrations')), dataDir);
+		console.log(`Datenbank bereit: ${dbPath}`);
+	} else {
+		importPaintSnapshot(db, dataDir);
+		console.log(`Datenbankimport erfolgreich: ${dbPath}`);
+	}
 } finally {
 	db.close();
 }

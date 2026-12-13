@@ -6,5 +6,6 @@
 export * from './lib/repository/paint-brand.repository';
 export * from './lib/repository/paint-recent-selection.repository';
 export * from './lib/repository/paint.repository';
+export * from './lib/service/paint-database';
 export * from './lib/service/paint-snapshot.config';
 export * from './lib/service/paint-snapshot.service';

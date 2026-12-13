@@ -1,5 +1,28 @@
 # Stream Overlay Server
 
+## Datenbank und Snapshots
+
+`npm exec -- nx serve stream-overlay-server` führt vor dem Start `prepare-db` aus.
+Server und Datenbank-Targets verwenden `DB_PATH` oder standardmäßig `data/stream-overlay.db`.
+Bei einer neuen Datenbank werden Migrationen und Erstimport aus
+`libs/stream-overlay/paint-data-access/data` gemeinsam ausgeführt. Bei einem Fehler
+rollt SQLite beides zurück. Korrigiere den Snapshot und starte den Server erneut.
+
+Sobald die Tabelle `paint` existiert, laufen nur noch ausstehende Migrationen.
+Das gilt auch für absichtlich geleerte Tabellen und nach einem Absturz ohne Export.
+Wer zuerst `migrate-db` separat ausführt, erhält ein leeres Schema und kann die Daten
+anschließend explizit importieren.
+
+**Achtung** – `npm exec -- nx run stream-overlay-server:import-db` ersetzt die Inhalte
+der Tabellen mit vorhandenen Snapshots und leert die letzte Farbauswahl.
+Fehlt bei einem Farbimport der Snapshot für `paint_match`, werden auch diese
+Zuordnungen geleert. Beende vorher den Server und sichere lokale Änderungen.
+Bei einem Importfehler bleiben die bisherigen Daten einschließlich der Auswahl erhalten.
+
+Der manuelle Export und der Export beim Herunterfahren nach Änderungen schreiben
+weiterhin über ein Staging-Verzeichnis. Nach einem Absturz kannst du den Snapshot
+mit einem manuellen Export auf den aktuellen SQLite-Stand bringen.
+
 ## Twitch einrichten
 
 Registriere eine vertrauliche Twitch-App in der [Twitch Developer Console](https://dev.twitch.tv/console/apps).
