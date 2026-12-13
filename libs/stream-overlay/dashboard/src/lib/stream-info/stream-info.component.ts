@@ -4,14 +4,20 @@
  */
 
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ButtonColorDefinition, ButtonComponent, InputComponent } from '@application-platform/shared/ui-theme';
+import {
+	ButtonColorDefinition,
+	ButtonComponent,
+	InputComponent,
+	NotificationService,
+	type NotificationTone
+} from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
-import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
-import { finalize } from 'rxjs';
+import { provideTranslocoScope, translateSignal, TranslocoService } from '@jsverse/transloco';
+import { finalize, take } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
@@ -28,22 +34,29 @@ import { i18nTextModules } from '../i18n/i18n';
 	styleUrl: './stream-info.component.scss'
 })
 export class StreamInfoComponent {
-	protected readonly headingLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.Heading);
-	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.Title);
-	protected readonly exampleTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.ExampleTitle);
-	protected readonly loadTwitchTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.LoadTwitchTitle);
-	protected readonly subtitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.Subtitle);
+	protected readonly exampleSubtitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.lbl.ExampleSubtitle);
+	protected readonly applyLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.lbl.Apply);
+	protected readonly headingLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.lbl.Heading);
+	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.lbl.Title);
+	protected readonly exampleTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.lbl.ExampleTitle);
+	protected readonly loadTwitchTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.lbl.LoadTwitchTitle);
+	protected readonly subtitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.lbl.Subtitle);
+	private readonly loadingTitleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].StreamInfo.msg.LoadingTitle);
 
-	protected readonly texts = i18nTextModules['stream-overlay-dashboard'];
+	private readonly texts = i18nTextModules['stream-overlay-dashboard'];
 
 	private readonly http = inject(HttpClient);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly streamStateService = inject(StreamStateService);
+	private readonly notificationService = inject(NotificationService);
+	private readonly translocoService = inject(TranslocoService);
 
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
+
 	protected readonly loadingTitle = signal(false);
-	protected readonly titleStatus = signal('');
-	protected readonly titleStatusLabel = translateSignal(this.titleStatus);
+
+	protected readonly twitchButtonLabel = computed(() => (this.loadingTitle() ? this.loadingTitleLabel() : this.loadTwitchTitleLabel()));
+
 	protected readonly form = new FormGroup({
 		title: new FormControl<string>(''),
 		subtitle: new FormControl<string>('')
@@ -68,10 +81,12 @@ export class StreamInfoComponent {
 		if (this.loadingTitle()) {
 			return;
 		}
+
 		const title = this.form.controls.title;
 		const previousTitle = title.value;
+
 		this.loadingTitle.set(true);
-		this.titleStatus.set(this.texts.StreamInfo.LoadingTitle);
+
 		this.http
 			.get<{ title: string }>('/api/twitch/stream-title')
 			.pipe(
@@ -81,13 +96,17 @@ export class StreamInfoComponent {
 			.subscribe({
 				next: (result) => {
 					if (title.value !== previousTitle) {
-						this.titleStatus.set(this.texts.StreamInfo.TitleEdited);
+						this.notify('warning', this.texts.StreamInfo.msg.TitleEdited);
 						return;
 					}
+
 					title.setValue(result.title);
-					this.titleStatus.set(this.texts.StreamInfo.TitleLoaded);
+
+					this.notify('success', this.texts.StreamInfo.msg.TitleLoaded);
 				},
-				error: (error: HttpErrorResponse) => this.titleStatus.set(this.titleError(error.status))
+				error: (error: HttpErrorResponse) => {
+					this.handleTitleError(error.status);
+				}
 			});
 	}
 
@@ -103,16 +122,43 @@ export class StreamInfoComponent {
 		});
 	}
 
-	private titleError(status: number): string {
+	/**
+	 * Displays a notification describing the Twitch title request failure.
+	 *
+	 * @param status - HTTP response status.
+	 */
+	private handleTitleError(status: number): void {
 		switch (status) {
 			case 404:
-				return this.texts.StreamInfo.NoTitle;
+				this.notify('info', this.texts.StreamInfo.msg.NoTitle);
+				break;
+
 			case 429:
-				return this.texts.StreamInfo.RateLimited;
+				this.notify('warning', this.texts.StreamInfo.msg.RateLimited);
+				break;
+
 			case 503:
-				return this.texts.StreamInfo.Unavailable;
+				this.notify('error', this.texts.StreamInfo.msg.Unavailable);
+				break;
+
 			default:
-				return this.texts.StreamInfo.TitleLoadFailed;
+				this.notify('error', this.texts.StreamInfo.msg.TitleLoadFailed);
+				break;
 		}
+	}
+
+	/**
+	 * Translates a message and displays it as a notification.
+	 *
+	 * @param tone - Notification severity.
+	 * @param key - Translation key.
+	 */
+	private notify(tone: NotificationTone, key: string): void {
+		this.translocoService
+			.selectTranslate<string>(key, {}, { scope: Scopes.STREAM_DASHBOARD })
+			.pipe(take(1), takeUntilDestroyed(this.destroyRef))
+			.subscribe((message) => {
+				this.notificationService.show(tone, message);
+			});
 	}
 }

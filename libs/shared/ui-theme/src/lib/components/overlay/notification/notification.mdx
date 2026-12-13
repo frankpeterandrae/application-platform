@@ -1,0 +1,261 @@
+
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as NotificationStories from './notification.stories';
+
+<Meta of={NotificationStories} />
+
+# Notification
+
+A centralized notification system for displaying informational,
+success, warning and error messages across an application.
+
+Notifications are created through the `NotificationService`
+and rendered by the `NotificationContainerComponent`.
+
+The individual `NotificationComponent` is an internal
+implementation detail and is not part of the public API.
+
+## Playground
+
+<Canvas of={NotificationStories.Playground} />
+
+<Controls of={NotificationStories.Playground} />
+
+## Application integration
+
+Import the `NotificationContainerComponent` into the application
+shell and render it once.
+
+```typescript
+import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
+```
+
+```html
+<router-outlet />
+<theme-notification-container />
+```
+
+Do not instantiate additional containers in feature components.
+
+Applications may conditionally render the container where necessary,
+for example to exclude OBS overlay routes.
+
+## Service API
+
+Inject the service into a component or service.
+
+```typescript
+import { inject } from '@angular/core';
+import { NotificationService } from '@application-platform/shared/ui-theme';
+
+private readonly notificationService = inject(NotificationService);
+```
+
+### Notification variants
+
+```typescript
+this.notificationService.info('Information is available.');
+
+this.notificationService.success('Changes saved.');
+
+this.notificationService.warning('Please check your configuration.');
+
+this.notificationService.error('The operation failed.');
+```
+
+<Canvas of={NotificationStories.Variants} />
+
+## Default duration
+
+| Variant | Default duration |
+| --- | --- |
+| Info | 4000 ms |
+| Success | 4000 ms |
+| Warning | 8000 ms |
+| Error | Persistent |
+
+Persistent notifications remain visible until manually dismissed
+or removed through the service.
+
+Custom durations can override the default duration of any variant.
+
+```typescript
+this.notificationService.success('Export completed.', {
+    title: 'Export',
+    durationMs: 6000
+});
+```
+
+Use `null` to disable automatic dismissal.
+
+```typescript
+this.notificationService.info('Export in progress …', {
+    durationMs: null
+});
+```
+
+## Notification options
+
+| Option | Type | Default |
+| --- | --- | --- |
+| title | string | None |
+| durationMs | number or null | Depends on tone |
+| position | NotificationPosition | top-right |
+
+The `show()` method allows the variant to be selected dynamically.
+
+```typescript
+this.notificationService.show('warning', 'Connection unstable.', {
+    title: 'Connection',
+    position: 'bottom-right'
+});
+```
+
+## Positions
+
+The following viewport positions are supported:
+
+- top-left
+- top-center
+- top-right
+- bottom-left
+- bottom-center
+- bottom-right
+
+<Canvas of={NotificationStories.Positions} />
+
+On smaller screens, notifications are arranged vertically to
+avoid horizontal overflow.
+
+## Stacking
+
+Multiple notifications at the same position are displayed
+in creation order.
+
+<Canvas of={NotificationStories.Stacking} />
+
+## Automatic dismissal
+
+Notifications with a finite duration are automatically removed
+from the notification service and the DOM.
+
+<Canvas of={NotificationStories.AutomaticDismissal} />
+
+## Manual dismissal
+
+Every notification method returns a unique notification ID.
+
+```typescript
+const notificationId = this.notificationService.info(
+    'Export in progress …',
+    { durationMs: null }
+);
+
+this.notificationService.dismiss(notificationId);
+```
+
+Notifications can also be dismissed by their close button.
+
+<Canvas of={NotificationStories.Persistent} />
+
+## Clearing notifications
+
+```typescript
+this.notificationService.clear();
+```
+
+This removes all active notifications and cancels their timers.
+
+<Canvas of={NotificationStories.ClearAll} />
+
+## Pause on hover
+
+Automatic dismissal is paused while the pointer is over a
+notification.
+
+When the pointer leaves the notification, the remaining duration
+is resumed.
+
+<Canvas of={NotificationStories.PauseOnHover} />
+
+## Pause on focus
+
+Automatic dismissal is also paused while keyboard focus is
+inside a notification.
+
+If both hover and focus are active, the timer resumes only after
+both conditions have ended.
+
+<Canvas of={NotificationStories.PauseOnFocus} />
+
+## Internationalization
+
+Notification messages and titles must be translated by the caller.
+
+```typescript
+this.notificationService.success(this.savedLabel());
+```
+
+The service is intentionally independent of Transloco.
+
+The notification container translates the accessible close
+button label through the shared UI theme translation scope.
+
+Existing notifications retain the text supplied when they
+were created.
+
+## Accessibility
+
+- Error messages use the alert role.
+- Other notification variants use the status role.
+- Icons are decorative and hidden from assistive technologies.
+- Close buttons provide translated accessible labels.
+- Notifications do not automatically move keyboard focus.
+- Automatic dismissal pauses during hover and keyboard focus.
+- Entry animations respect the reduced-motion preference.
+
+Do not use notifications as the only means of communicating
+required form validation or critical instructions.
+
+Use meaningful notification messages that do not rely on
+color or icons alone.
+
+## Themes
+
+The notification system uses the shared UI theme tokens:
+
+- `var(--fpa-info)`
+- `var(--fpa-success)`
+- `var(--fpa-warning)`
+- `var(--fpa-danger)`
+- `var(--fpa-raised)`
+- `var(--fpa-text)`
+
+Notification icons are loaded through the existing theme SVG
+infrastructure.
+
+All supported application themes and color schemes can be
+selected through the Storybook toolbar.
+
+## Lifecycle
+
+The notification service owns all active notification state
+and dismissal timers.
+
+Destroying the notification container clears active
+notifications and pending timers.
+
+The notification component itself does not manage timers
+or create notifications.
+
+## Scope
+
+The notification system intentionally does not:
+
+- Translate application-specific messages.
+- Replace confirmation dialogs.
+- Replace inline form validation.
+- Represent persistent device or connection status.
+- Interpret application-specific errors.
+- Communicate directly with backend services.

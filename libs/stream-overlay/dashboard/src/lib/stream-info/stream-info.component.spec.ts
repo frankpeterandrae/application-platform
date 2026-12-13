@@ -9,6 +9,7 @@ import { signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { StreamState } from '@application-platform/interfaces';
+import { NotificationService } from '@application-platform/shared/ui-theme';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -28,6 +29,10 @@ describe('StreamInfoComponent', () => {
 		updateState: vi.fn()
 	};
 
+	const notificationService = {
+		show: vi.fn()
+	};
+
 	beforeEach(async () => {
 		title.set(undefined);
 		subtitle.set(undefined);
@@ -43,6 +48,10 @@ describe('StreamInfoComponent', () => {
 				{
 					provide: StreamStateService,
 					useValue: streamStateService
+				},
+				{
+					provide: NotificationService,
+					useValue: notificationService
 				}
 			]
 		});
@@ -60,54 +69,127 @@ describe('StreamInfoComponent', () => {
 		const inputs = element.querySelectorAll<HTMLInputElement>('input');
 		const twitchButton = element.querySelector<HTMLButtonElement>('button[type="button"]')!;
 		const http = TestBed.inject(HttpTestingController);
+
 		setInputValue(inputs[1], 'Lokaler Untertitel');
+
 		twitchButton.click();
-		http.expectOne({ method: 'GET', url: '/api/twitch/stream-title' }).flush({ title: 'Titel von Twitch' });
+
+		http.expectOne({
+			method: 'GET',
+			url: '/api/twitch/stream-title'
+		}).flush({
+			title: 'Titel von Twitch'
+		});
+
 		fixture.detectChanges();
 
 		expect(inputs[0].value).toBe('Titel von Twitch');
 		expect(inputs[1].value).toBe('Lokaler Untertitel');
+
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('success', 'Twitch-Titel geladen.');
+
 		expect(streamStateService.updateState).not.toHaveBeenCalled();
+
 		element.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
-		expect(streamStateService.updateState).toHaveBeenCalledWith({ title: 'Titel von Twitch', subtitle: 'Lokaler Untertitel' });
+
+		expect(streamStateService.updateState).toHaveBeenCalledWith({
+			title: 'Titel von Twitch',
+			subtitle: 'Lokaler Untertitel'
+		});
+
 		http.verify();
 	});
 
 	it('keeps a more recent local edit when the Twitch response arrives', () => {
 		const element = fixture.nativeElement as HTMLElement;
+
 		const titleInput = element.querySelector<HTMLInputElement>('theme-input[formcontrolname="title"] input')!;
+
 		const http = TestBed.inject(HttpTestingController);
+
 		element.querySelector<HTMLButtonElement>('button[type="button"]')!.click();
+
 		const request = http.expectOne('/api/twitch/stream-title');
+
 		setInputValue(titleInput, 'Neuer Entwurf');
-		request.flush({ title: 'Titel von Twitch' });
+
+		request.flush({
+			title: 'Titel von Twitch'
+		});
+
 		fixture.detectChanges();
 
 		expect(titleInput.value).toBe('Neuer Entwurf');
-		expect(element.querySelector('output')?.textContent).toContain('inzwischen bearbeitet');
+
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('warning', expect.stringContaining('inzwischen bearbeitet'));
+
 		http.verify();
 	});
 
 	it.each([
-		[404, 'keinen Titel'],
-		[429, 'Anfragelimit'],
-		[503, 'Twitch-Verbindung ist nicht verfügbar'],
-		[502, 'konnte nicht geladen werden']
-	])('keeps the draft and displays a helpful message on HTTP %i', (status, message) => {
+		[404, 'info', 'keinen Titel'],
+		[429, 'warning', 'Anfragelimit'],
+		[503, 'error', 'Twitch-Verbindung ist nicht verfügbar'],
+		[502, 'error', 'konnte nicht geladen werden']
+	] as const)('keeps the draft and displays a helpful message on HTTP %i', (status, tone, message) => {
 		const element = fixture.nativeElement as HTMLElement;
+
 		const titleInput = element.querySelector<HTMLInputElement>('theme-input[formcontrolname="title"] input')!;
+
 		const button = element.querySelector<HTMLButtonElement>('button[type="button"]')!;
+
 		const http = TestBed.inject(HttpTestingController);
+
 		setInputValue(titleInput, 'Lokaler Titel');
+
 		button.click();
 		fixture.detectChanges();
+
 		expect(button.disabled).toBe(true);
-		http.expectOne('/api/twitch/stream-title').flush(null, { status, statusText: 'Error' });
+
+		http.expectOne('/api/twitch/stream-title').flush(null, {
+			status,
+			statusText: 'Error'
+		});
+
 		fixture.detectChanges();
 
 		expect(titleInput.value).toBe('Lokaler Titel');
-		expect(element.querySelector('output')?.textContent).toContain(message);
+
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith(tone, expect.stringContaining(message));
+
 		expect(button.disabled).toBe(false);
+
+		http.verify();
+	});
+
+	it('displays the loading state while requesting the Twitch title', () => {
+		const element = fixture.nativeElement as HTMLElement;
+
+		const button = element.querySelector<HTMLButtonElement>('button[type="button"]')!;
+
+		const http = TestBed.inject(HttpTestingController);
+
+		button.click();
+
+		fixture.detectChanges();
+
+		expect(button.disabled).toBe(true);
+		expect(button.textContent).toContain('Twitch-Titel wird geladen');
+
+		expect(notificationService.show).not.toHaveBeenCalled();
+
+		http.expectOne('/api/twitch/stream-title').flush({
+			title: 'Titel von Twitch'
+		});
+
+		fixture.detectChanges();
+
+		expect(button.disabled).toBe(false);
+		expect(button.textContent).toContain('Titel von Twitch laden');
+
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('success', 'Twitch-Titel geladen.');
+
 		http.verify();
 	});
 

@@ -27,15 +27,16 @@ import { i18nTextModules } from '../i18n/i18n';
 	styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent {
-	protected readonly introLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.Intro);
-	protected readonly paintSelectionLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.PaintSelection);
-	protected readonly choosePaintLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.ChoosePaint);
-	protected readonly paintEditorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.PaintEditor);
-	protected readonly editCatalogLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.EditCatalog);
-	protected readonly streamInfoLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.StreamInfo);
-	protected readonly editStreamInfoLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.EditStreamInfo);
-	protected readonly configurationLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.Configuration);
-	protected readonly setupTwitchLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.SetupTwitch);
+	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.Title);
+	protected readonly introLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.Intro);
+	protected readonly paintSelectionLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.PaintSelection);
+	protected readonly choosePaintLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.ChoosePaint);
+	protected readonly paintEditorLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.PaintEditor);
+	protected readonly editCatalogLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.EditCatalog);
+	protected readonly streamInfoLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.StreamInfo);
+	protected readonly editStreamInfoLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.EditStreamInfo);
+	protected readonly configurationLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.Configuration);
+	protected readonly setupTwitchLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.SetupTwitch);
 
 	private readonly webSocketService = inject(WebSocketService);
 

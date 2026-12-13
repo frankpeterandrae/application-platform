@@ -11,33 +11,21 @@
 				<div class="sto-paint-editor__actions">
 					<theme-button
 						[color]="ButtonColorDefinition.DEFAULT"
-						[buttonText]="'Farbdaten exportieren'"
-						[disabled]="exportStatus() === 'pending'"
+						[buttonText]="exportLabel()"
+						[disabled]="isExporting()"
 						(buttonClick)="exportPaints()"
 					></theme-button>
 					<theme-button
 						[color]="ButtonColorDefinition.PRIMARY"
-						[buttonText]="'Neue Farbe'"
+						[buttonText]="newPaintLabel()"
 						(buttonClick)="createPaint()"
 					></theme-button>
 				</div>
-
-				@switch (exportStatus()) {
-					@case ('pending') {
-						<theme-notification message="Export läuft …" [durationMs]="null" />
-					}
-					@case ('success') {
-						<theme-notification message="Farbdaten exportiert." tone="success" />
-					}
-					@case ('error') {
-						<theme-notification message="Export fehlgeschlagen." tone="error" />
-					}
-				}
 			</div>
 
 			<theme-select
 				[id]="'brand_selection'"
-				[label]="'Hersteller'"
+				[label]="brandLabel()"
 				[options]="brandOptions()"
 				[emptySelection]="true"
 				[ngModel]="selectedBrand()"
@@ -46,8 +34,8 @@
 
 			<theme-select
 				[id]="'color_group_filter'"
-				[label]="'Farbgruppe'"
-				[options]="colorGroupFilterOptions"
+				[label]="colorGroupLabel()"
+				[options]="colorGroupFilterOptions()"
 				[emptySelection]="true"
 				[ngModel]="selectedColorGroup()"
 				(ngModelChange)="selectedColorGroup.set($event)"
@@ -73,13 +61,8 @@
 						</span>
 
 						<span>
-							<strong>
-								{{ paint.name }}
-							</strong>
-
-							<small>
-								{{ paint.sku }}
-							</small>
+							<strong>{{ paint.name }}</strong>
+							<small>{{ paint.sku }}</small>
 						</span>
 					</button>
 				}
@@ -89,7 +72,7 @@
 		<main class="fpa-grid-col-end-4">
 			<h2>
 				@if (isNew()) {
-					Neue Farbe
+					{{ newPaintLabel() }}
 				} @else {
 					{{ selectedPaint()?.name }}
 				}
@@ -99,14 +82,14 @@
 				<theme-select
 					formControlName="brand"
 					[id]="'brand_selection'"
-					[label]="'Hersteller'"
+					[label]="brandLabel()"
 					[options]="brandOptions()"
 					[emptySelection]="true"
 				></theme-select>
 
-				<theme-input label="SKU" formControlName="sku" />
+				<theme-input [label]="skuLabel()" formControlName="sku" />
 
-				<theme-input label="Name" formControlName="name" />
+				<theme-input [label]="nameLabel()" formControlName="name" />
 
 				<theme-input [label]="rangeLabel()" formControlName="range" />
 
@@ -115,7 +98,7 @@
 				<theme-select
 					formControlName="colorGroups"
 					[id]="'color_groups'"
-					[label]="'Farbgruppen'"
+					[label]="colorGroupsLabel()"
 					[options]="paintColorGroups"
 					[multiple]="true"
 				></theme-select>
@@ -135,35 +118,24 @@
 					<small id="paint_match_color_hint">{{ matchColorHintLabel() }}</small>
 				</div>
 
-				<theme-input label="Barcode" formControlName="barcode" />
+				<theme-input [label]="barcodeLabel()" formControlName="barcode" />
 
-				<div class="fpa-flex fpa-flex-column fpa-flex-justify-end fpa-pt-2">
-					<div class="fpa-flex fpa-flex-justify-end fpa-pt-2">
-						@if (!isNew()) {
-							<theme-button
-								class="fpa-pr-1"
-								[color]="ButtonColorDefinition.WARNING"
-								[buttonText]="'Löschen'"
-								(click)="deletePaint()"
-							></theme-button>
-						}
-
+				<div class="fpa-flex fpa-flex-justify-end fpa-pt-2">
+					@if (!isNew()) {
 						<theme-button
-							[color]="ButtonColorDefinition.PRIMARY"
-							[buttonText]="'Speichern'"
-							[type]="'submit'"
-							[disabled]="paintForm.invalid"
+							class="fpa-pr-1"
+							[color]="ButtonColorDefinition.WARNING"
+							[buttonText]="deleteLabel()"
+							(click)="deletePaint()"
 						></theme-button>
-					</div>
-					@if (saveStatus() === 'success') {
-						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{ savedLabel() }}</span>
 					}
-					@if (saveStatus() === 'error') {
-						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{ saveFailedLabel() }}</span>
-					}
-					@if (saveStatus() === 'deleted') {
-						<span class="fpa-flex-align-self-end fpa-pt-05 fpa-pr-2">{{ saveSuccessLabel() }}</span>
-					}
+
+					<theme-button
+						[color]="ButtonColorDefinition.PRIMARY"
+						[buttonText]="saveLabel()"
+						[type]="'submit'"
+						[disabled]="paintForm.invalid"
+					></theme-button>
 				</div>
 			</form>
 		</main>

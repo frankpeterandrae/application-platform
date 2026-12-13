@@ -7,6 +7,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
+import { NotificationService } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -21,16 +22,23 @@ describe('ConfigComponent', () => {
 	let http: HttpTestingController;
 	let authorizationResult: string | null;
 	const redirectUri = 'http://localhost:3000/api/twitch/config/callback';
-
+	const notificationService = {
+		show: vi.fn()
+	};
 	beforeEach(async () => {
 		authorizationResult = null;
+		vi.clearAllMocks();
 		await setupTestingModule({
 			imports: [ConfigComponent],
 			providers: [
 				provideRouter([]),
 				provideHttpClient(),
 				provideHttpClientTesting(),
-				{ provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: { get: (): string | null => authorizationResult } } } }
+				{ provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: { get: (): string | null => authorizationResult } } } },
+				{
+					provide: NotificationService,
+					useValue: notificationService
+				}
 			]
 		});
 		fixture = TestBed.createComponent(ConfigComponent);
@@ -73,40 +81,94 @@ describe('ConfigComponent', () => {
 		[500, 'Twitch-Zugang konnte nicht geprüft oder gespeichert werden']
 	])('shows the localized OAuth error for HTTP %i', (status, message) => {
 		element.querySelector<HTMLButtonElement>('fieldset button')!.click();
-		http.expectOne({ method: 'POST', url: '/api/twitch/config/authorize' }).flush(null, { status, statusText: 'Request failed' });
+
+		http.expectOne({
+			method: 'POST',
+			url: '/api/twitch/config/authorize'
+		}).flush(null, {
+			status,
+			statusText: 'Request failed'
+		});
+
 		fixture.detectChanges();
 
-		expect(element.querySelector('output')?.textContent).toContain(message);
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('error', expect.stringContaining(message), undefined);
+
+		expect(element.querySelector('output')).toBeNull();
 	});
 
-	it.each([
-		[400, 'Gib die Client-ID und das Client Secret ein'],
-		[500, 'Twitch-App konnte nicht gespeichert werden']
-	])('shows the localized app save error for HTTP %i', (status, message) => {
+	it('shows missing app credentials as inline validation', () => {
 		setInput(element.querySelector<HTMLInputElement>('input#twitch-client-id')!, 'client');
 		setInput(element.querySelector<HTMLInputElement>('input#twitch-client-secret')!, 'secret');
-		fixture.detectChanges();
-		element.querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
-		http.expectOne({ method: 'PUT', url: '/api/twitch/config/app' }).flush(null, { status, statusText: 'Request failed' });
+
 		fixture.detectChanges();
 
-		expect(element.querySelector('output')?.textContent).toContain(message);
+		element.querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
+
+		http.expectOne({
+			method: 'PUT',
+			url: '/api/twitch/config/app'
+		}).flush(null, {
+			status: 400,
+			statusText: 'Bad Request'
+		});
+
+		fixture.detectChanges();
+
+		expect(element.querySelector('output')?.textContent).toContain('Gib die Client-ID und das Client Secret ein');
+
+		expect(notificationService.show).not.toHaveBeenCalled();
+	});
+
+	it('shows an error notification when saving the Twitch app fails', () => {
+		setInput(element.querySelector<HTMLInputElement>('input#twitch-client-id')!, 'client');
+		setInput(element.querySelector<HTMLInputElement>('input#twitch-client-secret')!, 'secret');
+
+		fixture.detectChanges();
+
+		element.querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
+
+		http.expectOne({
+			method: 'PUT',
+			url: '/api/twitch/config/app'
+		}).flush(null, {
+			status: 500,
+			statusText: 'Request failed'
+		});
+
+		fixture.detectChanges();
+
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith(
+			'error',
+			expect.stringContaining('Twitch-App konnte nicht gespeichert werden'),
+			undefined
+		);
+
+		expect(element.querySelector('output')).toBeNull();
 	});
 
 	it.each([
-		['connected', 'Twitch-Konto verbunden'],
-		['denied', 'Twitch-Autorisierung wurde abgebrochen'],
-		['expired', 'Twitch-Autorisierung ist abgelaufen'],
-		['failed', 'Twitch-Konto konnte nicht verbunden werden']
-	])('shows the localized OAuth callback result %s', (result, message) => {
+		['connected', 'success', 'Twitch-Konto verbunden'],
+		['denied', 'warning', 'Twitch-Autorisierung wurde abgebrochen'],
+		['expired', 'warning', 'Twitch-Autorisierung ist abgelaufen'],
+		['failed', 'error', 'Twitch-Konto konnte nicht verbunden werden']
+	] as const)('shows the localized OAuth callback result %s', (result, tone, message) => {
 		fixture.destroy();
+
 		authorizationResult = result;
+
 		fixture = TestBed.createComponent(ConfigComponent);
 		fixture.detectChanges();
+
 		http.expectOne('/api/twitch/config/redirect-uri').flush({ redirectUri });
+
 		fixture.detectChanges();
 
-		expect((fixture.nativeElement as HTMLElement).querySelector('output')?.textContent).toContain(message);
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith(tone, expect.stringContaining(message), undefined);
+	});
+
+	it('does not show an OAuth notification without a callback result', () => {
+		expect(notificationService.show).not.toHaveBeenCalled();
 	});
 
 	it('requires a permission before contacting Twitch', () => {
@@ -134,37 +196,113 @@ describe('ConfigComponent', () => {
 	it('saves trimmed app credentials and clears the fields on success', () => {
 		const id = element.querySelector<HTMLInputElement>('input#twitch-client-id')!;
 		const secret = element.querySelector<HTMLInputElement>('input#twitch-client-secret')!;
+
 		setInput(id, ' client ');
 		setInput(secret, ' secret ');
+
 		fixture.detectChanges();
+
 		element.querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
-		const request = http.expectOne({ method: 'PUT', url: '/api/twitch/config/app' });
-		expect(request.request.body).toEqual({ clientId: 'client', clientSecret: 'secret' });
+
+		const request = http.expectOne({
+			method: 'PUT',
+			url: '/api/twitch/config/app'
+		});
+
+		expect(request.request.body).toEqual({
+			clientId: 'client',
+			clientSecret: 'secret'
+		});
+
 		request.flush(null);
 		fixture.detectChanges();
+
 		expect(id.value).toBe('');
 		expect(secret.value).toBe('');
-		expect(element.querySelector('output')?.textContent).toContain('Overlay-Server neu');
+
+		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('success', expect.stringContaining('Overlay-Server neu'), {
+			durationMs: null
+		});
+
+		expect(element.querySelector('output')).toBeNull();
 	});
 
 	it('preserves a rejected refresh token and clears it after a successful retry', () => {
 		const refreshToken = element.querySelector<HTMLInputElement>('input#twitch-refresh-token')!;
 		const button = element.querySelector<HTMLButtonElement>('details button')!;
+
 		setInput(refreshToken, ' token ');
+
 		fixture.detectChanges();
-		button.click();
-		const request = http.expectOne({ method: 'PUT', url: '/api/twitch/config' });
-		expect(request.request.body).toEqual({ refreshToken: 'token' });
-		request.flush(null, { status: 400, statusText: 'Bad Request' });
-		fixture.detectChanges();
-		expect(refreshToken.value).toBe(' token ');
-		expect(element.querySelector('output')?.textContent).toContain('Refresh-Token abgelehnt');
 
 		button.click();
-		http.expectOne({ method: 'PUT', url: '/api/twitch/config' }).flush(null);
+
+		const request = http.expectOne({
+			method: 'PUT',
+			url: '/api/twitch/config'
+		});
+
+		expect(request.request.body).toEqual({
+			refreshToken: 'token'
+		});
+
+		request.flush(null, {
+			status: 400,
+			statusText: 'Bad Request'
+		});
+
 		fixture.detectChanges();
+
+		expect(refreshToken.value).toBe(' token ');
+
+		expect(notificationService.show).toHaveBeenNthCalledWith(1, 'error', expect.stringContaining('Refresh-Token abgelehnt'), undefined);
+
+		button.click();
+
+		http.expectOne({
+			method: 'PUT',
+			url: '/api/twitch/config'
+		}).flush(null);
+
+		fixture.detectChanges();
+
 		expect(refreshToken.value).toBe('');
-		expect(element.querySelector('output')?.textContent).toContain('geprüft und gespeichert');
+
+		expect(notificationService.show).toHaveBeenNthCalledWith(
+			2,
+			'success',
+			expect.stringContaining('geprüft und gespeichert'),
+			undefined
+		);
+
+		expect(notificationService.show).toHaveBeenCalledTimes(2);
+		expect(element.querySelector('output')).toBeNull();
+	});
+
+	it('does not repeat a notification when the language changes', async () => {
+		element.querySelector<HTMLButtonElement>('fieldset button')!.click();
+
+		http.expectOne({
+			method: 'POST',
+			url: '/api/twitch/config/authorize'
+		}).flush(null, {
+			status: 500,
+			statusText: 'Request failed'
+		});
+
+		fixture.detectChanges();
+
+		expect(notificationService.show).toHaveBeenCalledTimes(1);
+
+		const translations = TestBed.inject(TranslocoService);
+
+		await firstValueFrom(translations.load(`${Scopes.STREAM_DASHBOARD}/en`));
+
+		translations.setActiveLang('en');
+
+		fixture.detectChanges();
+
+		expect(notificationService.show).toHaveBeenCalledTimes(1);
 	});
 });
 

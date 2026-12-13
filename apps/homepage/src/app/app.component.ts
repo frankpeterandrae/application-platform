@@ -11,6 +11,7 @@ import {
 	IconDefinition,
 	LanguageToggleComponent,
 	type MenuItem,
+	NotificationContainerComponent,
 	ThemeModeSelectComponent
 } from '@application-platform/shared/ui-theme';
 import { Logger } from '@application-platform/shared-ui';
@@ -22,7 +23,7 @@ import { i18nTextModules } from './i18n/i18n';
 
 /** Builds the localized navigation and registers site-wide metadata. */
 @Component({
-	imports: [RouterLink, RouterOutlet, HeaderComponent, LanguageToggleComponent, ThemeModeSelectComponent],
+	imports: [RouterLink, RouterOutlet, HeaderComponent, LanguageToggleComponent, ThemeModeSelectComponent, NotificationContainerComponent],
 	selector: 'fpa-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']

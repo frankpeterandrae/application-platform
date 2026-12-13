@@ -47,4 +47,16 @@ describe('appRoutes', () => {
 			])
 		);
 	});
+
+	it('should enable notifications for dashboard routes', () => {
+		const route = appRoutes.find((item) => item.path === 'dashboard');
+
+		expect(route?.data?.['showNotifications']).toBe(true);
+	});
+
+	it('should disable notifications for overlay routes', () => {
+		const route = appRoutes.find((item) => item.path === 'overlay');
+
+		expect(route?.data?.['showNotifications']).toBe(false);
+	});
 });

@@ -5,7 +5,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { App } from './app/app';
+import { AppComponent } from './app/app.component';
 import { appConfig } from './app/app.config';
 
 describe('Stream Overlay UI entry point', () => {
@@ -18,6 +18,6 @@ describe('Stream Overlay UI entry point', () => {
 
 		await import('./main');
 
-		expect(bootstrapApplication).toHaveBeenCalledExactlyOnceWith(App, appConfig);
+		expect(bootstrapApplication).toHaveBeenCalledExactlyOnceWith(AppComponent, appConfig);
 	});
 });

@@ -3,15 +3,17 @@
  * All rights reserved.
  */
 
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { PaintId } from '@application-platform/paint';
 import { PaintSelector, PaintSelectorSlot } from '@application-platform/paint-selector';
+import { NotificationService } from '@application-platform/shared/ui-theme';
 import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
 import { PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
-import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
-import { forkJoin } from 'rxjs';
+import { provideTranslocoScope, translateSignal, TranslocoService } from '@jsverse/transloco';
+import { forkJoin, take } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
@@ -32,12 +34,15 @@ import { i18nTextModules } from '../i18n/i18n';
 	styleUrl: './paint-selection.component.scss'
 })
 export class PaintSelectionComponent {
-	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.Title);
-	protected readonly introLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.Intro);
+	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.lbl.Title);
+	protected readonly introLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintSelection.lbl.Intro);
 
 	private readonly paintApiService = inject(PaintApiService);
 	private readonly paintService = inject(PaintService);
 	private readonly router = inject(Router);
+	private readonly notificationService = inject(NotificationService);
+	private readonly translocoService = inject(TranslocoService);
+	private readonly destroyRef = inject(DestroyRef);
 
 	private selector?: PaintSelector;
 
@@ -50,15 +55,22 @@ export class PaintSelectionComponent {
 			brands: this.paintApiService.getBrands(),
 			paints: this.paintApiService.getPaints(),
 			recentPaintIds: this.paintApiService.getRecentPaints()
-		}).subscribe(({ brands, paints, recentPaintIds }) => {
-			this.recentPaintIds = recentPaintIds;
-			this.selector = new PaintSelector({
-				brands,
-				paints: [...paints].sort((a, b) => a.sku.localeCompare(b.sku)),
-				recentPaintIds: this.recentPaintIds
+		})
+			.pipe(takeUntilDestroyed(this.destroyRef))
+			.subscribe({
+				next: ({ brands, paints, recentPaintIds }) => {
+					this.recentPaintIds = recentPaintIds;
+
+					this.selector = new PaintSelector({
+						brands,
+						paints: [...paints].sort((a, b) => a.sku.localeCompare(b.sku)),
+						recentPaintIds: this.recentPaintIds
+					});
+
+					this.updateSlots();
+				},
+				error: () => this.showLoadError()
 			});
-			this.updateSlots();
-		});
 	}
 
 	/**
@@ -85,6 +97,7 @@ export class PaintSelectionComponent {
 
 			case 'none':
 				break;
+
 			case 'clear':
 				this.paintService.clearPaint();
 				break;
@@ -101,5 +114,22 @@ export class PaintSelectionComponent {
 
 	private updateSlots(): void {
 		this.slots.set(this.selector?.slots ?? []);
+	}
+
+	/**
+	 * Displays a localized error notification when the paint catalog
+	 * could not be loaded.
+	 */
+	private showLoadError(): void {
+		this.translocoService
+			.selectTranslate<string>(
+				i18nTextModules['stream-overlay-dashboard'].PaintSelection.msg.LoadFailed,
+				{},
+				{ scope: Scopes.STREAM_DASHBOARD }
+			)
+			.pipe(take(1), takeUntilDestroyed(this.destroyRef))
+			.subscribe((message) => {
+				this.notificationService.error(message);
+			});
 	}
 }
