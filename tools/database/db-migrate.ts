@@ -18,7 +18,7 @@ function getArg(name: string): string {
 	return args[index + 1];
 }
 
-const dbPath = path.resolve(getArg('--db'));
+const dbPath = path.resolve(process.env['DB_PATH'] ?? getArg('--db'));
 const migrationsDir = path.resolve(getArg('--migrations'));
 const nameSpace = getArg('--namespace');
 const db = openDb(dbPath);

@@ -30,6 +30,13 @@
 				"command": "tsx --tsconfig tsconfig.base.json tools/database/db-migrate.ts --db data/stream-overlay.db --namespace paint --migrations libs/stream-overlay/paint-data-access/src/lib/schema"
 			}
 		},
+		"prepare-db": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "tsx --tsconfig tsconfig.base.json tools/database/db-import.ts --db data/stream-overlay.db --data libs/stream-overlay/paint-data-access/data --initialize --migrations libs/stream-overlay/paint-data-access/src/lib/schema"
+			}
+		},
 		"import-db": {
 			"executor": "nx:run-commands",
 			"cache": false,
@@ -42,7 +49,7 @@
 			"continuous": true,
 			"executor": "@nx/js:node",
 			"defaultConfiguration": "development",
-			"dependsOn": ["typecheck", "import-db", "build"],
+			"dependsOn": ["typecheck", "prepare-db", "build"],
 			"options": {
 				"buildTarget": "stream-overlay-server:build",
 				"runBuildTargetDependencies": false
