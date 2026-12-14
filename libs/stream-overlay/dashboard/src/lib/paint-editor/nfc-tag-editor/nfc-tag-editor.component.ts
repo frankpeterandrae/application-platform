@@ -5,7 +5,7 @@
 
 import type { OverlayRef } from '@angular/cdk/overlay';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, Injector, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { NfcLearningTagDetection } from '@application-platform/paint-protocol';
@@ -20,7 +20,7 @@ import {
 } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-overlay-data-access';
-import { provideTranslocoScope, translateSignal, TranslocoService } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { catchError, EMPTY, finalize, type Observable, of, take, throwError } from 'rxjs';
 
 import { i18nTextModules } from '../../i18n/i18n';
@@ -102,7 +102,7 @@ export class NfcTagEditorComponent implements OnInit {
 
 	private readonly confirming = signal(false);
 
-	private readonly translocoService = inject(TranslocoService);
+	private readonly injector = inject(Injector);
 
 	private readonly reassignTitleLabel = translateSignal(labels.ReassignTitle);
 
@@ -157,7 +157,7 @@ export class NfcTagEditorComponent implements OnInit {
 			return;
 		}
 
-		const content = this.translocoService.translate(messages.RemoveConfirmation, { uid: tag.uid });
+		const content = this.confirmationText(messages.RemoveConfirmation, { uid: tag.uid });
 
 		this.openConfirmation(this.removeTitleLabel(), content, () => {
 			this.executeMutation(this.nfcTagService.deleteTag(tag.uid, tag.paintId), this.removedLabel());
@@ -229,7 +229,7 @@ export class NfcTagEditorComponent implements OnInit {
 	private confirmReassignment(detection: NfcLearningTagDetection, tag: PaintNfcTag): void {
 		const previousPaint = this.paints().find((paint) => paint.id === tag.paintId);
 
-		const content = this.translocoService.translate(messages.ReassignConfirmation, {
+		const content = this.confirmationText(messages.ReassignConfirmation, {
 			uid: tag.uid,
 			previousName: previousPaint?.name ?? tag.paintId,
 			nextName: this.paint().name
@@ -258,6 +258,16 @@ export class NfcTagEditorComponent implements OnInit {
 			detection.paintId === this.paint().id &&
 			this.learningService.isCurrentDetection(detection)
 		);
+	}
+
+	private confirmationText(key: string, params: Record<string, string>): string {
+		// The dialog takes a snapshot, so release the translation subscription immediately.
+		const injector = Injector.create({ parent: this.injector, providers: [] });
+		try {
+			return translateSignal(key, params, undefined, injector)();
+		} finally {
+			injector.destroy();
+		}
 	}
 
 	private openConfirmation(title: string, content: string, onAccept: () => void): void {
