@@ -50,11 +50,13 @@
 				"EditCatalog": "Edit the current paint catalog",
 				"EditStreamInfo": "Edit the current stream title and subtitle.",
 				"Intro": "Manage your overlay and streaming features.",
+				"Offline": "Offline",
 				"PaintEditor": "Paint editor",
 				"PaintSelection": "Paint selection",
 				"SetupTwitch": "Set up Twitch access.",
 				"StreamInfo": "Stream information",
 				"StreamInfoMenu": "Stream info",
+				"Synchronizing": "Synchronizing…",
 				"Title": "Stream Dashboard"
 			}
 		},

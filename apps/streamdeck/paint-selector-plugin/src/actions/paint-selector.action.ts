@@ -9,6 +9,7 @@ import type { PaintSelectorSettings } from '../paint-selector-settings';
 import { PaintSelectorController } from '../services/paint-selector.controller';
 
 const controller = new PaintSelectorController();
+process.once('exit', () => controller.stop());
 
 /**
  * Provides the paint selector action on Stream Deck keys.
@@ -30,7 +31,6 @@ export class PaintSelectorAction extends SingletonAction<PaintSelectorSettings> 
 
 		controller.register(event.action.id, event.action, row, column);
 
-		await controller.initialize();
 		await controller.render();
 	}
 

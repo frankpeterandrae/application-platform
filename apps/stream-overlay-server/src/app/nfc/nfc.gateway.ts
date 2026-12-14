@@ -14,7 +14,6 @@ import { Logger, OnModuleDestroy } from '@nestjs/common';
 import {
 	ConnectedSocket,
 	MessageBody,
-	OnGatewayConnection,
 	OnGatewayDisconnect,
 	OnGatewayInit,
 	SubscribeMessage,
@@ -40,7 +39,7 @@ interface WebSocketMessage<T> {
 @WebSocketGateway({
 	path: '/ws'
 })
-export class NfcGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnModuleDestroy {
+export class NfcGateway implements OnGatewayInit, OnGatewayDisconnect, OnModuleDestroy {
 	private readonly logger = new Logger(NfcGateway.name);
 
 	private subscription: Subscription | undefined;
@@ -117,16 +116,6 @@ export class NfcGateway implements OnGatewayInit, OnGatewayConnection, OnGateway
 	public onModuleDestroy(): void {
 		this.subscription?.unsubscribe();
 		this.subscription = undefined;
-	}
-
-	/**
-	 * Sends the initial NFC status to a newly connected client.
-	 *
-	 * @param client The connected WebSocket client.
-	 */
-	public handleConnection(client: WebSocket): void {
-		this.handleGetStatus(client);
-		this.handleGetLearningState(client);
 	}
 
 	/**

@@ -46,6 +46,7 @@ describe('NfcLearningService', () => {
 	const connected = signal(false);
 
 	const webSocketService = {
+		connectionChanges$: new Subject<boolean>(),
 		connected: connected.asReadonly(),
 		on: vi.fn(),
 		send: vi.fn(),
@@ -162,7 +163,10 @@ describe('NfcLearningService', () => {
 		expect(service.active()).toBe(true);
 
 		connected.set(false);
-
+		webSocketService.connectionChanges$.next(false);
+		connected.set(true);
+		webSocketService.connectionChanges$.next(true);
+		expect(webSocketService.send).not.toHaveBeenCalled();
 		expect(service.active()).toBe(false);
 		expect(service.state()).toBeNull();
 		expect(service.paintId()).toBeUndefined();

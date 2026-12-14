@@ -50,11 +50,13 @@
 				"EditCatalog": "Bearbeite den aktuellen Farbkatalog",
 				"EditStreamInfo": "Bearbeite Titel und Untertitel des aktuellen Streams.",
 				"Intro": "Steuere dein Overlay und deine Stream-Funktionen.",
+				"Offline": "Offline",
 				"PaintEditor": "Farbeditor",
 				"PaintSelection": "Farbauswahl",
 				"SetupTwitch": "Richte den Twitch-Zugang ein.",
 				"StreamInfo": "Stream-Informationen",
 				"StreamInfoMenu": "Stream Info",
+				"Synchronizing": "Synchronisierung…",
 				"Title": "Stream Dashboard"
 			}
 		},

@@ -51,6 +51,7 @@ describe('PaintSelectionComponent', () => {
 	};
 
 	const paintService = {
+		paintChanged$: new Subject<Paint | undefined>(),
 		selectPaint: vi.fn()
 	};
 
@@ -166,6 +167,9 @@ describe('PaintSelectionComponent', () => {
 		component.press(0); // Paint A
 
 		expect(paintService.selectPaint).toHaveBeenCalledWith(paints[1]);
+		expect(component.slots()[0].button.label).toBe('Paint B');
+		paintApiService.getRecentPaints.mockReturnValue(of(['citadel:A', 'citadel:B']));
+		paintService.paintChanged$.next(paints[1]);
 
 		expect(component.slots()[0].button).toMatchObject({
 			type: 'paint',
@@ -190,6 +194,8 @@ describe('PaintSelectionComponent', () => {
 		component.press(8);
 		component.press(1); // blau
 		component.press(0); // Paint B
+		paintApiService.getRecentPaints.mockReturnValue(of(['citadel:B', 'citadel:A']));
+		paintService.paintChanged$.next(paints[0]);
 
 		const recentIds = component
 			.slots()
@@ -198,6 +204,23 @@ describe('PaintSelectionComponent', () => {
 			.map((slot: any) => slot.button.paint.id);
 
 		expect(recentIds).toEqual(['citadel:B', 'citadel:A']);
+	});
+
+	it('refreshes after an external selection and ignores stale responses', () => {
+		const fixture = TestBed.createComponent(PaintSelectionComponent);
+		const stale = new Subject<PaintId[]>();
+		paintApiService.getRecentPaints.mockReturnValueOnce(stale).mockReturnValueOnce(of([paints[1].id, paints[0].id]));
+		paintService.paintChanged$.next(paints[0]);
+		paintService.paintChanged$.next(paints[1]);
+		stale.next([paints[0].id]);
+		const slots = fixture.componentInstance['slots']();
+		expect(slots[0].button).toMatchObject({ label: 'Paint A' });
+		expect(slots[1].button).toMatchObject({ label: 'Paint B' });
+		expect(paintService.selectPaint).not.toHaveBeenCalled();
+		expect(paintApiService.getPaints).toHaveBeenCalledOnce();
+		fixture.destroy();
+		paintService.paintChanged$.next(undefined);
+		expect(paintApiService.getRecentPaints).toHaveBeenCalledTimes(3);
 	});
 
 	it('should navigate to dashboard on home action', () => {
@@ -235,6 +258,8 @@ describe('PaintSelectionComponent', () => {
 		component.press(8); // Citadel
 		component.press(0); // Rot
 		component.press(8); // Paint 8
+		paintApiService.getRecentPaints.mockReturnValue(of([recentPaints[8].id, ...recentPaints.slice(0, 7).map((p) => p.id)]));
+		paintService.paintChanged$.next(recentPaints[8]);
 
 		const recentIds = component
 			.slots()

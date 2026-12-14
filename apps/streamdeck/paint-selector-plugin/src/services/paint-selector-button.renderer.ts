@@ -4,6 +4,16 @@
  */
 
 import { PAINT_SELECTOR_HOME_SLOT, PaintSelectorButton } from '@application-platform/paint-selector';
+import type { ConnectionState } from '@application-platform/websocket-client';
+
+export const CONNECT_SLOT = 13;
+const labels: Record<ConnectionState, string> = {
+	disconnected: 'Offline',
+	stopped: 'Offline',
+	connected: 'Laden…',
+	connecting: 'Verbinde…',
+	reconnecting: 'Reconnect'
+};
 
 export interface PaintSelectorButtonView {
 	readonly image?: string;
@@ -43,7 +53,7 @@ export class PaintSelectorButtonRenderer {
 	 * @param slotIndex The index of the button slot.
 	 * @return The rendered button view.
 	 */
-	public renderOffline(slotIndex: number): PaintSelectorButtonView {
+	public renderOffline(slotIndex: number, state: ConnectionState = 'disconnected'): PaintSelectorButtonView {
 		if (slotIndex === PAINT_SELECTOR_HOME_SLOT) {
 			return {
 				image: this.createSolidImage('#151515', 'Home')
@@ -52,13 +62,16 @@ export class PaintSelectorButtonRenderer {
 
 		if (slotIndex === 12) {
 			return {
-				image: this.createSolidImage('#5a1f1f', 'Server')
+				image: this.createSolidImage('#5a1f1f', labels[state])
 			};
 		}
 
-		if (slotIndex === 13) {
+		if (slotIndex === CONNECT_SLOT) {
 			return {
-				image: this.createSolidImage('#5a1f1f', 'offline')
+				image:
+					state === 'disconnected' || state === 'stopped'
+						? this.createSolidImage('#185b38', 'Verbinden')
+						: this.createSolidImage('#5a1f1f', 'Abbrechen')
 			};
 		}
 

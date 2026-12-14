@@ -4,6 +4,9 @@
  */
 
 import { Injectable, OnDestroy, signal } from '@angular/core';
+import { StreamEvent } from '@application-platform/interfaces';
+import { NfcEvent, PaintEvent } from '@application-platform/paint-protocol';
+import { WebSocketClient } from '@application-platform/websocket-client';
 import { filter, map, Observable, Subject } from 'rxjs';
 
 import { WebSocketMessage } from '../model/websocket-message';
@@ -18,77 +21,69 @@ import { WebSocketMessage } from '../model/websocket-message';
 	providedIn: 'root'
 })
 export class WebSocketService implements OnDestroy {
-	private readonly socket = new WebSocket('ws://localhost:3000/ws');
-
 	private readonly messageSubject = new Subject<WebSocketMessage<unknown>>();
 	private readonly connectedState = signal(false);
-
+	private readonly readyState = signal(false);
 	public readonly connected = this.connectedState.asReadonly();
+	public readonly ready = this.readyState.asReadonly();
+	private readonly changes = new Subject<boolean>();
+	public readonly connectionChanges$ = this.changes.asObservable();
+	private readonly responses = new Map<string, string>([
+		[PaintEvent.GetCurrent, PaintEvent.Changed],
+		[StreamEvent.GetState, StreamEvent.StateChanged],
+		[NfcEvent.GetStatus, NfcEvent.StatusChanged],
+		[NfcEvent.LearningGet, NfcEvent.LearningChanged]
+	]);
+	private readonly queries = new Map<string, unknown>();
+	private readonly pending = new Set<string>();
+	private readonly client = new WebSocketClient('ws://localhost:3000/ws', {
+		create: (url): WebSocket => new WebSocket(url),
+		retry: (): boolean => true,
+		idleTimeout: 45000,
+		message: (data): void => this.handleMessage(data),
+		state: (state): void => {
+			const connected = state === 'connected';
+			if (connected === this.connectedState()) return;
+			this.connectedState.set(connected);
+			this.pending.clear();
+			if (connected) for (const [event, data] of this.queries) this.request(event, data);
+			this.readyState.set(connected && !this.pending.size);
+			this.changes.next(connected);
+		}
+	});
 
 	constructor() {
-		this.socket.addEventListener('open', () => {
-			this.connectedState.set(true);
-		});
-
-		this.socket.addEventListener('close', () => {
-			this.connectedState.set(false);
-		});
-
-		this.socket.addEventListener('message', ({ data }) => {
-			this.handleMessage(data);
-		});
+		this.client.start();
 	}
 
-	ngOnDestroy(): void {
-		this.socket.close();
+	/** Release the connection and complete subscribers. */
+	public ngOnDestroy(): void {
+		this.client.stop();
+		this.changes.complete();
 		this.messageSubject.complete();
 	}
 
-	/**
-	 * Sends an event message when the WebSocket connection is open.
-	 *
-	 * Messages are discarded while the connection is not open.
-	 *
-	 * @param event The event name to send.
-	 * @param data The event payload.
-	 * @template T The type of the payload.
-	 */
-	public send<T>(event: string, data: T): void {
-		if (this.socket.readyState !== WebSocket.OPEN) {
-			return;
-		}
-
-		this.socket.send(
-			JSON.stringify({
-				event,
-				data
-			})
-		);
+	/** Send only once the requested state is available. */
+	public send<T>(event: string, data: T): boolean {
+		return this.ready() && this.client.send(JSON.stringify({ event, data }));
 	}
 
-	/**
-	 * Sends an event message immediately or once the WebSocket connection opens.
-	 *
-	 * @param event The event name to send.
-	 * @param data The event payload.
-	 * @template T The type of the payload.
-	 */
+	/** Register idempotent state queries only. Never replay a command. */
 	public sendWhenConnected<T>(event: string, data: T): void {
-		if (this.socket.readyState === WebSocket.OPEN) {
+		if (!this.responses.has(event)) {
 			this.send(event, data);
-
 			return;
 		}
+		this.queries.set(event, data);
+		this.request(event, data);
+	}
 
-		this.socket.addEventListener(
-			'open',
-			() => {
-				this.send(event, data);
-			},
-			{
-				once: true
-			}
-		);
+	private request(event: string, data: unknown): void {
+		const response = this.responses.get(event);
+		if (response && this.client.send(JSON.stringify({ event, data }))) {
+			this.pending.add(response);
+			this.readyState.set(false);
+		}
 	}
 
 	/**
@@ -109,5 +104,6 @@ export class WebSocketService implements OnDestroy {
 		const message = JSON.parse(data) as WebSocketMessage<unknown>;
 
 		this.messageSubject.next(message);
+		if (this.pending.delete(message.event) && !this.pending.size) this.readyState.set(this.connected());
 	}
 }

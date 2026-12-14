@@ -65,35 +65,6 @@ describe('PaintGateway', () => {
 		paintChanged.complete();
 	});
 
-	describe('handleConnection', () => {
-		it('should send current paint to a newly connected client', () => {
-			paintSelectionService.getCurrentPaint.mockReturnValue(paint);
-
-			const client = {
-				send: vi.fn()
-			} as unknown as WebSocket;
-
-			gateway.handleConnection(client);
-
-			expect(client.send).toHaveBeenCalledWith(
-				JSON.stringify({
-					event: PaintEvent.Changed,
-					data: paint
-				})
-			);
-		});
-
-		it('should not send anything when no paint is selected', () => {
-			const client = {
-				send: vi.fn()
-			} as unknown as WebSocket;
-
-			gateway.handleConnection(client);
-
-			expect(client.send).not.toHaveBeenCalled();
-		});
-	});
-
 	describe('handleGetCurrent', () => {
 		it('should send the current paint to the requesting client', () => {
 			paintSelectionService.getCurrentPaint.mockReturnValue(paint);
@@ -112,14 +83,14 @@ describe('PaintGateway', () => {
 			);
 		});
 
-		it('should not send anything when no paint is selected', () => {
+		it('should report an empty selection', () => {
 			const client = {
 				send: vi.fn()
 			} as unknown as WebSocket;
 
 			gateway.handleGetCurrent(client);
 
-			expect(client.send).not.toHaveBeenCalled();
+			expect(client.send).toHaveBeenCalledWith(JSON.stringify({ event: PaintEvent.Changed }));
 		});
 	});
 

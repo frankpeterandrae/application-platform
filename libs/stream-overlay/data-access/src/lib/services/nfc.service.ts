@@ -20,6 +20,7 @@ export class NfcService {
 
 	private readonly statusState = signal<NfcStatus | null>(null);
 
+	public readonly connectionChanges$ = this.webSocketService.connectionChanges$;
 	public readonly connected = this.webSocketService.connected;
 
 	public readonly status = computed(() => (this.connected() ? this.statusState() : null));
@@ -41,6 +42,9 @@ export class NfcService {
 	public readonly tagsChanged$ = this.webSocketService.on<null>(NfcEvent.TagsChanged);
 
 	constructor() {
+		this.webSocketService.connectionChanges$.pipe(takeUntilDestroyed()).subscribe((connected) => {
+			if (!connected) this.statusState.set(null);
+		});
 		this.webSocketService
 			.on<NfcStatus>(NfcEvent.StatusChanged)
 			.pipe(takeUntilDestroyed())

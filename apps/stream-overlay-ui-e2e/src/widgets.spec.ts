@@ -91,3 +91,28 @@ for (const widget of widgets) {
 		}
 	});
 }
+
+for (const widget of widgets) {
+	if (!widget.request) continue;
+
+	test('resynchronizes ' + widget.path + ' after restart without clearing the last value', async ({ page }) => {
+		const requests: string[] = [];
+		const connections: WebSocketRoute[] = [];
+		await page.routeWebSocket('ws://localhost:3000/ws', (socket) => {
+			connections.push(socket);
+			socket.onMessage((message) => {
+				requests.push(JSON.parse(String(message)).event);
+				if (connections.length === 1) socket.send(JSON.stringify(widget.response));
+			});
+		});
+		await page.goto('/overlay/' + widget.path);
+		const source = page.locator(widget.selector);
+		for (const { selector, text } of widget.content ?? []) await expect(source.locator(selector)).toHaveText(text);
+		await connections[0].close({ code: 1012 });
+		await expect.poll(() => requests).toEqual([widget.request, widget.request]);
+		for (const { selector, text } of widget.content ?? []) await expect(source.locator(selector)).toHaveText(text);
+		connections[1].send(JSON.stringify(widget.update));
+		for (const { selector, text } of widget.updatedContent ?? []) await expect(source.locator(selector)).toHaveText(text);
+		for (const selector of widget.removedContent ?? []) await expect(source.locator(selector)).toHaveCount(0);
+	});
+}

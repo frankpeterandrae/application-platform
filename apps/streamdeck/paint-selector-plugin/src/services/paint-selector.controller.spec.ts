@@ -11,6 +11,10 @@ import type { PaintSelectorSettings } from '../paint-selector-settings';
 import { PaintSelectorController } from './paint-selector.controller';
 
 const mocks = vi.hoisted(() => ({
+	state: vi.fn(),
+	changed: vi.fn(),
+	start: vi.fn(),
+	stop: vi.fn(),
 	getBrands: vi.fn(),
 	getPaints: vi.fn(),
 	getRecentPaints: vi.fn(),
@@ -26,6 +30,12 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('./stream-overlay.client', () => ({
 	StreamOverlayClient: class {
+		constructor(state: () => void, changed: () => void) {
+			mocks.state.mockImplementation(state);
+			mocks.changed.mockImplementation(changed);
+		}
+		public start = mocks.start;
+		public stop = mocks.stop;
 		public readonly getBrands = mocks.getBrands;
 		public readonly getPaints = mocks.getPaints;
 		public readonly getRecentPaints = mocks.getRecentPaints;
@@ -35,6 +45,7 @@ vi.mock('./stream-overlay.client', () => ({
 }));
 
 vi.mock('./paint-selector-button.renderer', () => ({
+	CONNECT_SLOT: 13,
 	PaintSelectorButtonRenderer: class {
 		public readonly render = mocks.render;
 		public readonly renderOffline = mocks.renderOffline;
@@ -90,6 +101,10 @@ function createAction(deviceId = 'device-1'): KeyAction<PaintSelectorSettings> {
 	} as unknown as KeyAction<PaintSelectorSettings>;
 }
 
+async function connect(): Promise<void> {
+	mocks.state('connected');
+	await new Promise((resolve) => setTimeout(resolve, 0));
+}
 describe('PaintSelectorController', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
@@ -112,22 +127,53 @@ describe('PaintSelectorController', () => {
 	it('should initialize the paint selector', async () => {
 		const controller = new PaintSelectorController();
 
-		await controller.initialize();
+		await connect();
 
 		expect(mocks.getBrands).toHaveBeenCalledOnce();
 		expect(mocks.getPaints).toHaveBeenCalledOnce();
 		expect(mocks.getRecentPaints).toHaveBeenCalledOnce();
 	});
 
-	it('should initialize only once', async () => {
+	it('connects only on demand and reloads visible keys after reconnect', async () => {
 		const controller = new PaintSelectorController();
+		const action = createAction();
+		controller.register('connect', action, 1, 5);
+		await controller.render();
+		expect(mocks.start).not.toHaveBeenCalled();
+		await controller.press('connect');
+		expect(mocks.start).toHaveBeenCalledOnce();
+		await connect();
+		mocks.state('reconnecting');
+		await controller.render();
+		expect(mocks.renderOffline).toHaveBeenCalledWith(13, 'reconnecting');
+		await connect();
+		await controller.render();
+		expect(mocks.getBrands).toHaveBeenCalledTimes(2);
+		expect(action.setImage).toHaveBeenLastCalledWith('rendered-image');
+		mocks.changed();
+		expect(mocks.getRecentPaints).toHaveBeenCalledTimes(3);
+	});
 
-		await controller.initialize();
-		await controller.initialize();
-
-		expect(mocks.getBrands).toHaveBeenCalledOnce();
-		expect(mocks.getPaints).toHaveBeenCalledOnce();
-		expect(mocks.getRecentPaints).toHaveBeenCalledOnce();
+	it('discards late data and ignores clear while synchronizing', async () => {
+		const controller = new PaintSelectorController();
+		controller.register('clear', createAction(), 3, 1);
+		controller.register('cancel', createAction(), 1, 5);
+		let finish: (value: typeof brands) => void = () => undefined;
+		mocks.getBrands.mockReturnValueOnce(
+			new Promise((resolve) => {
+				finish = resolve;
+			})
+		);
+		mocks.state('connected');
+		await controller.press('clear');
+		await controller.press('cancel');
+		expect(mocks.stop).toHaveBeenCalledOnce();
+		mocks.state('stopped');
+		finish(brands);
+		await controller.render();
+		await controller.press('clear');
+		expect(mocks.clearPaint).not.toHaveBeenCalled();
+		expect(mocks.getRecentPaints).not.toHaveBeenCalled();
 	});
 
 	it('should retry initialization after a failed attempt', async () => {
@@ -135,8 +181,10 @@ describe('PaintSelectorController', () => {
 
 		const controller = new PaintSelectorController();
 
-		await controller.initialize();
-		await controller.initialize();
+		vi.useFakeTimers();
+		mocks.state('connected');
+		await vi.advanceTimersByTimeAsync(5000);
+		vi.useRealTimers();
 
 		expect(mocks.getBrands).toHaveBeenCalledTimes(2);
 		expect(mocks.loggerError).toHaveBeenCalledWith('Failed to initialize Paint Selector: Error: Server offline');
@@ -150,7 +198,7 @@ describe('PaintSelectorController', () => {
 
 		await controller.render();
 
-		expect(mocks.renderOffline).toHaveBeenCalledWith(10);
+		expect(mocks.renderOffline).toHaveBeenCalledWith(10, 'disconnected');
 	});
 
 	it('should unregister a visible action', async () => {
@@ -173,7 +221,7 @@ describe('PaintSelectorController', () => {
 
 		await controller.render();
 
-		expect(mocks.renderOffline).toHaveBeenCalledWith(12);
+		expect(mocks.renderOffline).toHaveBeenCalledWith(12, 'disconnected');
 		expect(action.setTitle).toHaveBeenCalledWith('');
 		expect(action.setImage).toHaveBeenCalledWith('offline-image');
 	});
@@ -185,7 +233,7 @@ describe('PaintSelectorController', () => {
 		// slot 8 = first brand on the home page
 		controller.register('action-1', action, 1, 0);
 
-		await controller.initialize();
+		await connect();
 		await controller.render();
 
 		expect(mocks.render).toHaveBeenCalledWith(
@@ -202,7 +250,7 @@ describe('PaintSelectorController', () => {
 	it('should ignore an unknown action when pressed', async () => {
 		const controller = new PaintSelectorController();
 
-		await controller.initialize();
+		await connect();
 		await controller.press('unknown');
 
 		expect(mocks.selectPaint).not.toHaveBeenCalled();
@@ -241,7 +289,7 @@ describe('PaintSelectorController', () => {
 
 		controller.register('home', action, 3, 0);
 
-		await controller.initialize();
+		await connect();
 		await controller.press('home');
 
 		expect(mocks.switchToProfile).toHaveBeenCalledWith('stream-deck-xl');
@@ -254,7 +302,7 @@ describe('PaintSelectorController', () => {
 		// row 3, column 1 = slot 25 = Clear on home page
 		controller.register('clear', action, 3, 1);
 
-		await controller.initialize();
+		await connect();
 		await controller.press('clear');
 
 		expect(mocks.clearPaint).toHaveBeenCalledOnce();
@@ -269,7 +317,7 @@ describe('PaintSelectorController', () => {
 		// recent paints start at slot 0
 		controller.register('paint', action, 0, 0);
 
-		await controller.initialize();
+		await connect();
 		await controller.press('paint');
 
 		expect(mocks.selectPaint).toHaveBeenCalledWith(paints[0]);
@@ -282,7 +330,7 @@ describe('PaintSelectorController', () => {
 		// slot 8 = first brand
 		controller.register('brand', action, 1, 0);
 
-		await controller.initialize();
+		await connect();
 		await controller.press('brand');
 
 		expect(mocks.selectPaint).not.toHaveBeenCalled();

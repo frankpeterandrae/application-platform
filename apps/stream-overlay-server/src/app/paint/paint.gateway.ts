@@ -9,7 +9,6 @@ import { Logger, OnModuleDestroy } from '@nestjs/common';
 import {
 	ConnectedSocket,
 	MessageBody,
-	OnGatewayConnection,
 	OnGatewayDisconnect,
 	OnGatewayInit,
 	SubscribeMessage,
@@ -32,7 +31,7 @@ interface WebSocketMessage<T> {
 @WebSocketGateway({
 	path: '/ws'
 })
-export class PaintGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnModuleDestroy {
+export class PaintGateway implements OnGatewayInit, OnGatewayDisconnect, OnModuleDestroy {
 	private readonly logger = new Logger(PaintGateway.name);
 
 	private subscription: Subscription | undefined;
@@ -62,17 +61,6 @@ export class PaintGateway implements OnGatewayInit, OnGatewayConnection, OnGatew
 	public onModuleDestroy(): void {
 		this.subscription?.unsubscribe();
 		this.subscription = undefined;
-	}
-
-	/**
-	 * Handles a newly connected WebSocket client.
-	 *
-	 * @param client The connected WebSocket client.
-	 */
-	public handleConnection(client: WebSocket): void {
-		this.logger.log('Client connected to PaintGateway');
-
-		this.handleGetCurrent(client);
 	}
 
 	/**
@@ -110,10 +98,6 @@ export class PaintGateway implements OnGatewayInit, OnGatewayConnection, OnGatew
 	@SubscribeMessage(PaintEvent.GetCurrent)
 	public handleGetCurrent(@ConnectedSocket() client: WebSocket): void {
 		const currentPaint = this.paintSelectionService.getCurrentPaint();
-
-		if (!currentPaint) {
-			return;
-		}
 
 		client.send(
 			JSON.stringify({

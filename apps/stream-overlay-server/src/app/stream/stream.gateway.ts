@@ -4,15 +4,7 @@
  */
 import { StreamEvent, StreamState } from '@application-platform/interfaces';
 import { Logger } from '@nestjs/common';
-import {
-	ConnectedSocket,
-	MessageBody,
-	OnGatewayConnection,
-	OnGatewayDisconnect,
-	SubscribeMessage,
-	WebSocketGateway,
-	WebSocketServer
-} from '@nestjs/websockets';
+import { ConnectedSocket, MessageBody, OnGatewayDisconnect, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { WebSocket, WebSocketServer as WsServer } from 'ws';
 
 import { StreamStateService } from './stream-state.service';
@@ -28,31 +20,13 @@ interface WebSocketMessage<T> {
 @WebSocketGateway({
 	path: '/ws'
 })
-export class StreamGateway implements OnGatewayConnection, OnGatewayDisconnect {
+export class StreamGateway implements OnGatewayDisconnect {
 	private readonly logger = new Logger(StreamGateway.name);
 
 	@WebSocketServer()
 	private readonly server!: WsServer;
 
 	constructor(private readonly streamStateService: StreamStateService) {}
-
-	/**
-	 * Handles a newly connected WebSocket client.
-	 *
-	 * Sends the current stream to the client when one is available.
-	 *
-	 * @param client The connected WebSocket client.
-	 */
-	public handleConnection(client: WebSocket): void {
-		this.logger.log('Client connected to StreamGateway');
-
-		client.send(
-			JSON.stringify({
-				event: StreamEvent.StateChanged,
-				data: this.streamStateService.getState()
-			})
-		);
-	}
 
 	/**
 	 * Handles the disconnection of a WebSocket client.

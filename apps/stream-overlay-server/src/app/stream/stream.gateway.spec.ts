@@ -31,23 +31,6 @@ describe('StreamGateway', () => {
 		gateway = new StreamGateway(streamStateService as unknown as StreamStateService);
 	});
 
-	describe('handleConnection', () => {
-		it('should send the current state to a newly connected client', () => {
-			const client = {
-				send: vi.fn()
-			} as unknown as WebSocket;
-
-			gateway.handleConnection(client);
-
-			expect(client.send).toHaveBeenCalledWith(
-				JSON.stringify({
-					event: StreamEvent.StateChanged,
-					data: state
-				})
-			);
-		});
-	});
-
 	describe('handleGetState', () => {
 		it('should send the current state to the requesting client', () => {
 			const client = {

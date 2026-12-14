@@ -33,7 +33,7 @@ export class StreamStateService {
 
 	constructor() {
 		this.webSocketService.on<StreamState>(StreamEvent.StateChanged).subscribe((state) => {
-			patchState(this.state, state);
+			patchState(this.state, { title: state.title, subtitle: state.subtitle });
 		});
 
 		this.webSocketService.sendWhenConnected(StreamEvent.GetState, undefined);
@@ -45,8 +45,6 @@ export class StreamStateService {
 	 * @param state The new stream state to apply.
 	 */
 	public updateState(state: Partial<StreamState>): void {
-		patchState(this.state, state);
-
-		this.webSocketService.send(StreamEvent.UpdateState, state);
+		if (this.webSocketService.send(StreamEvent.UpdateState, state)) patchState(this.state, state);
 	}
 }

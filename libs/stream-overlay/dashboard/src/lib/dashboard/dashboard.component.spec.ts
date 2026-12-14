@@ -23,6 +23,7 @@ describe('DashboardComponent', () => {
 				{
 					provide: WebSocketService,
 					useValue: {
+						ready: signal(false),
 						connected
 					}
 				}

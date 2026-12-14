@@ -136,8 +136,8 @@ describe('PaintSelectorButtonRenderer', () => {
 
 	it.each([
 		[24, '#151515', 'Home'],
-		[12, '#5a1f1f', 'Server'],
-		[13, '#5a1f1f', 'offline'],
+		[12, '#5a1f1f', 'Offline'],
+		[13, '#185b38', 'Verbinden'],
 		[0, '#000000', '']
 	] as const)('should render offline slot %i', (slotIndex, expectedColor, expectedLabel) => {
 		const svg = decodeSvg(renderer.renderOffline(slotIndex).image);
