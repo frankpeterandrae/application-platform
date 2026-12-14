@@ -203,6 +203,9 @@ describe('NfcTagEditorComponent', () => {
 		detections.next(detection);
 
 		expect(dialogService.open).toHaveBeenCalledOnce();
+		expect(dialogService.open.mock.lastCall?.[1].settings.content).toBe(
+			`Soll der NFC-Tag „${tag.uid}“ von „citadel:21-04“ zu „${paint.name}“ umgeordnet werden?`
+		);
 
 		expect(nfcTagService.updateTag).not.toHaveBeenCalled();
 	});
@@ -355,6 +358,9 @@ describe('NfcTagEditorComponent', () => {
 			openRemoveDialog();
 
 			expect(dialogService.open).toHaveBeenCalledOnce();
+			expect(dialogService.open.mock.lastCall?.[1].settings.content).toBe(
+				`Soll die Zuordnung des NFC-Tags „${tag.uid}“ wirklich entfernt werden?`
+			);
 
 			expect(nfcTagService.deleteTag).not.toHaveBeenCalled();
 		});
@@ -515,6 +521,16 @@ describe('NfcTagEditorComponent', () => {
 			response.next(tag);
 
 			expect(notificationService.success).not.toHaveBeenCalled();
+		});
+
+		it('should translate the reassignment confirmation', () => {
+			openReassignmentDialog();
+
+			const config = dialogService.open.mock.lastCall?.[1];
+
+			expect(config?.settings.content).toBe(
+				`Soll der NFC-Tag „${tag.uid}“ von „citadel:21-04“ zu „Mephiston Red“ umgeordnet werden?`
+			);
 		});
 	});
 
