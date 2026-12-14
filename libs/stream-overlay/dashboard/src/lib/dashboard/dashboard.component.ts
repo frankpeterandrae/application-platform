@@ -37,8 +37,11 @@ export class DashboardComponent {
 	protected readonly editStreamInfoLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.EditStreamInfo);
 	protected readonly configurationLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.Configuration);
 	protected readonly setupTwitchLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.SetupTwitch);
+	protected readonly offlineLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.Offline);
+	protected readonly synchronizingLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].Dashboard.lbl.Synchronizing);
 
 	private readonly webSocketService = inject(WebSocketService);
 
+	protected readonly ready = this.webSocketService.ready;
 	protected readonly connected = this.webSocketService.connected;
 }

@@ -6,6 +6,11 @@
 <section class="dashboard">
 	<header class="dashboard-header">
 		<h1>{{ titleLabel() }}</h1>
+		@if (!connected()) {
+			<output>{{ offlineLabel() }}</output>
+		} @else if (!ready()) {
+			<output>{{ synchronizingLabel() }}</output>
+		}
 		<p>{{ introLabel() }}</p>
 		<theme-mode-select />
 	</header>

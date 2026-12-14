@@ -21,6 +21,7 @@
 		"baseUrl": ".",
 		"ignoreDeprecations": "6.0",
 		"paths": {
+			"@application-platform/websocket-client": ["./libs/shared/websocket-client/src/index.ts"],
 			"@application-platform/colour-rack": ["libs/homepage/colour-rack/src/index.ts"],
 			"@application-platform/config": ["libs/shared/config/src/index.ts"],
 			"@application-platform/data-db": ["libs/shared/data-db/src/index.ts"],

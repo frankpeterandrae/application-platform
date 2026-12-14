@@ -23,7 +23,7 @@ export class NfcTagService {
 	private readonly api = inject(NfcTagApiService);
 	private readonly nfcService = inject(NfcService);
 
-	private readonly refreshRequested = new Subject<void>();
+	private readonly refreshRequested = new Subject<boolean>();
 
 	private readonly tagsState = signal<readonly PaintNfcTag[]>([]);
 
@@ -75,12 +75,16 @@ export class NfcTagService {
 	constructor() {
 		this.refreshRequested
 			.pipe(
-				startWith(undefined),
-				switchMap(() => this.loadTags()),
+				startWith(true),
+				switchMap((online) => (online ? this.loadTags() : EMPTY)),
 				takeUntilDestroyed()
 			)
 			.subscribe();
 
+		this.nfcService.connectionChanges$.pipe(takeUntilDestroyed()).subscribe((connected) => {
+			this.loadedState.set(false);
+			this.refreshRequested.next(connected);
+		});
 		this.nfcService.tagsChanged$.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.refresh();
 		});
@@ -90,7 +94,7 @@ export class NfcTagService {
 	 * Reloads all NFC tag associations.
 	 */
 	public refresh(): void {
-		this.refreshRequested.next();
+		this.refreshRequested.next(true);
 	}
 
 	/**

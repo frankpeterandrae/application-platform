@@ -21,7 +21,7 @@ describe('PaintService', () => {
 
 	const webSocketService = {
 		on: vi.fn(),
-		send: vi.fn(),
+		send: vi.fn(() => true),
 		sendWhenConnected: vi.fn()
 	};
 

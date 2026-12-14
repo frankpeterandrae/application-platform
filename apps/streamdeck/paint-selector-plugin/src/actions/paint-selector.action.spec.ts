@@ -8,7 +8,6 @@ import type { KeyDownEvent, WillAppearEvent, WillDisappearEvent } from '@elgato/
 const mocks = vi.hoisted(() => ({
 	register: vi.fn(),
 	unregister: vi.fn(),
-	initialize: vi.fn(),
 	render: vi.fn(),
 	press: vi.fn()
 }));
@@ -17,7 +16,6 @@ vi.mock('../services/paint-selector.controller', () => ({
 	PaintSelectorController: class {
 		public readonly register = mocks.register;
 		public readonly unregister = mocks.unregister;
-		public readonly initialize = mocks.initialize;
 		public readonly render = mocks.render;
 		public readonly press = mocks.press;
 	}
@@ -31,7 +29,6 @@ describe('PaintSelectorAction', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 
-		mocks.initialize.mockResolvedValue(undefined);
 		mocks.render.mockResolvedValue(undefined);
 		mocks.press.mockResolvedValue(undefined);
 	});
@@ -65,7 +62,6 @@ describe('PaintSelectorAction', () => {
 
 		expect(mocks.register).toHaveBeenCalledWith('action-1', keyAction, 2, 3);
 
-		expect(mocks.initialize).toHaveBeenCalledOnce();
 		expect(mocks.render).toHaveBeenCalledOnce();
 	});
 
@@ -84,7 +80,6 @@ describe('PaintSelectorAction', () => {
 		await action.onWillAppear(event);
 
 		expect(mocks.register).not.toHaveBeenCalled();
-		expect(mocks.initialize).not.toHaveBeenCalled();
 		expect(mocks.render).not.toHaveBeenCalled();
 	});
 
@@ -103,7 +98,6 @@ describe('PaintSelectorAction', () => {
 		await action.onWillAppear(event);
 
 		expect(mocks.register).not.toHaveBeenCalled();
-		expect(mocks.initialize).not.toHaveBeenCalled();
 		expect(mocks.render).not.toHaveBeenCalled();
 	});
 

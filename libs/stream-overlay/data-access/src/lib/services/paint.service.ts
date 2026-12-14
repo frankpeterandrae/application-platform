@@ -23,10 +23,11 @@ export class PaintService {
 	private readonly webSocketService = inject(WebSocketService);
 	private readonly currentPaintState = signal<Paint | undefined>(undefined);
 
+	public readonly paintChanged$ = this.webSocketService.on<Paint | undefined>(PaintEvent.Changed);
 	public readonly currentPaint = this.currentPaintState.asReadonly();
 
 	constructor() {
-		this.webSocketService.on<Paint | undefined>(PaintEvent.Changed).subscribe((paint) => {
+		this.paintChanged$.subscribe((paint) => {
 			this.currentPaintState.set(paint);
 		});
 
@@ -46,7 +47,6 @@ export class PaintService {
 	 * Clears the current paint selection and notifies the backend.
 	 */
 	public clearPaint(): void {
-		this.webSocketService.send(PaintEvent.Clear, undefined);
-		this.currentPaintState.set(undefined);
+		if (this.webSocketService.send(PaintEvent.Clear, undefined)) this.currentPaintState.set(undefined);
 	}
 }

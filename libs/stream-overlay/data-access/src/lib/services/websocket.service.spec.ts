@@ -44,6 +44,12 @@ class MockWebSocket {
 		this.listeners.set(type, listeners);
 	}
 
+	public removeEventListener(type: string, callback: EventListener): void {
+		this.listeners.set(
+			type,
+			(this.listeners.get(type) ?? []).filter((entry) => entry.callback !== callback)
+		);
+	}
 	public dispatch(type: string, event?: Event): void {
 		const listeners = [...(this.listeners.get(type) ?? [])];
 
@@ -116,10 +122,38 @@ describe('WebSocketService', () => {
 		expect(service.connected()).toBe(false);
 	});
 
+	it('resynchronizes queries across repeated disconnects without replaying writes', () => {
+		vi.useFakeTimers();
+		try {
+			const receive = vi.fn();
+			service.on('paint.changed').subscribe(receive);
+			service.sendWhenConnected('paint.get-current', undefined);
+			for (let i = 0; i < 3; i++) {
+				const current = MockWebSocket.instances[i];
+				current.readyState = 1;
+				current.dispatch('open');
+				expect(service.ready()).toBe(false);
+				expect(current.send).toHaveBeenCalledExactlyOnceWith(JSON.stringify({ event: 'paint.get-current' }));
+				current.dispatch(
+					'message',
+					new MessageEvent('message', { data: JSON.stringify({ event: 'paint.changed', data: i === 0 ? 'red' : undefined }) })
+				);
+				expect(service.ready()).toBe(true);
+				current.readyState = 3;
+				current.dispatch('close');
+				service.sendWhenConnected('paint.clear', undefined);
+				vi.advanceTimersByTime(1201);
+			}
+			expect(receive.mock.calls).toEqual([['red'], [undefined], [undefined]]);
+			service.ngOnDestroy();
+		} finally {
+			vi.useRealTimers();
+		}
+	});
 	describe('send', () => {
 		it('should send a serialized websocket message when connected', () => {
 			socket.readyState = MockWebSocket.OPEN;
-
+			socket.dispatch('open');
 			service.send('paint.select', {
 				id: 'citadel:1'
 			});

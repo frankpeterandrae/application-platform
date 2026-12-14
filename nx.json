@@ -151,6 +151,7 @@
 				"libs/shared/paint/**/*",
 				"libs/shared/shared-ui/**/*",
 				"libs/shared/ui-theme/**/*",
+				"libs/shared/websocket-client/**/*",
 				"libs/starmap/data-access/**/*",
 				"libs/starmap/domain/**/*",
 				"libs/starmap/editor/**/*",

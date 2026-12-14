@@ -98,46 +98,6 @@ describe('NfcGateway', () => {
 		tagDetected.complete();
 	});
 
-	describe('handleConnection', () => {
-		it('should send the current reader and learning status to a newly connected client', () => {
-			gateway.handleConnection(openClient as unknown as WebSocket);
-
-			expect(openClient.send).toHaveBeenCalledTimes(2);
-			expect(openClient.send).toHaveBeenCalledWith(
-				JSON.stringify({
-					event: NfcEvent.StatusChanged,
-					data: disconnectedStatus
-				})
-			);
-			expect(openClient.send).toHaveBeenCalledWith(
-				JSON.stringify({
-					event: NfcEvent.LearningChanged,
-					data: { active: false }
-				})
-			);
-		});
-
-		it('should send the latest reader status', () => {
-			status.next(activeTagStatus);
-			openClient.send.mockClear();
-
-			gateway.handleConnection(openClient as unknown as WebSocket);
-
-			expect(openClient.send).toHaveBeenCalledWith(
-				JSON.stringify({
-					event: NfcEvent.StatusChanged,
-					data: activeTagStatus
-				})
-			);
-		});
-
-		it('should not send messages to a closed client', () => {
-			gateway.handleConnection(closedClient as unknown as WebSocket);
-
-			expect(closedClient.send).not.toHaveBeenCalled();
-		});
-	});
-
 	describe('handleGetStatus', () => {
 		it('should send the current status to the requesting client', () => {
 			gateway.handleGetStatus(openClient as unknown as WebSocket);

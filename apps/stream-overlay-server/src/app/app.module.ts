@@ -5,6 +5,7 @@
 
 import { Module } from '@nestjs/common';
 
+import { ConnectionGateway } from './connection.gateway';
 import { NfcModule } from './nfc/nfc.module';
 import { PaintModule } from './paint/paint.module';
 import { StreamStateService } from './stream/stream-state.service';
@@ -17,6 +18,6 @@ import { TwitchModule } from './twitch/twitch.module';
 @Module({
 	imports: [PaintModule, TwitchModule, NfcModule],
 	controllers: [],
-	providers: [StreamGateway, StreamStateService]
+	providers: [ConnectionGateway, StreamGateway, StreamStateService]
 })
 export class AppModule {}

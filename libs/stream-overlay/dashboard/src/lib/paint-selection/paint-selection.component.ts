@@ -14,7 +14,7 @@ import { NfcTagService, PaintService } from '@application-platform/stream-overla
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { provideTranslocoScope, translateSignal, TranslocoService } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
-import { forkJoin, take } from 'rxjs';
+import { catchError, combineLatest, EMPTY, forkJoin, startWith, switchMap, take } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
@@ -50,30 +50,40 @@ export class PaintSelectionComponent {
 
 	private selector?: PaintSelector;
 
-	private recentPaintIds: PaintId[] = [];
-
 	protected readonly slots = signal<PaintSelectorSlot[]>([]);
 	protected hasNfcTags(paintId: PaintId): boolean {
 		return this.nfcTagService.hasTags(paintId) === true;
 	}
 
 	constructor() {
-		forkJoin({
+		const catalog = forkJoin({
 			brands: this.paintApiService.getBrands(),
-			paints: this.paintApiService.getPaints(),
-			recentPaintIds: this.paintApiService.getRecentPaints()
-		})
+			paints: this.paintApiService.getPaints()
+		});
+		const recent = this.paintService.paintChanged$.pipe(
+			startWith(undefined),
+			switchMap(() =>
+				this.paintApiService.getRecentPaints().pipe(
+					catchError(() => {
+						this.showLoadError();
+						return EMPTY;
+					})
+				)
+			)
+		);
+		combineLatest([catalog, recent])
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe({
-				next: ({ brands, paints, recentPaintIds }) => {
-					this.recentPaintIds = recentPaintIds;
-
-					this.selector = new PaintSelector({
-						brands,
-						paints: [...paints].sort((a, b) => a.sku.localeCompare(b.sku)),
-						recentPaintIds: this.recentPaintIds
-					});
-
+				next: ([{ brands, paints }, recentPaintIds]) => {
+					if (this.selector) {
+						this.selector.updateRecentPaints(recentPaintIds);
+					} else {
+						this.selector = new PaintSelector({
+							brands,
+							paints: [...paints].sort((a, b) => a.sku.localeCompare(b.sku)),
+							recentPaintIds
+						});
+					}
 					this.updateSlots();
 				},
 				error: () => this.showLoadError()
@@ -95,7 +105,7 @@ export class PaintSelectionComponent {
 		switch (action.type) {
 			case 'paint-selected':
 				this.paintService.selectPaint(action.paint);
-				this.updateRecentPaints(action.paint.id);
+
 				break;
 
 			case 'home':
@@ -111,12 +121,6 @@ export class PaintSelectionComponent {
 		}
 
 		this.updateSlots();
-	}
-
-	private updateRecentPaints(paintId: PaintId): void {
-		this.recentPaintIds = [paintId, ...this.recentPaintIds.filter((id) => id !== paintId)].slice(0, 8);
-
-		this.selector?.updateRecentPaints(this.recentPaintIds);
 	}
 
 	private updateSlots(): void {

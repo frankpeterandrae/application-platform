@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { PaintId } from '@application-platform/paint';
 import {
@@ -58,18 +58,15 @@ export class NfcLearningService {
 		.pipe(filter((detection) => this.isCurrentDetection(detection)));
 
 	constructor() {
+		this.webSocketService.connectionChanges$.pipe(takeUntilDestroyed()).subscribe((connected) => {
+			if (!connected) this.learningState.set(null);
+		});
 		this.webSocketService
 			.on<NfcLearningState>(NfcEvent.LearningChanged)
 			.pipe(takeUntilDestroyed())
 			.subscribe((state) => {
 				this.learningState.set(state);
 			});
-
-		effect(() => {
-			if (!this.connected()) {
-				this.learningState.set(null);
-			}
-		});
 
 		this.requestState();
 	}

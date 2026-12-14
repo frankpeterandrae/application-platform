@@ -40,6 +40,7 @@ describe('NfcTagService', () => {
 
 	let initialRequest: Subject<PaintNfcTag[]>;
 	let tagsChanged: Subject<null>;
+	const connectionChanges$ = new Subject<boolean>();
 
 	const lastUid = signal<string | null>(null);
 
@@ -75,6 +76,7 @@ describe('NfcTagService', () => {
 				{
 					provide: NfcService,
 					useValue: {
+						connectionChanges$,
 						lastUid: lastUid.asReadonly(),
 						tagsChanged$: tagsChanged.asObservable()
 					}
@@ -83,6 +85,16 @@ describe('NfcTagService', () => {
 		});
 
 		service = TestBed.inject(NfcTagService);
+	});
+
+	it('invalidates associations and reloads them after reconnect', () => {
+		completeInitialRequest();
+		connectionChanges$.next(false);
+		expect(service.available()).toBe(false);
+		api.getTags.mockReturnValue(of([THIRD_TAG]));
+		connectionChanges$.next(true);
+		expect(service.tags()).toEqual([THIRD_TAG]);
+		expect(service.available()).toBe(true);
 	});
 
 	describe('initial state', () => {

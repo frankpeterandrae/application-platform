@@ -3,13 +3,13 @@
  * All rights reserved.
  */
 
-import type { PaintId } from '@application-platform/paint';
 import { PAINT_SELECTOR_HOME_SLOT, PaintSelector } from '@application-platform/paint-selector';
+import type { ConnectionState } from '@application-platform/websocket-client';
 import streamDeck, { type KeyAction } from '@elgato/streamdeck';
 
 import type { PaintSelectorSettings } from '../paint-selector-settings';
 
-import { PaintSelectorButtonRenderer } from './paint-selector-button.renderer';
+import { CONNECT_SLOT, PaintSelectorButtonRenderer } from './paint-selector-button.renderer';
 import { StreamOverlayClient } from './stream-overlay.client';
 
 const STREAM_DECK_COLUMNS = 8;
@@ -25,26 +25,66 @@ interface VisibleAction {
 export class PaintSelectorController {
 	private readonly visibleActions = new Map<string, VisibleAction>();
 
-	private readonly client = new StreamOverlayClient();
+	private readonly client = new StreamOverlayClient(
+		(state) => this.changeState(state),
+		() => this.refreshRecent()
+	);
 	private readonly buttonRenderer = new PaintSelectorButtonRenderer();
 
 	private selector?: PaintSelector;
 
-	private initialization?: Promise<void>;
-	private recentPaintIds: PaintId[] = [];
+	private state: ConnectionState = 'disconnected';
+	private generation = 0;
+	private revision = 0;
+	private retry?: ReturnType<typeof setTimeout>;
+	private rendering = Promise.resolve();
 
-	/**
-	 * Initialize the controller
-	 */
-	public async initialize(): Promise<void> {
-		this.initialization ??= this.loadSelector().catch((error: unknown) => {
-			streamDeck.logger.error(`Failed to initialize Paint Selector: ${String(error)}`);
+	/** Cancel reconnect attempts and close the connection. */
+	public stop(): void {
+		this.client.stop();
+	}
 
-			this.initialization = undefined;
-			this.selector = undefined;
-		});
+	private changeState(state: ConnectionState): void {
+		this.state = state;
+		this.generation++;
+		clearTimeout(this.retry);
+		this.selector = undefined;
+		void this.render();
+		if (state === 'connected') void this.synchronize(this.generation);
+	}
 
-		await this.initialization;
+	private async synchronize(generation: number): Promise<void> {
+		try {
+			const [brands, paints] = await Promise.all([this.client.getBrands(), this.client.getPaints()]);
+			if (generation !== this.generation) return;
+			let revision: number;
+			let recentPaintIds;
+			do {
+				revision = this.revision;
+				recentPaintIds = await this.client.getRecentPaints();
+				if (generation !== this.generation) return;
+			} while (revision !== this.revision);
+			this.selector = new PaintSelector({ brands, paints: [...paints].sort((a, b) => a.sku.localeCompare(b.sku)), recentPaintIds });
+			await this.render();
+		} catch (error) {
+			if (generation !== this.generation) return;
+			streamDeck.logger.error('Failed to initialize Paint Selector: ' + String(error));
+			this.retry = setTimeout(() => void this.synchronize(generation), 5000);
+		}
+	}
+
+	private async refreshRecent(): Promise<void> {
+		const revision = ++this.revision;
+		const selector = this.selector;
+		if (!selector) return;
+		try {
+			const ids = await this.client.getRecentPaints();
+			if (selector !== this.selector || revision !== this.revision) return;
+			selector.updateRecentPaints(ids);
+			await this.render();
+		} catch {
+			if (selector === this.selector && revision === this.revision) this.changeState('connected');
+		}
 	}
 
 	/**
@@ -90,6 +130,10 @@ export class PaintSelectorController {
 		}
 
 		if (!this.selector) {
+			if (visibleAction.slotIndex === CONNECT_SLOT) {
+				if (this.state === 'disconnected' || this.state === 'stopped') this.client.start();
+				else this.stop();
+			}
 			return;
 		}
 
@@ -98,7 +142,6 @@ export class PaintSelectorController {
 		switch (result.type) {
 			case 'paint-selected':
 				this.client.selectPaint(result.paint);
-				this.updateRecentPaints(result.paint.id);
 				break;
 
 			case 'clear':
@@ -116,16 +159,19 @@ export class PaintSelectorController {
 		await this.render();
 	}
 
-	private updateRecentPaints(paintId: PaintId): void {
-		this.recentPaintIds = [paintId, ...this.recentPaintIds.filter((id) => id !== paintId)].slice(0, 8);
-
-		this.selector?.updateRecentPaints(this.recentPaintIds);
-	}
-
 	/**
 	 * Updates all currently visible keys.
 	 */
-	public async render(): Promise<void> {
+	public render(): Promise<void> {
+		this.rendering = this.rendering
+			.then(() => this.renderVisible())
+			.catch((error) => {
+				streamDeck.logger.error(String(error));
+			});
+		return this.rendering;
+	}
+
+	private async renderVisible(): Promise<void> {
 		if (!this.selector) {
 			await this.renderOffline();
 
@@ -148,26 +194,10 @@ export class PaintSelectorController {
 	private async renderOffline(): Promise<void> {
 		await Promise.all(
 			[...this.visibleActions.values()].map(async ({ action, slotIndex }) => {
-				const view = this.buttonRenderer.renderOffline(slotIndex);
+				const view = this.buttonRenderer.renderOffline(slotIndex, this.state);
 
 				await Promise.all([action.setTitle(''), action.setImage(view.image)]);
 			})
 		);
-	}
-
-	private async loadSelector(): Promise<void> {
-		const [brands, paints, recentPaintIds] = await Promise.all([
-			this.client.getBrands(),
-			this.client.getPaints(),
-			this.client.getRecentPaints()
-		]);
-
-		this.recentPaintIds = recentPaintIds;
-
-		this.selector = new PaintSelector({
-			brands,
-			paints: [...paints].sort((a, b) => a.sku.localeCompare(b.sku)),
-			recentPaintIds
-		});
 	}
 }

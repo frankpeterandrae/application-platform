@@ -40,6 +40,7 @@ describe('NfcService', () => {
 	const connected = signal(false);
 
 	const webSocketService = {
+		connectionChanges$: new Subject<boolean>(),
 		connected: connected.asReadonly(),
 		on: vi.fn(),
 		sendWhenConnected: vi.fn()
@@ -180,7 +181,9 @@ describe('NfcService', () => {
 		expect(service.status()).toEqual(activeTagStatus);
 
 		connected.set(false);
-
+		webSocketService.connectionChanges$.next(false);
+		connected.set(true);
+		webSocketService.connectionChanges$.next(true);
 		expect(service.status()).toBeNull();
 		expect(service.activeUid()).toBeNull();
 		expect(service.lastUid()).toBeNull();

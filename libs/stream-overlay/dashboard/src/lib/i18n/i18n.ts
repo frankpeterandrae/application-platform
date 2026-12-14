@@ -50,11 +50,13 @@ export const i18nTextModules = {
 				EditCatalog: 'stream-overlay-dashboard.Dashboard.lbl.EditCatalog',
 				EditStreamInfo: 'stream-overlay-dashboard.Dashboard.lbl.EditStreamInfo',
 				Intro: 'stream-overlay-dashboard.Dashboard.lbl.Intro',
+				Offline: 'stream-overlay-dashboard.Dashboard.lbl.Offline',
 				PaintEditor: 'stream-overlay-dashboard.Dashboard.lbl.PaintEditor',
 				PaintSelection: 'stream-overlay-dashboard.Dashboard.lbl.PaintSelection',
 				SetupTwitch: 'stream-overlay-dashboard.Dashboard.lbl.SetupTwitch',
 				StreamInfo: 'stream-overlay-dashboard.Dashboard.lbl.StreamInfo',
 				StreamInfoMenu: 'stream-overlay-dashboard.Dashboard.lbl.StreamInfoMenu',
+				Synchronizing: 'stream-overlay-dashboard.Dashboard.lbl.Synchronizing',
 				Title: 'stream-overlay-dashboard.Dashboard.lbl.Title'
 			}
 		},
