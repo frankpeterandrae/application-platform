@@ -16,7 +16,7 @@ export default defineConfig({
 	test: {
 		environment: 'jsdom',
 		globals: true,
-		setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '../../../vitest.setup.ts')],
+		setupFiles: [resolve(import.meta.dirname, '../../../vitest.setup.ts')],
 		reporters: [
 			['html', { outputDir: resolve(process.cwd(), 'test-result/libs/stream-overlay/paint-protocol') }],
 			'default',

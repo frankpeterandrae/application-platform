@@ -72,7 +72,15 @@
 					"watch": false
 				}
 			}
-		]
+		],
+		"serve": {
+			"dependsOn": [
+				{
+					"projects": ["shared-ui-theme"],
+					"target": "watch-css"
+				}
+			]
+		}
 	},
 	"namedInputs": {
 		"default": ["{projectRoot}/**/*", "sharedGlobals"],
