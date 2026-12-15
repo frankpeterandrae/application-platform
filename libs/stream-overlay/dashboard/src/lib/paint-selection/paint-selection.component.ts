@@ -12,9 +12,9 @@ import { IconDefinition, NotificationService } from '@application-platform/share
 import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
 import { NfcTagService, PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
-import { provideTranslocoScope, translateSignal, TranslocoService } from '@jsverse/transloco';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
-import { catchError, combineLatest, EMPTY, forkJoin, startWith, switchMap, take } from 'rxjs';
+import { catchError, combineLatest, EMPTY, forkJoin, startWith, switchMap } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
@@ -44,7 +44,6 @@ export class PaintSelectionComponent {
 	private readonly paintService = inject(PaintService);
 	private readonly router = inject(Router);
 	private readonly notificationService = inject(NotificationService);
-	private readonly translocoService = inject(TranslocoService);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly nfcTagService = inject(NfcTagService);
 
@@ -132,15 +131,9 @@ export class PaintSelectionComponent {
 	 * could not be loaded.
 	 */
 	private showLoadError(): void {
-		this.translocoService
-			.selectTranslate<string>(
-				i18nTextModules['stream-overlay-dashboard'].PaintSelection.msg.LoadFailed,
-				{},
-				{ scope: Scopes.STREAM_DASHBOARD }
-			)
-			.pipe(take(1), takeUntilDestroyed(this.destroyRef))
-			.subscribe((message) => {
-				this.notificationService.error(message);
-			});
+		this.notificationService.error({
+			key: i18nTextModules['stream-overlay-dashboard'].PaintSelection.msg.LoadFailed,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 	}
 }

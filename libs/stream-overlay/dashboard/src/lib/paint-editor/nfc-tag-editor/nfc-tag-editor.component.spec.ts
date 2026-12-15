@@ -9,11 +9,13 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { NfcLearningError, NfcLearningTagDetection } from '@application-platform/paint-protocol';
 import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { of, Subject, throwError } from 'rxjs';
 import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../../../test-setup';
+import { i18nTextModules } from '../../i18n/i18n';
 
 import { NfcTagEditorComponent } from './nfc-tag-editor.component';
 
@@ -43,6 +45,8 @@ describe('NfcTagEditorComponent', () => {
 	let detections: Subject<NfcLearningTagDetection>;
 
 	let errors: Subject<NfcLearningError>;
+
+	const messages = i18nTextModules['stream-overlay-dashboard'].NfcTagEditor.msg;
 
 	const connected = signal(true);
 	const active = signal(true);
@@ -179,7 +183,10 @@ describe('NfcTagEditorComponent', () => {
 	it('should notify after a successful association', () => {
 		detections.next(detection);
 
-		expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('NFC-Tag erfolgreich zugeordnet.');
+		expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+			key: messages.Assigned,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 	});
 
 	it('should not create another association for the same paint', () => {
@@ -189,7 +196,10 @@ describe('NfcTagEditorComponent', () => {
 
 		expect(nfcTagService.createTag).not.toHaveBeenCalled();
 
-		expect(notificationService.info).toHaveBeenCalledOnce();
+		expect(notificationService.info).toHaveBeenCalledExactlyOnceWith({
+			key: messages.AlreadyAssigned,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 	});
 
 	it('should request confirmation for an assigned tag', () => {
@@ -256,7 +266,10 @@ describe('NfcTagEditorComponent', () => {
 
 		expect(nfcTagService.createTag).not.toHaveBeenCalled();
 
-		expect(notificationService.error).toHaveBeenCalledOnce();
+		expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+			key: messages.OperationFailed,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 	});
 
 	it('should not process scans after destruction', () => {
@@ -278,7 +291,10 @@ describe('NfcTagEditorComponent', () => {
 				expectedPaintId: 'citadel:21-04'
 			});
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('NFC-Tag erfolgreich neu zugeordnet.');
+			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+				key: messages.Reassigned,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(fixture.componentInstance.busy()).toBe(false);
 		});
@@ -329,7 +345,10 @@ describe('NfcTagEditorComponent', () => {
 
 			acceptConfirmation();
 
-			expect(notificationService.error).toHaveBeenCalledOnce();
+			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+				key: messages.OperationFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(notificationService.success).not.toHaveBeenCalled();
 
@@ -372,7 +391,10 @@ describe('NfcTagEditorComponent', () => {
 
 			expect(nfcTagService.deleteTag).toHaveBeenCalledExactlyOnceWith(tag.uid, tag.paintId);
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('NFC-Zuordnung erfolgreich entfernt.');
+			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+				key: messages.Removed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(fixture.componentInstance.busy()).toBe(false);
 		});
@@ -401,7 +423,10 @@ describe('NfcTagEditorComponent', () => {
 
 			acceptConfirmation();
 
-			expect(notificationService.error).toHaveBeenCalledOnce();
+			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+				key: messages.OperationFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(notificationService.success).not.toHaveBeenCalled();
 

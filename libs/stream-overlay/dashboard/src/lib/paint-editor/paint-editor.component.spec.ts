@@ -8,12 +8,14 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import type { Paint, PaintId } from '@application-platform/paint';
 import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { of, Subject, throwError } from 'rxjs';
 import { assert, vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';
+import { i18nTextModules } from '../i18n/i18n';
 
 import type { PaintEditorDialogData } from './paint-editor-dialog/paint-editor-dialog-data.model';
 import { PaintEditorDialogComponent } from './paint-editor-dialog/paint-editor-dialog.component';
@@ -22,6 +24,7 @@ import { PaintEditorComponent } from './paint-editor.component';
 describe('PaintEditorComponent', () => {
 	let fixture: ComponentFixture<PaintEditorComponent>;
 	let editor: HTMLElement;
+	const messages = i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg;
 
 	const paint: Paint = {
 		id: 'two-thin-coats:21-03',
@@ -163,9 +166,20 @@ describe('PaintEditorComponent', () => {
 
 			expect(paintApiService.exportPaints).toHaveBeenCalledTimes(1);
 
-			expect(notificationService.info).toHaveBeenCalledExactlyOnceWith('Export läuft …', { durationMs: null });
+			expect(notificationService.info).toHaveBeenCalledExactlyOnceWith(
+				{
+					key: messages.ExportPending,
+					scope: Scopes.STREAM_DASHBOARD
+				},
+				{
+					durationMs: null
+				}
+			);
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbdaten exportiert.');
+			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+				key: messages.ExportSuccess,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(notificationService.dismiss).toHaveBeenCalledExactlyOnceWith('export-notification');
 
@@ -181,7 +195,10 @@ describe('PaintEditorComponent', () => {
 
 			expect(paintApiService.exportPaints).toHaveBeenCalledTimes(1);
 
-			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith('Export fehlgeschlagen.');
+			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+				key: messages.ExportFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(notificationService.dismiss).toHaveBeenCalledExactlyOnceWith('export-notification');
 
@@ -210,7 +227,10 @@ describe('PaintEditorComponent', () => {
 
 			expect(notificationService.dismiss).toHaveBeenCalledExactlyOnceWith('export-notification');
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbdaten exportiert.');
+			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+				key: messages.ExportSuccess,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 		});
 
 		it('should prevent multiple simultaneous exports', () => {

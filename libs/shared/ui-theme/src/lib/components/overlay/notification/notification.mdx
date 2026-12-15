@@ -99,7 +99,7 @@ this.notificationService.info('Export in progress …', {
 
 | Option | Type | Default |
 | --- | --- | --- |
-| title | string | None |
+| title | NotificationContent | None |
 | durationMs | number or null | Depends on tone |
 | position | NotificationPosition | top-right |
 
@@ -131,7 +131,7 @@ avoid horizontal overflow.
 ## Stacking
 
 Multiple notifications at the same position are displayed
-in creation order.
+in activation order.
 
 <Canvas of={NotificationStories.Stacking} />
 
@@ -165,7 +165,8 @@ Notifications can also be dismissed by their close button.
 this.notificationService.clear();
 ```
 
-This removes all active notifications and cancels their timers.
+This removes all pending and active notifications, cancels
+their timers and releases their associated resources.
 
 <Canvas of={NotificationStories.ClearAll} />
 
@@ -189,21 +190,130 @@ both conditions have ended.
 
 <Canvas of={NotificationStories.PauseOnFocus} />
 
+
 ## Internationalization
 
-Notification messages and titles must be translated by the caller.
+The notification service supports static text, reactive Angular
+signals and translation descriptors for both messages and titles.
+
+### Static text
 
 ```typescript
-this.notificationService.success(this.savedLabel());
+this.notificationService.success('Changes saved.');
 ```
 
-The service is intentionally independent of Transloco.
+Static text does not change when the application language changes.
 
-The notification container translates the accessible close
-button label through the shared UI theme translation scope.
+### Reactive text
 
-Existing notifications retain the text supplied when they
-were created.
+Pass a signal directly to the notification service.
+
+```typescript
+private readonly message = signal('Initial message');
+
+this.notificationService.info(this.message, {
+    durationMs: null
+});
+
+this.message.set('Updated message');
+```
+
+The existing notification updates without creating a new
+notification or restarting its dismissal timer.
+
+<Canvas of={NotificationStories.ReactiveText} />
+
+### Translated notifications
+
+Use a translation descriptor to let the notification service
+manage translation and its lifecycle.
+
+```typescript
+this.notificationService.success({
+    key: 'my-feature.msg.Saved',
+    scope: 'my-feature/i18n'
+});
+```
+
+Interpolation parameters can be supplied through `params`.
+
+```typescript
+this.notificationService.success({
+    key: 'my-feature.msg.ItemSaved',
+    scope: 'my-feature/i18n',
+    params: {
+        name: 'Example'
+    }
+});
+```
+
+Both the message and the optional title can be translated.
+
+```typescript
+this.notificationService.success(
+    {
+        key: 'my-feature.msg.Saved',
+        scope: 'my-feature/i18n'
+    },
+    {
+        title: {
+            key: 'my-feature.lbl.Success',
+            scope: 'my-feature/i18n'
+        },
+        durationMs: null
+    }
+);
+```
+
+The notification service resolves translations through
+Transloco's `translateSignal()` API.
+
+Existing notifications update when the active language changes.
+Their ID, tone, position, remaining duration and pause state
+are preserved.
+
+The notification container also translates the accessible
+close button label through the shared UI theme scope.
+
+<Canvas of={NotificationStories.TranslatedNotification} />
+
+### Translation loading
+
+Translated notifications remain pending until their initial
+translations are available.
+
+The automatic dismissal timer starts only after activation.
+
+The notification ID is returned immediately and can be used
+to dismiss a pending notification before it becomes visible.
+
+During a language change, the last valid translations remain
+visible while new translations are being loaded.
+
+If the initial translations cannot be resolved within 30 seconds,
+the notification is discarded and the error is reported to
+Angular's ErrorHandler.
+
+When the message and title use different translation scopes,
+they may temporarily display different languages while their
+respective translation catalogs are being loaded.
+
+Use the same translation scope for both whenever possible.
+
+### Translation ownership
+
+The notification service creates a dedicated injection context
+for each translated notification.
+
+This allows notifications to outlive their calling component,
+including notifications created immediately before closing a dialog.
+
+Internally created translation resources are released when the
+notification is dismissed, expires or is cleared.
+
+For externally supplied signals, the caller remains responsible
+for the lifetime of those signals.
+
 
 ## Accessibility
 
@@ -240,20 +350,24 @@ selected through the Storybook toolbar.
 
 ## Lifecycle
 
-The notification service owns all active notification state
-and dismissal timers.
+The notification service owns all pending and active
+notification state, dismissal timers and internally created
+translation resources.
 
-Destroying the notification container clears active
-notifications and pending timers.
+Each translated notification has its own injection context,
+independent of the calling component.
 
-The notification component itself does not manage timers
-or create notifications.
+Destroying the notification container clears pending and
+active notifications, cancels their timers and releases
+their associated resources.
+
+The notification component itself does not manage timers,
+translations or notification creation.
 
 ## Scope
 
 The notification system intentionally does not:
 
-- Translate application-specific messages.
 - Replace confirmation dialogs.
 - Replace inline form validation.
 - Represent persistent device or connection status.

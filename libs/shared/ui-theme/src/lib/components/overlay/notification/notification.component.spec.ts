@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import { signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { setupTestingModule } from '../../../../test-setup';
@@ -164,5 +165,62 @@ describe('NotificationComponent', () => {
 		element.dispatchEvent(new MouseEvent('mouseleave'));
 
 		expect(resumed).toHaveBeenCalledExactlyOnceWith(notification.id);
+	});
+
+	it('updates reactive notification content without replacing its elements', () => {
+		const message = signal('English message');
+		const title = signal('English title');
+
+		fixture.componentRef.setInput('notification', {
+			...notification,
+			message,
+			title
+		});
+
+		fixture.detectChanges();
+
+		const messageElement = element.querySelector('.fpa-notification-message');
+
+		const titleElement = element.querySelector('.fpa-notification-title');
+
+		expect(messageElement?.textContent).toContain('English message');
+		expect(titleElement?.textContent).toContain('English title');
+
+		message.set('Deutsche Nachricht');
+		title.set('Deutscher Titel');
+
+		fixture.detectChanges();
+
+		expect(messageElement?.textContent).toContain('Deutsche Nachricht');
+		expect(titleElement?.textContent).toContain('Deutscher Titel');
+
+		expect(element.querySelector('.fpa-notification-message')).toBe(messageElement);
+
+		expect(element.querySelector('.fpa-notification-title')).toBe(titleElement);
+	});
+
+	it('renders a reactive title only when it is not empty', () => {
+		const title = signal('');
+
+		fixture.componentRef.setInput('notification', {
+			...notification,
+			title
+		});
+
+		fixture.detectChanges();
+
+		expect(element.querySelector('.fpa-notification-title')).toBeNull();
+
+		title.set('Notification title');
+
+		fixture.detectChanges();
+
+		expect(element.querySelector('.fpa-notification-title')?.textContent).toContain('Notification title');
+
+		title.set('');
+
+		fixture.detectChanges();
+
+		expect(element.querySelector('.fpa-notification-title')).toBeNull();
 	});
 });

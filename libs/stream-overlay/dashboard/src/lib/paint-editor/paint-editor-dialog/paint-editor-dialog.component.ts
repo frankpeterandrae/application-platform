@@ -90,14 +90,6 @@ export class PaintEditorDialogComponent {
 
 	private readonly deleteTitleLabel = translateSignal(labels.DeleteTitle);
 
-	private readonly savedLabel = translateSignal(messages.Saved);
-
-	private readonly saveFailedLabel = translateSignal(messages.SaveFailed);
-
-	private readonly deletedLabel = translateSignal(messages.Deleted);
-
-	private readonly deleteFailedLabel = translateSignal(messages.DeleteFailed);
-
 	private readonly deleteConfirmationLabel = translateSignal(messages.DeleteConfirmation, { name: this.data.paint?.name });
 
 	protected readonly isNew = this.data.paint === undefined;
@@ -171,13 +163,19 @@ export class PaintEditorDialogComponent {
 			)
 			.subscribe({
 				next: () => {
-					this.notificationService.success(this.savedLabel());
+					this.notificationService.success({
+						key: messages.Saved,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 
 					this.data.onChanged();
 					this.overlayRef.dispose();
 				},
 				error: () => {
-					this.notificationService.error(this.saveFailedLabel());
+					this.notificationService.error({
+						key: messages.SaveFailed,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 				}
 			});
 	}
@@ -239,13 +237,19 @@ export class PaintEditorDialogComponent {
 			)
 			.subscribe({
 				next: () => {
-					this.notificationService.success(this.deletedLabel());
+					this.notificationService.success({
+						key: messages.Deleted,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 
 					this.data.onChanged();
 					this.overlayRef.dispose();
 				},
 				error: () => {
-					this.notificationService.error(this.deleteFailedLabel());
+					this.notificationService.error({
+						key: messages.DeleteFailed,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 				}
 			});
 	}

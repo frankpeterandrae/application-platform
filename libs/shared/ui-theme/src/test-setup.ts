@@ -22,6 +22,17 @@ import en from './assets/i18n/en.json';
  */
 export async function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
 	const englishScope = `${Scopes.THEME}/en`;
-	await sharedSetup({ imports, providers, declarations }, { en, de, [englishScope]: en });
+	const germanScope = `${Scopes.THEME}/de`;
+
+	await sharedSetup(
+		{ imports, providers, declarations },
+		{
+			en,
+			de,
+			[englishScope]: en,
+			[germanScope]: de
+		}
+	);
+
 	await firstValueFrom(TestBed.inject(TranslocoService).load(englishScope));
 }

@@ -7,14 +7,14 @@
 	<fast-svg class="fpa-notification-icon" [name]="icon()" [size]="'24'" aria-hidden="true" />
 
 	<div class="fpa-notification-content" [attr.role]="role()" aria-atomic="true">
-		@if (notification().title; as title) {
+		@if (title(); as title) {
 			<div class="fpa-notification-title">
 				{{ title }}
 			</div>
 		}
 
 		<div class="fpa-notification-message">
-			{{ notification().message }}
+			{{ message() }}
 		</div>
 	</div>
 

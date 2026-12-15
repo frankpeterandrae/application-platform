@@ -4,8 +4,11 @@
  */
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { Scopes } from '@application-platform/shared-ui';
+import { TranslocoService } from '@jsverse/transloco';
 
 import { setupTestingModule } from '../../../../test-setup';
+import { i18nTextModules } from '../../../i18n/i18n';
 
 import { NotificationContainerComponent } from './notification-container.component';
 import type { NotificationPosition } from './notification.model';
@@ -58,27 +61,33 @@ describe('NotificationContainerComponent', () => {
 		return Array.from(element.querySelectorAll<HTMLElement>('theme-notification'));
 	}
 
-	it('renders no notifications initially', () => {
+	it('renders no notifications and hides empty stacks initially', () => {
 		expect(getNotifications()).toHaveLength(0);
+
+		expect(element.querySelectorAll('.fpa-notification-stack-empty')).toHaveLength(6);
 	});
 
-	it('hides empty notification stacks', () => {
-		const stacks = element.querySelectorAll('.fpa-notification-stack-empty');
-
-		expect(stacks).toHaveLength(6);
-	});
-
-	it('renders notifications created through the service', () => {
-		service.success('First notification');
-		service.info('Second notification');
+	it('renders notifications grouped by position in activation order', () => {
+		service.success('First', { position: 'top-right' });
+		service.info('Second', { position: 'bottom-left' });
+		service.warning('Third', { position: 'top-right' });
 
 		fixture.detectChanges();
 
-		const notifications = getNotifications();
+		const topRight = getStack('top-right');
+		const bottomLeft = getStack('bottom-left');
+
+		const notifications = topRight?.querySelectorAll('theme-notification');
+
+		expect(getNotifications()).toHaveLength(3);
 
 		expect(notifications).toHaveLength(2);
-		expect(notifications[0].textContent).toContain('First notification');
-		expect(notifications[1].textContent).toContain('Second notification');
+		expect(notifications?.[0].textContent).toContain('First');
+		expect(notifications?.[1].textContent).toContain('Third');
+
+		expect(bottomLeft?.querySelectorAll('theme-notification')).toHaveLength(1);
+
+		expect(bottomLeft?.textContent).toContain('Second');
 	});
 
 	it.each(['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'] as const)(
@@ -96,18 +105,6 @@ describe('NotificationContainerComponent', () => {
 			expect(stack?.classList.contains('fpa-notification-stack-empty')).toBe(false);
 		}
 	);
-
-	it('groups notifications by their position', () => {
-		service.success('First', { position: 'top-right' });
-		service.info('Second', { position: 'bottom-left' });
-		service.warning('Third', { position: 'top-right' });
-
-		fixture.detectChanges();
-
-		expect(getStack('top-right')?.querySelectorAll('theme-notification')).toHaveLength(2);
-
-		expect(getStack('bottom-left')?.querySelectorAll('theme-notification')).toHaveLength(1);
-	});
 
 	it('dismisses only the selected notification', () => {
 		const first = service.success('First');
@@ -139,53 +136,6 @@ describe('NotificationContainerComponent', () => {
 
 		expect(getNotifications()).toHaveLength(0);
 		expect(service.notifications()).toHaveLength(0);
-	});
-
-	it('keeps persistent notifications until dismissed', () => {
-		service.error('Persistent');
-
-		fixture.detectChanges();
-
-		vi.advanceTimersByTime(60000);
-		fixture.detectChanges();
-
-		expect(getNotifications()).toHaveLength(1);
-
-		getNotifications()[0].querySelector('button')?.click();
-
-		fixture.detectChanges();
-
-		expect(getNotifications()).toHaveLength(0);
-		expect(service.notifications()).toHaveLength(0);
-	});
-
-	it('pauses expiration while the notification is hovered', () => {
-		service.info('Hover test');
-
-		fixture.detectChanges();
-
-		vi.advanceTimersByTime(1000);
-
-		const notification = getNotifications()[0];
-
-		notification.dispatchEvent(new MouseEvent('mouseenter'));
-
-		vi.advanceTimersByTime(10000);
-		fixture.detectChanges();
-
-		expect(getNotifications()).toHaveLength(1);
-
-		notification.dispatchEvent(new MouseEvent('mouseleave'));
-
-		vi.advanceTimersByTime(2999);
-		fixture.detectChanges();
-
-		expect(getNotifications()).toHaveLength(1);
-
-		vi.advanceTimersByTime(1);
-		fixture.detectChanges();
-
-		expect(getNotifications()).toHaveLength(0);
 	});
 
 	it('pauses expiration while the close button has focus', () => {
@@ -226,44 +176,99 @@ describe('NotificationContainerComponent', () => {
 		expect(getNotifications()[0]).toBe(firstElement);
 	});
 
-	it('provides a translated accessible close label', () => {
-		service.info('Accessible notification');
+	it('clears all notifications and releases their resources when destroyed', () => {
+		const temporaryCleanup = vi.fn();
+		const pausedCleanup = vi.fn();
+		const persistentCleanup = vi.fn();
 
-		fixture.detectChanges();
+		service.show('success', 'Temporary', {}, temporaryCleanup);
 
-		const button = getNotifications()[0].querySelector('button');
+		const pausedId = service.show('warning', 'Paused', {}, pausedCleanup);
 
-		expect(button?.getAttribute('aria-label')).toBe('Close notification');
-	});
+		service.pause(pausedId);
 
-	it('clears notifications when the container is destroyed', () => {
-		service.success('Temporary');
-		service.error('Persistent');
-
-		fixture.detectChanges();
-		fixture.destroy();
-
-		expect(service.notifications()).toHaveLength(0);
-
-		vi.advanceTimersByTime(60000);
-
-		expect(service.notifications()).toHaveLength(0);
-	});
-
-	it('clears paused notifications when the container is destroyed', () => {
-		const id = service.info('Paused');
-
-		service.pause(id);
+		service.show('error', 'Persistent', {}, persistentCleanup);
 
 		fixture.detectChanges();
 		fixture.destroy();
 
 		expect(service.notifications()).toHaveLength(0);
 
-		service.resume(id);
+		expect(temporaryCleanup).toHaveBeenCalledOnce();
+		expect(pausedCleanup).toHaveBeenCalledOnce();
+		expect(persistentCleanup).toHaveBeenCalledOnce();
+
+		service.resume(pausedId);
 
 		vi.advanceTimersByTime(60000);
 
 		expect(service.notifications()).toHaveLength(0);
+		expect(vi.getTimerCount()).toBe(0);
+	});
+
+	it('updates translated notifications while preserving their identity and pause state', () => {
+		const translocoService = TestBed.inject(TranslocoService);
+
+		const texts = i18nTextModules['shared-ui-theme'];
+
+		const id = service.info(
+			{
+				key: texts.NotificationContainerComponent.lbl.CloseNotification,
+				scope: Scopes.THEME
+			},
+			{
+				title: {
+					key: texts.LanguageToggleComponent.lbl.SwitchToEnglish,
+					scope: Scopes.THEME
+				}
+			}
+		);
+
+		TestBed.tick();
+		fixture.detectChanges();
+
+		const notification = getNotifications()[0];
+
+		expect(notification.textContent).toContain('Close notification');
+		expect(notification.textContent).toContain('Switch to English');
+
+		expect(notification.querySelector('button')?.getAttribute('aria-label')).toBe('Close notification');
+
+		vi.advanceTimersByTime(1500);
+
+		notification.dispatchEvent(new MouseEvent('mouseenter'));
+
+		translocoService.setActiveLang('de');
+
+		TestBed.tick();
+		fixture.detectChanges();
+
+		expect(getNotifications()).toHaveLength(1);
+		expect(getNotifications()[0]).toBe(notification);
+
+		expect(service.notifications()[0].id).toBe(id);
+
+		expect(notification.textContent).toContain('Benachrichtigung schließen');
+
+		expect(notification.textContent).toContain('Zu Englisch wechseln');
+
+		expect(notification.querySelector('button')?.getAttribute('aria-label')).toBe('Benachrichtigung schließen');
+
+		vi.advanceTimersByTime(10000);
+		fixture.detectChanges();
+
+		expect(getNotifications()).toHaveLength(1);
+
+		notification.dispatchEvent(new MouseEvent('mouseleave'));
+
+		vi.advanceTimersByTime(2499);
+		fixture.detectChanges();
+
+		expect(getNotifications()).toHaveLength(1);
+
+		vi.advanceTimersByTime(1);
+		fixture.detectChanges();
+
+		expect(getNotifications()).toHaveLength(0);
 	});
 });

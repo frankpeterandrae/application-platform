@@ -58,35 +58,30 @@ type NfcFilter = 'all' | 'nfc' | 'no-nfc';
 	styleUrl: './paint-editor.component.scss'
 })
 export class PaintEditorComponent {
+	private readonly label = i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl;
+	private readonly messages = i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg;
+
 	protected readonly IconDefinition = IconDefinition;
 
-	protected readonly newPaintLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NewPaint);
-	protected readonly brandLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Brand);
-	protected readonly colorGroupLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.ColorGroup);
-	protected readonly unassignedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Unassigned);
-	protected readonly titleLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Title);
-	protected readonly searchLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Search);
-	protected readonly noColorGroupLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NoColorGroup);
-	protected readonly exportLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Export);
+	protected readonly newPaintLabel = translateSignal(this.label.NewPaint);
+	protected readonly brandLabel = translateSignal(this.label.Brand);
+	protected readonly colorGroupLabel = translateSignal(this.label.ColorGroup);
+	protected readonly unassignedLabel = translateSignal(this.label.Unassigned);
+	protected readonly titleLabel = translateSignal(this.label.Title);
+	protected readonly searchLabel = translateSignal(this.label.Search);
+	protected readonly noColorGroupLabel = translateSignal(this.label.NoColorGroup);
+	protected readonly exportLabel = translateSignal(this.label.Export);
 
-	private readonly exportPendingLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.ExportPending);
-	private readonly exportSuccessLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.ExportSuccess);
-	private readonly exportFailedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.ExportFailed);
-
-	protected readonly nfcFilterLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NfcFilter);
-	protected readonly nfcFilterAllLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NfcFilterAll);
-	protected readonly nfcFilterAssignedLabel = translateSignal(
-		i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NfcFilterAssigned
-	);
-	protected readonly nfcFilterUnassignedLabel = translateSignal(
-		i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NfcFilterUnassigned
-	);
-	protected readonly nfcAssignedLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.NfcAssigned);
+	protected readonly nfcFilterLabel = translateSignal(this.label.NfcFilter);
+	protected readonly nfcFilterAllLabel = translateSignal(this.label.NfcFilterAll);
+	protected readonly nfcFilterAssignedLabel = translateSignal(this.label.NfcFilterAssigned);
+	protected readonly nfcFilterUnassignedLabel = translateSignal(this.label.NfcFilterUnassigned);
+	protected readonly nfcAssignedLabel = translateSignal(this.label.NfcAssigned);
 	protected readonly nfcTagsLoadingLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.NfcTagsLoading);
 	protected readonly nfcTagsLoadFailedLabel = translateSignal(
 		i18nTextModules['stream-overlay-dashboard'].PaintEditor.msg.NfcTagsLoadFailed
 	);
-	protected readonly retryLabel = translateSignal(i18nTextModules['stream-overlay-dashboard'].PaintEditor.lbl.Retry);
+	protected readonly retryLabel = translateSignal(this.label.Retry);
 
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 
@@ -190,7 +185,15 @@ export class PaintEditorComponent {
 
 		this.isExporting.set(true);
 
-		const notificationId = this.notificationService.info(this.exportPendingLabel(), { durationMs: null });
+		const notificationId = this.notificationService.info(
+			{
+				key: this.messages.ExportPending,
+				scope: Scopes.STREAM_DASHBOARD
+			},
+			{
+				durationMs: null
+			}
+		);
 
 		this.paintApiService
 			.exportPaints()
@@ -202,10 +205,16 @@ export class PaintEditorComponent {
 			)
 			.subscribe({
 				next: () => {
-					this.notificationService.success(this.exportSuccessLabel());
+					this.notificationService.success({
+						key: this.messages.ExportSuccess,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 				},
 				error: () => {
-					this.notificationService.error(this.exportFailedLabel());
+					this.notificationService.error({
+						key: this.messages.ExportFailed,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 				}
 			});
 	}

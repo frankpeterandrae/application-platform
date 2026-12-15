@@ -3,9 +3,13 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { Scopes } from '@application-platform/shared-ui';
+import { TranslocoService } from '@jsverse/transloco';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, waitFor } from 'storybook/test';
+
+import { i18nTextModules } from '../../../i18n/i18n';
 
 import { NotificationContainerComponent } from './notification-container.component';
 import type { NotificationOptions, NotificationPosition, NotificationTone } from './notification.model';
@@ -45,6 +49,22 @@ const NOTIFICATION_POSITIONS: readonly NotificationPosition[] = [
 			</div>
 		</div>
 
+		@if (reactiveDemo()) {
+			<div class="fpa-flex fpa-gap-2 fpa-mt-1">
+				<button type="button" (click)="showReactiveNotification()">Show reactive notification</button>
+
+				<button type="button" (click)="updateReactiveNotification()">Update message</button>
+			</div>
+		}
+
+		@if (translationDemo()) {
+			<div class="fpa-flex fpa-gap-2 fpa-mt-1">
+				<button type="button" (click)="showTranslatedNotification()">Show translated notification</button>
+
+				<button type="button" (click)="toggleLanguage()">Switch language ({{ currentLanguage() }})</button>
+			</div>
+		}
+
 		<theme-notification-container />
 	`,
 	styles: `
@@ -75,6 +95,11 @@ const NOTIFICATION_POSITIONS: readonly NotificationPosition[] = [
 })
 class NotificationStoryHostComponent {
 	private readonly notificationService = inject(NotificationService);
+	private readonly translocoService = inject(TranslocoService);
+
+	private readonly reactiveMessage = signal('Initial message');
+
+	protected readonly currentLanguage = signal(this.translocoService.getActiveLang());
 
 	/** Visual and semantic notification variant. */
 	public readonly tone = input<NotificationTone>('info');
@@ -96,6 +121,10 @@ class NotificationStoryHostComponent {
 
 	/** Whether the notification remains visible until dismissed. */
 	public readonly persistent = input(false);
+
+	public readonly reactiveDemo = input(false);
+
+	public readonly translationDemo = input(false);
 
 	/** Displays a notification using the current story arguments. */
 	protected showNotification(): void {
@@ -167,6 +196,47 @@ class NotificationStoryHostComponent {
 	/** Dismisses all active notifications. */
 	protected clearNotifications(): void {
 		this.notificationService.clear();
+	}
+
+	protected showReactiveNotification(): void {
+		this.notificationService.clear();
+
+		this.reactiveMessage.set('Initial message');
+
+		this.notificationService.info(this.reactiveMessage, {
+			durationMs: null
+		});
+	}
+
+	protected updateReactiveNotification(): void {
+		this.reactiveMessage.set('Updated message');
+	}
+
+	protected showTranslatedNotification(): void {
+		this.notificationService.clear();
+
+		const texts = i18nTextModules['shared-ui-theme'];
+
+		this.notificationService.success(
+			{
+				key: texts.NotificationContainerComponent.lbl.CloseNotification,
+				scope: Scopes.THEME
+			},
+			{
+				title: {
+					key: texts.LanguageToggleComponent.lbl.SwitchToEnglish,
+					scope: Scopes.THEME
+				},
+				durationMs: null
+			}
+		);
+	}
+
+	protected toggleLanguage(): void {
+		const nextLanguage = this.translocoService.getActiveLang() === 'en' ? 'de' : 'en';
+
+		this.translocoService.setActiveLang(nextLanguage);
+		this.currentLanguage.set(nextLanguage);
 	}
 }
 
@@ -421,5 +491,17 @@ export const ClearAll: Story = {
 			await expect(canvas.queryAllByRole('status')).toHaveLength(0);
 			await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
 		});
+	}
+};
+
+export const ReactiveText: Story = {
+	args: {
+		reactiveDemo: true
+	}
+};
+
+export const TranslatedNotification: Story = {
+	args: {
+		translationDemo: true
 	}
 };

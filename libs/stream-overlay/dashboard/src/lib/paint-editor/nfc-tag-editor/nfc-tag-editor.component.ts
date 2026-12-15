@@ -84,18 +84,6 @@ export class NfcTagEditorComponent implements OnInit {
 
 	protected readonly unavailableLabel = translateSignal(messages.Unavailable);
 
-	private readonly assignedLabel = translateSignal(messages.Assigned);
-
-	private readonly reassignedLabel = translateSignal(messages.Reassigned);
-
-	private readonly alreadyAssignedLabel = translateSignal(messages.AlreadyAssigned);
-
-	private readonly removedLabel = translateSignal(messages.Removed);
-
-	private readonly operationFailedLabel = translateSignal(messages.OperationFailed);
-
-	private readonly learningFailedLabel = translateSignal(messages.LearningFailed);
-
 	private readonly lookingUp = signal(false);
 
 	private readonly saving = signal(false);
@@ -133,7 +121,10 @@ export class NfcTagEditorComponent implements OnInit {
 		});
 
 		this.learningService.error$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-			this.notificationService.warning(this.learningFailedLabel());
+			this.notificationService.warning({
+				key: messages.LearningFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 		});
 
 		this.destroyRef.onDestroy(() => {
@@ -160,7 +151,7 @@ export class NfcTagEditorComponent implements OnInit {
 		const content = this.confirmationText(messages.RemoveConfirmation, { uid: tag.uid });
 
 		this.openConfirmation(this.removeTitleLabel(), content, () => {
-			this.executeMutation(this.nfcTagService.deleteTag(tag.uid, tag.paintId), this.removedLabel());
+			this.executeMutation(this.nfcTagService.deleteTag(tag.uid, tag.paintId), messages.Removed);
 		});
 	}
 
@@ -199,7 +190,10 @@ export class NfcTagEditorComponent implements OnInit {
 					this.processAssociation(detection, tag);
 				},
 				error: () => {
-					this.notificationService.error(this.operationFailedLabel());
+					this.notificationService.error({
+						key: messages.OperationFailed,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 				}
 			});
 	}
@@ -211,14 +205,17 @@ export class NfcTagEditorComponent implements OnInit {
 					uid: detection.uid,
 					paintId: detection.paintId
 				}),
-				this.assignedLabel()
+				messages.Assigned
 			);
 
 			return;
 		}
 
 		if (tag.paintId === detection.paintId) {
-			this.notificationService.info(this.alreadyAssignedLabel());
+			this.notificationService.info({
+				key: messages.AlreadyAssigned,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			return;
 		}
@@ -245,7 +242,7 @@ export class NfcTagEditorComponent implements OnInit {
 					paintId: detection.paintId,
 					expectedPaintId: tag.paintId
 				}),
-				this.reassignedLabel()
+				messages.Reassigned
 			);
 		});
 	}
@@ -304,7 +301,14 @@ export class NfcTagEditorComponent implements OnInit {
 			});
 	}
 
-	private executeMutation<T>(request: Observable<T>, successMessage: string): void {
+	/**
+	 * Executes an NFC tag mutation and displays a notification
+	 * when the operation completes.
+	 *
+	 * @param request - NFC tag mutation request.
+	 * @param successMessageKey - Translation key for the success message.
+	 */
+	private executeMutation<T>(request: Observable<T>, successMessageKey: string): void {
 		if (this.saving() || this.destroyed) {
 			return;
 		}
@@ -315,7 +319,10 @@ export class NfcTagEditorComponent implements OnInit {
 			.pipe(
 				takeUntilDestroyed(this.destroyRef),
 				catchError(() => {
-					this.notificationService.error(this.operationFailedLabel());
+					this.notificationService.error({
+						key: messages.OperationFailed,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 
 					this.nfcTagService.refresh();
 
@@ -327,7 +334,10 @@ export class NfcTagEditorComponent implements OnInit {
 			)
 			.subscribe({
 				next: () => {
-					this.notificationService.success(successMessage);
+					this.notificationService.success({
+						key: successMessageKey,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 				}
 			});
 	}
