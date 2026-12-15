@@ -24,10 +24,11 @@
 		},
 		"watch-css": {
 			"executor": "nx:run-commands",
+			"continuous": true,
+			"cache": false,
 			"options": {
-				"command": "npm run watch:shared-styles",
-				"cwd": "scripts",
-				"parallel": false
+				"command": "node scripts/watch-css.js",
+				"cwd": "."
 			}
 		},
 		"stylelint": {
