@@ -1,5 +1,5 @@
 /*!
- * Copyright (c) 2024. Frank-Peter Andrä
+ * Copyright (c) 2024-2026. Frank-Peter Andrä
  * All rights reserved.
  */
 
@@ -7,19 +7,7 @@
 	overflow-y: auto;
 }
 
-.homepage-footer {
-	a {
-		color: inherit;
-		text-decoration: underline;
-	}
-}
-
-.homepage-footer-meta {
-	min-inline-size: 0;
-	margin-inline-start: auto;
-}
-
-.homepage-version {
-	overflow-wrap: anywhere;
-	min-inline-size: 0;
+.homepage-footer-link {
+	color: inherit;
+	text-decoration: underline;
 }

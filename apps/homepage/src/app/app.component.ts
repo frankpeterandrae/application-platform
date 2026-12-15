@@ -7,6 +7,7 @@ import { Component, computed, inject, type OnInit } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import {
+	FooterComponent,
 	HeaderComponent,
 	IconDefinition,
 	LanguageToggleComponent,
@@ -23,7 +24,15 @@ import { i18nTextModules } from './i18n/i18n';
 
 /** Builds the localized navigation and registers site-wide metadata. */
 @Component({
-	imports: [RouterLink, RouterOutlet, HeaderComponent, LanguageToggleComponent, ThemeModeSelectComponent, NotificationContainerComponent],
+	imports: [
+		RouterLink,
+		RouterOutlet,
+		HeaderComponent,
+		LanguageToggleComponent,
+		ThemeModeSelectComponent,
+		NotificationContainerComponent,
+		FooterComponent
+	],
 	selector: 'fpa-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']
@@ -32,7 +41,6 @@ export class AppComponent implements OnInit {
 	private readonly meta = inject(Meta);
 
 	protected readonly buildVersion = this.meta.getTag('name="homepage-version"')?.content ?? '';
-	protected readonly copyrightYear = new Date().getFullYear();
 	protected readonly imprintLabel = translateSignal(i18nTextModules.homepage.AppComponent.footer.lbl.Imprint);
 
 	private readonly homeLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.Home);

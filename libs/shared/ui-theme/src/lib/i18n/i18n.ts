@@ -1,14 +1,19 @@
 export const i18nTextModules = {
 	'shared-ui-theme': {
-		LanguageToggleComponent: {
+		Footer: {
 			lbl: {
-				SwitchToEnglish: 'shared-ui-theme.LanguageToggleComponent.lbl.SwitchToEnglish',
-				SwitchToGerman: 'shared-ui-theme.LanguageToggleComponent.lbl.SwitchToGerman'
+				Version: 'shared-ui-theme.Footer.lbl.Version'
 			}
 		},
-		NotificationContainerComponent: {
+		LanguageToggle: {
 			lbl: {
-				CloseNotification: 'shared-ui-theme.NotificationContainerComponent.lbl.CloseNotification'
+				SwitchToEnglish: 'shared-ui-theme.LanguageToggle.lbl.SwitchToEnglish',
+				SwitchToGerman: 'shared-ui-theme.LanguageToggle.lbl.SwitchToGerman'
+			}
+		},
+		NotificationContainer: {
+			lbl: {
+				CloseNotification: 'shared-ui-theme.NotificationContainer.lbl.CloseNotification'
 			}
 		}
 	}

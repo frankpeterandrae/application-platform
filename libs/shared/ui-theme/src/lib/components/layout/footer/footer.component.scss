@@ -3,28 +3,7 @@
  * All rights reserved.
  */
 
-:host {
-	display: block;
-	flex-shrink: 0;
-}
-
-.fpa-footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 1rem;
-	padding: 0.5rem 1rem;
-	border-top: 1px solid var(--fpa-border);
-}
-
-.fpa-footer-content {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 1rem;
-}
-
-.fpa-footer-copyright {
-	margin-inline-start: auto;
+.fpa-footer-version {
+	overflow-wrap: anywhere;
+	min-inline-size: 0;
 }
