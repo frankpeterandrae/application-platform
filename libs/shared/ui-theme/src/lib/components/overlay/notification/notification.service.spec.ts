@@ -10,6 +10,7 @@ import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom, Subject } from 'rxjs';
 
 import { setupTestingModule } from '../../../../test-setup';
+import { i18nTextModules } from '../../../i18n/i18n';
 
 import { NotificationService } from './notification.service';
 
@@ -226,8 +227,9 @@ describe('NotificationService', () => {
 	describe('translated notifications', () => {
 		let translocoService: TranslocoService;
 
+		const texts = i18nTextModules['shared-ui-theme'];
 		const translation = {
-			key: 'shared-ui-theme.NotificationContainerComponent.lbl.CloseNotification',
+			key: texts.NotificationContainer.lbl.CloseNotification,
 			scope: Scopes.THEME
 		};
 
@@ -263,7 +265,7 @@ describe('NotificationService', () => {
 		it('updates the message and title when the language changes', async () => {
 			const id = service.success(translation, {
 				title: {
-					key: 'shared-ui-theme.LanguageToggleComponent.lbl.SwitchToEnglish',
+					key: texts.LanguageToggle.lbl.SwitchToEnglish,
 					scope: Scopes.THEME
 				},
 				durationMs: null

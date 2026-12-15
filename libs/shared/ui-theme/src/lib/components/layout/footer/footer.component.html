@@ -10,5 +10,12 @@
 		<ng-content />
 	</div>
 
-	<div>&copy; 2024–{{ copyrightYear }} Frank-Peter Andrä</div>
+	<div class="fpa-flex fpa-flex-align-items-center fpa-flex-wrap fpa-gap-05">
+		<span>&copy; 2024–{{ copyrightYear }} Frank-Peter Andrä</span>
+
+		@if (buildVersion()) {
+			<span aria-hidden="true">|</span>
+			<span class="fpa-footer-version">{{ version() }}</span>
+		}
+	</div>
 </footer>

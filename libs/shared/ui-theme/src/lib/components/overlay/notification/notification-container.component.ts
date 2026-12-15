@@ -45,9 +45,7 @@ interface NotificationGroup {
 export class NotificationContainerComponent implements OnDestroy {
 	protected readonly notificationService = inject(NotificationService);
 
-	protected readonly closeLabel = translateSignal(
-		i18nTextModules['shared-ui-theme'].NotificationContainerComponent.lbl.CloseNotification
-	);
+	protected readonly closeLabel = translateSignal(i18nTextModules['shared-ui-theme'].NotificationContainer.lbl.CloseNotification);
 
 	/** Active notifications grouped by viewport position. */
 	protected readonly groups = computed<NotificationGroup[]>(() => {

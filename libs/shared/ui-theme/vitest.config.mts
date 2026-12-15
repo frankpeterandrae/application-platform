@@ -16,7 +16,7 @@ export default defineConfig({
 	test: {
 		environment: 'jsdom',
 		globals: true,
-		setupFiles: [resolve(process.cwd(), 'vitest.setup.ts')],
+		setupFiles: [resolve(import.meta.dirname, '../../../vitest.setup.ts')],
 		reporters: [['html', { outputDir: resolve(process.cwd(), 'test-result/libs/shared/ui-theme') }], 'default', 'verbose'],
 		include: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
 		coverage: {

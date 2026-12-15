@@ -213,12 +213,12 @@ describe('NotificationContainerComponent', () => {
 
 		const id = service.info(
 			{
-				key: texts.NotificationContainerComponent.lbl.CloseNotification,
+				key: texts.NotificationContainer.lbl.CloseNotification,
 				scope: Scopes.THEME
 			},
 			{
 				title: {
-					key: texts.LanguageToggleComponent.lbl.SwitchToEnglish,
+					key: texts.LanguageToggle.lbl.SwitchToEnglish,
 					scope: Scopes.THEME
 				}
 			}

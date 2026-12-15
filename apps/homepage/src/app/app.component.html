@@ -14,14 +14,11 @@
 			<router-outlet></router-outlet>
 		</div>
 	</div>
-	<footer class="homepage-footer fpa-flex fpa-flex-wrap fpa-flex-align-items-baseline fpa-gap-05 fpa-px-1 fpa-py-05 fpa-surface">
-		<span>© 2024–{{ copyrightYear }} Frank-Peter Andrä</span>
-		<div class="homepage-footer-meta fpa-flex fpa-flex-align-items-baseline fpa-gap-05">
-			@if (buildVersion) {
-				<span class="homepage-version">Version {{ buildVersion }}</span>
-			}
-			<a class="fpa-flex-shrink-0" routerLink="/impressum">{{ imprintLabel() }}</a>
-		</div>
-	</footer>
+
+	<theme-footer [buildVersion]="buildVersion">
+		<a class="homepage-footer-link" routerLink="/impressum">
+			{{ imprintLabel() }}
+		</a>
+	</theme-footer>
 </div>
 <theme-notification-container />

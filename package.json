@@ -4,7 +4,7 @@
 	"license": "MIT",
 	"scripts": {
 		"build": "nx run-many -t build",
-		"clean": "npm run reset && rimraf dist test-result tmp .angular",
+		"clean": "nx reset && rimraf dist test-result tmp .angular",
 		"countlines": "cloc . --exclude-dir=.angular,.husky,.idea,.nx,.vscode,dist,node_modules,tmp,test-result --exclude-list-file=package-lock.json",
 		"e2e": "nx run-many -t e2e --configuration=ci --skip-nx-cache",
 		"e2e:install": "playwright install chromium firefox webkit",

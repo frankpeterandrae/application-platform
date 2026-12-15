@@ -30,8 +30,8 @@ export class LanguageToggleComponent {
 
 	private readonly ariaLabelKey = computed(() =>
 		this.language() === 'de'
-			? i18nTextModules['shared-ui-theme'].LanguageToggleComponent.lbl.SwitchToEnglish
-			: i18nTextModules['shared-ui-theme'].LanguageToggleComponent.lbl.SwitchToGerman
+			? i18nTextModules['shared-ui-theme'].LanguageToggle.lbl.SwitchToEnglish
+			: i18nTextModules['shared-ui-theme'].LanguageToggle.lbl.SwitchToGerman
 	);
 
 	protected readonly ariaLabel = translateSignal(this.ariaLabelKey);

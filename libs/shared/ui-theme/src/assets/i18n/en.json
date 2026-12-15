@@ -1,12 +1,17 @@
 {
 	"shared-ui-theme": {
-		"LanguageToggleComponent": {
+		"Footer": {
+			"lbl": {
+				"Version": "Version: {{version}}"
+			}
+		},
+		"LanguageToggle": {
 			"lbl": {
 				"SwitchToEnglish": "Switch to English",
 				"SwitchToGerman": "Switch to German"
 			}
 		},
-		"NotificationContainerComponent": {
+		"NotificationContainer": {
 			"lbl": {
 				"CloseNotification": "Close notification"
 			}
