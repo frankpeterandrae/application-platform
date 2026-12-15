@@ -13,6 +13,7 @@ import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 
 import { setupTestingModule } from '../../test-setup';
+import { i18nTextModules } from '../i18n/i18n';
 
 import { ConfigComponent } from './config.component';
 
@@ -22,8 +23,11 @@ describe('ConfigComponent', () => {
 	let http: HttpTestingController;
 	let authorizationResult: string | null;
 	const redirectUri = 'http://localhost:3000/api/twitch/config/callback';
+	const messages = i18nTextModules['stream-overlay-dashboard'].Config.msg;
 	const notificationService = {
-		show: vi.fn()
+		success: vi.fn(),
+		warning: vi.fn(),
+		error: vi.fn()
 	};
 	beforeEach(async () => {
 		authorizationResult = null;
@@ -76,10 +80,10 @@ describe('ConfigComponent', () => {
 	});
 
 	it.each([
-		[400, 'demselben Hostnamen und Protokoll'],
-		[503, 'Speichere zuerst die Twitch-App'],
-		[500, 'Twitch-Zugang konnte nicht geprüft oder gespeichert werden']
-	])('shows the localized OAuth error for HTTP %i', (status, message) => {
+		[400, messages.RedirectMismatch],
+		[503, messages.AppRequired],
+		[500, messages.GrantSaveFailed]
+	] as const)('shows the correct OAuth error for HTTP %i', (status, key) => {
 		element.querySelector<HTMLButtonElement>('fieldset button')!.click();
 
 		http.expectOne({
@@ -92,7 +96,10 @@ describe('ConfigComponent', () => {
 
 		fixture.detectChanges();
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('error', expect.stringContaining(message), undefined);
+		expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+			key,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
 		expect(element.querySelector('output')).toBeNull();
 	});
@@ -117,7 +124,9 @@ describe('ConfigComponent', () => {
 
 		expect(element.querySelector('output')?.textContent).toContain('Gib die Client-ID und das Client Secret ein');
 
-		expect(notificationService.show).not.toHaveBeenCalled();
+		expect(notificationService.error).not.toHaveBeenCalled();
+		expect(notificationService.success).not.toHaveBeenCalled();
+		expect(notificationService.warning).not.toHaveBeenCalled();
 	});
 
 	it('shows an error notification when saving the Twitch app fails', () => {
@@ -138,21 +147,20 @@ describe('ConfigComponent', () => {
 
 		fixture.detectChanges();
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith(
-			'error',
-			expect.stringContaining('Twitch-App konnte nicht gespeichert werden'),
-			undefined
-		);
+		expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+			key: messages.AppSaveFailed,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
 		expect(element.querySelector('output')).toBeNull();
 	});
 
 	it.each([
-		['connected', 'success', 'Twitch-Konto verbunden'],
-		['denied', 'warning', 'Twitch-Autorisierung wurde abgebrochen'],
-		['expired', 'warning', 'Twitch-Autorisierung ist abgelaufen'],
-		['failed', 'error', 'Twitch-Konto konnte nicht verbunden werden']
-	] as const)('shows the localized OAuth callback result %s', (result, tone, message) => {
+		['connected', 'success', messages.Connected],
+		['denied', 'warning', messages.Denied],
+		['expired', 'warning', messages.Expired],
+		['failed', 'error', messages.Failed]
+	] as const)('shows the correct OAuth callback result %s', (result, tone, key) => {
 		fixture.destroy();
 
 		authorizationResult = result;
@@ -164,11 +172,14 @@ describe('ConfigComponent', () => {
 
 		fixture.detectChanges();
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith(tone, expect.stringContaining(message), undefined);
+		expect(notificationService[tone]).toHaveBeenCalledExactlyOnceWith({
+			key,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 	});
 
 	it('does not show an OAuth notification without a callback result', () => {
-		expect(notificationService.show).not.toHaveBeenCalled();
+		expect(notificationService.error).not.toHaveBeenCalled();
 	});
 
 	it('requires a permission before contacting Twitch', () => {
@@ -220,9 +231,15 @@ describe('ConfigComponent', () => {
 		expect(id.value).toBe('');
 		expect(secret.value).toBe('');
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('success', expect.stringContaining('Overlay-Server neu'), {
-			durationMs: null
-		});
+		expect(notificationService.success).toHaveBeenCalledExactlyOnceWith(
+			{
+				key: messages.AppSaved,
+				scope: Scopes.STREAM_DASHBOARD
+			},
+			{
+				durationMs: null
+			}
+		);
 
 		expect(element.querySelector('output')).toBeNull();
 	});
@@ -255,7 +272,10 @@ describe('ConfigComponent', () => {
 
 		expect(refreshToken.value).toBe(' token ');
 
-		expect(notificationService.show).toHaveBeenNthCalledWith(1, 'error', expect.stringContaining('Refresh-Token abgelehnt'), undefined);
+		expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+			key: messages.RejectedToken,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
 		button.click();
 
@@ -268,14 +288,14 @@ describe('ConfigComponent', () => {
 
 		expect(refreshToken.value).toBe('');
 
-		expect(notificationService.show).toHaveBeenNthCalledWith(
-			2,
-			'success',
-			expect.stringContaining('geprüft und gespeichert'),
-			undefined
-		);
+		expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+			key: messages.GrantSaved,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
-		expect(notificationService.show).toHaveBeenCalledTimes(2);
+		expect(notificationService.success).toHaveBeenCalledTimes(1);
+		expect(notificationService.error).toHaveBeenCalledTimes(1);
+		expect(notificationService.warning).not.toHaveBeenCalled();
 		expect(element.querySelector('output')).toBeNull();
 	});
 
@@ -292,7 +312,7 @@ describe('ConfigComponent', () => {
 
 		fixture.detectChanges();
 
-		expect(notificationService.show).toHaveBeenCalledTimes(1);
+		expect(notificationService.error).toHaveBeenCalledTimes(1);
 
 		const translations = TestBed.inject(TranslocoService);
 
@@ -302,7 +322,7 @@ describe('ConfigComponent', () => {
 
 		fixture.detectChanges();
 
-		expect(notificationService.show).toHaveBeenCalledTimes(1);
+		expect(notificationService.error).toHaveBeenCalledTimes(1);
 	});
 });
 

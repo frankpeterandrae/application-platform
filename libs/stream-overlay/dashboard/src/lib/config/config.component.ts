@@ -9,17 +9,10 @@ import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import {
-	ButtonColorDefinition,
-	ButtonComponent,
-	InputComponent,
-	NotificationService,
-	type NotificationOptions,
-	type NotificationTone
-} from '@application-platform/shared/ui-theme';
+import { ButtonColorDefinition, ButtonComponent, InputComponent, NotificationService } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
-import { provideTranslocoScope, translateSignal, TranslocoService } from '@jsverse/transloco';
-import { finalize, take } from 'rxjs';
+import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
+import { finalize } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
@@ -61,7 +54,6 @@ export class ConfigComponent {
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly route = inject(ActivatedRoute);
 	private readonly notificationService = inject(NotificationService);
-	private readonly translocoService = inject(TranslocoService);
 
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 	protected readonly saving = signal(false);
@@ -143,7 +135,10 @@ export class ConfigComponent {
 				error: (error: HttpErrorResponse) => {
 					if (error.status === 400) {
 						this.message.set('');
-						this.notify('error', this.texts.Config.msg.RedirectMismatch);
+						this.notificationService.error({
+							key: this.texts.Config.msg.RedirectMismatch,
+							scope: Scopes.STREAM_DASHBOARD
+						});
 						return;
 					}
 
@@ -200,11 +195,20 @@ export class ConfigComponent {
 					this.message.set('');
 
 					if (isApp) {
-						this.notify('success', this.texts.Config.msg.AppSaved, {
-							durationMs: null
-						});
+						this.notificationService.success(
+							{
+								key: this.texts.Config.msg.AppSaved,
+								scope: Scopes.STREAM_DASHBOARD
+							},
+							{
+								durationMs: null
+							}
+						);
 					} else {
-						this.notify('success', this.texts.Config.msg.GrantSaved);
+						this.notificationService.success({
+							key: this.texts.Config.msg.GrantSaved,
+							scope: Scopes.STREAM_DASHBOARD
+						});
 					}
 				},
 				error: (error: HttpErrorResponse) => {
@@ -226,7 +230,10 @@ export class ConfigComponent {
 				if (isApp) {
 					this.message.set(this.texts.Config.msg.MissingAppCredentials);
 				} else {
-					this.notify('error', this.texts.Config.msg.RejectedToken);
+					this.notificationService.error({
+						key: this.texts.Config.msg.RejectedToken,
+						scope: Scopes.STREAM_DASHBOARD
+					});
 				}
 				break;
 
@@ -237,11 +244,17 @@ export class ConfigComponent {
 				break;
 
 			case 503:
-				this.notify('error', this.texts.Config.msg.AppRequired);
+				this.notificationService.error({
+					key: this.texts.Config.msg.AppRequired,
+					scope: Scopes.STREAM_DASHBOARD
+				});
 				break;
 
 			default:
-				this.notify('error', isApp ? this.texts.Config.msg.AppSaveFailed : this.texts.Config.msg.GrantSaveFailed);
+				this.notificationService.error({
+					key: isApp ? this.texts.Config.msg.AppSaveFailed : this.texts.Config.msg.GrantSaveFailed,
+					scope: Scopes.STREAM_DASHBOARD
+				});
 		}
 	}
 
@@ -250,32 +263,40 @@ export class ConfigComponent {
 	 *
 	 * @param result - Authorization result from the route query parameters.
 	 */
+	/**
+	 * Displays the result returned by the Twitch OAuth callback.
+	 *
+	 * @param result - Authorization result from the route query parameters.
+	 */
 	private showAuthorizationResult(result: string): void {
 		switch (result) {
 			case 'connected':
-				this.notify('success', this.texts.Config.msg.Connected);
+				this.notificationService.success({
+					key: this.texts.Config.msg.Connected,
+					scope: Scopes.STREAM_DASHBOARD
+				});
 				break;
 
 			case 'denied':
-				this.notify('warning', this.texts.Config.msg.Denied);
+				this.notificationService.warning({
+					key: this.texts.Config.msg.Denied,
+					scope: Scopes.STREAM_DASHBOARD
+				});
 				break;
 
 			case 'expired':
-				this.notify('warning', this.texts.Config.msg.Expired);
+				this.notificationService.warning({
+					key: this.texts.Config.msg.Expired,
+					scope: Scopes.STREAM_DASHBOARD
+				});
 				break;
 
 			case 'failed':
-				this.notify('error', this.texts.Config.msg.Failed);
+				this.notificationService.error({
+					key: this.texts.Config.msg.Failed,
+					scope: Scopes.STREAM_DASHBOARD
+				});
 				break;
 		}
-	}
-
-	private notify(tone: NotificationTone, key: string, options?: NotificationOptions): void {
-		this.translocoService
-			.selectTranslate<string>(key, {}, { scope: Scopes.STREAM_DASHBOARD })
-			.pipe(take(1), takeUntilDestroyed(this.destroyRef))
-			.subscribe((message) => {
-				this.notificationService.show(tone, message, options);
-			});
 	}
 }

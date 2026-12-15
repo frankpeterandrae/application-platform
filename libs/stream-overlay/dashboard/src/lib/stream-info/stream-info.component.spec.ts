@@ -10,10 +10,12 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { StreamState } from '@application-platform/interfaces';
 import { NotificationService } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';
+import { i18nTextModules } from '../i18n/i18n';
 
 import { StreamInfoComponent } from './stream-info.component';
 
@@ -22,6 +24,7 @@ describe('StreamInfoComponent', () => {
 
 	const title = signal<string | undefined>(undefined);
 	const subtitle = signal<string | undefined>(undefined);
+	const messages = i18nTextModules['stream-overlay-dashboard'].StreamInfo.msg;
 
 	const streamStateService = {
 		title,
@@ -30,7 +33,10 @@ describe('StreamInfoComponent', () => {
 	};
 
 	const notificationService = {
-		show: vi.fn()
+		success: vi.fn(),
+		info: vi.fn(),
+		warning: vi.fn(),
+		error: vi.fn()
 	};
 
 	beforeEach(async () => {
@@ -86,7 +92,10 @@ describe('StreamInfoComponent', () => {
 		expect(inputs[0].value).toBe('Titel von Twitch');
 		expect(inputs[1].value).toBe('Lokaler Untertitel');
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('success', 'Twitch-Titel geladen.');
+		expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+			key: messages.TitleLoaded,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
 		expect(streamStateService.updateState).not.toHaveBeenCalled();
 
@@ -121,17 +130,20 @@ describe('StreamInfoComponent', () => {
 
 		expect(titleInput.value).toBe('Neuer Entwurf');
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('warning', expect.stringContaining('inzwischen bearbeitet'));
+		expect(notificationService.warning).toHaveBeenCalledExactlyOnceWith({
+			key: messages.TitleEdited,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
 		http.verify();
 	});
 
 	it.each([
-		[404, 'info', 'keinen Titel'],
-		[429, 'warning', 'Anfragelimit'],
-		[503, 'error', 'Twitch-Verbindung ist nicht verfügbar'],
-		[502, 'error', 'konnte nicht geladen werden']
-	] as const)('keeps the draft and displays a helpful message on HTTP %i', (status, tone, message) => {
+		[404, 'info', messages.NoTitle],
+		[429, 'warning', messages.RateLimited],
+		[503, 'error', messages.Unavailable],
+		[502, 'error', messages.TitleLoadFailed]
+	] as const)('keeps the draft and displays a helpful message on HTTP %i', (status, tone, key) => {
 		const element = fixture.nativeElement as HTMLElement;
 
 		const titleInput = element.querySelector<HTMLInputElement>('theme-input[formcontrolname="title"] input')!;
@@ -156,7 +168,10 @@ describe('StreamInfoComponent', () => {
 
 		expect(titleInput.value).toBe('Lokaler Titel');
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith(tone, expect.stringContaining(message));
+		expect(notificationService[tone]).toHaveBeenCalledExactlyOnceWith({
+			key,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
 		expect(button.disabled).toBe(false);
 
@@ -177,7 +192,10 @@ describe('StreamInfoComponent', () => {
 		expect(button.disabled).toBe(true);
 		expect(button.textContent).toContain('Twitch-Titel wird geladen');
 
-		expect(notificationService.show).not.toHaveBeenCalled();
+		expect(notificationService.error).not.toHaveBeenCalled();
+		expect(notificationService.info).not.toHaveBeenCalled();
+		expect(notificationService.success).not.toHaveBeenCalled();
+		expect(notificationService.warning).not.toHaveBeenCalled();
 
 		http.expectOne('/api/twitch/stream-title').flush({
 			title: 'Titel von Twitch'
@@ -188,7 +206,10 @@ describe('StreamInfoComponent', () => {
 		expect(button.disabled).toBe(false);
 		expect(button.textContent).toContain('Titel von Twitch laden');
 
-		expect(notificationService.show).toHaveBeenCalledExactlyOnceWith('success', 'Twitch-Titel geladen.');
+		expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+			key: messages.TitleLoaded,
+			scope: Scopes.STREAM_DASHBOARD
+		});
 
 		http.verify();
 	});

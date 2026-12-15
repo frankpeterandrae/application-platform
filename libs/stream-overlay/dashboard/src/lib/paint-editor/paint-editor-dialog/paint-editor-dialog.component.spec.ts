@@ -14,12 +14,14 @@ import {
 	DialogType,
 	NotificationService
 } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { EMPTY, of, Subject, throwError } from 'rxjs';
 import { assert, vi } from 'vitest';
 
 import { setupTestingModule } from '../../../test-setup';
+import { i18nTextModules } from '../../i18n/i18n';
 
 import type { PaintEditorDialogData } from './paint-editor-dialog-data.model';
 import { PaintEditorDialogComponent } from './paint-editor-dialog.component';
@@ -27,6 +29,8 @@ import { PaintEditorDialogComponent } from './paint-editor-dialog.component';
 describe('PaintEditorDialogComponent', () => {
 	let fixture: ComponentFixture<PaintEditorDialogComponent>;
 	let editor: HTMLElement;
+
+	const messages = i18nTextModules['stream-overlay-dashboard'].PaintEditorDialog.msg;
 
 	const paint: Paint = {
 		id: 'two-thin-coats:21-03',
@@ -154,7 +158,10 @@ describe('PaintEditorDialogComponent', () => {
 
 			expect(paintApiService.updatePaint).toHaveBeenCalledExactlyOnceWith(paint);
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbe erfolgreich gespeichert.');
+			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+				key: messages.Saved,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 			expect(onChanged).toHaveBeenCalledOnce();
 			expect(overlayRef.dispose).toHaveBeenCalledOnce();
 
@@ -168,7 +175,10 @@ describe('PaintEditorDialogComponent', () => {
 
 			expect(paintApiService.updatePaint).toHaveBeenCalledTimes(1);
 
-			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith('Farbe konnte nicht gespeichert werden.');
+			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+				key: messages.SaveFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(notificationService.success).not.toHaveBeenCalled();
 			expect(onChanged).not.toHaveBeenCalled();
@@ -205,7 +215,10 @@ describe('PaintEditorDialogComponent', () => {
 
 			expect(paintApiService.createPaint).toHaveBeenCalledExactlyOnceWith(paint);
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbe erfolgreich gespeichert.');
+			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+				key: messages.Saved,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 			expect(onChanged).toHaveBeenCalledOnce();
 			expect(overlayRef.dispose).toHaveBeenCalledOnce();
 
@@ -220,7 +233,10 @@ describe('PaintEditorDialogComponent', () => {
 
 			expect(paintApiService.createPaint).toHaveBeenCalledTimes(1);
 
-			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith('Farbe konnte nicht gespeichert werden.');
+			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+				key: messages.SaveFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(notificationService.success).not.toHaveBeenCalled();
 			expect(onChanged).not.toHaveBeenCalled();
@@ -296,7 +312,10 @@ describe('PaintEditorDialogComponent', () => {
 
 			expect(paintApiService.deletePaint).toHaveBeenCalledExactlyOnceWith(paint.id);
 
-			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith('Farbe erfolgreich gelöscht.');
+			expect(notificationService.success).toHaveBeenCalledExactlyOnceWith({
+				key: messages.Deleted,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 			expect(onChanged).toHaveBeenCalledOnce();
 			expect(overlayRef.dispose).toHaveBeenCalledOnce();
 
@@ -311,7 +330,10 @@ describe('PaintEditorDialogComponent', () => {
 
 			expect(paintApiService.deletePaint).toHaveBeenCalledTimes(1);
 
-			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith('Farbe konnte nicht gelöscht werden.');
+			expect(notificationService.error).toHaveBeenCalledExactlyOnceWith({
+				key: messages.DeleteFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 
 			expect(notificationService.success).not.toHaveBeenCalled();
 			expect(onChanged).not.toHaveBeenCalled();

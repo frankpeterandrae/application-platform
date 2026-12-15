@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, isSignal, output } from '@angular/core';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 
 import { IconDefinition } from '../../../enums';
@@ -25,7 +25,6 @@ const NOTIFICATION_ICONS: Record<NotificationTone, IconDefinition> = {
  */
 @Component({
 	selector: 'theme-notification',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		'[attr.data-tone]': 'notification().tone',
 		'(mouseenter)': 'onMouseEnter()',
@@ -58,6 +57,20 @@ export class NotificationComponent {
 	protected readonly icon = computed(() => NOTIFICATION_ICONS[this.notification().tone]);
 
 	protected readonly role = computed(() => (this.notification().tone === 'error' ? 'alert' : 'status'));
+
+	/** Resolves the static or reactive notification message. */
+	protected readonly message = computed(() => {
+		const message = this.notification().message;
+
+		return isSignal(message) ? message() : message;
+	});
+
+	/** Resolves the optional static or reactive notification title. */
+	protected readonly title = computed(() => {
+		const title = this.notification().title;
+
+		return isSignal(title) ? title() : title;
+	});
 
 	private hovered = false;
 	private focused = false;
