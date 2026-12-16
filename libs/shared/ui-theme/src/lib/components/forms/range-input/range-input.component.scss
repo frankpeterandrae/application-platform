@@ -1,0 +1,332 @@
+/*!
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+:host {
+	--fpa-range-vertical-length: 16rem;
+
+	display: block;
+	min-inline-size: 0;
+}
+
+.fpa-range {
+	--fpa-range-thumb-size: 24px;
+	--fpa-range-track-size: 2px;
+	--fpa-range-control-size: 76px;
+	--fpa-range-track-color: color-mix(in srgb, var(--fpa-text) 15%, transparent);
+	--fpa-range-selection-color: var(--fpa-accent-text);
+	--fpa-range-glow-color: var(--fpa-primary);
+	--fpa-range-thumb-border: var(--fpa-border);
+	--fpa-range-thumb-background: linear-gradient(135deg, var(--fpa-raised), var(--fpa-surface));
+	--fpa-range-thumb-shadow: inset 0 1px 2px var(--fpa-border), 0 2px 4px rgb(0 0 0 / 20%);
+	--fpa-range-focus-color: var(--fpa-focus);
+
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-inline-size: 0;
+	color: var(--fpa-text);
+}
+
+.fpa-range-layout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+}
+
+.fpa-range-main {
+	flex: 1 1 12rem;
+	min-inline-size: 0;
+}
+
+.fpa-range-number {
+	flex: 0 1 7rem;
+	min-inline-size: 0;
+}
+
+.fpa-range-viewport {
+	position: relative;
+	min-inline-size: 0;
+}
+
+.fpa-range-bounds {
+	display: flex;
+	justify-content: space-between;
+}
+
+.fpa-range-slider {
+	position: relative;
+	min-inline-size: 0;
+	block-size: var(--fpa-range-control-size);
+	touch-action: pan-y pinch-zoom;
+	user-select: none;
+	cursor: pointer;
+}
+
+.fpa-range-slider-hovered {
+	cursor: grab;
+}
+
+.fpa-range-slider-dragging {
+	cursor: grabbing;
+}
+
+/* Track and selection */
+
+.fpa-range-track {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.fpa-range-track-line,
+.fpa-range-selection,
+.fpa-range-selection-contrast {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: var(--fpa-range-track-size);
+}
+
+.fpa-range-track-line {
+	stroke: var(--fpa-range-track-color);
+}
+
+.fpa-range-gradient-stop {
+	stop-color: var(--fpa-range-selection-color);
+}
+
+.fpa-range-selection {
+	transition: stroke-width 150ms ease;
+}
+
+.fpa-range-selection-active {
+	stroke-width: 3px;
+}
+
+.fpa-range-selection-contrast {
+	display: none;
+}
+
+/* Glow */
+
+.fpa-range-glow-stop {
+	stop-color: var(--fpa-range-glow-color);
+}
+
+.fpa-range-glow {
+	opacity: 0.65;
+	transition: opacity 150ms ease;
+}
+
+.fpa-range-glow-active {
+	opacity: 1;
+}
+
+/* Native range controls */
+
+@mixin range-thumb {
+	box-sizing: border-box;
+	inline-size: var(--fpa-range-thumb-size);
+	block-size: var(--fpa-range-thumb-size);
+	border: 1px solid var(--fpa-range-thumb-border);
+	border-radius: 50%;
+	background: var(--fpa-range-thumb-background);
+	box-shadow: var(--fpa-range-thumb-shadow);
+}
+
+@mixin range-thumb-focus {
+	outline: 2px solid var(--fpa-range-focus-color);
+	outline-offset: 3px;
+}
+
+.fpa-range-handle {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	background: transparent;
+	pointer-events: none;
+
+	&::-webkit-slider-runnable-track {
+		block-size: var(--fpa-range-thumb-size);
+		background: transparent;
+	}
+
+	&::-moz-range-track {
+		block-size: var(--fpa-range-thumb-size);
+		background: transparent;
+	}
+
+	&::-webkit-slider-thumb {
+		@include range-thumb;
+
+		appearance: none;
+	}
+
+	&::-moz-range-thumb {
+		@include range-thumb;
+	}
+
+	&:focus-visible {
+		outline: none;
+		z-index: 4;
+
+		&::-webkit-slider-thumb {
+			@include range-thumb-focus;
+		}
+
+		&::-moz-range-thumb {
+			@include range-thumb-focus;
+		}
+	}
+}
+
+.fpa-range-handle-from {
+	z-index: 1;
+}
+
+.fpa-range-handle-to {
+	z-index: 2;
+}
+
+.fpa-range-handle-active {
+	z-index: 3;
+}
+
+/* Vertical orientation */
+
+.fpa-range-vertical {
+	.fpa-range-layout {
+		flex-flow: column-reverse nowrap;
+		align-items: center;
+	}
+
+	.fpa-range-main {
+		display: flex;
+		flex: 0 0 auto;
+		align-items: stretch;
+	}
+
+	.fpa-range-viewport {
+		inline-size: var(--fpa-range-control-size);
+		block-size: var(--fpa-range-vertical-length);
+		flex: 0 0 auto;
+		touch-action: pan-x pinch-zoom;
+	}
+
+	.fpa-range-slider {
+		position: absolute;
+		inset-inline-start: 0;
+		inset-block-start: 100%;
+		inline-size: var(--fpa-range-vertical-length);
+		block-size: var(--fpa-range-control-size);
+		transform-origin: top left;
+		transform: rotate(-90deg);
+		touch-action: auto;
+	}
+
+	.fpa-range-bounds {
+		flex-direction: column-reverse;
+		padding-block: 0.25rem;
+	}
+
+	.fpa-range-number {
+		flex: 0 0 auto;
+		inline-size: 7rem;
+	}
+}
+
+/* Disabled state */
+
+.fpa-range-disabled {
+	--fpa-range-track-color: var(--fpa-disabled);
+	--fpa-range-selection-color: var(--fpa-disabled-text);
+	--fpa-range-thumb-border: var(--fpa-disabled-text);
+	--fpa-range-thumb-background: var(--fpa-disabled);
+	--fpa-range-thumb-shadow: none;
+
+	color: var(--fpa-disabled-text);
+
+	.fpa-range-slider {
+		cursor: not-allowed;
+		touch-action: auto;
+	}
+
+	.fpa-range-viewport {
+		touch-action: auto;
+	}
+
+	.fpa-range-glow {
+		display: none;
+	}
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+	.fpa-range-selection,
+	.fpa-range-glow {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.fpa-range {
+		--fpa-range-track-color: CanvasText;
+		--fpa-range-selection-color: Highlight;
+		--fpa-range-thumb-border: CanvasText;
+		--fpa-range-thumb-background: Canvas;
+		--fpa-range-thumb-shadow: none;
+		--fpa-range-focus-color: Highlight;
+
+		color: CanvasText;
+	}
+
+	.fpa-range-track,
+	.fpa-range-handle {
+		forced-color-adjust: none;
+	}
+
+	.fpa-range-selection,
+	.fpa-range-glow {
+		display: none;
+	}
+
+	.fpa-range-track-line {
+		stroke-width: 1px;
+	}
+
+	.fpa-range-selection-contrast {
+		display: block;
+		stroke: var(--fpa-range-selection-color);
+		stroke-width: 4px;
+	}
+
+	.fpa-range-handle {
+		&::-webkit-slider-thumb {
+			border-width: 2px;
+		}
+
+		&::-moz-range-thumb {
+			border-width: 2px;
+		}
+	}
+
+	.fpa-range-disabled {
+		--fpa-range-track-color: GrayText;
+		--fpa-range-selection-color: GrayText;
+		--fpa-range-thumb-border: GrayText;
+
+		color: GrayText;
+	}
+}

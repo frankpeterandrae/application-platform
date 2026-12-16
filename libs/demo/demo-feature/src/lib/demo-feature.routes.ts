@@ -53,10 +53,6 @@ export const demoFeatureRoutes: Routes = [
 			import('./components/controls/language-toggle/language-toggle-demo.component').then((m) => m.LanguageToggleDemoComponent)
 	},
 	{
-		path: 'range-input',
-		loadComponent: () => import('./components/forms/range-input/range-input-demo.component').then((m) => m.RangeInputDemoComponent)
-	},
-	{
 		path: 'select',
 		loadComponent: () => import('./components/forms/select/select-demo.component').then((m) => m.SelectDemoComponent)
 	},

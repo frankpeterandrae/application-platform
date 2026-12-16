@@ -1,0 +1,554 @@
+/*
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+import { Component, input } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { expect } from 'storybook/test';
+
+import { RangeInputComponent } from './range-input.component';
+import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './range-input.model';
+
+/**
+ * Storybook host demonstrating the range input.
+ */
+@Component({
+	selector: 'theme-range-input-story-host',
+	imports: [RangeInputComponent, FormsModule],
+	template: `
+		<div class="fpa-flex fpa-flex-column fpa-gap-1">
+			<theme-range-input
+				[mode]="mode()"
+				[min]="min()"
+				[max]="max()"
+				[step]="step()"
+				[label]="label()"
+				[fromLabel]="fromLabel()"
+				[toLabel]="toLabel()"
+				[disabled]="disabled()"
+				[ngModel]="value()"
+				[showInput]="showInput()"
+				[orientation]="orientation()"
+			/>
+		</div>
+	`,
+	styles: `
+		:host {
+			display: block;
+			width: 100%;
+			max-width: 32rem;
+		}
+	`
+})
+class RangeInputStoryHostComponent {
+	public readonly mode = input<RangeInputMode>('single');
+
+	public readonly min = input(0);
+	public readonly max = input(100);
+	public readonly step = input(1);
+
+	public readonly label = input<string>();
+	public readonly fromLabel = input<string>();
+	public readonly toLabel = input<string>();
+
+	public readonly disabled = input(false);
+
+	public readonly value = input<RangeInputValue>(40);
+	public readonly showInput = input(false);
+	public readonly orientation = input<RangeInputOrientation>('horizontal');
+}
+
+const meta: Meta<RangeInputStoryHostComponent> = {
+	title: 'Shared UI/Forms/Range Input',
+	component: RangeInputStoryHostComponent,
+	tags: ['!autodocs'],
+	parameters: {
+		layout: 'padded'
+	},
+	args: {
+		mode: 'single',
+		min: 0,
+		max: 100,
+		step: 1,
+		label: 'Volume',
+		fromLabel: 'Minimum',
+		toLabel: 'Maximum',
+		disabled: false,
+		value: 40,
+		showInput: false,
+		orientation: 'horizontal'
+	},
+	argTypes: {
+		mode: {
+			control: 'select',
+			options: ['single', 'range'],
+			description: 'Number of slider handles.'
+		},
+		min: {
+			control: 'number',
+			description: 'Minimum scale value.'
+		},
+		max: {
+			control: 'number',
+			description: 'Maximum scale value.'
+		},
+		step: {
+			control: {
+				type: 'number',
+				min: 0.01
+			},
+			description: 'Increment between valid values.'
+		},
+		label: {
+			control: 'text',
+			if: {
+				arg: 'mode',
+				eq: 'single'
+			}
+		},
+		fromLabel: {
+			control: 'text',
+			if: {
+				arg: 'mode',
+				eq: 'range'
+			}
+		},
+		toLabel: {
+			control: 'text',
+			if: {
+				arg: 'mode',
+				eq: 'range'
+			}
+		},
+		disabled: {
+			control: 'boolean'
+		},
+		value: {
+			control: 'object',
+			description: 'Initial value provided by Angular Forms.'
+		},
+		showInput: {
+			control: 'boolean',
+			description: 'Shows numeric inputs for precise value entry.'
+		},
+		orientation: {
+			control: 'select',
+			options: ['horizontal', 'vertical'],
+			description: 'Orientation of the slider.'
+		}
+	}
+};
+
+export default meta;
+
+type Story = StoryObj<RangeInputStoryHostComponent>;
+
+const testOverlappingHandles: NonNullable<Story['play']> = async ({ canvas, userEvent, step }) => {
+	const from = canvas.getByRole('slider', {
+		name: 'Minimum'
+	});
+
+	const to = canvas.getByRole('slider', {
+		name: 'Maximum'
+	});
+
+	await step('Verify overlapping handles', async () => {
+		await expect(from).toHaveValue('50');
+		await expect(to).toHaveValue('50');
+	});
+
+	await step('Focus the lower handle independently', async () => {
+		await userEvent.tab();
+
+		await expect(from).toHaveFocus();
+
+		await expect(from).toHaveClass('fpa-range-handle-active');
+	});
+
+	await step('Focus the upper handle independently', async () => {
+		await userEvent.tab();
+
+		await expect(to).toHaveFocus();
+
+		await expect(to).toHaveClass('fpa-range-handle-active');
+
+		await expect(from).not.toHaveClass('fpa-range-handle-active');
+	});
+};
+
+export const Single: Story = {
+	play: async ({ canvas, userEvent, step }) => {
+		const slider = canvas.getByRole('slider', {
+			name: 'Volume'
+		});
+
+		await step('Focus the slider using the keyboard', async () => {
+			await userEvent.tab();
+
+			await expect(slider).toHaveFocus();
+			await expect(slider).toHaveValue('40');
+		});
+
+		await step('Leave the slider using the keyboard', async () => {
+			await userEvent.tab();
+
+			await expect(slider).not.toHaveFocus();
+		});
+	}
+};
+
+export const Dual: Story = {
+	args: {
+		mode: 'range',
+		value: {
+			from: 25,
+			to: 75
+		}
+	},
+	play: async ({ canvas, userEvent, step }) => {
+		const from = canvas.getByRole('slider', {
+			name: 'Minimum'
+		});
+
+		const to = canvas.getByRole('slider', {
+			name: 'Maximum'
+		});
+
+		await step('Focus the lower handle', async () => {
+			await userEvent.tab();
+
+			await expect(from).toHaveFocus();
+		});
+
+		await step('Focus the upper handle', async () => {
+			await userEvent.tab();
+
+			await expect(to).toHaveFocus();
+		});
+
+		await step('Return to the lower handle', async () => {
+			await userEvent.tab({ shift: true });
+
+			await expect(from).toHaveFocus();
+		});
+	}
+};
+
+export const SingleDisabled: Story = {
+	args: {
+		disabled: true
+	}
+};
+
+export const DualDisabled: Story = {
+	args: {
+		mode: 'range',
+		disabled: true,
+		value: {
+			from: 25,
+			to: 75
+		}
+	}
+};
+
+export const CustomStep: Story = {
+	args: {
+		step: 10,
+		value: 40
+	}
+};
+
+export const DecimalValues: Story = {
+	args: {
+		min: 0,
+		max: 1,
+		step: 0.1,
+		value: 0.4,
+		label: 'Opacity'
+	}
+};
+
+export const UnevenStep: Story = {
+	args: {
+		min: 0,
+		max: 100,
+		step: 30,
+		value: 100,
+		showInput: true
+	}
+};
+
+export const FractionalStep: Story = {
+	args: {
+		min: 0,
+		max: 1,
+		step: 0.025,
+		value: 0.375,
+		showInput: true
+	}
+};
+
+export const ReversedRange: Story = {
+	args: {
+		mode: 'range',
+		value: {
+			from: 80,
+			to: 20
+		},
+		showInput: true
+	}
+};
+
+export const NegativeValues: Story = {
+	args: {
+		min: -50,
+		max: 50,
+		step: 5,
+		value: -15,
+		label: 'Temperature'
+	}
+};
+
+export const OverlappingHandles: Story = {
+	args: {
+		mode: 'range',
+		value: {
+			from: 50,
+			to: 50
+		}
+	},
+	play: testOverlappingHandles
+};
+
+export const OverlappingAtMinimum: Story = {
+	args: {
+		mode: 'range',
+		value: {
+			from: 0,
+			to: 0
+		}
+	}
+};
+
+export const OverlappingAtMaximum: Story = {
+	args: {
+		mode: 'range',
+		value: {
+			from: 100,
+			to: 100
+		}
+	}
+};
+
+export const SingleWithInput: Story = {
+	args: {
+		showInput: true
+	},
+	play: async ({ canvas, userEvent, step }) => {
+		const slider = canvas.getByRole('slider', {
+			name: 'Volume'
+		});
+
+		const numeric = canvas.getByRole('spinbutton', {
+			name: 'Volume'
+		});
+
+		await step('Enter a new value without committing it', async () => {
+			await userEvent.clear(numeric);
+			await userEvent.type(numeric, '65');
+
+			await expect(numeric).toHaveValue(65);
+			await expect(slider).toHaveValue('40');
+		});
+
+		await step('Commit the value using Enter', async () => {
+			await userEvent.keyboard('{Enter}');
+
+			await expect(slider).toHaveValue('65');
+			await expect(numeric).toHaveValue(65);
+		});
+
+		await step('Restore an empty numeric input on blur', async () => {
+			await userEvent.clear(numeric);
+			await userEvent.tab();
+
+			await expect(numeric).toHaveValue(65);
+			await expect(slider).toHaveValue('65');
+		});
+	}
+};
+
+export const DualWithInputs: Story = {
+	args: {
+		mode: 'range',
+		showInput: true,
+		value: {
+			from: 25,
+			to: 75
+		}
+	},
+	play: async ({ canvas, userEvent, step }) => {
+		const fromSlider = canvas.getByRole('slider', {
+			name: 'Minimum'
+		});
+
+		const toSlider = canvas.getByRole('slider', {
+			name: 'Maximum'
+		});
+
+		const fromInput = canvas.getByRole('spinbutton', {
+			name: 'Minimum'
+		});
+
+		const toInput = canvas.getByRole('spinbutton', {
+			name: 'Maximum'
+		});
+
+		await step('Update the lower boundary', async () => {
+			await userEvent.clear(fromInput);
+			await userEvent.type(fromInput, '40');
+			await userEvent.keyboard('{Enter}');
+
+			await expect(fromSlider).toHaveValue('40');
+
+			await expect(toInput).toHaveAttribute('min', '40');
+
+			await expect(toSlider).toHaveAttribute('aria-valuemin', '40');
+		});
+
+		await step('Update the upper boundary on blur', async () => {
+			await userEvent.clear(toInput);
+			await userEvent.type(toInput, '60');
+			await userEvent.tab();
+
+			await expect(toSlider).toHaveValue('60');
+
+			await expect(fromInput).toHaveAttribute('max', '60');
+
+			await expect(fromSlider).toHaveAttribute('aria-valuemax', '60');
+		});
+
+		await step('Prevent the lower boundary from crossing the upper boundary', async () => {
+			await userEvent.clear(fromInput);
+			await userEvent.type(fromInput, '90');
+			await userEvent.keyboard('{Enter}');
+
+			await expect(fromInput).toHaveValue(60);
+			await expect(fromSlider).toHaveValue('60');
+			await expect(toSlider).toHaveValue('60');
+		});
+	}
+};
+
+export const DisabledWithInputs: Story = {
+	args: {
+		mode: 'range',
+		showInput: true,
+		disabled: true,
+		value: {
+			from: 25,
+			to: 75
+		}
+	},
+	play: async ({ canvas, userEvent, step }) => {
+		const controls = [...canvas.getAllByRole('slider'), ...canvas.getAllByRole('spinbutton')];
+
+		await step('Verify that all controls are disabled', async () => {
+			await expect(controls).toHaveLength(4);
+
+			for (const control of controls) {
+				await expect(control).toBeDisabled();
+			}
+		});
+
+		await step('Skip disabled controls during keyboard navigation', async () => {
+			await userEvent.tab();
+
+			for (const control of controls) {
+				await expect(control).not.toHaveFocus();
+			}
+		});
+	}
+};
+
+export const VerticalSingle: Story = {
+	args: {
+		orientation: 'vertical'
+	}
+};
+
+export const VerticalDual: Story = {
+	args: {
+		orientation: 'vertical',
+		mode: 'range',
+		value: {
+			from: 25,
+			to: 75
+		}
+	}
+};
+
+export const VerticalWithInputs: Story = {
+	args: {
+		orientation: 'vertical',
+		mode: 'range',
+		showInput: true,
+		value: {
+			from: 25,
+			to: 75
+		}
+	},
+	play: async ({ canvas, userEvent, step }) => {
+		const fromInput = canvas.getByRole('spinbutton', {
+			name: 'Minimum'
+		});
+
+		const fromSlider = canvas.getByRole('slider', {
+			name: 'Minimum'
+		});
+
+		const toSlider = canvas.getByRole('slider', {
+			name: 'Maximum'
+		});
+
+		const toInput = canvas.getByRole('spinbutton', {
+			name: 'Maximum'
+		});
+
+		await step('Verify vertical slider semantics', async () => {
+			await expect(fromSlider).toHaveAttribute('aria-orientation', 'vertical');
+
+			await expect(toSlider).toHaveAttribute('aria-orientation', 'vertical');
+		});
+
+		await step('Navigate through all controls', async () => {
+			for (const control of [fromInput, fromSlider, toSlider, toInput]) {
+				await userEvent.tab();
+
+				await expect(control).toHaveFocus();
+			}
+		});
+
+		await step('Update the upper boundary', async () => {
+			await userEvent.clear(toInput);
+			await userEvent.type(toInput, '85');
+			await userEvent.keyboard('{Enter}');
+
+			await expect(toSlider).toHaveValue('85');
+		});
+	}
+};
+
+export const VerticalOverlapping: Story = {
+	args: {
+		orientation: 'vertical',
+		mode: 'range',
+		value: {
+			from: 50,
+			to: 50
+		}
+	},
+	play: testOverlappingHandles
+};

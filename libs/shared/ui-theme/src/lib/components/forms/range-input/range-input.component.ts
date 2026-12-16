@@ -3,27 +3,24 @@
  * All rights reserved.
  */
 
-import { Component, forwardRef, input, output, signal } from '@angular/core';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { APP_ID, Component, effect, ElementRef, forwardRef, inject, input, output, untracked, viewChild } from '@angular/core';
+import { type ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { InputComponent } from '../input/input.component';
 
-/**
- * Represents the lower and upper bounds of a range.
- */
-export interface RangeInput {
-	from: string;
-	to: string;
-}
+import type { RangeHandle, RangeInputMode, RangeInputOrientation, RangeInputValue } from './range-input.model';
+import { RangeInputService } from './range-input.service';
 
 /**
- * Combines two text inputs into an Angular forms-compatible range control.
+ * Numeric slider supporting single values and ranges.
  */
 @Component({
 	selector: 'theme-range-input',
-	imports: [InputComponent, FormsModule],
 	templateUrl: './range-input.component.html',
+	styleUrl: './range-input.component.scss',
+	imports: [InputComponent, FormsModule],
 	providers: [
+		RangeInputService,
 		{
 			provide: NG_VALUE_ACCESSOR,
 			useExisting: forwardRef(() => RangeInputComponent),
@@ -32,81 +29,308 @@ export interface RangeInput {
 	]
 })
 export class RangeInputComponent implements ControlValueAccessor {
-	public readonly label = input.required<string>();
+	public readonly mode = input<RangeInputMode>('single');
 
-	public readonly valueChange = output<RangeInput>();
+	public readonly orientation = input<RangeInputOrientation>('horizontal');
 
-	public readonly value = signal<RangeInput>({
-		from: '',
-		to: ''
-	});
+	public readonly min = input.required<number>();
+	public readonly max = input.required<number>();
+	public readonly step = input<number>(1);
 
-	public readonly formDisabled = signal(false);
+	public readonly label = input<string>();
+	public readonly fromLabel = input<string>();
+	public readonly toLabel = input<string>();
 
-	private onChange: (value: RangeInput) => void = () => undefined;
+	public readonly showInput = input(false);
+	public readonly disabled = input(false);
+
+	public readonly valueChange = output<RangeInputValue>();
+
+	protected readonly range = inject(RangeInputService);
+
+	public readonly value = this.range.value;
+
+	private readonly sliderElement = viewChild<ElementRef<HTMLElement>>('slider');
+
+	private readonly fromSlider = viewChild.required<ElementRef<HTMLInputElement>>('fromSlider');
+
+	private readonly toSlider = viewChild<ElementRef<HTMLInputElement>>('toSlider');
+
+	private static nextId = 0;
+
+	private readonly svgId = `${inject(APP_ID)}-range-${RangeInputComponent.nextId++}`;
+
+	protected readonly gradientId = `${this.svgId}-gradient`;
+
+	protected readonly glowId = `${this.svgId}-glow`;
+
+	protected readonly clipId = `${this.svgId}-clip`;
+
+	protected readonly fromInputId = `${this.svgId}-input-from`;
+
+	protected readonly toInputId = `${this.svgId}-input-to`;
+
+	private onChange: (value: RangeInputValue) => void = () => undefined;
+
 	private onTouched: () => void = () => undefined;
 
-	/**
-	 * Writes a value from Angular forms to the range control.
-	 *
-	 * @param value The range value to render.
-	 * @returns Nothing.
-	 */
-	public writeValue(value: RangeInput | null | undefined): void {
-		this.value.set({
-			from: value?.from ?? '',
-			to: value?.to ?? ''
+	constructor() {
+		this.range.initialize({
+			mode: this.mode,
+			orientation: this.orientation,
+			min: this.min,
+			max: this.max,
+			step: this.step,
+			label: this.label,
+			fromLabel: this.fromLabel,
+			toLabel: this.toLabel,
+			disabled: this.disabled
+		});
+
+		this.observeSliderSize();
+		this.observeConfiguration();
+	}
+
+	private observeSliderSize(): void {
+		effect((onCleanup) => {
+			const element = this.sliderElement()?.nativeElement;
+
+			if (!element) {
+				return;
+			}
+
+			this.range.sliderWidth.set(element.offsetWidth);
+
+			if (typeof ResizeObserver === 'undefined') {
+				return;
+			}
+
+			const observer = new ResizeObserver((entries) => {
+				const entry = entries.at(0);
+
+				if (entry) {
+					this.range.sliderWidth.set(entry.contentRect.width);
+				}
+			});
+			observer.observe(element);
+
+			onCleanup(() => observer.disconnect());
+		});
+	}
+
+	private observeConfiguration(): void {
+		effect(() => {
+			const disabled = this.range.isDisabled();
+			const isRange = this.range.isRange();
+
+			this.orientation();
+			this.min();
+			this.max();
+			this.step();
+
+			untracked(() => {
+				this.cancelActivePointer();
+				this.range.hoveredHandle.set(null);
+
+				if (disabled || (!isRange && this.range.focusedHandle() === 'to')) {
+					this.range.focusedHandle.set(null);
+				}
+			});
 		});
 	}
 
 	/**
-	 * Registers a callback function to be called when the input value changes.
-	 * @internal
-	 * @param {(value: RangeInput) => void} fn - The callback function.
+	 * Writes an external form value without emitting a change.
+	 *
+	 * @param value The value supplied by Angular Forms.
 	 */
-	public registerOnChange(fn: (value: RangeInput) => void): void {
+	public writeValue(value: RangeInputValue | null | undefined): void {
+		this.range.writeValue(value);
+	}
+
+	/**
+	 * Registers the callback for user-driven value changes.
+	 *
+	 * @param fn The change callback.
+	 */
+	public registerOnChange(fn: (value: RangeInputValue) => void): void {
 		this.onChange = fn;
 	}
 
 	/**
-	 * Registers a callback function to be called when the input is touched.
-	 * @internal
-	 * @param {() => void} fn - The callback function.
+	 * Registers the callback invoked when focus leaves the control.
+	 *
+	 * @param fn The touched callback.
 	 */
 	public registerOnTouched(fn: () => void): void {
 		this.onTouched = fn;
 	}
 
 	/**
-	 * Sets the disabled state supplied by Angular forms.
+	 * Updates the disabled state supplied by Angular Forms.
 	 *
-	 * @param isDisabled Whether the control is disabled.
-	 * @returns Nothing.
+	 * @param disabled Whether the form control is disabled.
 	 */
-	public setDisabledState(isDisabled: boolean): void {
-		this.formDisabled.set(isDisabled);
+	public setDisabledState(disabled: boolean): void {
+		this.range.setDisabledState(disabled);
 	}
 
-	protected onFromChange(from: string): void {
-		this.updateValue({
-			...this.value(),
-			from
-		});
+	protected onSliderChange(handle: RangeHandle, event: Event): void {
+		const element = event.target as HTMLInputElement;
+
+		this.emitChange(this.range.updateHandle(handle, element.valueAsNumber));
+
+		element.value = String(this.getHandleValue(handle));
 	}
 
-	protected onToChange(to: string): void {
-		this.updateValue({
-			...this.value(),
-			to
-		});
+	protected commitNumericInput(handle: RangeHandle, field: InputComponent): void {
+		const element = field.inputElement().nativeElement;
+
+		this.emitChange(this.range.updateHandle(handle, element.valueAsNumber));
+
+		const value = this.getHandleValue(handle);
+
+		field.writeValue(value);
+		element.value = String(value);
 	}
 
-	protected onBlur(): void {
+	protected onFocusOut(event: FocusEvent): void {
+		const container = event.currentTarget as HTMLElement;
+		const target = event.relatedTarget;
+
+		if (target instanceof Node && container.contains(target)) {
+			return;
+		}
+
 		this.onTouched();
 	}
 
-	private updateValue(value: RangeInput): void {
-		this.value.set(value);
+	protected onPointerDown(event: PointerEvent): void {
+		if (!event.isPrimary || event.button !== 0) {
+			return;
+		}
+
+		const slider = this.sliderElement()?.nativeElement;
+
+		if (!slider) {
+			return;
+		}
+
+		const point = this.range.getPointerPosition(event, slider.getBoundingClientRect());
+
+		if (!this.range.beginPointerInteraction(event.pointerId, point)) {
+			return;
+		}
+
+		slider.setPointerCapture(event.pointerId);
+
+		this.focusActiveHandle();
+
+		event.preventDefault();
+	}
+
+	protected onPointerMove(event: PointerEvent): void {
+		const slider = this.sliderElement()?.nativeElement;
+
+		if (!slider) {
+			return;
+		}
+
+		const point = this.range.getPointerPosition(event, slider.getBoundingClientRect());
+
+		const previousHandle = this.range.activeHandle();
+
+		this.emitChange(this.range.movePointer(event.pointerId, point, event.pointerType));
+
+		if (previousHandle !== this.range.activeHandle()) {
+			this.focusActiveHandle();
+		}
+	}
+
+	protected onPointerUp(event: PointerEvent): void {
+		if (this.range.getActivePointerId() !== event.pointerId) {
+			return;
+		}
+
+		try {
+			const slider = this.sliderElement()?.nativeElement;
+
+			if (!slider) {
+				return;
+			}
+
+			const point = this.range.getPointerPosition(event, slider.getBoundingClientRect());
+
+			this.emitChange(this.range.commitPointer(event.pointerId, point, event.pointerType));
+
+			if (!this.range.isDisabled()) {
+				const handle = this.range.activeHandle() ?? (this.range.fromValue() >= this.range.config().lastStep ? 'from' : 'to');
+
+				this.focusHandle(handle);
+			}
+
+			if (event.pointerType === 'mouse') {
+				this.range.updateHoveredHandle(point);
+			} else {
+				this.range.hoveredHandle.set(null);
+			}
+		} finally {
+			this.cancelActivePointer();
+		}
+	}
+
+	protected onPointerCancel(event: PointerEvent): void {
+		if (this.range.getActivePointerId() !== event.pointerId) {
+			return;
+		}
+
+		this.cancelActivePointer();
+		this.range.hoveredHandle.set(null);
+	}
+
+	protected onPointerLeave(): void {
+		this.range.hoveredHandle.set(null);
+	}
+
+	private cancelActivePointer(): void {
+		const pointerId = this.range.getActivePointerId();
+
+		if (pointerId === undefined) {
+			return;
+		}
+
+		this.range.endPointerInteraction(pointerId);
+
+		const slider = this.sliderElement()?.nativeElement;
+
+		if (slider?.hasPointerCapture(pointerId)) {
+			slider.releasePointerCapture(pointerId);
+		}
+	}
+
+	private getHandleValue(handle: RangeHandle): number {
+		return handle === 'from' ? this.range.fromValue() : this.range.toValue();
+	}
+
+	private focusActiveHandle(): void {
+		const handle = this.range.activeHandle();
+
+		if (handle) {
+			this.focusHandle(handle);
+		}
+	}
+
+	private focusHandle(handle: RangeHandle): void {
+		const element = handle === 'from' ? this.fromSlider().nativeElement : this.toSlider()?.nativeElement;
+
+		element?.focus({ preventScroll: true });
+	}
+
+	private emitChange(value: RangeInputValue | undefined): void {
+		if (value === undefined) {
+			return;
+		}
+
 		this.onChange(value);
 		this.valueChange.emit(value);
 	}
