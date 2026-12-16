@@ -15,6 +15,7 @@ export * from './lib/components/forms/checkbox/checkbox-group.component';
 export * from './lib/components/forms/dropdown-select/dropdown-select.component';
 export * from './lib/components/forms/input/input.component';
 export * from './lib/components/forms/range-input/range-input.component';
+export * from './lib/components/forms/range-input/range-input.model';
 export * from './lib/components/forms/select/select.component';
 export * from './lib/components/forms/textarea/textarea.component';
 export * from './lib/components/layout/card/card.component';

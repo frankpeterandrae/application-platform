@@ -3,24 +3,190 @@
   ~ All rights reserved.
   -->
 
-<theme-input
-	class="fpa-grid-col-start-8 fpa-grid-col-end-2"
-	id="from"
-	[label]="'from'"
-	[darkText]="true"
-	[disabled]="formDisabled()"
-	[ngModel]="value().from"
-	(valueChange)="onFromChange($event)"
-	(blur)="onBlur()"
-/>
+<fieldset
+	class="fpa-range"
+	[class.fpa-range-vertical]="range.isVertical()"
+	[class.fpa-range-disabled]="range.isDisabled()"
+	[attr.aria-label]="range.isRange() ? label() : null"
+	(focusout)="onFocusOut($event)"
+>
+	@if (!showInput()) {
+		<div class="fpa-flex fpa-flex-justify-space-between fpa-flex-wrap fpa-gap-05">
+			@if (range.isRange()) {
+				<span>
+					@if (fromLabel()) {
+						{{ fromLabel() }}:
+					}
+					{{ range.fromValue() }}
+				</span>
 
-<theme-input
-	class="fpa-grid-col-start-11 fpa-grid-col-end-2"
-	id="to"
-	[label]="'to'"
-	[darkText]="true"
-	[disabled]="formDisabled()"
-	[ngModel]="value().to"
-	(valueChange)="onToChange($event)"
-	(blur)="onBlur()"
-/>
+				<span>
+					@if (toLabel()) {
+						{{ toLabel() }}:
+					}
+					{{ range.toValue() }}
+				</span>
+			} @else {
+				@if (label()) {
+					<span>{{ label() }}</span>
+				}
+
+				<span>{{ range.fromValue() }}</span>
+			}
+		</div>
+	}
+
+	<div class="fpa-range-layout">
+		@if (showInput() && range.isRange()) {
+			<theme-input
+				#fromInput
+				class="fpa-range-number"
+				[id]="fromInputId"
+				[label]="fromLabel() ?? ''"
+				[type]="'number'"
+				[min]="range.config().min"
+				[max]="range.toValue()"
+				[step]="range.config().step"
+				[disabled]="range.isDisabled()"
+				[ngModel]="range.fromValue()"
+				[ngModelOptions]="{ standalone: true }"
+				(focusout)="commitNumericInput('from', fromInput)"
+				(keydown.enter)="$event.preventDefault(); commitNumericInput('from', fromInput)"
+			/>
+		}
+
+		<div class="fpa-range-main">
+			<div class="fpa-range-viewport">
+				<div
+					#slider
+					class="fpa-range-slider"
+					[class.fpa-range-slider-dragging]="range.activeHandle() !== null"
+					[class.fpa-range-slider-hovered]="range.hoveredHandle() !== null"
+					(pointerdown)="onPointerDown($event)"
+					(pointermove)="onPointerMove($event)"
+					(pointerup)="onPointerUp($event)"
+					(pointercancel)="onPointerCancel($event)"
+					(lostpointercapture)="onPointerCancel($event)"
+					(pointerleave)="onPointerLeave()"
+				>
+					<svg class="fpa-range-track" aria-hidden="true" focusable="false">
+						<defs>
+							<linearGradient
+								[attr.id]="gradientId"
+								gradientUnits="userSpaceOnUse"
+								x1="0"
+								[attr.x2]="range.sliderWidth()"
+								y1="0"
+								y2="0"
+							>
+								@for (stop of range.gradientStops(); track $index) {
+									<stop
+										[attr.offset]="stop.offset + '%'"
+										[attr.stop-opacity]="stop.opacity"
+										class="fpa-range-gradient-stop"
+									/>
+								}
+							</linearGradient>
+
+							<radialGradient [attr.id]="glowId" cx="50%" cy="50%" r="50%">
+								<stop offset="0%" stop-opacity="1" class="fpa-range-glow-stop" />
+								<stop offset="35%" stop-opacity="0.8" class="fpa-range-glow-stop" />
+								<stop offset="65%" stop-opacity="0.2" class="fpa-range-glow-stop" />
+								<stop offset="100%" stop-opacity="0" class="fpa-range-glow-stop" />
+							</radialGradient>
+
+							<clipPath [attr.id]="clipId">
+								<path [attr.d]="range.upperClipPath()" />
+							</clipPath>
+						</defs>
+
+						<path class="fpa-range-track-line" [attr.d]="range.trackPath()" />
+
+						<g [attr.clip-path]="'url(#' + clipId + ')'">
+							@for (center of range.handleCenters(); track $index) {
+								<circle
+									class="fpa-range-glow"
+									[class.fpa-range-glow-active]="range.highlightedHandle() === ($index === 0 ? 'from' : 'to')"
+									[attr.cx]="center"
+									[attr.cy]="range.baseline"
+									r="48"
+									[attr.fill]="'url(#' + glowId + ')'"
+								/>
+							}
+						</g>
+						<path
+							class="fpa-range-selection"
+							[class.fpa-range-selection-active]="range.highlightedHandle() !== null"
+							[attr.d]="range.trackPath()"
+							[attr.stroke]="'url(#' + gradientId + ')'"
+						/>
+						<path class="fpa-range-selection-contrast" [attr.d]="range.highContrastSelectionPath()" />
+					</svg>
+
+					<input
+						#fromSlider
+						class="fpa-range-handle fpa-range-handle-from"
+						[class.fpa-range-handle-active]="range.highlightedHandle() === 'from'"
+						type="range"
+						[min]="range.config().min"
+						[max]="range.config().max"
+						[step]="range.config().step"
+						[value]="range.fromValue()"
+						[disabled]="range.isDisabled()"
+						[attr.aria-label]="range.isRange() ? fromLabel() : label()"
+						[attr.aria-orientation]="orientation()"
+						[attr.aria-valuemin]="range.config().min"
+						[attr.aria-valuemax]="range.isRange() ? range.toValue() : range.config().lastStep"
+						(input)="onSliderChange('from', $event)"
+						(focus)="range.focusedHandle.set('from')"
+						(blur)="range.focusedHandle.set(null)"
+					/>
+
+					@if (range.isRange()) {
+						<input
+							#toSlider
+							class="fpa-range-handle fpa-range-handle-to"
+							[class.fpa-range-handle-active]="range.highlightedHandle() === 'to'"
+							type="range"
+							[min]="range.config().min"
+							[max]="range.config().max"
+							[step]="range.config().step"
+							[value]="range.toValue()"
+							[disabled]="range.isDisabled()"
+							[attr.aria-label]="toLabel()"
+							[attr.aria-orientation]="orientation()"
+							[attr.aria-valuemin]="range.fromValue()"
+							[attr.aria-valuemax]="range.config().lastStep"
+							(input)="onSliderChange('to', $event)"
+							(focus)="range.focusedHandle.set('to')"
+							(blur)="range.focusedHandle.set(null)"
+						/>
+					}
+				</div>
+			</div>
+
+			<div class="fpa-range-bounds">
+				<span>{{ range.config().min }}</span>
+				<span>{{ range.config().max }}</span>
+			</div>
+		</div>
+
+		@if (showInput()) {
+			<theme-input
+				#endInput
+				class="fpa-range-number"
+				[id]="range.isRange() ? toInputId : fromInputId"
+				[label]="(range.isRange() ? toLabel() : label()) ?? ''"
+				[type]="'number'"
+				[min]="range.isRange() ? range.fromValue() : range.config().min"
+				[max]="range.config().lastStep"
+				[step]="range.config().step"
+				[disabled]="range.isDisabled()"
+				[ngModel]="range.isRange() ? range.toValue() : range.fromValue()"
+				[ngModelOptions]="{ standalone: true }"
+				(focusout)="commitNumericInput(range.isRange() ? 'to' : 'from', endInput)"
+				(keydown.enter)="$event.preventDefault(); commitNumericInput(range.isRange() ? 'to' : 'from', endInput)"
+			/>
+		}
+	</div>
+</fieldset>
