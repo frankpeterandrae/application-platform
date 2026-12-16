@@ -385,11 +385,15 @@ export const Persistent: Story = {
 		persistent: true
 	},
 	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show notification' }));
+		await userEvent.click(
+			canvas.getByRole('button', {
+				name: 'Show notification'
+			})
+		);
 
 		await expect(canvas.getByRole('alert')).toHaveTextContent('Dismiss this notification manually.');
 
-		const closeButton = canvas.getByRole('button', {
+		const closeButton = await canvas.findByRole('button', {
 			name: /close notification|benachrichtigung schließen/i
 		});
 
@@ -449,7 +453,7 @@ export const PauseOnFocus: Story = {
 		// Tab through the remaining host buttons to the notification close button.
 		await userEvent.keyboard('{Tab}{Tab}{Tab}{Tab}{Tab}');
 
-		const closeButton = canvas.getByRole('button', {
+		const closeButton = await canvas.findByRole('button', {
 			name: /close notification|benachrichtigung schließen/i
 		});
 

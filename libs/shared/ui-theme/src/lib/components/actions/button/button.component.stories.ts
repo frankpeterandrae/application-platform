@@ -1,0 +1,211 @@
+/*
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { expect, fn } from 'storybook/test';
+
+import { ButtonColorDefinition, IconDefinition } from '../../../enums';
+
+import { ButtonComponent } from './button.component';
+
+const meta: Meta<ButtonComponent> = {
+	title: 'Shared UI/Actions/Button',
+	component: ButtonComponent,
+	tags: ['autodocs'],
+	parameters: {
+		layout: 'centered',
+		docs: {
+			description: {
+				component:
+					'Reusable button with semantic colors, optional SVG icons, ' +
+					'disabled state and click/keyboard outputs. ' +
+					'Use buttonClick for actions and type="submit" ' +
+					'when the button belongs to a form.'
+			}
+		}
+	},
+	args: {
+		buttonText: 'Button',
+		color: ButtonColorDefinition.PRIMARY,
+		disabled: false,
+		iconEnd: false,
+		type: 'button',
+		buttonClick: fn(),
+		keydownEvent: fn()
+	},
+	argTypes: {
+		buttonText: {
+			control: 'text',
+			description: 'Visible button label.'
+		},
+		color: {
+			control: 'select',
+			options: Object.values(ButtonColorDefinition),
+			description: 'Semantic color variant.'
+		},
+		icon: {
+			control: 'select',
+			options: Object.values(IconDefinition),
+			description: 'Optional SVG icon.'
+		},
+		iconEnd: {
+			control: 'boolean',
+			description: 'Displays the icon after the text.'
+		},
+		disabled: {
+			control: 'boolean',
+			description: 'Disables button interaction.'
+		},
+		type: {
+			control: 'select',
+			options: ['button', 'submit', 'reset'],
+			description: 'Native HTML button type.'
+		},
+		ariaExpanded: {
+			control: 'boolean',
+			description: 'Expanded state of a controlled element.'
+		},
+		ariaHaspopup: {
+			control: 'select',
+			options: ['menu', 'listbox', 'tree', 'grid', 'dialog', 'true'],
+			description: 'Type of popup controlled by the button.'
+		},
+		buttonClick: {
+			action: 'buttonClick',
+			description: 'Emitted when the button is activated.'
+		},
+		keydownEvent: {
+			action: 'keydownEvent',
+			description: 'Emitted for native keydown events.'
+		}
+	}
+};
+
+export default meta;
+
+type Story = StoryObj<ButtonComponent>;
+
+export const Playground: Story = {
+	play: async ({ canvas, userEvent, args }) => {
+		const button = canvas.getByRole('button', {
+			name: 'Button'
+		});
+
+		await expect(button).toBeEnabled();
+
+		await userEvent.click(button);
+
+		await expect(args.buttonClick).toHaveBeenCalledOnce();
+	}
+};
+
+export const Default: Story = {
+	args: {
+		color: ButtonColorDefinition.DEFAULT
+	}
+};
+
+export const Primary: Story = {};
+
+export const Success: Story = {
+	args: {
+		color: ButtonColorDefinition.SUCCESS,
+		buttonText: 'Save'
+	}
+};
+
+export const Danger: Story = {
+	args: {
+		color: ButtonColorDefinition.DANGER,
+		buttonText: 'Delete'
+	}
+};
+
+export const Warning: Story = {
+	args: {
+		color: ButtonColorDefinition.WARNING,
+		buttonText: 'Warning'
+	}
+};
+
+export const Info: Story = {
+	args: {
+		color: ButtonColorDefinition.INFO,
+		buttonText: 'Information'
+	}
+};
+
+export const WithoutColor: Story = {
+	args: {
+		color: undefined
+	}
+};
+
+export const Disabled: Story = {
+	args: {
+		disabled: true
+	},
+	play: async ({ canvas, args }) => {
+		const button = canvas.getByRole('button');
+
+		await expect(button).toBeDisabled();
+		await expect(args.buttonClick).not.toHaveBeenCalled();
+	}
+};
+
+export const LeadingIcon: Story = {
+	args: {
+		buttonText: 'Search',
+		icon: IconDefinition.SEARCH
+	}
+};
+
+export const TrailingIcon: Story = {
+	args: {
+		buttonText: 'Next',
+		icon: IconDefinition.CARET_RIGHT,
+		iconEnd: true
+	}
+};
+
+export const IconOnly: Story = {
+	args: {
+		buttonText: undefined,
+		icon: IconDefinition.SEARCH
+	},
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The current component has no ariaLabel input. ' +
+					'Icon-only buttons therefore need an accessibility ' +
+					'improvement before production use.'
+			}
+		},
+		a11y: {
+			disable: true
+		}
+	}
+};
+
+export const KeyboardActivation: Story = {
+	args: {
+		buttonText: 'Keyboard action'
+	},
+	play: async ({ canvas, userEvent, args }) => {
+		const button = canvas.getByRole('button', {
+			name: 'Keyboard action'
+		});
+
+		await userEvent.tab();
+
+		await expect(button).toHaveFocus();
+
+		await userEvent.keyboard('{Enter}');
+
+		await expect(args.buttonClick).toHaveBeenCalledOnce();
+		await expect(args.keydownEvent).toHaveBeenCalled();
+	}
+};

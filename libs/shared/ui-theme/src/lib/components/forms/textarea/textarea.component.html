@@ -12,7 +12,15 @@
 	}"
 >
 	@if (label()) {
-		<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-textarea-label" [for]="id()">{{ label() }}</label>
+		@if (isDynamic()) {
+			<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-textarea-label" [for]="id()">
+				{{ label() }}
+			</label>
+		} @else {
+			<label class="fpa-textarea-label" [for]="id()">
+				{{ label() }}
+			</label>
+		}
 	}
 
 	<textarea

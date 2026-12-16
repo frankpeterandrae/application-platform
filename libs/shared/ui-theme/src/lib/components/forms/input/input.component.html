@@ -8,7 +8,15 @@
 	[ngClass]="{ 'fpa-input-group-dynamic': isDynamic(), 'fpa-is-filled': isFilled(), 'fpa-is-focused': inputFocused }"
 >
 	@if (label()) {
-		<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-input-label" [for]="id()">{{ label() }}</label>
+		@if (isDynamic()) {
+			<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-input-label" [for]="id()">
+				{{ label() }}
+			</label>
+		} @else {
+			<label class="fpa-input-label" [for]="id()">
+				{{ label() }}
+			</label>
+		}
 	}
 	@if (icon()) {
 		<span class="fpa-input-icon">

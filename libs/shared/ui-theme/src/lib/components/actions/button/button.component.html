@@ -15,7 +15,7 @@
 >
 	<div class="fpa-flex fpa-flex-row" [ngClass]="contentClasses" [class.fpa-flex-row-reverse]="iconEnd()">
 		@if (icon(); as iconName) {
-			<fast-svg [name]="iconName" [size]="'16'" />
+			<fast-svg [name]="iconName" [size]="'16'" [attr.aria-hidden]="buttonText() ? 'true' : null" />
 		}
 		@if (buttonText()) {
 			<span class="fpa-flex-align-content-center">
