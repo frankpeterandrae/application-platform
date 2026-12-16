@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
@@ -37,8 +37,7 @@ const rackColumns = 12;
 	styleUrl: './color-search-container.component.scss',
 	host: { class: 'fpa-block fpa-min-width-0 fpa-height-100 fpa-overflow-y-auto' },
 	imports: [ButtonComponent, ColorGridComponent, FormsModule, InputComponent, PaginationComponent, SelectComponent],
-	providers: [{ provide: LOGGER_SOURCE, useValue: 'ColorSearchContainerComponent' }, provideTranslocoScope(Scopes.COLOUR_RACK)],
-	changeDetection: ChangeDetectionStrategy.OnPush
+	providers: [{ provide: LOGGER_SOURCE, useValue: 'ColorSearchContainerComponent' }, provideTranslocoScope(Scopes.COLOUR_RACK)]
 })
 export class ColorSearchContainerComponent {
 	protected readonly descriptionLabel = translateSignal(i18nTextModules['colour-rack'].ColorSearchContainer.lbl.Description);

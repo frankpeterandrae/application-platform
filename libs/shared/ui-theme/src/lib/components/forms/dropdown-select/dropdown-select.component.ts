@@ -3,19 +3,7 @@
  * All rights reserved.
  */
 
-import {
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	ElementRef,
-	HostListener,
-	inject,
-	input,
-	model,
-	output,
-	signal,
-	viewChild
-} from '@angular/core';
+import { Component, computed, ElementRef, HostListener, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { Logger } from '@application-platform/shared-ui';
 
 import { IconDefinition } from '../../../enums';
@@ -39,8 +27,7 @@ export interface DropdownOption<T> {
 	standalone: true,
 	imports: [ButtonComponent],
 	templateUrl: './dropdown-select.component.html',
-	styleUrls: ['./dropdown-select.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush
+	styleUrls: ['./dropdown-select.component.scss']
 })
 export class DropdownSelectComponent<T> {
 	private readonly logger = inject(Logger);

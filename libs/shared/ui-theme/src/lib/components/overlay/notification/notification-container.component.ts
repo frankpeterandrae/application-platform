@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, computed, inject, OnDestroy } from '@angular/core';
+import { Component, computed, inject, OnDestroy } from '@angular/core';
 import { Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
@@ -36,7 +36,6 @@ interface NotificationGroup {
  */
 @Component({
 	selector: 'theme-notification-container',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	providers: [provideTranslocoScope(Scopes.THEME)],
 	imports: [NotificationComponent],
 	templateUrl: './notification-container.component.html',
