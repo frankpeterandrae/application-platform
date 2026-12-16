@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { DialogService, DialogType } from '@application-platform/shared/ui-theme';
 import { PaintSwatchComponent } from '@application-platform/shared-ui';
 
@@ -15,8 +15,7 @@ import type { RackColor } from '../models/color.model';
 	selector: 'cr-color-grid',
 	imports: [PaintSwatchComponent],
 	templateUrl: './color-grid.component.html',
-	styleUrl: './color-grid.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush
+	styleUrl: './color-grid.component.scss'
 })
 export class ColorGridComponent {
 	private readonly dialogService = inject(DialogService);

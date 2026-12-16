@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 import { ButtonColorDefinition } from '../../../enums';
 import { ButtonComponent } from '../../actions/button/button.component';
@@ -12,8 +12,7 @@ import { ButtonComponent } from '../../actions/button/button.component';
 @Component({
 	selector: 'theme-pagination',
 	imports: [ButtonComponent],
-	templateUrl: './pagination.component.html',
-	changeDetection: ChangeDetectionStrategy.OnPush
+	templateUrl: './pagination.component.html'
 })
 export class PaginationComponent {
 	public readonly pageIndex = input.required<number>();

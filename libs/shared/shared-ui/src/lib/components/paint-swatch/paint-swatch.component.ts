@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Paint, PaintColorGroup } from '@application-platform/paint';
 
 import { BaseComponent } from '../base/base.component';
@@ -15,8 +15,7 @@ import { BaseComponent } from '../base/base.component';
 	selector: 'fpa-shared-ui-paint-swatch',
 	standalone: true,
 	templateUrl: './paint-swatch.component.html',
-	styleUrl: './paint-swatch.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush
+	styleUrl: './paint-swatch.component.scss'
 })
 export class PaintSwatchComponent extends BaseComponent {
 	public readonly paint = input<Paint>();

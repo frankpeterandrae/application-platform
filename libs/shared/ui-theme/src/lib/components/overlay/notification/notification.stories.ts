@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { Scopes } from '@application-platform/shared-ui';
 import { TranslocoService } from '@jsverse/transloco';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
@@ -31,7 +31,6 @@ const NOTIFICATION_POSITIONS: readonly NotificationPosition[] = [
  */
 @Component({
 	selector: 'theme-notification-story-host',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [NotificationContainerComponent],
 	providers: [NotificationService],
 	template: `
