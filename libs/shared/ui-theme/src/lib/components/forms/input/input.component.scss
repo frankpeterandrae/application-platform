@@ -31,13 +31,19 @@ input {
 	}
 
 	.#{prefix.$prefix}input-label {
-		position: absolute;
-		top: 0.6125rem;
-		margin-left: 0;
-		transition: all 0.2s ease;
+		position: static;
+		flex: 0 0 100%;
+		margin: 0 0 0.25rem;
 	}
 
 	&.#{prefix.$prefix}input-group-dynamic {
+		.#{prefix.$prefix}input-label {
+			position: absolute;
+			top: 0.6125rem;
+			margin: 0;
+			transition: all 0.2s ease;
+		}
+
 		.#{prefix.$prefix}input {
 			@extend %background-image;
 
@@ -66,6 +72,18 @@ input {
 		padding: 0.75rem 0;
 		right: 0;
 		border-right: 0 !important;
+	}
+
+	&:not(.#{prefix.$prefix}input-group-dynamic) {
+		.#{prefix.$prefix}input-icon {
+			top: auto;
+			bottom: 0;
+		}
+
+		> .#{prefix.$prefix}input {
+			margin-left: 0;
+			border-radius: 0.375rem;
+		}
 	}
 }
 
@@ -107,4 +125,11 @@ input {
 
 .#{prefix.$prefix}input-icon {
 	@extend %#{prefix.$prefix}input-icon-base;
+
+	position: absolute;
+	z-index: 1;
+	padding: 0.75rem 0;
+	right: 0;
+	pointer-events: none;
+	border-right: 0 !important;
 }
