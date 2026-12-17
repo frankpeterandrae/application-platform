@@ -22,7 +22,7 @@ const preview: Preview = {
 	],
 	globalTypes: {
 		language: {
-			description: 'Application language',
+			description: 'Component language',
 			toolbar: {
 				title: 'Language',
 				icon: 'globe',
@@ -62,7 +62,7 @@ const preview: Preview = {
 		}
 	},
 	initialGlobals: {
-		language: 'de',
+		language: 'en',
 		theme: 'homepage',
 		themeMode: 'system'
 	},
