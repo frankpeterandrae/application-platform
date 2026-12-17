@@ -9,6 +9,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
 import { IconDefinition } from '../../../enums';
+import { expectedText, storyText } from '../../../story-text';
 
 import { InputComponent } from './input.component';
 
@@ -23,9 +24,9 @@ import { InputComponent } from './input.component';
 		<div class="fpa-flex fpa-flex-column fpa-gap-1">
 			<theme-input
 				[id]="id()"
-				[label]="label()"
+				[label]="text(label())"
 				[type]="type()"
-				[placeholder]="placeholder()"
+				[placeholder]="text(placeholder())"
 				[icon]="icon()"
 				[isDynamic]="isDynamic()"
 				[darkText]="darkText()"
@@ -39,10 +40,10 @@ import { InputComponent } from './input.component';
 
 			@if (showFormState()) {
 				<div class="fpa-small">
-					<p>Value: {{ control.value }}</p>
-					<p>Valid: {{ control.valid }}</p>
-					<p>Touched: {{ control.touched }}</p>
-					<p>Disabled: {{ control.disabled }}</p>
+					<p>{{ text('Value') }}: {{ control.value }}</p>
+					<p>{{ text('Valid') }}: {{ text(control.valid ? 'true' : 'false') }}</p>
+					<p>{{ text('Touched') }}: {{ text(control.touched ? 'true' : 'false') }}</p>
+					<p>{{ text('Disabled') }}: {{ text(control.disabled ? 'true' : 'false') }}</p>
 				</div>
 			}
 		</div>
@@ -56,6 +57,8 @@ import { InputComponent } from './input.component';
 	`
 })
 class InputStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('input');
 	public readonly id = input('storybook-input');
 	public readonly label = input('Username');
 	public readonly type = input('text');
@@ -81,8 +84,14 @@ class InputStoryHostComponent {
 	});
 
 	constructor() {
+		let previous: string | number | undefined;
 		effect(() => {
-			this.control.setValue(this.initialValue(), {
+			const value = this.initialValue();
+			const localized = typeof value === 'string' ? this.text(value) : value;
+			if (this.control.dirty && value === previous) return;
+			previous = value;
+			this.control.markAsPristine();
+			this.control.setValue(localized, {
 				emitEvent: false
 			});
 		});
@@ -346,9 +355,10 @@ export const FormDisabled: Story = {
 		formDisabled: true,
 		showFormState: true
 	},
-	play: async ({ canvas, userEvent }) => {
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
 		const input = canvas.getByRole('textbox', {
-			name: 'Disabled Field'
+			name: local('Disabled Field', 'Deaktiviertes Feld')
 		});
 
 		await expect(input).toBeDisabled();
@@ -366,15 +376,16 @@ export const ReactiveForms: Story = {
 		required: true,
 		showFormState: true
 	},
-	play: async ({ canvas, userEvent, args, step }) => {
+	play: async ({ canvas, userEvent, args, step, globals }) => {
+		const local = expectedText(globals);
 		const input = canvas.getByRole('textbox', {
-			name: 'Email Address'
+			name: local('Email Address', 'E-Mail-Adresse')
 		});
 
 		await step('Verify the initial form state', async () => {
 			await expect(input).toHaveValue('');
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
-			await expect(canvas.getByText('Touched: false')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
+			await expect(canvas.getByText(local('Touched: false', 'Berührt: nein'))).toBeVisible();
 		});
 
 		await step('Focus the input using the keyboard', async () => {
@@ -386,8 +397,8 @@ export const ReactiveForms: Story = {
 		await step('Enter an invalid email address', async () => {
 			await userEvent.type(input, 'invalid');
 
-			await expect(canvas.getByText('Value: invalid')).toBeVisible();
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
+			await expect(canvas.getByText(local('Value: invalid', 'Wert: invalid'))).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
 		});
 
 		await step('Enter a valid email address', async () => {
@@ -395,8 +406,8 @@ export const ReactiveForms: Story = {
 			await userEvent.type(input, 'user@example.com');
 
 			await expect(input).toHaveValue('user@example.com');
-			await expect(canvas.getByText('Value: user@example.com')).toBeVisible();
-			await expect(canvas.getByText('Valid: true')).toBeVisible();
+			await expect(canvas.getByText(local('Value: user@example.com', 'Wert: user@example.com'))).toBeVisible();
+			await expect(canvas.getByText(local('Valid: true', 'Gültig: ja'))).toBeVisible();
 
 			await expect(args.valueChange).toHaveBeenLastCalledWith('user@example.com');
 		});
@@ -405,7 +416,7 @@ export const ReactiveForms: Story = {
 			await userEvent.tab();
 
 			await expect(input).not.toHaveFocus();
-			await expect(canvas.getByText('Touched: true')).toBeVisible();
+			await expect(canvas.getByText(local('Touched: true', 'Berührt: ja'))).toBeVisible();
 		});
 	}
 };

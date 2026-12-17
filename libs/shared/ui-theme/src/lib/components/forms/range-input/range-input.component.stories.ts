@@ -9,6 +9,8 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
+import { expectedText, storyText } from '../../../story-text';
+
 import { RangeInputComponent } from './range-input.component';
 import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './range-input.model';
 
@@ -31,9 +33,9 @@ import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './r
 					[min]="min()"
 					[max]="max()"
 					[step]="step()"
-					[label]="label()"
-					[fromLabel]="fromLabel()"
-					[toLabel]="toLabel()"
+					[label]="text(label())"
+					[fromLabel]="text(fromLabel())"
+					[toLabel]="text(toLabel())"
 					[disabled]="disabled()"
 					[formControl]="control"
 					[showInput]="showInput()"
@@ -43,10 +45,10 @@ import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './r
 
 				@if (showFormState()) {
 					<div class="fpa-small">
-						<p>Value: {{ control.value | json }}</p>
-						<p>Dirty: {{ control.dirty }}</p>
-						<p>Touched: {{ control.touched }}</p>
-						<p>Disabled: {{ control.disabled }}</p>
+						<p>{{ text('Value') }}: {{ control.value | json }}</p>
+						<p>{{ text('Dirty') }}: {{ text(control.dirty ? 'true' : 'false') }}</p>
+						<p>{{ text('Touched') }}: {{ text(control.touched ? 'true' : 'false') }}</p>
+						<p>{{ text('Disabled') }}: {{ text(control.disabled ? 'true' : 'false') }}</p>
 					</div>
 				}
 			} @else {
@@ -55,9 +57,9 @@ import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './r
 					[min]="min()"
 					[max]="max()"
 					[step]="step()"
-					[label]="label()"
-					[fromLabel]="fromLabel()"
-					[toLabel]="toLabel()"
+					[label]="text(label())"
+					[fromLabel]="text(fromLabel())"
+					[toLabel]="text(toLabel())"
 					[disabled]="disabled()"
 					[ngModel]="value()"
 					[showInput]="showInput()"
@@ -76,6 +78,8 @@ import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './r
 	`
 })
 class RangeInputStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('range');
 	public readonly mode = input<RangeInputMode>('single');
 
 	public readonly min = input(0);
@@ -276,9 +280,10 @@ const testOverlappingHandles: NonNullable<Story['play']> = async ({ canvas, user
 };
 
 export const Single: Story = {
-	play: async ({ canvas, userEvent, step }) => {
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const slider = canvas.getByRole('slider', {
-			name: 'Volume'
+			name: local('Volume', 'Lautstärke')
 		});
 
 		await step('Focus the slider using the keyboard', async () => {
@@ -443,13 +448,14 @@ export const SingleWithInput: Story = {
 	args: {
 		showInput: true
 	},
-	play: async ({ canvas, userEvent, step }) => {
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const slider = canvas.getByRole('slider', {
-			name: 'Volume'
+			name: local('Volume', 'Lautstärke')
 		});
 
 		const numeric = canvas.getByRole('spinbutton', {
-			name: 'Volume'
+			name: local('Volume', 'Lautstärke')
 		});
 
 		await step('Enter a new value without committing it', async () => {
@@ -658,24 +664,25 @@ export const ReactiveFormsSingle: Story = {
 		useReactiveForms: true,
 		showFormState: true
 	},
-	play: async ({ canvas, userEvent, args, step }) => {
+	play: async ({ canvas, userEvent, args, step, globals }) => {
+		const local = expectedText(globals);
 		const slider = canvas.getByRole('slider', {
-			name: 'Volume'
+			name: local('Volume', 'Lautstärke')
 		});
 
 		const numeric = canvas.getByRole('spinbutton', {
-			name: 'Volume'
+			name: local('Volume', 'Lautstärke')
 		});
 
 		await step('Verify the initial form state', async () => {
 			await expect(slider).toHaveValue('40');
 			await expect(numeric).toHaveValue(40);
 
-			await expect(canvas.getByText('Value: 40')).toBeVisible();
+			await expect(canvas.getByText(local('Value: 40', 'Wert: 40'))).toBeVisible();
 
-			await expect(canvas.getByText('Dirty: false')).toBeVisible();
+			await expect(canvas.getByText(local('Dirty: false', 'Geändert: nein'))).toBeVisible();
 
-			await expect(canvas.getByText('Touched: false')).toBeVisible();
+			await expect(canvas.getByText(local('Touched: false', 'Berührt: nein'))).toBeVisible();
 		});
 
 		await step('Update the value using the numeric input', async () => {
@@ -686,9 +693,9 @@ export const ReactiveFormsSingle: Story = {
 			await expect(slider).toHaveValue('41');
 			await expect(numeric).toHaveValue(41);
 
-			await expect(canvas.getByText('Value: 41')).toBeVisible();
+			await expect(canvas.getByText(local('Value: 41', 'Wert: 41'))).toBeVisible();
 
-			await expect(canvas.getByText('Dirty: true')).toBeVisible();
+			await expect(canvas.getByText(local('Dirty: true', 'Geändert: ja'))).toBeVisible();
 
 			await expect(args.valueChange).toHaveBeenLastCalledWith(41);
 		});
@@ -696,7 +703,7 @@ export const ReactiveFormsSingle: Story = {
 		await step('Leave the control', async () => {
 			await userEvent.tab();
 
-			await expect(canvas.getByText('Touched: true')).toBeVisible();
+			await expect(canvas.getByText(local('Touched: true', 'Berührt: ja'))).toBeVisible();
 		});
 	}
 };
@@ -712,7 +719,8 @@ export const ReactiveFormsDual: Story = {
 		useReactiveForms: true,
 		showFormState: true
 	},
-	play: async ({ canvas, userEvent, args, step }) => {
+	play: async ({ canvas, userEvent, args, step, globals }) => {
+		const local = expectedText(globals);
 		const from = canvas.getByRole('slider', {
 			name: 'Minimum'
 		});
@@ -737,7 +745,7 @@ export const ReactiveFormsDual: Story = {
 			await expect(from).toHaveValue('26');
 			await expect(to).toHaveValue('75');
 
-			await expect(canvas.getByText('Value: { "from": 26, "to": 75 }')).toBeVisible();
+			await expect(canvas.getByText(local('Value: { "from": 26, "to": 75 }', 'Wert: { "from": 26, "to": 75 }'))).toBeVisible();
 
 			await expect(args.valueChange).toHaveBeenLastCalledWith({
 				from: 26,
@@ -751,7 +759,7 @@ export const ReactiveFormsDual: Story = {
 
 				await expect(control).toHaveFocus();
 
-				await expect(canvas.getByText('Touched: false')).toBeVisible();
+				await expect(canvas.getByText(local('Touched: false', 'Berührt: nein'))).toBeVisible();
 			}
 		});
 
@@ -763,7 +771,7 @@ export const ReactiveFormsDual: Story = {
 			await expect(from).toHaveValue('26');
 			await expect(to).toHaveValue('74');
 
-			await expect(canvas.getByText('Value: { "from": 26, "to": 74 }')).toBeVisible();
+			await expect(canvas.getByText(local('Value: { "from": 26, "to": 74 }', 'Wert: { "from": 26, "to": 74 }'))).toBeVisible();
 
 			await expect(args.valueChange).toHaveBeenLastCalledWith({
 				from: 26,
@@ -774,7 +782,7 @@ export const ReactiveFormsDual: Story = {
 		await step('Leave the entire range input', async () => {
 			await userEvent.tab();
 
-			await expect(canvas.getByText('Touched: true')).toBeVisible();
+			await expect(canvas.getByText(local('Touched: true', 'Berührt: ja'))).toBeVisible();
 		});
 	}
 };
@@ -791,7 +799,8 @@ export const ReactiveFormsDisabled: Story = {
 		formDisabled: true,
 		showFormState: true
 	},
-	play: async ({ canvas }) => {
+	play: async ({ canvas, globals }) => {
+		const local = expectedText(globals);
 		const controls = [...canvas.getAllByRole('slider'), ...canvas.getAllByRole('spinbutton')];
 
 		await expect(controls).toHaveLength(4);
@@ -800,6 +809,6 @@ export const ReactiveFormsDisabled: Story = {
 			await expect(control).toBeDisabled();
 		}
 
-		await expect(canvas.getByText('Disabled: true')).toBeVisible();
+		await expect(canvas.getByText(local('Disabled: true', 'Deaktiviert: ja'))).toBeVisible();
 	}
 };

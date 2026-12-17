@@ -9,6 +9,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
 import { IconDefinition } from '../../../enums';
+import { expectedText, storyText } from '../../../story-text';
 
 import { DropdownSelectComponent, type DropdownOption } from './dropdown-select.component';
 
@@ -87,9 +88,9 @@ const iconOptions: ReadonlyArray<DropdownOption<StoryValue>> = [
 	template: `
 		<div class="story-container" [class.story-container-alignment]="edgeAlignment()">
 			<theme-dropdown-select
-				[options]="options()"
-				[placeholder]="placeholder()"
-				[ariaLabel]="ariaLabel()"
+				[options]="localizedOptions()"
+				[placeholder]="text(placeholder())"
+				[ariaLabel]="text(ariaLabel())"
 				[disabled]="disabled()"
 				[selected]="selected()"
 				(selectedChange)="onSelectedChange($event)"
@@ -98,7 +99,7 @@ const iconOptions: ReadonlyArray<DropdownOption<StoryValue>> = [
 
 			@if (showSelection()) {
 				<div class="fpa-small fpa-mt-1">
-					<p>Selected: {{ selectedLabel() }}</p>
+					<p>{{ text('Selected') }}: {{ text(selectedLabel()) }}</p>
 					<pre>{{ selected() | json }}</pre>
 				</div>
 			}
@@ -123,6 +124,8 @@ const iconOptions: ReadonlyArray<DropdownOption<StoryValue>> = [
 	`
 })
 class DropdownSelectStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('dropdown');
 	public readonly options = input<ReadonlyArray<DropdownOption<StoryValue>>>([]);
 
 	public readonly placeholder = input('Select an option');
@@ -148,6 +151,8 @@ class DropdownSelectStoryHostComponent {
 		return this.options().find((option) => Object.is(option.value, selected))?.label ?? 'None';
 	});
 
+	/** @ignore */
+	protected readonly localizedOptions = computed(() => this.options().map((option) => ({ ...option, label: this.text(option.label) })));
 	constructor() {
 		effect(() => {
 			const initialValue = this.initialValue();
@@ -278,9 +283,10 @@ type Story = StoryObj<DropdownSelectStoryHostComponent>;
 export const Playground: Story = {};
 
 export const Basic: Story = {
-	play: async ({ canvas, userEvent, args, step }) => {
+	play: async ({ canvas, userEvent, args, step, globals }) => {
+		const local = expectedText(globals);
 		const trigger = canvas.getByRole('button', {
-			name: 'Select an option'
+			name: local('Select an option', 'Option auswählen')
 		});
 
 		await step('Open the dropdown', async () => {
@@ -300,7 +306,7 @@ export const Basic: Story = {
 
 			await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
-			await expect(canvas.getByText('Selected: Bravo')).toBeVisible();
+			await expect(canvas.getByText(local('Selected: Bravo', 'Auswahl: Bravo'))).toBeVisible();
 
 			await expect(args.selectedChange).toHaveBeenLastCalledWith('b');
 
@@ -315,9 +321,10 @@ export const ObjectValues: Story = {
 		placeholder: 'Select a person',
 		ariaLabel: 'Person'
 	},
-	play: async ({ canvas, userEvent, args }) => {
+	play: async ({ canvas, userEvent, args, globals }) => {
+		const local = expectedText(globals);
 		const trigger = canvas.getByRole('button', {
-			name: 'Select a person'
+			name: local('Select a person', 'Person auswählen')
 		});
 
 		await userEvent.click(trigger);
@@ -330,7 +337,7 @@ export const ObjectValues: Story = {
 
 		await expect(trigger).toHaveAccessibleName('Alice');
 
-		await expect(canvas.getByText('Selected: Alice')).toBeVisible();
+		await expect(canvas.getByText(local('Selected: Alice', 'Auswahl: Alice'))).toBeVisible();
 
 		await expect(args.selectionChange).toHaveBeenLastCalledWith({
 			id: 1,
@@ -386,9 +393,10 @@ export const LongOptions: Story = {
 };
 
 export const KeyboardNavigation: Story = {
-	play: async ({ canvas, userEvent, step }) => {
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const trigger = canvas.getByRole('button', {
-			name: 'Select an option'
+			name: local('Select an option', 'Option auswählen')
 		});
 
 		await step('Focus the trigger', async () => {

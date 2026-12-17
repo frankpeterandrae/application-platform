@@ -8,6 +8,8 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
+import { expectedText, storyText } from '../../../story-text';
+
 import { TextareaComponent } from './textarea.component';
 
 /**
@@ -21,8 +23,8 @@ import { TextareaComponent } from './textarea.component';
 		<div class="fpa-flex fpa-flex-column fpa-gap-1">
 			<theme-textarea
 				[id]="id()"
-				[label]="label()"
-				[placeholder]="placeholder()"
+				[label]="text(label())"
+				[placeholder]="text(placeholder())"
 				[isDynamic]="isDynamic()"
 				[darkText]="darkText()"
 				[disabled]="disabled()"
@@ -32,10 +34,10 @@ import { TextareaComponent } from './textarea.component';
 
 			@if (showFormState()) {
 				<div class="fpa-small">
-					<p>Value: {{ control.value }}</p>
-					<p>Valid: {{ control.valid }}</p>
-					<p>Touched: {{ control.touched }}</p>
-					<p>Disabled: {{ control.disabled }}</p>
+					<p>{{ text('Value') }}: {{ control.value }}</p>
+					<p>{{ text('Valid') }}: {{ text(control.valid ? 'true' : 'false') }}</p>
+					<p>{{ text('Touched') }}: {{ text(control.touched ? 'true' : 'false') }}</p>
+					<p>{{ text('Disabled') }}: {{ text(control.disabled ? 'true' : 'false') }}</p>
 				</div>
 			}
 		</div>
@@ -49,6 +51,8 @@ import { TextareaComponent } from './textarea.component';
 	`
 })
 class TextareaStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('textarea');
 	public readonly id = input('storybook-textarea');
 	public readonly label = input('Comments');
 	public readonly placeholder = input('');
@@ -69,8 +73,14 @@ class TextareaStoryHostComponent {
 	});
 
 	constructor() {
+		let previous: string | number | undefined;
 		effect(() => {
-			this.control.setValue(this.initialValue(), {
+			const value = this.initialValue();
+			const localized = typeof value === 'string' ? this.text(value) : value;
+			if (this.control.dirty && value === previous) return;
+			previous = value;
+			this.control.markAsPristine();
+			this.control.setValue(localized, {
 				emitEvent: false
 			});
 		});
@@ -264,9 +274,10 @@ export const FormDisabled: Story = {
 		formDisabled: true,
 		showFormState: true
 	},
-	play: async ({ canvas, userEvent }) => {
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
 		const textarea = canvas.getByRole('textbox', {
-			name: 'Disabled Field'
+			name: local('Disabled Field', 'Deaktiviertes Feld')
 		});
 
 		await expect(textarea).toBeDisabled();
@@ -285,15 +296,16 @@ export const ReactiveForms: Story = {
 		minLength: 10,
 		showFormState: true
 	},
-	play: async ({ canvas, userEvent, args, step }) => {
+	play: async ({ canvas, userEvent, args, step, globals }) => {
+		const local = expectedText(globals);
 		const textarea = canvas.getByRole('textbox', {
-			name: 'Comments'
+			name: local('Comments', 'Kommentare')
 		});
 
 		await step('Verify the initial form state', async () => {
 			await expect(textarea).toHaveValue('');
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
-			await expect(canvas.getByText('Touched: false')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
+			await expect(canvas.getByText(local('Touched: false', 'Berührt: nein'))).toBeVisible();
 		});
 
 		await step('Focus the textarea using the keyboard', async () => {
@@ -305,8 +317,8 @@ export const ReactiveForms: Story = {
 		await step('Enter a value below the minimum length', async () => {
 			await userEvent.type(textarea, 'Short');
 
-			await expect(canvas.getByText('Value: Short')).toBeVisible();
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
+			await expect(canvas.getByText(local('Value: Short', 'Wert: Short'))).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
 		});
 
 		await step('Enter a valid multiline value', async () => {
@@ -316,7 +328,7 @@ export const ReactiveForms: Story = {
 			await userEvent.type(textarea, value);
 
 			await expect(textarea).toHaveValue(value);
-			await expect(canvas.getByText('Valid: true')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: true', 'Gültig: ja'))).toBeVisible();
 
 			await expect(args.valueChange).toHaveBeenLastCalledWith(value);
 		});
@@ -325,7 +337,7 @@ export const ReactiveForms: Story = {
 			await userEvent.tab();
 
 			await expect(textarea).not.toHaveFocus();
-			await expect(canvas.getByText('Touched: true')).toBeVisible();
+			await expect(canvas.getByText(local('Touched: true', 'Berührt: ja'))).toBeVisible();
 		});
 	}
 };

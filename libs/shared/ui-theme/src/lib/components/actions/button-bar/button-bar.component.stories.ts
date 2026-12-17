@@ -3,11 +3,12 @@
  * All rights reserved.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { argsToTemplate, type Meta, type StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
 import { ButtonColorDefinition, IconDefinition } from '../../../enums';
 import type { ButtonConfigModel } from '../../../model';
+import { expectedText, StoryTextPipe } from '../../../story-text';
 
 import { ButtonBarComponent } from './button-bar.component';
 
@@ -59,6 +60,11 @@ const multipleActionsButtons: ButtonConfigModel[] = [
 const meta: Meta<ButtonBarComponent> = {
 	title: 'Shared UI/Actions/Button Bar',
 	component: ButtonBarComponent,
+	render: (args) => ({
+		props: args,
+		moduleMetadata: { imports: [StoryTextPipe] },
+		template: `<theme-button-bar [buttons]="buttons | storyText" ${argsToTemplate(args, { exclude: ['buttons'] })} />`
+	}),
 	tags: ['autodocs'],
 	parameters: {
 		layout: 'padded',
@@ -106,13 +112,14 @@ export const ActionButtons: Story = {
 	args: {
 		buttons: actionButtons
 	},
-	play: async ({ canvas, userEvent, args, step }) => {
+	play: async ({ canvas, userEvent, args, step, globals }) => {
+		const local = expectedText(globals);
 		const cancel = canvas.getByRole('button', {
-			name: 'Cancel'
+			name: local('Cancel', 'Abbrechen')
 		});
 
 		const save = canvas.getByRole('button', {
-			name: 'Save'
+			name: local('Save', 'Speichern')
 		});
 
 		await step('Execute the cancel action', async () => {
@@ -135,13 +142,14 @@ export const NavigationButtons: Story = {
 	args: {
 		buttons: navigationButtons
 	},
-	play: async ({ canvas, userEvent, step }) => {
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const previous = canvas.getByRole('button', {
-			name: 'Previous'
+			name: local('Previous', 'Zurück')
 		});
 
 		const next = canvas.getByRole('button', {
-			name: 'Next'
+			name: local('Next', 'Weiter')
 		});
 
 		await step('Focus the previous button', async () => {
@@ -187,13 +195,14 @@ export const DisabledAction: Story = {
 			}
 		]
 	},
-	play: async ({ canvas, userEvent, step }) => {
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const cancel = canvas.getByRole('button', {
-			name: 'Cancel'
+			name: local('Cancel', 'Abbrechen')
 		});
 
 		const save = canvas.getByRole('button', {
-			name: 'Save'
+			name: local('Save', 'Speichern')
 		});
 
 		await step('Verify the available actions', async () => {
