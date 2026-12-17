@@ -15,6 +15,12 @@
 			"lbl": {
 				"CloseNotification": "Close notification"
 			}
+		},
+		"Sidebar": {
+			"lbl": {
+				"Search": "Search navigation",
+				"SearchPlaceholder": "Search ..."
+			}
 		}
 	}
 }

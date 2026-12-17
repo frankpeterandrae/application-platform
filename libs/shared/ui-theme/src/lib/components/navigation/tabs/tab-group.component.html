@@ -4,22 +4,23 @@
   -->
 
 <div role="tablist" class="fpa-flex fpa-flex-row fpa-flex-wrap tab-list">
-	@for (tab of tabs(); track tab) {
-		<div class="tab-list-item" [class.active]="tab.active">
+	@for (tab of tabs(); track tab; let index = $index) {
+		<div class="tab-list-item" [class.active]="tab.active()">
 			<button
+				#tabButton
 				type="button"
 				role="tab"
-				[attr.aria-selected]="tab.active"
-				[attr.tabindex]="tab.active ? 0 : -1"
+				[attr.aria-selected]="tab.active()"
+				[attr.tabindex]="tab.active() ? 0 : -1"
 				(click)="selectTab(tab)"
-				(keydown.enter)="selectTab(tab)"
-				(keydown.space)="$event.preventDefault(); selectTab(tab)"
+				(keydown)="navigateTabs($event, index)"
 			>
 				{{ tab.label() }}
 			</button>
 		</div>
 	}
 </div>
+
 <theme-card>
 	<ng-content />
 </theme-card>

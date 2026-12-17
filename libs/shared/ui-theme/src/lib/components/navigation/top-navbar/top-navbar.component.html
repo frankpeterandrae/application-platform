@@ -23,14 +23,14 @@
 		@if (navigationItem.children?.length) {
 			<div class="nav-dropdown">
 				<button
+					type="button"
 					class="nav-dropdown fpa-button-no-style fpa-p-1 fpa-text fpa-link"
 					[class.link-active]="router.url.includes(navigationItem.route)"
 					(click)="toggleNavigation(navigationItem.route)"
-					(keyup.enter)="toggleNavigation(navigationItem.route)"
 					aria-haspopup="menu"
 					[attr.aria-expanded]="showDropdown[navigationItem.route] ? 'true' : 'false'"
 				>
-					<span>{{ navigationItem.label }}</span>
+					<span>{{ navigationItem.label | themeUnwrapSignal }}</span>
 				</button>
 				<div class="dropdown-content fpa-raised" [ngClass]="{ 'nav-show-dropdown': showDropdown[navigationItem.route] }">
 					@for (navigationItemChild of navigationItem.children ?? []; track navigationItemChild.id) {
