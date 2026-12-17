@@ -169,6 +169,8 @@ The **Application language** toolbar starts in English and switches rendered exa
 
 Keep story names, API documentation, control descriptions, snippets and interaction steps in English. Use the owning library's scope for production copy. Add example-only text to both **apps/ui-storybook/public/assets/storybook/en.json** and **de.json** under matching keys. Reuse common actions and form captions before adding a component group. The language decorator preloads both catalogs via the existing loader and asset discovery.
 
+Keep `public/assets/i18n/en.json` and `public/assets/i18n/de.json` in the Storybook app even when all example text lives in scopes. The decorator also loads both root catalogs. A missing root file can cause a `TranslationLoadError` before any story renders. After restoring missing assets, restart the development server if it still serves an outdated asset snapshot.
+
 - For fixed copy, use `translateSignal('storybook.common.save')` in the host.
 - For editable UI theme examples, call `storyText('input')` in a host field and bind `[label]="text(label())"`. Exact English catalog values act as defaults. Other values pass through unchanged. Keep defaults unique within the applicable groups. Direct component stories can use StoryTextPipe in their render template.
 - Translate display fields only. Preserve IDs, values, callbacks and object references. Use computed signals for option labels and notifications that remain open during a switch.

@@ -131,8 +131,57 @@
 		"bottomCenter": "Bottom center",
 		"bottomRight": "Bottom right"
 	},
-	"smoke": {
-		"works": "Storybook works!",
-		"active": "Active language"
+	"card": {
+		"standardTitle": "Standard Card",
+		"standardDescription": "Cards group related information into a clearly defined section and make content easier to scan.",
+		"invertedTitle": "Inverted Card",
+		"invertedDescription": "This card uses an alternative surface color for visual separation and emphasis.",
+		"projectOverview": "Project Overview",
+		"projectDescription": "The application provides a collection of reusable components for building consistent user interfaces.",
+		"availableFeatures": "Available Features",
+		"themeSupport": "Theme support",
+		"languageSwitching": "Language switching",
+		"accessibleComponents": "Accessible components",
+		"responsiveLayouts": "Responsive layouts",
+		"mixedDescription": "Cards can contain different types of content without requiring additional configuration.",
+		"projectDetails": "Project Details",
+		"projectDetailsDescription": "Additional information about this project.",
+		"moreInformation": "More information",
+		"interactiveDescription": "The card supports interactive projected content."
+	},
+	"header": {
+		"home": "Home",
+		"about": "About",
+		"services": "Services",
+		"contact": "Contact",
+		"pageContent": "Page content",
+		"homePage": "Welcome to the home page.",
+		"servicesPage": "Welcome to the services page.",
+		"contactPage": "Welcome to the contact page."
+	},
+	"footer": {
+		"legalNotice": "Legal notice",
+		"privacyPolicy": "Privacy policy"
+	},
+	"imageLoader": {
+		"exampleAlt": "Example demonstration image",
+		"responsiveAlt": "Responsive demonstration image",
+		"lazyAlt": "Lazily loaded demonstration image",
+		"missingAlt": "Unavailable demonstration image",
+		"scrollInstruction": "Scroll down to load the image.",
+		"emptyAlt": "Image without a source"
+	},
+	"paintSwatch": {
+		"solidColor": "Solid color",
+		"defaultPaint": "Standard paint",
+		"metallic": "Metallic",
+		"ink": "Ink",
+		"glaze": "Glaze",
+		"wash": "Wash",
+		"technical": "Technical",
+		"withoutSecondaryColor": "Without secondary color",
+		"small": "Small",
+		"medium": "Medium",
+		"large": "Large"
 	}
 }
