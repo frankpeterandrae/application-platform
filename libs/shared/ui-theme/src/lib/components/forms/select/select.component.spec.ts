@@ -60,7 +60,6 @@ describe('SelectComponent', () => {
 		expect(getTrigger().textContent).toContain('Red, Blue');
 	});
 
-
 	it('should use an empty array when a non-array value is written in multiple mode', () => {
 		fixture.componentRef.setInput('multiple', true);
 		component.writeValue('red');
@@ -353,6 +352,11 @@ describe('SelectComponent', () => {
 		expect(trigger.getAttribute('role')).toBe('combobox');
 		expect(trigger.getAttribute('aria-haspopup')).toBe('listbox');
 		expect(trigger.getAttribute('aria-expanded')).toBe('false');
+		expect(trigger.hasAttribute('aria-controls')).toBe(false);
+
+		clickTrigger();
+
+		expect(trigger.getAttribute('aria-expanded')).toBe('true');
 		expect(trigger.getAttribute('aria-controls')).toBe(`${trigger.id}-listbox`);
 	});
 

@@ -3,10 +3,11 @@
  * All rights reserved.
  */
 
-import { Component, input } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { JsonPipe } from '@angular/common';
+import { Component, effect, input, output } from '@angular/core';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 
 import { RangeInputComponent } from './range-input.component';
 import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './range-input.model';
@@ -14,24 +15,56 @@ import type { RangeInputMode, RangeInputOrientation, RangeInputValue } from './r
 /**
  * Storybook host demonstrating the range input.
  */
+
+/**
+ * Storybook host demonstrating the range input
+ * with template-driven and reactive forms.
+ */
 @Component({
 	selector: 'theme-range-input-story-host',
-	imports: [RangeInputComponent, FormsModule],
+	imports: [RangeInputComponent, FormsModule, ReactiveFormsModule, JsonPipe],
 	template: `
 		<div class="fpa-flex fpa-flex-column fpa-gap-1">
-			<theme-range-input
-				[mode]="mode()"
-				[min]="min()"
-				[max]="max()"
-				[step]="step()"
-				[label]="label()"
-				[fromLabel]="fromLabel()"
-				[toLabel]="toLabel()"
-				[disabled]="disabled()"
-				[ngModel]="value()"
-				[showInput]="showInput()"
-				[orientation]="orientation()"
-			/>
+			@if (useReactiveForms()) {
+				<theme-range-input
+					[mode]="mode()"
+					[min]="min()"
+					[max]="max()"
+					[step]="step()"
+					[label]="label()"
+					[fromLabel]="fromLabel()"
+					[toLabel]="toLabel()"
+					[disabled]="disabled()"
+					[formControl]="control"
+					[showInput]="showInput()"
+					[orientation]="orientation()"
+					(valueChange)="valueChange.emit($event)"
+				/>
+
+				@if (showFormState()) {
+					<div class="fpa-small">
+						<p>Value: {{ control.value | json }}</p>
+						<p>Dirty: {{ control.dirty }}</p>
+						<p>Touched: {{ control.touched }}</p>
+						<p>Disabled: {{ control.disabled }}</p>
+					</div>
+				}
+			} @else {
+				<theme-range-input
+					[mode]="mode()"
+					[min]="min()"
+					[max]="max()"
+					[step]="step()"
+					[label]="label()"
+					[fromLabel]="fromLabel()"
+					[toLabel]="toLabel()"
+					[disabled]="disabled()"
+					[ngModel]="value()"
+					[showInput]="showInput()"
+					[orientation]="orientation()"
+					(valueChange)="valueChange.emit($event)"
+				/>
+			}
 		</div>
 	`,
 	styles: `
@@ -57,7 +90,34 @@ class RangeInputStoryHostComponent {
 
 	public readonly value = input<RangeInputValue>(40);
 	public readonly showInput = input(false);
+
 	public readonly orientation = input<RangeInputOrientation>('horizontal');
+
+	public readonly useReactiveForms = input(false);
+	public readonly formDisabled = input(false);
+	public readonly showFormState = input(false);
+
+	public readonly valueChange = output<RangeInputValue>();
+
+	protected readonly control = new FormControl<RangeInputValue>(40, {
+		nonNullable: true
+	});
+
+	constructor() {
+		effect(() => {
+			const value = this.value();
+
+			this.control.setValue(typeof value === 'number' ? value : { ...value }, { emitEvent: false });
+		});
+
+		effect(() => {
+			if (this.formDisabled()) {
+				this.control.disable({ emitEvent: false });
+			} else {
+				this.control.enable({ emitEvent: false });
+			}
+		});
+	}
 }
 
 const meta: Meta<RangeInputStoryHostComponent> = {
@@ -78,7 +138,11 @@ const meta: Meta<RangeInputStoryHostComponent> = {
 		disabled: false,
 		value: 40,
 		showInput: false,
-		orientation: 'horizontal'
+		orientation: 'horizontal',
+		useReactiveForms: false,
+		formDisabled: false,
+		showFormState: false,
+		valueChange: fn()
 	},
 	argTypes: {
 		mode: {
@@ -137,6 +201,39 @@ const meta: Meta<RangeInputStoryHostComponent> = {
 			control: 'select',
 			options: ['horizontal', 'vertical'],
 			description: 'Orientation of the slider.'
+		},
+		useReactiveForms: {
+			control: 'boolean',
+			description: 'Connects the range input to a FormControl.',
+			table: {
+				category: 'Reactive Forms (Story Host)'
+			}
+		},
+		formDisabled: {
+			control: 'boolean',
+			if: {
+				arg: 'useReactiveForms',
+				truthy: true
+			},
+			description: 'Disables the associated FormControl.',
+			table: {
+				category: 'Reactive Forms (Story Host)'
+			}
+		},
+		showFormState: {
+			control: 'boolean',
+			if: {
+				arg: 'useReactiveForms',
+				truthy: true
+			},
+			description: 'Displays the current Angular form state.',
+			table: {
+				category: 'Reactive Forms (Story Host)'
+			}
+		},
+		valueChange: {
+			action: 'valueChange',
+			description: 'Emits a number in single mode or a RangeValue object in range mode.'
 		}
 	}
 };
@@ -551,4 +648,158 @@ export const VerticalOverlapping: Story = {
 		}
 	},
 	play: testOverlappingHandles
+};
+
+export const ReactiveFormsSingle: Story = {
+	args: {
+		mode: 'single',
+		value: 40,
+		showInput: true,
+		useReactiveForms: true,
+		showFormState: true
+	},
+	play: async ({ canvas, userEvent, args, step }) => {
+		const slider = canvas.getByRole('slider', {
+			name: 'Volume'
+		});
+
+		const numeric = canvas.getByRole('spinbutton', {
+			name: 'Volume'
+		});
+
+		await step('Verify the initial form state', async () => {
+			await expect(slider).toHaveValue('40');
+			await expect(numeric).toHaveValue(40);
+
+			await expect(canvas.getByText('Value: 40')).toBeVisible();
+
+			await expect(canvas.getByText('Dirty: false')).toBeVisible();
+
+			await expect(canvas.getByText('Touched: false')).toBeVisible();
+		});
+
+		await step('Update the value using the numeric input', async () => {
+			await userEvent.clear(numeric);
+			await userEvent.type(numeric, '41');
+			await userEvent.keyboard('{Enter}');
+
+			await expect(slider).toHaveValue('41');
+			await expect(numeric).toHaveValue(41);
+
+			await expect(canvas.getByText('Value: 41')).toBeVisible();
+
+			await expect(canvas.getByText('Dirty: true')).toBeVisible();
+
+			await expect(args.valueChange).toHaveBeenLastCalledWith(41);
+		});
+
+		await step('Leave the control', async () => {
+			await userEvent.tab();
+
+			await expect(canvas.getByText('Touched: true')).toBeVisible();
+		});
+	}
+};
+
+export const ReactiveFormsDual: Story = {
+	args: {
+		mode: 'range',
+		value: {
+			from: 25,
+			to: 75
+		},
+		showInput: true,
+		useReactiveForms: true,
+		showFormState: true
+	},
+	play: async ({ canvas, userEvent, args, step }) => {
+		const from = canvas.getByRole('slider', {
+			name: 'Minimum'
+		});
+
+		const to = canvas.getByRole('slider', {
+			name: 'Maximum'
+		});
+
+		const fromInput = canvas.getByRole('spinbutton', {
+			name: 'Minimum'
+		});
+
+		const toInput = canvas.getByRole('spinbutton', {
+			name: 'Maximum'
+		});
+
+		await step('Update the lower boundary', async () => {
+			await userEvent.clear(fromInput);
+			await userEvent.type(fromInput, '26');
+			await userEvent.keyboard('{Enter}');
+
+			await expect(from).toHaveValue('26');
+			await expect(to).toHaveValue('75');
+
+			await expect(canvas.getByText('Value: { "from": 26, "to": 75 }')).toBeVisible();
+
+			await expect(args.valueChange).toHaveBeenLastCalledWith({
+				from: 26,
+				to: 75
+			});
+		});
+
+		await step('Move focus within the range input', async () => {
+			for (const control of [from, to, toInput]) {
+				await userEvent.tab();
+
+				await expect(control).toHaveFocus();
+
+				await expect(canvas.getByText('Touched: false')).toBeVisible();
+			}
+		});
+
+		await step('Update the upper boundary', async () => {
+			await userEvent.clear(toInput);
+			await userEvent.type(toInput, '74');
+			await userEvent.keyboard('{Enter}');
+
+			await expect(from).toHaveValue('26');
+			await expect(to).toHaveValue('74');
+
+			await expect(canvas.getByText('Value: { "from": 26, "to": 74 }')).toBeVisible();
+
+			await expect(args.valueChange).toHaveBeenLastCalledWith({
+				from: 26,
+				to: 74
+			});
+		});
+
+		await step('Leave the entire range input', async () => {
+			await userEvent.tab();
+
+			await expect(canvas.getByText('Touched: true')).toBeVisible();
+		});
+	}
+};
+
+export const ReactiveFormsDisabled: Story = {
+	args: {
+		mode: 'range',
+		value: {
+			from: 25,
+			to: 75
+		},
+		showInput: true,
+		useReactiveForms: true,
+		formDisabled: true,
+		showFormState: true
+	},
+	play: async ({ canvas }) => {
+		const controls = [...canvas.getAllByRole('slider'), ...canvas.getAllByRole('spinbutton')];
+
+		await expect(controls).toHaveLength(4);
+
+		for (const control of controls) {
+			await expect(control).toBeDisabled();
+		}
+
+		await expect(canvas.getByText('Disabled: true')).toBeVisible();
+	}
 };

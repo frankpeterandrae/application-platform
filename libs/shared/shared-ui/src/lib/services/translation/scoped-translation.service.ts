@@ -3,7 +3,8 @@
  * All rights reserved.
  */
 
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import type { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
 import { TranslocoService } from '@jsverse/transloco';
 
@@ -14,30 +15,22 @@ import { TranslocoService } from '@jsverse/transloco';
 export class ScopedTranslationService implements ScopedTranslationServiceInterface {
 	private readonly translocoService = inject(TranslocoService);
 
-	readonly #currentLang = signal<string>('');
-	public readonly currentLang = computed(this.#currentLang);
-
-	constructor() {
-		this.translocoService.setActiveLang('de');
-		this.syncActiveLang();
-	}
+	public readonly currentLang = toSignal(this.translocoService.langChanges$, {
+		initialValue: this.translocoService.getActiveLang()
+	});
 
 	/**
 	 * Switches to the next available language.
 	 */
 	public toggleLanguage(): void {
 		const availableLangs = this.translocoService.getAvailableLangs();
+
 		const currentLang = this.translocoService.getActiveLang();
-		const nextLang = availableLangs.find((lang) => lang !== currentLang) as string;
 
-		this.translocoService.setActiveLang(nextLang);
-		this.syncActiveLang();
-	}
+		const nextLang = availableLangs.map((lang) => (typeof lang === 'string' ? lang : lang.id)).find((lang) => lang !== currentLang);
 
-	/**
-	 * Synchronizes the current language signal with Transloco.
-	 */
-	public syncActiveLang(): void {
-		this.#currentLang.set(this.translocoService.getActiveLang());
+		if (nextLang) {
+			this.translocoService.setActiveLang(nextLang);
+		}
 	}
 }

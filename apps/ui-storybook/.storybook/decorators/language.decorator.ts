@@ -4,9 +4,10 @@
  */
 
 import { DestroyRef, inject, provideAppInitializer } from '@angular/core';
+import { Scopes } from '@application-platform/shared-ui';
 import { TranslocoService } from '@jsverse/transloco';
 import { applicationConfig, type Decorator } from '@storybook/angular-vite';
-import { BehaviorSubject, distinctUntilChanged } from 'rxjs';
+import { BehaviorSubject, distinctUntilChanged, firstValueFrom, forkJoin } from 'rxjs';
 
 const language$ = new BehaviorSubject<string>('de');
 
@@ -17,13 +18,22 @@ export const languageDecorator: Decorator = (story, context) => {
 
 	return applicationConfig({
 		providers: [
-			provideAppInitializer((): void => {
+			provideAppInitializer(async (): Promise<void> => {
 				const transloco = inject(TranslocoService);
 				const destroyRef = inject(DestroyRef);
 
 				const subscription = language$.pipe(distinctUntilChanged()).subscribe((lang) => transloco.setActiveLang(lang));
 
 				destroyRef.onDestroy(() => subscription.unsubscribe());
+
+				await firstValueFrom(
+					forkJoin([
+						transloco.load('de'),
+						transloco.load('en'),
+						transloco.load(`${Scopes.THEME}/de`),
+						transloco.load(`${Scopes.THEME}/en`)
+					])
+				);
 			})
 		]
 	})(story, context);

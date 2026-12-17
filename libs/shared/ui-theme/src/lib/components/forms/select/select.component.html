@@ -13,9 +13,15 @@
 	#origin="cdkOverlayOrigin"
 >
 	@if (label()) {
-		<label themeFloatingLabel [floating]="isFloating()" class="fpa-select-label" [for]="controlId()">
-			{{ label() }}
-		</label>
+		@if (isDynamic()) {
+			<label themeFloatingLabel [floating]="isFloating()" class="fpa-select-label" [for]="controlId()">
+				{{ label() }}
+			</label>
+		} @else {
+			<label class="fpa-select-label" [for]="controlId()">
+				{{ label() }}
+			</label>
+		}
 	}
 
 	<button
@@ -26,7 +32,7 @@
 		[disabled]="formDisabled()"
 		role="combobox"
 		[attr.aria-expanded]="open()"
-		[attr.aria-controls]="listboxId()"
+		[attr.aria-controls]="open() ? listboxId() : null"
 		[attr.aria-activedescendant]="activeDescendant()"
 		[attr.aria-haspopup]="'listbox'"
 		(click)="toggle()"

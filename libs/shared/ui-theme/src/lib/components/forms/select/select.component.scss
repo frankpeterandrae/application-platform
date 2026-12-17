@@ -7,6 +7,7 @@
 
 .#{prefix.$prefix}select-group {
 	position: relative;
+	isolation: isolate;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: stretch;
@@ -27,10 +28,26 @@
 	}
 
 	.#{prefix.$prefix}select-label {
-		position: absolute;
-		top: 0.6125rem;
-		margin-left: 0;
-		transition: all 0.2s ease;
+		position: static;
+		flex: 0 0 100%;
+		margin: 0 0 0.25rem;
+	}
+
+	&.#{prefix.$prefix}select-group-dynamic {
+		.#{prefix.$prefix}select-label {
+			position: absolute;
+			z-index: 1;
+			top: 0.6125rem;
+			margin: 0;
+			transition: all 0.2s ease;
+		}
+	}
+
+	&:not(.#{prefix.$prefix}select-group-dynamic) {
+		> .#{prefix.$prefix}select {
+			margin-left: 0;
+			border-radius: 0.375rem;
+		}
 	}
 
 	&.#{prefix.$prefix}select-group-disabled {
@@ -58,22 +75,36 @@
 
 .#{prefix.$prefix}select-group-dynamic {
 	.#{prefix.$prefix}select {
-		background-image:
-			linear-gradient(0deg, var(--fpa-focus) 2px, transparent 0), linear-gradient(0deg, var(--fpa-border) 1px, transparent 0);
-		background-repeat: no-repeat, no-repeat;
-		background-position: bottom, bottom;
-		background-size:
-			0 100%,
-			100% 100%;
-		transition: background-size 0.2s ease;
+		position: relative;
+
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			pointer-events: none;
+		}
+
+		&::before {
+			height: 1px;
+			background-color: var(--fpa-border);
+		}
+
+		&::after {
+			height: 2px;
+			background-color: var(--fpa-focus);
+			transform: scaleX(0);
+			transform-origin: center;
+			transition: transform 0.2s ease;
+		}
 	}
 
 	&.#{prefix.$prefix}select-group-open,
 	&:focus-within {
-		.#{prefix.$prefix}select {
-			background-size:
-				100% 100%,
-				100% 100%;
+		.#{prefix.$prefix}select::after {
+			transform: scaleX(1);
 		}
 	}
 }
@@ -86,6 +117,7 @@
 	white-space: nowrap;
 	flex: 1 1 auto;
 	min-height: 1.5rem;
+	padding-right: 1.5rem;
 }
 
 .#{prefix.$prefix}select-icon {
@@ -157,10 +189,4 @@
 	min-width: 1rem;
 	font-weight: 700;
 	color: var(--fpa-accent-text);
-}
-
-%background-image {
-	background-image:
-		linear-gradient(0deg, var(--fpa-focus) 2px, transparent 0), linear-gradient(0deg, var(--fpa-border) 1px, transparent 0);
-	border-radius: 0 !important;
 }
