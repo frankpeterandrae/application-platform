@@ -3,18 +3,32 @@
  * All rights reserved.
  */
 
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Scopes } from '@application-platform/shared-ui';
 import { TranslocoService } from '@jsverse/transloco';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, waitFor } from 'storybook/test';
 
 import { i18nTextModules } from '../../../i18n/i18n';
+import { expectedText, storyText } from '../../../story-text';
 
 import { NotificationContainerComponent } from './notification-container.component';
 import type { NotificationOptions, NotificationPosition, NotificationTone } from './notification.model';
 import { NotificationService } from './notification.service';
 
+/** Format the technical position for the English control catalog. */
+function positionLabel(position: string): string {
+	return position.charAt(0).toUpperCase() + position.slice(1).replace('-', ' ');
+}
+const germanPositions: Record<NotificationPosition, string> = {
+	'top-left': 'Oben links',
+	'top-center': 'Oben mittig',
+	'top-right': 'Oben rechts',
+	'bottom-left': 'Unten links',
+	'bottom-center': 'Unten mittig',
+	'bottom-right': 'Unten rechts'
+};
 const NOTIFICATION_TONES: readonly NotificationTone[] = ['info', 'success', 'warning', 'error'];
 
 const NOTIFICATION_POSITIONS: readonly NotificationPosition[] = [
@@ -35,32 +49,32 @@ const NOTIFICATION_POSITIONS: readonly NotificationPosition[] = [
 	providers: [NotificationService],
 	template: `
 		<div class="fpa-flex fpa-flex-column fpa-gap-1">
-			<div class="fpa-flex fpa-gap-1">
-				<button type="button" (click)="showNotification()">Show notification</button>
+			<div class="actions fpa-flex fpa-gap-1">
+				<button type="button" (click)="showNotification()">{{ text('Show notification') }}</button>
 
-				<button type="button" (click)="showVariants()">Show all variants</button>
+				<button type="button" (click)="showVariants()">{{ text('Show all variants') }}</button>
 
-				<button type="button" (click)="showPositions()">Show all positions</button>
+				<button type="button" (click)="showPositions()">{{ text('Show all positions') }}</button>
 
-				<button type="button" (click)="showStack()">Show stack</button>
+				<button type="button" (click)="showStack()">{{ text('Show stack') }}</button>
 
-				<button type="button" (click)="clearNotifications()">Clear notifications</button>
+				<button type="button" (click)="clearNotifications()">{{ text('Clear notifications') }}</button>
 			</div>
 		</div>
 
 		@if (reactiveDemo()) {
-			<div class="fpa-flex fpa-gap-2 fpa-mt-1">
-				<button type="button" (click)="showReactiveNotification()">Show reactive notification</button>
+			<div class="actions fpa-flex fpa-gap-2 fpa-mt-1">
+				<button type="button" (click)="showReactiveNotification()">{{ text('Show reactive notification') }}</button>
 
-				<button type="button" (click)="updateReactiveNotification()">Update message</button>
+				<button type="button" (click)="updateReactiveNotification()">{{ text('Update message') }}</button>
 			</div>
 		}
 
 		@if (translationDemo()) {
-			<div class="fpa-flex fpa-gap-2 fpa-mt-1">
-				<button type="button" (click)="showTranslatedNotification()">Show translated notification</button>
+			<div class="actions fpa-flex fpa-gap-2 fpa-mt-1">
+				<button type="button" (click)="showTranslatedNotification()">{{ text('Show translated notification') }}</button>
 
-				<button type="button" (click)="toggleLanguage()">Switch language ({{ currentLanguage() }})</button>
+				<button type="button" (click)="toggleLanguage()">{{ text('Switch language') }} ({{ currentLanguage() }})</button>
 			</div>
 		}
 
@@ -76,6 +90,9 @@ const NOTIFICATION_POSITIONS: readonly NotificationPosition[] = [
 			padding: 1rem;
 		}
 
+		.actions {
+			flex-wrap: wrap;
+		}
 		button {
 			padding: 0.5rem 0.75rem;
 			border: 1px solid var(--fpa-text);
@@ -93,12 +110,14 @@ const NOTIFICATION_POSITIONS: readonly NotificationPosition[] = [
 	`
 })
 class NotificationStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('notification');
 	private readonly notificationService = inject(NotificationService);
 	private readonly translocoService = inject(TranslocoService);
 
 	private readonly reactiveMessage = signal('Initial message');
 
-	protected readonly currentLanguage = signal(this.translocoService.getActiveLang());
+	protected readonly currentLanguage = toSignal(this.translocoService.langChanges$);
 
 	/** Visual and semantic notification variant. */
 	public readonly tone = input<NotificationTone>('info');
@@ -132,7 +151,7 @@ class NotificationStoryHostComponent {
 		};
 
 		if (this.title()) {
-			options.title = this.title();
+			options.title = computed(() => this.text(this.title()));
 		}
 
 		if (this.persistent()) {
@@ -141,31 +160,47 @@ class NotificationStoryHostComponent {
 			options.durationMs = this.durationMs();
 		}
 
-		this.notificationService.show(this.tone(), this.message(), options);
+		this.notificationService.show(
+			this.tone(),
+			computed(() => this.text(this.message())),
+			options
+		);
 	}
 
 	/** Displays all supported notification tones. */
 	protected showVariants(): void {
 		this.notificationService.clear();
 
-		this.notificationService.info('Information is available.', {
-			title: 'Information',
-			durationMs: null
-		});
+		this.notificationService.info(
+			computed(() => this.text('Information is available.')),
+			{
+				title: computed(() => this.text('Information')),
+				durationMs: null
+			}
+		);
 
-		this.notificationService.success('The operation was successful.', {
-			title: 'Success',
-			durationMs: null
-		});
+		this.notificationService.success(
+			computed(() => this.text('The operation was successful.')),
+			{
+				title: computed(() => this.text('Success')),
+				durationMs: null
+			}
+		);
 
-		this.notificationService.warning('Please check your configuration.', {
-			title: 'Warning',
-			durationMs: null
-		});
+		this.notificationService.warning(
+			computed(() => this.text('Please check your configuration.')),
+			{
+				title: computed(() => this.text('Warning')),
+				durationMs: null
+			}
+		);
 
-		this.notificationService.error('The operation failed.', {
-			title: 'Error'
-		});
+		this.notificationService.error(
+			computed(() => this.text('The operation failed.')),
+			{
+				title: computed(() => this.text('Error'))
+			}
+		);
 	}
 
 	/** Displays a persistent notification at every supported position. */
@@ -173,10 +208,13 @@ class NotificationStoryHostComponent {
 		this.notificationService.clear();
 
 		for (const position of NOTIFICATION_POSITIONS) {
-			this.notificationService.info(position, {
-				position,
-				durationMs: null
-			});
+			this.notificationService.info(
+				computed(() => this.text(positionLabel(position))),
+				{
+					position,
+					durationMs: null
+				}
+			);
 		}
 	}
 
@@ -185,10 +223,13 @@ class NotificationStoryHostComponent {
 		this.notificationService.clear();
 
 		for (let index = 1; index <= 3; index++) {
-			this.notificationService.info(`Notification ${index}`, {
-				position: this.position(),
-				durationMs: null
-			});
+			this.notificationService.info(
+				computed(() => `${this.text('Notification')} ${index}`),
+				{
+					position: this.position(),
+					durationMs: null
+				}
+			);
 		}
 	}
 
@@ -202,9 +243,12 @@ class NotificationStoryHostComponent {
 
 		this.reactiveMessage.set('Initial message');
 
-		this.notificationService.info(this.reactiveMessage, {
-			durationMs: null
-		});
+		this.notificationService.info(
+			computed(() => this.text(this.reactiveMessage())),
+			{
+				durationMs: null
+			}
+		);
 	}
 
 	protected updateReactiveNotification(): void {
@@ -235,7 +279,6 @@ class NotificationStoryHostComponent {
 		const nextLanguage = this.translocoService.getActiveLang() === 'en' ? 'de' : 'en';
 
 		this.translocoService.setActiveLang(nextLanguage);
-		this.currentLanguage.set(nextLanguage);
 	}
 }
 
@@ -304,30 +347,34 @@ type Story = StoryObj<NotificationStoryHostComponent>;
 export const Playground: Story = {};
 
 export const Variants: Story = {
-	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show all variants' }));
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(canvas.getByRole('button', { name: local('Show all variants', 'Alle Varianten anzeigen') }));
 
 		await waitFor(async () => {
-			await expect(canvas.getByText('Information is available.')).toBeVisible();
-			await expect(canvas.getByText('The operation was successful.')).toBeVisible();
-			await expect(canvas.getByText('Please check your configuration.')).toBeVisible();
+			await expect(canvas.getByText(local('Information is available.', 'Informationen sind verfügbar.'))).toBeVisible();
+			await expect(canvas.getByText(local('The operation was successful.', 'Der Vorgang war erfolgreich.'))).toBeVisible();
+			await expect(
+				canvas.getByText(local('Please check your configuration.', 'Bitte überprüfen Sie Ihre Konfiguration.'))
+			).toBeVisible();
 			await expect(canvas.getByRole('alert')).toBeVisible();
 		});
 
-		await expect(canvas.getByRole('alert')).toHaveTextContent('The operation failed.');
+		await expect(canvas.getByRole('alert')).toHaveTextContent(local('The operation failed.', 'Der Vorgang ist fehlgeschlagen.'));
 
 		await expect(canvas.getAllByRole('status')).toHaveLength(3);
 	}
 };
 
 export const Positions: Story = {
-	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show all positions' }));
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(canvas.getByRole('button', { name: local('Show all positions', 'Alle Positionen anzeigen') }));
 
 		await Promise.all(
 			NOTIFICATION_POSITIONS.map(async (position) => {
 				await waitFor(async () => {
-					const message = canvas.getByText(position, { exact: true });
+					const message = canvas.getByText(local(positionLabel(position), germanPositions[position]), { exact: true });
 
 					await expect(message).toBeVisible();
 					await expect(message.closest('[data-position]')).toHaveAttribute('data-position', position);
@@ -338,16 +385,17 @@ export const Positions: Story = {
 };
 
 export const Stacking: Story = {
-	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show stack' }));
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(canvas.getByRole('button', { name: local('Show stack', 'Stapel anzeigen') }));
 
 		const notifications = canvas.getAllByRole('status');
 
 		await expect(notifications).toHaveLength(3);
 
-		await expect(notifications[0]).toHaveTextContent('Notification 1');
-		await expect(notifications[1]).toHaveTextContent('Notification 2');
-		await expect(notifications[2]).toHaveTextContent('Notification 3');
+		await expect(notifications[0]).toHaveTextContent(local('Notification 1', 'Benachrichtigung 1'));
+		await expect(notifications[1]).toHaveTextContent(local('Notification 2', 'Benachrichtigung 2'));
+		await expect(notifications[2]).toHaveTextContent(local('Notification 3', 'Benachrichtigung 3'));
 
 		await expect(notifications[0].closest('[data-position]')).toBe(notifications[2].closest('[data-position]'));
 
@@ -363,14 +411,19 @@ export const AutomaticDismissal: Story = {
 		useDefaultDuration: false,
 		durationMs: 1000
 	},
-	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show notification' }));
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(canvas.getByRole('button', { name: local('Show notification', 'Benachrichtigung anzeigen') }));
 
-		await expect(canvas.getByRole('status')).toHaveTextContent('Automatically dismissed notification.');
+		await expect(canvas.getByRole('status')).toHaveTextContent(
+			local('Automatically dismissed notification.', 'Automatisch ausgeblendete Benachrichtigung.')
+		);
 
 		await waitFor(
 			async () => {
-				await expect(canvas.queryByText('Automatically dismissed notification.')).not.toBeInTheDocument();
+				await expect(
+					canvas.queryByText(local('Automatically dismissed notification.', 'Automatisch ausgeblendete Benachrichtigung.'))
+				).not.toBeInTheDocument();
 			},
 			{ timeout: 3000 }
 		);
@@ -384,14 +437,17 @@ export const Persistent: Story = {
 		message: 'Dismiss this notification manually.',
 		persistent: true
 	},
-	play: async ({ canvas, userEvent }) => {
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
 		await userEvent.click(
 			canvas.getByRole('button', {
-				name: 'Show notification'
+				name: local('Show notification', 'Benachrichtigung anzeigen')
 			})
 		);
 
-		await expect(canvas.getByRole('alert')).toHaveTextContent('Dismiss this notification manually.');
+		await expect(canvas.getByRole('alert')).toHaveTextContent(
+			local('Dismiss this notification manually.', 'Schließen Sie diese Benachrichtigung manuell.')
+		);
 
 		const closeButton = await canvas.findByRole('button', {
 			name: /close notification|benachrichtigung schließen/i
@@ -416,8 +472,9 @@ export const PauseOnHover: Story = {
 		useDefaultDuration: false,
 		durationMs: 2000
 	},
-	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show notification' }));
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(canvas.getByRole('button', { name: local('Show notification', 'Benachrichtigung anzeigen') }));
 
 		const notification = canvas.getByRole('status');
 
@@ -433,7 +490,14 @@ export const PauseOnHover: Story = {
 
 		await waitFor(
 			async () => {
-				await expect(canvas.queryByText('Hover to pause automatic dismissal.')).not.toBeInTheDocument();
+				await expect(
+					canvas.queryByText(
+						local(
+							'Hover to pause automatic dismissal.',
+							'Mauszeiger darüber bewegen, um das automatische Ausblenden anzuhalten.'
+						)
+					)
+				).not.toBeInTheDocument();
 			},
 			{ timeout: 4000 }
 		);
@@ -447,8 +511,9 @@ export const PauseOnFocus: Story = {
 		useDefaultDuration: false,
 		durationMs: 2000
 	},
-	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show notification' }));
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(canvas.getByRole('button', { name: local('Show notification', 'Benachrichtigung anzeigen') }));
 
 		// Tab through the remaining host buttons to the notification close button.
 		await userEvent.keyboard('{Tab}{Tab}{Tab}{Tab}{Tab}');
@@ -471,7 +536,11 @@ export const PauseOnFocus: Story = {
 
 		await waitFor(
 			async () => {
-				await expect(canvas.queryByText('Keyboard focus pauses automatic dismissal.')).not.toBeInTheDocument();
+				await expect(
+					canvas.queryByText(
+						local('Keyboard focus pauses automatic dismissal.', 'Der Tastaturfokus unterbricht das automatische Ausblenden.')
+					)
+				).not.toBeInTheDocument();
 			},
 			{ timeout: 4000 }
 		);
@@ -479,8 +548,9 @@ export const PauseOnFocus: Story = {
 };
 
 export const ClearAll: Story = {
-	play: async ({ canvas, userEvent }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Show all variants' }));
+	play: async ({ canvas, userEvent, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(canvas.getByRole('button', { name: local('Show all variants', 'Alle Varianten anzeigen') }));
 
 		await expect(canvas.getAllByRole('status')).toHaveLength(3);
 
@@ -488,7 +558,7 @@ export const ClearAll: Story = {
 			await expect(canvas.getByRole('alert')).toBeVisible();
 		});
 
-		await userEvent.click(canvas.getByRole('button', { name: 'Clear notifications' }));
+		await userEvent.click(canvas.getByRole('button', { name: local('Clear notifications', 'Benachrichtigungen löschen') }));
 
 		await waitFor(async () => {
 			await expect(canvas.queryAllByRole('status')).toHaveLength(0);
@@ -505,6 +575,27 @@ export const ReactiveText: Story = {
 
 export const TranslatedNotification: Story = {
 	args: {
-		translationDemo: true
+		translationDemo: true,
+		persistent: true
+	},
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const local = expectedText(globals);
+		await userEvent.click(await canvas.findByRole('button', { name: local('Show notification', 'Benachrichtigung anzeigen') }));
+		const notification = await canvas.findByRole('status');
+		const original = local('This is a notification.', 'Dies ist eine Benachrichtigung.');
+		await waitFor(async () => {
+			await expect(notification).toBeVisible();
+			await expect(notification).toHaveTextContent(original);
+		});
+		await step('Switch the language of an open notification and restore it', async () => {
+			await userEvent.click(await canvas.findByRole('button', { name: /Switch language|Sprache wechseln/ }));
+			await waitFor(async () => {
+				await expect(notification).toHaveTextContent(local('Dies ist eine Benachrichtigung.', 'This is a notification.'));
+			});
+			await userEvent.click(await canvas.findByRole('button', { name: /Switch language|Sprache wechseln/ }));
+			await waitFor(async () => {
+				await expect(notification).toHaveTextContent(original);
+			});
+		});
 	}
 };

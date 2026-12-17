@@ -8,6 +8,8 @@ import { ScopedTranslationServiceInterface } from '@application-platform/interfa
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
+import { storyText } from '../../../story-text';
+
 import { LanguageToggleComponent } from './language-toggle.component';
 
 /**
@@ -21,11 +23,13 @@ import { LanguageToggleComponent } from './language-toggle.component';
 		<div class="fpa-flex fpa-flex-column fpa-gap-1">
 			<theme-language-toggle />
 
-			<p class="fpa-small">Current language: {{ language() }}</p>
+			<p class="fpa-small">{{ text('Current language') }}: {{ language() }}</p>
 		</div>
 	`
 })
 class LanguageToggleStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('common');
 	private readonly translationService = inject(ScopedTranslationServiceInterface);
 
 	protected readonly language = this.translationService.currentLang;
@@ -66,6 +70,7 @@ const switchToEnglish = /switch to english|zu englisch wechseln|auf englisch wec
 
 const switchToGerman = /switch to german|zu deutsch wechseln|auf deutsch wechseln|sprache.*deutsch/i;
 
+export const Default: Story = {};
 export const German: Story = {
 	globals: {
 		language: 'de'
@@ -78,97 +83,52 @@ export const English: Story = {
 	}
 };
 
+type LanguageState = { caption: string; name: RegExp };
+/** Match the active language and the accessible name of the opposite language. */
+function languageStates(globals: Record<string, unknown>): { initial: LanguageState; next: LanguageState } {
+	const german = { caption: 'Aktuelle Sprache: de', name: switchToEnglish };
+	const english = { caption: 'Current language: en', name: switchToGerman };
+	return globals['language'] === 'de' ? { initial: german, next: english } : { initial: english, next: german };
+}
+
 export const LanguageSwitch: Story = {
-	globals: {
-		language: 'de'
-	},
-	play: async ({ canvas, userEvent, step }) => {
-		await step('Verify the initial German language', async () => {
-			await expect(canvas.getByText('Current language: de')).toBeVisible();
-
-			await expect(
-				await canvas.findByRole('button', {
-					name: switchToEnglish
-				})
-			).toBeVisible();
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const { initial, next } = languageStates(globals);
+		await step('Verify the toolbar language', async () => {
+			await expect(await canvas.findByText(initial.caption)).toBeVisible();
 		});
-
-		await step('Switch the application language to English', async () => {
-			await userEvent.click(
-				await canvas.findByRole('button', {
-					name: switchToEnglish
-				})
-			);
-
-			await expect(await canvas.findByText('Current language: en')).toBeVisible();
-
-			await expect(
-				await canvas.findByRole('button', {
-					name: switchToGerman
-				})
-			).toBeVisible();
+		await step('Switch the application language', async () => {
+			await userEvent.click(await canvas.findByRole('button', { name: initial.name }));
+			await expect(await canvas.findByText(next.caption)).toBeVisible();
 		});
-
-		await step('Switch the application language back to German', async () => {
-			await userEvent.click(
-				await canvas.findByRole('button', {
-					name: switchToGerman
-				})
-			);
-
-			await expect(await canvas.findByText('Current language: de')).toBeVisible();
-
-			await expect(
-				await canvas.findByRole('button', {
-					name: switchToEnglish
-				})
-			).toBeVisible();
+		await step('Restore the original language', async () => {
+			await userEvent.click(await canvas.findByRole('button', { name: next.name }));
+			await expect(await canvas.findByText(initial.caption)).toBeVisible();
+			await expect(await canvas.findByRole('button', { name: initial.name })).toBeVisible();
 		});
 	}
 };
 
 export const KeyboardNavigation: Story = {
-	globals: {
-		language: 'de'
-	},
-	play: async ({ canvas, userEvent, step }) => {
-		const button = await canvas.findByRole('button', {
-			name: switchToEnglish
-		});
-
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const { initial, next } = languageStates(globals);
+		const button = await canvas.findByRole('button', { name: initial.name });
 		await step('Focus the language toggle', async () => {
 			await userEvent.tab();
-
 			await expect(button).toHaveFocus();
 		});
-
-		await step('Switch to English using Enter', async () => {
+		await step('Switch languages using Enter', async () => {
 			await userEvent.keyboard('{Enter}');
-
-			await expect(await canvas.findByText('Current language: en')).toBeVisible();
-
-			await expect(
-				await canvas.findByRole('button', {
-					name: switchToGerman
-				})
-			).toHaveFocus();
+			await expect(await canvas.findByText(next.caption)).toBeVisible();
+			await expect(await canvas.findByRole('button', { name: next.name })).toHaveFocus();
 		});
-
-		await step('Switch to German using Space', async () => {
+		await step('Restore the original language using Space', async () => {
 			await userEvent.keyboard(' ');
-
-			await expect(await canvas.findByText('Current language: de')).toBeVisible();
-
-			await expect(
-				await canvas.findByRole('button', {
-					name: switchToEnglish
-				})
-			).toHaveFocus();
+			await expect(await canvas.findByText(initial.caption)).toBeVisible();
+			await expect(await canvas.findByRole('button', { name: initial.name })).toHaveFocus();
 		});
-
 		await step('Leave the language toggle', async () => {
 			await userEvent.tab();
-
 			await expect(button).not.toHaveFocus();
 		});
 	}

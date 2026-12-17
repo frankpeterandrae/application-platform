@@ -165,15 +165,14 @@ Do not duplicate theme definitions or hardcode application theme colors in stori
 
 ## Internationalization
 
-The Storybook toolbar supports German and English.
+The **Application language** toolbar starts in English and switches rendered examples between English and German without a reload. The Language Toggle changes Transloco inside its own canvas. It leaves the toolbar and sibling examples alone. Use its Default story for toolbar checks. The fixed-language examples demonstrate specific starting states.
 
-Use existing Transloco scopes and translation assets from the owning library. Do not duplicate production translations in stories.
+Keep story names, API documentation, control descriptions, snippets and interaction steps in English. Use the owning library's scope for production copy. Add example-only text to both **apps/ui-storybook/public/assets/storybook/en.json** and **de.json** under matching keys. Reuse common actions and form captions before adding a component group. The language decorator preloads both catalogs via the existing loader and asset discovery.
 
-Global Storybook-specific translations are located in:
-
-```text
-apps/ui-storybook/public/assets/i18n/
-```
+- For fixed copy, use `translateSignal('storybook.common.save')` in the host.
+- For editable UI theme examples, call `storyText('input')` in a host field and bind `[label]="text(label())"`. Exact English catalog values act as defaults. Other values pass through unchanged. Keep defaults unique within the applicable groups. Direct component stories can use StoryTextPipe in their render template.
+- Translate display fields only. Preserve IDs, values, callbacks and object references. Use computed signals for option labels and notifications that remain open during a switch.
+- Use `expectedText(globals)` for language-dependent assertions and await changes with findByRole or waitFor. Check both languages, narrow layouts, accessible names and every application theme.
 
 ## Assets
 

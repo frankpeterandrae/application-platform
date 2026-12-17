@@ -3,16 +3,22 @@
  * All rights reserved.
  */
 
-import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { argsToTemplate, type Meta, type StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
 import { ButtonColorDefinition, IconDefinition } from '../../../enums';
+import { expectedText, StoryTextPipe } from '../../../story-text';
 
 import { ButtonComponent } from './button.component';
 
 const meta: Meta<ButtonComponent> = {
 	title: 'Shared UI/Actions/Button',
 	component: ButtonComponent,
+	render: (args) => ({
+		props: args,
+		moduleMetadata: { imports: [StoryTextPipe] },
+		template: `<theme-button [buttonText]="buttonText | storyText" ${argsToTemplate(args, { exclude: ['buttonText'] })} />`
+	}),
 	tags: ['autodocs'],
 	parameters: {
 		layout: 'centered',
@@ -88,9 +94,10 @@ export default meta;
 type Story = StoryObj<ButtonComponent>;
 
 export const Playground: Story = {
-	play: async ({ canvas, userEvent, args }) => {
+	play: async ({ canvas, userEvent, args, globals }) => {
+		const local = expectedText(globals);
 		const button = canvas.getByRole('button', {
-			name: 'Button'
+			name: local('Button', 'Schaltfläche')
 		});
 
 		await expect(button).toBeEnabled();
@@ -194,9 +201,10 @@ export const KeyboardActivation: Story = {
 	args: {
 		buttonText: 'Keyboard action'
 	},
-	play: async ({ canvas, userEvent, args }) => {
+	play: async ({ canvas, userEvent, args, globals }) => {
+		const local = expectedText(globals);
 		const button = canvas.getByRole('button', {
-			name: 'Keyboard action'
+			name: local('Keyboard action', 'Tastaturaktion')
 		});
 
 		await userEvent.tab();

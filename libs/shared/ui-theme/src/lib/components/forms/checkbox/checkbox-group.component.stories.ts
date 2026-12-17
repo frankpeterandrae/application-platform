@@ -4,12 +4,13 @@
  */
 
 import { JsonPipe } from '@angular/common';
-import { Component, effect, input, output } from '@angular/core';
+import { Component, computed, effect, input, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
 import { CheckboxColorDefinition } from '../../../enums';
+import { expectedText, storyText } from '../../../story-text';
 
 import type { CheckboxConfig } from './checkbox-config.model';
 import { CheckboxGroupComponent } from './checkbox-group.component';
@@ -54,22 +55,26 @@ const colorCheckboxes: CheckboxConfig[] = Object.values(CheckboxColorDefinition)
 		<div class="fpa-flex fpa-flex-column fpa-gap-1">
 			@if (useReactiveForms()) {
 				<theme-checkbox-group
-					[label]="label()"
-					[checkboxes]="checkboxes()"
+					[label]="text(label())"
+					[checkboxes]="localizedOptions()"
 					[formControl]="control"
 					(changeCheckbox)="changeCheckbox.emit($event)"
 				/>
 
 				@if (showFormState()) {
 					<div class="fpa-small">
-						<p>Value: {{ control.value | json }}</p>
-						<p>Valid: {{ control.valid }}</p>
-						<p>Touched: {{ control.touched }}</p>
-						<p>Disabled: {{ control.disabled }}</p>
+						<p>{{ text('Value') }}: {{ control.value | json }}</p>
+						<p>{{ text('Valid') }}: {{ text(control.valid ? 'true' : 'false') }}</p>
+						<p>{{ text('Touched') }}: {{ text(control.touched ? 'true' : 'false') }}</p>
+						<p>{{ text('Disabled') }}: {{ text(control.disabled ? 'true' : 'false') }}</p>
 					</div>
 				}
 			} @else {
-				<theme-checkbox-group [label]="label()" [checkboxes]="checkboxes()" (changeCheckbox)="changeCheckbox.emit($event)" />
+				<theme-checkbox-group
+					[label]="text(label())"
+					[checkboxes]="localizedOptions()"
+					(changeCheckbox)="changeCheckbox.emit($event)"
+				/>
 			}
 		</div>
 	`,
@@ -81,6 +86,8 @@ const colorCheckboxes: CheckboxConfig[] = Object.values(CheckboxColorDefinition)
 	`
 })
 class CheckboxGroupStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('checkbox');
 	public readonly label = input('Options');
 	public readonly checkboxes = input<CheckboxConfig[]>([]);
 
@@ -96,6 +103,10 @@ class CheckboxGroupStoryHostComponent {
 		nonNullable: true
 	});
 
+	/** @ignore */
+	protected readonly localizedOptions = computed(() =>
+		this.checkboxes().map((option) => ({ ...option, label: this.text(option.label) }))
+	);
 	constructor() {
 		effect(() => {
 			this.control.setValue([...this.initialValue()], {
@@ -345,9 +356,10 @@ export const ReactiveForms: Story = {
 			}
 		}
 	},
-	play: async ({ canvas, userEvent, args, step }) => {
+	play: async ({ canvas, userEvent, args, step, globals }) => {
+		const local = expectedText(globals);
 		const group = canvas.getByRole('group', {
-			name: 'Options'
+			name: local('Options', 'Optionen')
 		});
 
 		const optionA = canvas.getByRole('checkbox', {
@@ -364,8 +376,8 @@ export const ReactiveForms: Story = {
 			await expect(optionA).not.toBeChecked();
 			await expect(optionB).not.toBeChecked();
 
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
-			await expect(canvas.getByText('Touched: false')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
+			await expect(canvas.getByText(local('Touched: false', 'Berührt: nein'))).toBeVisible();
 		});
 
 		await step('Select the first option using the keyboard', async () => {
@@ -376,8 +388,8 @@ export const ReactiveForms: Story = {
 			await userEvent.keyboard(' ');
 
 			await expect(optionA).toBeChecked();
-			await expect(canvas.getByText('Valid: true')).toBeVisible();
-			await expect(canvas.getByText('Value: [ "a" ]')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: true', 'Gültig: ja'))).toBeVisible();
+			await expect(canvas.getByText(local('Value: [ "a" ]', 'Wert: [ "a" ]'))).toBeVisible();
 
 			await expect(args.changeCheckbox).toHaveBeenLastCalledWith({
 				...defaultCheckboxes[0],
@@ -395,7 +407,7 @@ export const ReactiveForms: Story = {
 			await expect(optionA).toBeChecked();
 			await expect(optionB).toBeChecked();
 
-			await expect(canvas.getByText('Value: [ "a", "b" ]')).toBeVisible();
+			await expect(canvas.getByText(local('Value: [ "a", "b" ]', 'Wert: [ "a", "b" ]'))).toBeVisible();
 		});
 
 		await step('Remove the selected values', async () => {
@@ -405,14 +417,14 @@ export const ReactiveForms: Story = {
 			await expect(optionA).not.toBeChecked();
 			await expect(optionB).not.toBeChecked();
 
-			await expect(canvas.getByText('Value: []')).toBeVisible();
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
+			await expect(canvas.getByText(local('Value: []', 'Wert: []'))).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
 		});
 
 		await step('Verify the touched form state', async () => {
 			await userEvent.tab();
 
-			await expect(canvas.getByText('Touched: true')).toBeVisible();
+			await expect(canvas.getByText(local('Touched: true', 'Berührt: ja'))).toBeVisible();
 		});
 	}
 };

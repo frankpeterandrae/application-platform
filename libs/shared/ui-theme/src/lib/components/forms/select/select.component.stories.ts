@@ -4,10 +4,12 @@
  */
 
 import { JsonPipe } from '@angular/common';
-import { Component, effect, input } from '@angular/core';
+import { Component, computed, effect, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, within } from 'storybook/test';
+
+import { expectedText, storyText } from '../../../story-text';
 
 import { SelectComponent, type SelectOption, type SelectValue } from './select.component';
 
@@ -45,8 +47,8 @@ const countryOptions: SelectOption<string>[] = [
 		<div class="fpa-flex fpa-flex-column fpa-gap-1">
 			<theme-select
 				[id]="id()"
-				[label]="label()"
-				[options]="options()"
+				[label]="text(label())"
+				[options]="localizedOptions()"
 				[emptySelection]="emptySelection()"
 				[multiple]="multiple()"
 				[isDynamic]="isDynamic()"
@@ -56,10 +58,10 @@ const countryOptions: SelectOption<string>[] = [
 
 			@if (showFormState()) {
 				<div class="fpa-small">
-					<p>Value: {{ control.value | json }}</p>
-					<p>Valid: {{ control.valid }}</p>
-					<p>Touched: {{ control.touched }}</p>
-					<p>Disabled: {{ control.disabled }}</p>
+					<p>{{ text('Value') }}: {{ control.value | json }}</p>
+					<p>{{ text('Valid') }}: {{ text(control.valid ? 'true' : 'false') }}</p>
+					<p>{{ text('Touched') }}: {{ text(control.touched ? 'true' : 'false') }}</p>
+					<p>{{ text('Disabled') }}: {{ text(control.disabled ? 'true' : 'false') }}</p>
 				</div>
 			}
 		</div>
@@ -73,6 +75,8 @@ const countryOptions: SelectOption<string>[] = [
 	`
 })
 class SelectStoryHostComponent {
+	/** @ignore */
+	protected readonly text = storyText('select');
 	public readonly id = input('storybook-select');
 	public readonly label = input('Select Country');
 	public readonly options = input<SelectOption<string>[]>([]);
@@ -92,6 +96,8 @@ class SelectStoryHostComponent {
 		nonNullable: true
 	});
 
+	/** @ignore */
+	protected readonly localizedOptions = computed(() => this.options().map((option) => ({ ...option, label: this.text(option.label) })));
 	constructor() {
 		effect(() => {
 			const value = this.initialValue();
@@ -284,9 +290,10 @@ export const MultipleSelection: Story = {
 			}
 		}
 	},
-	play: async ({ canvas, canvasElement, userEvent, step }) => {
+	play: async ({ canvas, canvasElement, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const trigger = canvas.getByRole('combobox', {
-			name: 'Select Country'
+			name: local('Select Country', 'Land auswählen')
 		});
 
 		const document = within(canvasElement.ownerDocument.body);
@@ -297,11 +304,11 @@ export const MultipleSelection: Story = {
 		const options = within(listbox);
 
 		const germany = options.getByRole('option', {
-			name: 'Germany'
+			name: local('Germany', 'Deutschland')
 		});
 
 		const france = options.getByRole('option', {
-			name: 'France'
+			name: local('France', 'Frankreich')
 		});
 
 		await step('Verify multiple selection semantics', async () => {
@@ -316,11 +323,11 @@ export const MultipleSelection: Story = {
 
 			await expect(france).toHaveAttribute('aria-selected', 'true');
 
-			await expect(trigger).toHaveTextContent('Germany, France');
+			await expect(trigger).toHaveTextContent(local('Germany, France', 'Deutschland, Frankreich'));
 
 			await expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
-			await expect(canvas.getByText('Value: [ "de", "fr" ]')).toBeVisible();
+			await expect(canvas.getByText(local('Value: [ "de", "fr" ]', 'Wert: [ "de", "fr" ]'))).toBeVisible();
 		});
 
 		await step('Remove one selected country', async () => {
@@ -328,9 +335,9 @@ export const MultipleSelection: Story = {
 
 			await expect(germany).toHaveAttribute('aria-selected', 'false');
 
-			await expect(trigger).toHaveTextContent('France');
+			await expect(trigger).toHaveTextContent(local('France', 'Frankreich'));
 
-			await expect(canvas.getByText('Value: [ "fr" ]')).toBeVisible();
+			await expect(canvas.getByText(local('Value: [ "fr" ]', 'Wert: [ "fr" ]'))).toBeVisible();
 		});
 
 		await step('Close the option list', async () => {
@@ -401,9 +408,10 @@ export const KeyboardNavigation: Story = {
 		emptySelection: false,
 		showFormState: true
 	},
-	play: async ({ canvas, canvasElement, userEvent, step }) => {
+	play: async ({ canvas, canvasElement, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const trigger = canvas.getByRole('combobox', {
-			name: 'Select Country'
+			name: local('Select Country', 'Land auswählen')
 		});
 
 		const document = within(canvasElement.ownerDocument.body);
@@ -430,7 +438,7 @@ export const KeyboardNavigation: Story = {
 			await userEvent.keyboard('{End}');
 
 			const spain = options.getByRole('option', {
-				name: 'Spain'
+				name: local('Spain', 'Spanien')
 			});
 
 			await expect(trigger).toHaveAttribute('aria-activedescendant', spain.id);
@@ -440,7 +448,7 @@ export const KeyboardNavigation: Story = {
 			await userEvent.keyboard('{Home}');
 
 			const germany = options.getByRole('option', {
-				name: 'Germany'
+				name: local('Germany', 'Deutschland')
 			});
 
 			await expect(trigger).toHaveAttribute('aria-activedescendant', germany.id);
@@ -450,14 +458,14 @@ export const KeyboardNavigation: Story = {
 			await userEvent.keyboard('{ArrowDown}');
 
 			const unitedStates = options.getByRole('option', {
-				name: 'United States'
+				name: local('United States', 'Vereinigte Staaten')
 			});
 
 			await expect(trigger).toHaveAttribute('aria-activedescendant', unitedStates.id);
 
 			await userEvent.keyboard('{Enter}');
 
-			await expect(trigger).toHaveTextContent('United States');
+			await expect(trigger).toHaveTextContent(local('United States', 'Vereinigte Staaten'));
 
 			await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
@@ -470,7 +478,7 @@ export const KeyboardNavigation: Story = {
 
 			await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
-			await expect(trigger).toHaveTextContent('United States');
+			await expect(trigger).toHaveTextContent(local('United States', 'Vereinigte Staaten'));
 		});
 
 		await step('Leave the select using Tab', async () => {
@@ -478,7 +486,7 @@ export const KeyboardNavigation: Story = {
 
 			await expect(trigger).not.toHaveFocus();
 
-			await expect(canvas.getByText('Touched: true')).toBeVisible();
+			await expect(canvas.getByText(local('Touched: true', 'Berührt: ja'))).toBeVisible();
 		});
 	}
 };
@@ -489,15 +497,16 @@ export const ReactiveForms: Story = {
 		showFormState: true,
 		emptySelection: true
 	},
-	play: async ({ canvas, canvasElement, userEvent, step }) => {
+	play: async ({ canvas, canvasElement, userEvent, step, globals }) => {
+		const local = expectedText(globals);
 		const trigger = canvas.getByRole('combobox', {
-			name: 'Select Country'
+			name: local('Select Country', 'Land auswählen')
 		});
 
 		const document = within(canvasElement.ownerDocument.body);
 
 		await step('Verify the initial invalid state', async () => {
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
 		});
 
 		await step('Select a country', async () => {
@@ -507,15 +516,15 @@ export const ReactiveForms: Story = {
 
 			await userEvent.click(
 				within(listbox).getByRole('option', {
-					name: 'Germany'
+					name: local('Germany', 'Deutschland')
 				})
 			);
 
-			await expect(trigger).toHaveTextContent('Germany');
+			await expect(trigger).toHaveTextContent(local('Germany', 'Deutschland'));
 
-			await expect(canvas.getByText('Value: "de"')).toBeVisible();
+			await expect(canvas.getByText(local('Value: "de"', 'Wert: "de"'))).toBeVisible();
 
-			await expect(canvas.getByText('Valid: true')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: true', 'Gültig: ja'))).toBeVisible();
 		});
 
 		await step('Clear the current selection', async () => {
@@ -523,9 +532,9 @@ export const ReactiveForms: Story = {
 			await userEvent.keyboard('{Home}');
 			await userEvent.keyboard('{Enter}');
 
-			await expect(canvas.getByText('Valid: false')).toBeVisible();
+			await expect(canvas.getByText(local('Valid: false', 'Gültig: nein'))).toBeVisible();
 
-			await expect(trigger).not.toHaveTextContent('Germany');
+			await expect(trigger).not.toHaveTextContent(local('Germany', 'Deutschland'));
 
 			await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 		});
