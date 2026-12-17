@@ -7,9 +7,10 @@
 	@if (searchable()) {
 		<div class="fpa-flex-0 fpa-p-1">
 			<theme-input
-				[label]="'Navigation durchsuchen'"
-				[placeholder]="'Suchen ...'"
-				[type]="'search'"
+				[id]="searchInputId"
+				[label]="searchLabel()"
+				[placeholder]="searchPlaceholder()"
+				type="search"
 				(valueChange)="updateSearchTerm($event)"
 			/>
 		</div>

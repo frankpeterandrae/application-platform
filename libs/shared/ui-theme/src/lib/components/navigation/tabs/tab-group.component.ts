@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { Component, contentChildren, effect } from '@angular/core';
+import { Component, contentChildren, effect, ElementRef, viewChildren } from '@angular/core';
 
 import { CardComponent } from '../../layout/card/card.component';
 
@@ -20,19 +20,66 @@ import { TabComponent } from './tab.component';
 export class TabGroupComponent {
 	protected readonly tabs = contentChildren(TabComponent);
 
+	private readonly tabButtons = viewChildren<ElementRef<HTMLButtonElement>>('tabButton');
+
 	private readonly initializeActiveTab = effect(() => {
 		const allTabs = this.tabs();
 
-		if (allTabs.length > 0 && !allTabs.some((tab) => tab.active)) {
-			this.selectTab(allTabs[0]);
+		if (!allTabs.length) {
+			return;
+		}
+
+		const activeTabs = allTabs.filter((tab) => tab.active());
+
+		if (activeTabs.length !== 1) {
+			this.selectTab(activeTabs[0] ?? allTabs[0]);
 		}
 	});
 
 	protected selectTab(tab: TabComponent): void {
 		this.tabs().forEach((currentTab) => {
-			currentTab.active = false;
+			currentTab.active.set(currentTab === tab);
 		});
+	}
 
-		tab.active = true;
+	protected navigateTabs(event: KeyboardEvent, currentIndex: number): void {
+		const tabs = this.tabs();
+		const count = tabs.length;
+
+		if (!count) {
+			return;
+		}
+
+		let nextIndex: number;
+
+		switch (event.key) {
+			case ' ':
+				nextIndex = currentIndex;
+				break;
+
+			case 'ArrowRight':
+				nextIndex = (currentIndex + 1) % count;
+				break;
+
+			case 'ArrowLeft':
+				nextIndex = (currentIndex - 1 + count) % count;
+				break;
+
+			case 'Home':
+				nextIndex = 0;
+				break;
+
+			case 'End':
+				nextIndex = count - 1;
+				break;
+
+			default:
+				return;
+		}
+
+		event.preventDefault();
+
+		this.selectTab(tabs[nextIndex]);
+		this.tabButtons()[nextIndex]?.nativeElement.focus();
 	}
 }

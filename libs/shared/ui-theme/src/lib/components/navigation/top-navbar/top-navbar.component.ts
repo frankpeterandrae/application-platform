@@ -4,7 +4,7 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, inject, input } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { ColorDefinition } from '../../../enums';
@@ -27,6 +27,7 @@ export class TopNavbarComponent {
 	 * Array of menu items to be displayed in the navigation bar.
 	 */
 	public menuItems = input.required<MenuItem[]>();
+	private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
 	protected readonly ColorDefinition = ColorDefinition;
 
@@ -40,8 +41,10 @@ export class TopNavbarComponent {
 		this.showDropdown = {};
 	}
 
-	@HostListener('document:mousedown')
-	protected onDocMouseDown(): void {
-		this.resetDropdowns();
+	@HostListener('document:mousedown', ['$event'])
+	protected onDocMouseDown(event: MouseEvent): void {
+		if (event.target instanceof Node && !this.elementRef.nativeElement.contains(event.target)) {
+			this.resetDropdowns();
+		}
 	}
 }

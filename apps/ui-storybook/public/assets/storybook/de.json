@@ -183,5 +183,39 @@
 		"small": "Klein",
 		"medium": "Mittel",
 		"large": "Groß"
+	},
+	"pagination": {
+		"label": "Seitennavigation"
+	},
+	"sidebar": {
+		"dashboard": "Dashboard",
+		"projects": "Projekte",
+		"settings": "Einstellungen",
+		"information": "Information",
+		"pageContent": "Seiteninhalt",
+		"dashboardPage": "Willkommen im Dashboard.",
+		"projectsPage": "Verwalte deine Projekte.",
+		"settingsPage": "Verwalte deine Einstellungen.",
+		"menuItem": "Menüeintrag"
+	},
+	"tabs": {
+		"overview": "Übersicht",
+		"details": "Details",
+		"settings": "Einstellungen",
+		"information": "Information",
+		"history": "Verlauf",
+		"statistics": "Statistiken",
+		"documents": "Dokumente",
+		"permissions": "Berechtigungen",
+		"overviewContent": "Allgemeine Informationen zum Projekt.",
+		"detailsContent": "Zusätzliche Projektinformationen und Details.",
+		"settingsContent": "Konfiguriere deine Projekteinstellungen.",
+		"longOverview": "Allgemeine Projektinformationen",
+		"longDetails": "Detaillierte Projektkonfiguration",
+		"longSettings": "Erweiterte Anwendungseinstellungen",
+		"features": "Verfügbare Funktionen",
+		"themeSupport": "Theme-Unterstützung",
+		"languageSwitching": "Sprachwechsel",
+		"accessibleComponents": "Barrierefreie Komponenten"
 	}
 }

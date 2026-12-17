@@ -15,6 +15,12 @@ export const i18nTextModules = {
 			lbl: {
 				CloseNotification: 'shared-ui-theme.NotificationContainer.lbl.CloseNotification'
 			}
+		},
+		Sidebar: {
+			lbl: {
+				Search: 'shared-ui-theme.Sidebar.lbl.Search',
+				SearchPlaceholder: 'shared-ui-theme.Sidebar.lbl.SearchPlaceholder'
+			}
 		}
 	}
 };

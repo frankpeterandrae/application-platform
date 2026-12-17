@@ -183,5 +183,39 @@
 		"small": "Small",
 		"medium": "Medium",
 		"large": "Large"
+	},
+	"pagination": {
+		"label": "Pagination"
+	},
+	"sidebar": {
+		"dashboard": "Dashboard",
+		"projects": "Projects",
+		"settings": "Settings",
+		"information": "Information",
+		"pageContent": "Page content",
+		"dashboardPage": "Welcome to the dashboard.",
+		"projectsPage": "Manage your projects.",
+		"settingsPage": "Manage your settings.",
+		"menuItem": "Menu item"
+	},
+	"tabs": {
+		"overview": "Overview",
+		"details": "Details",
+		"settings": "Settings",
+		"information": "Information",
+		"history": "History",
+		"statistics": "Statistics",
+		"documents": "Documents",
+		"permissions": "Permissions",
+		"overviewContent": "General information about the project.",
+		"detailsContent": "Additional project information and details.",
+		"settingsContent": "Configure your project preferences.",
+		"longOverview": "General project information",
+		"longDetails": "Detailed project configuration",
+		"longSettings": "Advanced application settings",
+		"features": "Available features",
+		"themeSupport": "Theme support",
+		"languageSwitching": "Language switching",
+		"accessibleComponents": "Accessible components"
 	}
 }

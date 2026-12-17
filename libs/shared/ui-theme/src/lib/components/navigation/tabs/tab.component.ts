@@ -3,10 +3,10 @@
  * All rights reserved.
  */
 
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 
 /**
- *  Displays the content of a single tab when active.
+ * Displays the content of a single tab when active.
  */
 @Component({
 	selector: 'theme-tab',
@@ -15,8 +15,8 @@ import { Component, input } from '@angular/core';
 })
 export class TabComponent {
 	/** Tab label shown in the tab header. */
-	public label = input.required<string>();
+	public readonly label = input.required<string>();
 
 	/** Whether this tab is currently active. */
-	public active = false;
+	public readonly active = signal(false);
 }

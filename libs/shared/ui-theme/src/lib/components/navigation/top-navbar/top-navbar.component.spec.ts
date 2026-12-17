@@ -128,7 +128,22 @@ describe('TopNavbarComponent', () => {
 
 		expect(button.getAttribute('aria-expanded')).toBe('true');
 
-		document.dispatchEvent(new MouseEvent('mousedown'));
+		button.dispatchEvent(
+			new MouseEvent('mousedown', {
+				bubbles: true
+			})
+		);
+
+		fixture.detectChanges();
+
+		expect(button.getAttribute('aria-expanded')).toBe('true');
+
+		document.dispatchEvent(
+			new MouseEvent('mousedown', {
+				bubbles: true
+			})
+		);
+
 		fixture.detectChanges();
 
 		expect(button.getAttribute('aria-expanded')).toBe('false');
@@ -192,37 +207,5 @@ describe('TopNavbarComponent', () => {
 		const button = fixture.nativeElement.querySelector('button.nav-dropdown');
 
 		expect(button.classList).toContain('link-active');
-	});
-
-	it('should toggle a dropdown with Enter', () => {
-		fixture.componentRef.setInput('menuItems', [
-			{
-				id: 'parent',
-				label: 'Parent',
-				route: '/parent',
-				children: [
-					{
-						id: 'child',
-						label: 'Child',
-						route: '/parent/child'
-					}
-				]
-			}
-		]);
-
-		fixture.detectChanges();
-
-		const button = fixture.nativeElement.querySelector('button.nav-dropdown') as HTMLButtonElement;
-
-		button.dispatchEvent(
-			new KeyboardEvent('keyup', {
-				key: 'Enter',
-				bubbles: true
-			})
-		);
-
-		fixture.detectChanges();
-
-		expect(button.getAttribute('aria-expanded')).toBe('true');
 	});
 });

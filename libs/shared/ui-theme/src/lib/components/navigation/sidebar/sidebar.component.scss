@@ -22,6 +22,8 @@ nav {
 				text-align: left;
 				text-decoration: none;
 				color: inherit;
+				font: inherit;
+				box-sizing: border-box;
 
 				&:hover {
 					background-color: var(--fpa-hover);

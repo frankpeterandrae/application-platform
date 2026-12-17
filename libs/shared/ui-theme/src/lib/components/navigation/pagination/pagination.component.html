@@ -11,7 +11,7 @@
 			[disabled]="pageIndex() <= 0"
 			(buttonClick)="pageChange.emit(pageIndex() - 1)"
 		/>
-		<span>{{ pageIndex() + 1 }} / {{ pageCount() }}</span>
+		<span aria-live="polite" aria-atomic="true"> {{ pageIndex() + 1 }} / {{ pageCount() }} </span>
 		<theme-button
 			[color]="buttonColor"
 			[buttonText]="nextLabel()"

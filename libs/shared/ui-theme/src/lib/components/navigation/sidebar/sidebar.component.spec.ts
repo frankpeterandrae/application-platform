@@ -138,12 +138,14 @@ describe('SidebarComponent', () => {
 		expect(fixture.nativeElement.querySelectorAll('.menu-item')).toHaveLength(2);
 	});
 
-	it('should ignore signal labels while filtering', () => {
+	it('should filter reactive menu labels and react to label changes', () => {
+		const dynamicLabel = signal('Dynamic');
+
 		fixture.componentRef.setInput('searchable', true);
 		fixture.componentRef.setInput('menuItems', [
 			{
 				id: 'dynamic',
-				label: signal('Dynamic')
+				label: dynamicLabel
 			},
 			{
 				id: 'sol',
@@ -155,12 +157,27 @@ describe('SidebarComponent', () => {
 
 		const searchInput = fixture.debugElement.query(By.directive(InputComponent)).componentInstance as InputComponent;
 
-		searchInput.valueChange.emit('sol');
+		searchInput.valueChange.emit('DYNAMIC');
 		fixture.detectChanges();
 
-		const items = fixture.nativeElement.querySelectorAll('.menu-item');
+		let items = fixture.nativeElement.querySelectorAll('.menu-item');
 
 		expect(items).toHaveLength(1);
-		expect(items[0].textContent).toContain('Sol');
+		expect(items[0].textContent).toContain('Dynamic');
+
+		dynamicLabel.set('Updated');
+		fixture.detectChanges();
+
+		items = fixture.nativeElement.querySelectorAll('.menu-item');
+
+		expect(items).toHaveLength(0);
+
+		searchInput.valueChange.emit('updated');
+		fixture.detectChanges();
+
+		items = fixture.nativeElement.querySelectorAll('.menu-item');
+
+		expect(items).toHaveLength(1);
+		expect(items[0].textContent).toContain('Updated');
 	});
 });
