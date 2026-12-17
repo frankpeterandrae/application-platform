@@ -131,8 +131,57 @@
 		"bottomCenter": "Unten mittig",
 		"bottomRight": "Unten rechts"
 	},
-	"smoke": {
-		"works": "Storybook funktioniert!",
-		"active": "Aktive Sprache"
+	"card": {
+		"standardTitle": "Standardkarte",
+		"standardDescription": "Karten gruppieren zusammengehörige Informationen in einem klar abgegrenzten Bereich und erleichtern das Erfassen von Inhalten.",
+		"invertedTitle": "Invertierte Karte",
+		"invertedDescription": "Diese Karte verwendet eine alternative Hintergrundfarbe zur visuellen Abgrenzung und Hervorhebung.",
+		"projectOverview": "Projektübersicht",
+		"projectDescription": "Die Anwendung bietet eine Sammlung wiederverwendbarer Komponenten zur Erstellung einheitlicher Benutzeroberflächen.",
+		"availableFeatures": "Verfügbare Funktionen",
+		"themeSupport": "Theme-Unterstützung",
+		"languageSwitching": "Sprachwechsel",
+		"accessibleComponents": "Barrierefreie Komponenten",
+		"responsiveLayouts": "Responsive Layouts",
+		"mixedDescription": "Karten können unterschiedliche Arten von Inhalten ohne zusätzliche Konfiguration enthalten.",
+		"projectDetails": "Projektdetails",
+		"projectDetailsDescription": "Zusätzliche Informationen zu diesem Projekt.",
+		"moreInformation": "Weitere Informationen",
+		"interactiveDescription": "Die Karte unterstützt interaktive projizierte Inhalte."
+	},
+	"header": {
+		"home": "Startseite",
+		"about": "Über uns",
+		"services": "Dienstleistungen",
+		"contact": "Kontakt",
+		"pageContent": "Seiteninhalt",
+		"homePage": "Willkommen auf der Startseite.",
+		"servicesPage": "Willkommen auf der Dienstleistungsseite.",
+		"contactPage": "Willkommen auf der Kontaktseite."
+	},
+	"footer": {
+		"legalNotice": "Impressum",
+		"privacyPolicy": "Datenschutzerklärung"
+	},
+	"imageLoader": {
+		"exampleAlt": "Beispielbild zur Demonstration",
+		"responsiveAlt": "Responsives Beispielbild",
+		"lazyAlt": "Verzögert geladenes Beispielbild",
+		"missingAlt": "Nicht verfügbares Beispielbild",
+		"scrollInstruction": "Nach unten scrollen, um das Bild zu laden.",
+		"emptyAlt": "Bild ohne Bildquelle"
+	},
+	"paintSwatch": {
+		"solidColor": "Einzelfarbe",
+		"defaultPaint": "Standardfarbe",
+		"metallic": "Metallfarbe",
+		"ink": "Tinte",
+		"glaze": "Lasur",
+		"wash": "Tusche",
+		"technical": "Effektfarbe",
+		"withoutSecondaryColor": "Ohne Sekundärfarbe",
+		"small": "Klein",
+		"medium": "Mittel",
+		"large": "Groß"
 	}
 }
