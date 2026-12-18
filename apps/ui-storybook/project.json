@@ -30,6 +30,29 @@
 		"test-storybook": {
 			"cache": true,
 			"inputs": ["storybook", "^storybook", "storybookGlobals"]
+		},
+		"build-production": {
+			"executor": "nx:run-commands",
+			"dependsOn": ["build-storybook"],
+			"outputs": ["{workspaceRoot}/dist/production-storybook"],
+			"cache": false,
+			"options": {
+				"parallel": false,
+				"commands": [
+					{
+						"command": "shx rm -rf dist/production-storybook"
+					},
+					{
+						"command": "shx mkdir -p dist/production-storybook"
+					},
+					{
+						"command": "shx cp -r apps/ui-storybook/storybook-static/. dist/production-storybook/"
+					},
+					{
+						"command": "shx cp apps/ui-storybook/deployment/.htaccess dist/production-storybook/.htaccess"
+					}
+				]
+			}
 		}
 	}
 }

@@ -240,15 +240,17 @@ jobs:
 
       - name: Build Storybook
         if: ${{ inputs.mode == 'main' || steps.affected-storybook.outputs.has_storybook == 'true' }}
-        run: |
-          if [ "${{ inputs.mode }}" = "main" ]; then
-            npx nx run-many --target=build-storybook --all
-          else
-            npx nx affected \
-              --target=build-storybook \
-              --base='${{ steps.affected-base.outputs.base }}' \
-              --head='${{ inputs.head }}'
-          fi
+        run: npm exec -- nx run ui-storybook:build-production
+
+      - name: Upload Storybook production artifact
+        if: ${{ inputs.mode == 'main' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-production
+          path: dist/production-storybook/
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
 
       - name: Validate Sonar secrets
         if: ${{ inputs.run_sonar && (inputs.mode == 'main' || steps.affected.outputs.has_affected == 'true') }}

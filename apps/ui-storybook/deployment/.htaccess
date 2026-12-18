@@ -1,0 +1,17 @@
+# Use standard HTTP 404 responses
+ErrorDocument 404 default
+
+# Disable inherited expiration rules
+<IfModule mod_expires.c>
+    ExpiresActive Off
+</IfModule>
+
+# Revalidate cached Storybook resources
+<IfModule mod_headers.c>
+    <FilesMatch ".*">
+        Header onsuccess unset Cache-Control
+        Header always set Cache-Control "no-cache, must-revalidate"
+        Header onsuccess unset Expires
+        Header always unset Expires
+    </FilesMatch>
+</IfModule>

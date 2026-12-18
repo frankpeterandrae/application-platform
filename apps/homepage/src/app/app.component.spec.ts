@@ -71,4 +71,15 @@ describe('AppComponent', () => {
 
 		expect(Boolean(demoLink)).toBe(!environment.production);
 	});
+
+	it('should provide a link to Storybook in the shared footer', () => {
+		const footer = fixture.debugElement.query(By.directive(FooterComponent));
+		const element = footer.nativeElement as HTMLElement;
+
+		const expectedUrl = environment.production ? '/storybook/' : 'http://localhost:6006/';
+
+		const link = element.querySelector(`a[href="${expectedUrl}"]`);
+
+		expect(link?.textContent?.trim()).toBe('Storybook');
+	});
 });

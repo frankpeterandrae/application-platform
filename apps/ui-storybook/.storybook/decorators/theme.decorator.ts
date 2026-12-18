@@ -37,7 +37,7 @@ function applyTheme(theme: Theme): void {
 		document.head.appendChild(stylesheet);
 	}
 
-	const css = themes[theme];
+	const css = themes[theme].replace(/url\((\s*['"]?)\/assets\//g, 'url($1assets/');
 
 	if (stylesheet.textContent !== css) {
 		stylesheet.textContent = css;
