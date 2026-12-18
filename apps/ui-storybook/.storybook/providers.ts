@@ -17,7 +17,7 @@ export const storybookProviders: ApplicationConfig['providers'] = [
 	provideRouter([], withDisabledInitialNavigation()),
 	provideHttpClient(withXhr()),
 	provideFastSVG({
-		url: (path: string): string => (path.includes('/') ? `/assets/${path}.svg` : `/assets/theme/svg/${path}.svg`)
+		url: (path: string): string => (path.includes('/') ? `assets/${path}.svg` : `assets/theme/svg/${path}.svg`)
 	}),
 	provideTransloco({
 		config: createTranslocoConfig(false),

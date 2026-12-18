@@ -98,6 +98,8 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/impressum.json
+            storybook
+            storybook/**
       - name: Verify the deployed legal notice route and build version
         if: steps.current.outputs.deploy == 'true'
         env:
@@ -108,3 +110,97 @@ jobs:
         env:
           TAG: ${{ needs.version-apps.outputs.homepage_tag }}
         run: echo "Deployed $TAG at $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-storybook:
+    needs: [ ci, version-apps, deploy-homepage ]
+    if: >-
+      ${{
+        !cancelled() &&
+        needs.ci.result == 'success' &&
+        needs.version-apps.result == 'success' &&
+        (
+          needs.deploy-homepage.result == 'success' ||
+          needs.deploy-homepage.result == 'skipped'
+        )
+      }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: homepage-production
+      queue: max
+    environment: homepage-production
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Check whether the deployment was superseded
+        id: current
+        shell: bash
+        run: |
+          latest=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+
+          if [ "$latest" = "$GITHUB_SHA" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Deployment of $GITHUB_SHA superseded by $latest" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Download Storybook production artifact
+        if: steps.current.outputs.deploy == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: storybook-production
+          path: dist/production-storybook/
+
+      - name: Validate Storybook production package
+        if: steps.current.outputs.deploy == 'true'
+        run: |
+          test -f dist/production-storybook/.htaccess
+          test -f dist/production-storybook/index.html
+          test -f dist/production-storybook/iframe.html
+          test -f dist/production-storybook/index.json
+
+      - name: Upload Storybook to FTP server
+        if: steps.current.outputs.deploy == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: dist/production-storybook/
+          server-dir: /html/storybook/
+          state-name: .ftp-deploy-storybook-sync-state.json
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+
+      - name: Verify the deployed Storybook
+        if: steps.current.outputs.deploy == 'true'
+        run: |
+          BASE_URL="https://frankpeterandrae.de/storybook"
+          downloaded=$(mktemp)
+          trap 'rm -f "$downloaded"' EXIT
+
+          for file in index.html iframe.html index.json \
+            assets/i18n/en.json assets/i18n/de.json \
+            assets/storybook/en.json assets/storybook/de.json
+          do
+            curl --fail --silent --show-error --retry 3 \
+              --max-time 30 \
+              --header "Cache-Control: no-cache" \
+              "$BASE_URL/$file" --output "$downloaded"
+
+            cmp "dist/production-storybook/$file" "$downloaded"
+            echo "Verified $file"
+          done
+
+      - name: Record successful deployment
+        if: steps.current.outputs.deploy == 'true'
+        run: |
+          echo "Deployed Storybook at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

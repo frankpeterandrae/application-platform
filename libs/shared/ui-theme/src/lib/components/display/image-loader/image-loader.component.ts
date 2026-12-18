@@ -56,7 +56,7 @@ export class ImageLoaderComponent implements AfterViewInit, OnDestroy {
 			return '';
 		}
 
-		const url = new URL(src, this.document.location.origin);
+		const url = new URL(src, this.document.baseURI);
 		const pathname = url.pathname;
 		const extensionIndex = pathname.lastIndexOf('.');
 

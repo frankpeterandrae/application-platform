@@ -42,6 +42,7 @@ export class AppComponent implements OnInit {
 
 	protected readonly buildVersion = this.meta.getTag('name="homepage-version"')?.content ?? '';
 	protected readonly imprintLabel = translateSignal(i18nTextModules.homepage.AppComponent.footer.lbl.Imprint);
+	protected readonly storybookUrl = environment.production ? '/storybook/' : 'http://localhost:6006/';
 
 	private readonly homeLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.Home);
 	private readonly paintRackLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.PaintRack);

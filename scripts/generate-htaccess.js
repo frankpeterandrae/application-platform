@@ -83,6 +83,9 @@ RewriteEngine On
 # Set the base URL for all subsequent rules
 RewriteBase /
 
+# Exclude Storybook from the Homepage SPA routing
+RewriteRule ^storybook(?:/|$) - [L]
+
 # Redirect all requests for /php-api to the PHP server
 # RewriteEngine On
 # RewriteCond %{REQUEST_URI} ^/php-api/ [NC]
