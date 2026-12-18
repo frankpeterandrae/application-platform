@@ -4,13 +4,7 @@
  */
 
 import { Component, inject } from '@angular/core';
-import {
-	FooterComponent,
-	MenuItem,
-	SidebarComponent,
-	StatusIndicatorComponent,
-	ThemeModeSelectComponent
-} from '@application-platform/shared/ui-theme';
+import { FooterComponent, MenuItem, SidebarComponent, StatusIndicatorComponent } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
@@ -23,7 +17,7 @@ import { NfcStatusIndicatorService } from '../services/nfc-status-indicator.serv
 @Component({
 	selector: 'stream-dashboard-container',
 	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],
-	imports: [SidebarComponent, ThemeModeSelectComponent, FooterComponent, StatusIndicatorComponent],
+	imports: [SidebarComponent, FooterComponent, StatusIndicatorComponent],
 	templateUrl: './dashboard-container.component.html'
 })
 export class DashboardContainerComponent {

@@ -151,7 +151,6 @@
 				"apps/streamdeck/paint-selector-plugin/**/*",
 				"apps/streamdeck/yamaha-tsr700/**/*",
 				"apps/z21-server/**/*",
-				"libs/demo/demo-feature/**/*",
 				"libs/homepage/colour-rack/**/*",
 				"libs/homepage/homepage-feature/**/*",
 				"libs/shared/config/**/*",

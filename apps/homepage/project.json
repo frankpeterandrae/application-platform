@@ -38,11 +38,6 @@
 					},
 					{
 						"glob": "**/*",
-						"input": "libs/demo/demo-feature/src/assets",
-						"output": "assets/demo-feature"
-					},
-					{
-						"glob": "**/*",
 						"input": "libs/homepage/homepage-feature/src/assets",
 						"output": "assets/homepage-feature"
 					},

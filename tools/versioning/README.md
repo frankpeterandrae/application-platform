@@ -10,7 +10,6 @@ The initial tags already exist on `origin` at
 | Nx project               | Initial version |
 | ------------------------ | --------------- |
 | homepage                 | 0.22.0          |
-| demo                     | 0.14.0          |
 | php-api                  | 0.1.2           |
 | starmap                  | 0.14.0          |
 | stream-overlay-ui        | 0.8.0           |

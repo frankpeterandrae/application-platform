@@ -66,12 +66,6 @@ describe('AppComponent', () => {
 		expect(component.buildVersion()).toBe('');
 	});
 
-	it('shows the demo link in development', () => {
-		const demoLink = fixture.nativeElement.querySelector('nav a[href="/dev/demo"]');
-
-		expect(Boolean(demoLink)).toBe(!environment.production);
-	});
-
 	it('should provide a link to Storybook in the shared footer', () => {
 		const footer = fixture.debugElement.query(By.directive(FooterComponent));
 		const element = footer.nativeElement as HTMLElement;

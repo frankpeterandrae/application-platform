@@ -11,7 +11,6 @@ export enum Scopes {
 	THEME = 'theme/i18n',
 	COLOUR_RACK = 'colour-rack/i18n',
 	HOMEPAGE_FEATURE = 'homepage-feature/i18n',
-	DEMO_FEATURE = 'demo-feature/i18n',
 	STARMAP_MAP = 'map/i18n',
 	STARMAP_EDITOR = 'editor/i18n',
 	STREAM_OVERLAY = 'stream-overlay/i18n',
