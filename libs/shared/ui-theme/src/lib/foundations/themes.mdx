@@ -1,0 +1,154 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Themes" />
+
+# Themes
+
+The Application Platform Design System supports multiple
+application themes based on a shared set of semantic
+design tokens.
+
+Application themes define the visual identity of an
+application without changing the implementation of
+shared components.
+
+## Available themes
+
+| Application | Theme | Theme identifier |
+| --- | --- | --- |
+| Homepage | Slate & Teal | `homepage` |
+| Z21 | Carbon & Crimson | `z21` |
+| Stream-App | Carbon & Violet | `stream-overlay` |
+| Starmap | Graphite & Copper | `starmap` |
+
+## Color schemes
+
+Each application theme supports three color scheme settings.
+
+| Setting | Description |
+| --- | --- |
+| System | Follows the operating system preference |
+| Light | Explicitly selects the light color scheme |
+| Dark | Explicitly selects the dark color scheme |
+
+The application theme and color scheme can be selected
+independently.
+
+This results in eight explicit visual combinations across
+the four application themes.
+
+The System setting automatically selects the appropriate
+light or dark color scheme.
+
+## Semantic design tokens
+
+Shared components consume semantic CSS custom properties.
+
+A semantic token describes the purpose of a color rather
+than its actual value.
+
+```css
+.example {
+    color: var(--fpa-text);
+    background-color: var(--fpa-raised);
+    border: 1px solid var(--fpa-border);
+}
+```
+
+The resolved values depend on the active application theme
+and color scheme.
+
+### Semantic colors
+
+| Token | Purpose |
+| --- | --- |
+| `--fpa-primary` | Primary actions and emphasis |
+| `--fpa-info` | Informational states |
+| `--fpa-success` | Successful operations |
+| `--fpa-warning` | Warning states |
+| `--fpa-danger` | Error and destructive states |
+| `--fpa-disabled` | Disabled states |
+
+Use the semantic token that matches the meaning of the
+component or its current state.
+
+## Theme-aware components
+
+Components should not depend on a specific application theme.
+
+Avoid hardcoded colors in shared components:
+
+```css
+/* Avoid */
+.example {
+    color: #ffffff;
+    background-color: #168a8a;
+}
+```
+
+Use semantic theme tokens instead:
+
+```css
+/* Preferred */
+.example {
+    color: var(--fpa-on-accent);
+    background-color: var(--fpa-primary);
+}
+```
+
+The active theme determines the actual colors.
+
+## Color scheme selection
+
+Storybook applies explicit color scheme selections through
+the data-theme-mode attribute on the document root.
+
+```html
+<html data-theme-mode="light">
+```
+
+```html
+<html data-theme-mode="dark">
+```
+
+When the System setting is selected, the explicit attribute
+is removed and the system preference determines the
+color scheme.
+
+## Storybook integration
+
+The Storybook toolbar allows developers to select the
+application theme and color scheme independently.
+
+The selected application stylesheet is applied to the
+Storybook preview.
+
+The documentation container also adapts its own appearance
+to the selected color scheme.
+
+## Development guidelines
+
+- Use semantic CSS custom properties.
+- Reuse existing theme tokens and utility classes.
+- Avoid application-specific colors in shared components.
+- Avoid duplicating component styles for individual themes.
+- Verify text and icon contrast in both color schemes.
+- Ensure hover, focus and disabled states remain recognizable.
+- Test components with every supported application theme.
+- Do not communicate meaningful states through color alone.
+
+## Theme source files
+
+The application theme definitions are maintained in:
+
+`libs/shared/ui-theme/src/lib/theme/themes/`
+
+| Application | Stylesheet |
+| --- | --- |
+| Homepage | `homepage-theme.scss` |
+| Z21 | `z21-theme.scss` |
+| Stream-App | `stream-overlay.scss` |
+| Starmap | `starmap-theme.scss` |
+
+These stylesheets are the source of truth for application
+theme definitions.

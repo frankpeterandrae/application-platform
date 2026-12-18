@@ -24,14 +24,30 @@ const meta: Meta<CardComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Displays projected content inside a themed card. ' +
-					'Cards group related information and provide visual separation. ' +
-					'The inverted input switches between the surface and raised colors ' +
-					'of the active application theme. ' +
-					'Cards support arbitrary projected content, including text, ' +
-					'lists, forms and interactive components. ' +
-					'The card itself does not provide interactive behavior.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { CardComponent } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Groups related content using the active theme's surface colors.
+
+## Usage
+
+\`\`\`html
+<theme-card>
+  <h2 class="fpa-h3">Project details</h2>
+  <p class="fpa-paragraph">Project information</p>
+</theme-card>
+\`\`\`
+
+Set [inverted]="true" to use the raised surface. Content is projected; headings, forms and interactive controls remain the responsibility of the consuming component.
+
+## Accessibility
+
+Use appropriate heading levels and native interactive elements inside the card. The card itself is not an interactive control.
+				`
 			}
 		}
 	},

@@ -1,0 +1,123 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as IconStories from './icons.stories';
+
+<Meta of={IconStories} />
+
+# Icons
+
+The design system provides a shared collection of SVG icons.
+
+Icons are identified through the IconDefinition enum
+and rendered using ngx-fast-svg.
+
+## Icon catalog
+
+The catalog is generated from IconDefinition and
+automatically includes newly registered icons.
+
+Search by enum name or SVG resource path.
+
+Select an icon to copy its TypeScript reference
+to the clipboard.
+
+<Canvas of={IconStories.Catalog} />
+
+<Controls of={IconStories.Catalog} />
+
+## Usage
+
+Import the icon definition and SVG component.
+
+```typescript
+import { IconDefinition } from
+    '@application-platform/shared/ui-theme';
+
+import { FastSvgComponent } from
+    '@push-based/ngx-fast-svg';
+```
+
+Expose the icon definition to the Angular template.
+
+```typescript
+protected readonly IconDefinition = IconDefinition;
+```
+
+Render the selected icon.
+
+```html
+<fast-svg
+    [name]="IconDefinition.SEARCH"
+    [size]="'32'"
+/>
+```
+
+## Icon sizes
+
+Select an appropriate size based on the surrounding
+content and component.
+
+<Canvas of={IconStories.SmallIcons} />
+
+<Canvas of={IconStories.LargeIcons} />
+
+## Icon colors
+
+Use existing theme color utilities where supported
+by the SVG resource.
+
+```html
+<fast-svg
+    class="fpa-accent-text"
+    [name]="IconDefinition.SEARCH"
+    [size]="'24'"
+/>
+```
+
+Multicolored icons may define their own fill
+and stroke colors.
+
+## Icons in buttons
+
+The shared ButtonComponent supports icon-based
+and text-based actions.
+
+Use its public icon API rather than duplicating
+button styling and behavior.
+
+Icon-only buttons must provide a meaningful
+accessible name.
+
+## Accessibility
+
+Decorative icons should be hidden from assistive
+technologies.
+
+```html
+<fast-svg
+    [name]="IconDefinition.INFO"
+    [size]="'24'"
+    aria-hidden="true"
+/>
+```
+
+When an icon communicates information, provide
+an equivalent accessible text description.
+
+Do not rely exclusively on icon shape or color
+to communicate critical information.
+
+## Adding new icons
+
+1. Add the SVG resource to the shared UI theme assets.
+2. Register the resource in IconDefinition.
+3. Verify its appearance in light and dark color schemes.
+4. Verify its appearance at different sizes.
+5. Check the icon catalog.
+
+No additional catalog registration is required.
+
+## Source files
+
+- `enums/icon-definition.ts`
+- Shared UI theme SVG assets

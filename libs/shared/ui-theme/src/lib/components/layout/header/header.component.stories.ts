@@ -173,13 +173,32 @@ const meta: Meta<HeaderStoryHostComponent> = {
 		layout: 'fullscreen',
 		docs: {
 			description: {
-				component:
-					'Displays the application header with its primary navigation. ' +
-					'Navigation items are provided through the menuItems input ' +
-					'and rendered by the TopNavbarComponent. ' +
-					'Additional controls can be projected into the header. ' +
-					'The Storybook host provides isolated routing without ' +
-					'changing the actual browser location.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { HeaderComponent, LanguageToggleComponent, type MenuItem } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Displays application navigation through TopNavbarComponent and supports projected controls.
+
+## Navigation configuration
+
+\`\`\`typescript
+protected readonly menuItems: MenuItem[] = [
+  { id: 'home', label: 'Home', route: '/home' },
+  { id: 'about', label: 'About', children: [
+    { id: 'contact', label: 'Contact', route: '/contact' }
+  ] }
+];
+\`\`\`
+
+Configure matching Angular Router routes in the application. Use stable IDs and translated labels (strings or signals). Import LanguageToggleComponent if projecting a language switch; configure its translation service as described in its documentation.
+
+## Accessibility
+
+Provide meaningful navigation labels and keyboard-accessible projected controls. The showLanguageToggle and showPageContent controls are Storybook-only. See Top Navbar for navigation behavior.
+				`
 			},
 			source: {
 				code: `<theme-header [menuItems]="menuItems">

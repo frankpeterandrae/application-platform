@@ -6,10 +6,11 @@
 import { resolve } from 'node:path';
 
 import type { StorybookConfig } from '@storybook/angular-vite';
+import remarkGfm from 'remark-gfm';
 import { mergeConfig } from 'vite';
 
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import { createStorybookConfig, DynamicStorybookConfig } from '../../../tools/nx-plugins/storybook/src/storybook-config.ts';
+import { createStorybookConfig, DynamicStorybookConfig } from '../../../tools/nx-plugins/storybook/src/storybook-config';
 
 // Nx loads this file while building the graph. Resolve it only when Storybook applies the presets.
 let dynamicConfig: ReturnType<typeof createStorybookConfig> | undefined;
@@ -23,7 +24,20 @@ const config: StorybookConfig = {
 		}
 	},
 	stories: async () => (await getDynamicConfig()).stories,
-	addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
+	addons: [
+		{
+			name: '@storybook/addon-docs',
+			options: {
+				mdxPluginOptions: {
+					mdxCompileOptions: {
+						remarkPlugins: [remarkGfm]
+					}
+				}
+			}
+		},
+		'@storybook/addon-a11y',
+		'@storybook/addon-vitest'
+	],
 	viteFinal: (config) =>
 		mergeConfig(config, {
 			resolve: {

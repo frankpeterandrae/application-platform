@@ -1,0 +1,150 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+
+import * as SurfaceStories from './surfaces.stories';
+
+<Meta of={SurfaceStories} />
+
+# Surfaces
+
+Surfaces establish the visual hierarchy of an
+application through backgrounds, borders, rounded
+corners and elevation.
+
+## Surface hierarchy
+
+The design system distinguishes three primary
+surface levels.
+
+| Token | Purpose |
+| --- | --- |
+| `--fpa-background` | Application background |
+| `--fpa-surface` | Standard component surface |
+| `--fpa-raised` | Elevated or emphasized surface |
+
+<Canvas of={SurfaceStories.SurfaceHierarchy} />
+
+Surface utilities combine background and text colors.
+
+```html
+<div class="fpa-surface fpa-p-1">
+    Standard content
+
+    <div class="fpa-raised fpa-p-1">
+        Emphasized content
+    </div>
+</div>
+```
+
+## Explicit dark surfaces
+
+The dark-surface utility establishes a local dark
+color scheme by overriding semantic theme tokens.
+
+<Canvas of={SurfaceStories.DarkSurface} />
+
+```html
+<div class="fpa-dark-surface">
+    <div class="fpa-surface fpa-p-1">
+        Dark surface content
+    </div>
+</div>
+```
+
+The utility affects inherited theme tokens and
+the CSS color-scheme property.
+
+Combine it with a surface utility to apply
+the corresponding background and text colors.
+
+## Borders
+
+The design system provides individual border utilities.
+
+<Canvas of={SurfaceStories.Borders} />
+
+| Utility | Property |
+| --- | --- |
+| `fpa-border-top` | border-top: 1px solid |
+| `fpa-border-right` | border-right: 1px solid |
+| `fpa-border-bottom` | border-bottom: 1px solid |
+| `fpa-border-left` | border-left: 1px solid |
+
+## Themed borders
+
+Themed border utilities define the border color.
+
+They do not define border width or style.
+
+<Canvas of={SurfaceStories.ThemedBorders} />
+
+| Utility suffix | CSS token |
+| --- | --- |
+| primary | `--fpa-primary` |
+| secondary | `--fpa-border` |
+| secondary-hover | `--fpa-border` |
+| tertiary | `--fpa-text` |
+| success | `--fpa-success` |
+| warning | `--fpa-warning` |
+| error | `--fpa-danger` |
+| active | `--fpa-focus` |
+| active-disabled | `--fpa-disabled-text` |
+| info | `--fpa-info` |
+| disabled | `--fpa-disabled-text` |
+| divider | `--fpa-border` |
+| buttonbar-border | `--fpa-border` |
+
+```html
+<div class="fpa-border-bottom fpa-border-themed-divider">
+    Section
+</div>
+```
+
+## Border radius
+
+The design system defines two standard SCSS radius values.
+
+| SCSS variable | Value |
+| --- | --- |
+| `$border-radius-small` | 0.25rem |
+| `$border-radius` | 0.5rem |
+
+<Canvas of={SurfaceStories.BorderRadius} />
+
+Use the existing SCSS variables where available
+instead of introducing arbitrary radius values.
+
+## Elevation
+
+Elevation distinguishes emphasized surfaces
+from their surroundings.
+
+The box-shadow utility applies a predefined
+multi-layer shadow.
+
+<Canvas of={SurfaceStories.Elevation} />
+
+```html
+<div class="fpa-raised fpa-box-shadow fpa-p-1">
+    Elevated content
+</div>
+```
+
+The box-shadow utility also removes the border
+and applies the small border radius.
+
+## Guidelines
+
+- Use semantic surface colors.
+- Preserve sufficient contrast between text and surfaces.
+- Use borders to separate adjacent content.
+- Apply shadows consistently and sparingly.
+- Avoid excessive nesting of elevated surfaces.
+- Verify explicit dark surfaces in both global color schemes.
+
+## Source files
+
+- `theme/foundations/_colors.scss`
+- `theme/foundations/_theme-tokens.scss`
+- `theme/foundations/_border.scss`
+- `theme/foundations/_border-themed.scss`
+- `theme/base/_variables.scss`

@@ -37,6 +37,9 @@ export class ButtonComponent {
 	/** Flag to disable the button. */
 	public disabled = input<boolean>(false);
 
+	/** Text for the Aria Label. */
+	public ariaLabel = input<string | undefined>();
+
 	/** Type of the button (submit, reset, button). */
 	public type = input<'submit' | 'reset' | 'button'>('button');
 

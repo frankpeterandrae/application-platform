@@ -42,11 +42,13 @@ describe('DialogService', () => {
 		position: vi.fn()
 	};
 
+	const onClose = vi.fn();
 	const defaultData: DialogConfigModel<unknown> = {
 		componentData: undefined,
 		settings: {
 			title: 'Test Dialog',
-			type: DialogType.INFO
+			type: DialogType.INFO,
+			onClose
 		}
 	};
 
@@ -144,6 +146,7 @@ describe('DialogService', () => {
 
 			backdropClicks.next(new MouseEvent('click'));
 
+			expect(onClose).toHaveBeenCalledOnce();
 			expect(overlayRef.dispose).toHaveBeenCalledOnce();
 		});
 
@@ -158,6 +161,7 @@ describe('DialogService', () => {
 
 			backdropClicks.next(new MouseEvent('click'));
 
+			expect(onClose).toHaveBeenCalledOnce();
 			expect(overlayRef.dispose).toHaveBeenCalledOnce();
 		});
 
@@ -172,6 +176,7 @@ describe('DialogService', () => {
 
 			backdropClicks.next(new MouseEvent('click'));
 
+			expect(onClose).not.toHaveBeenCalled();
 			expect(overlayRef.dispose).not.toHaveBeenCalled();
 
 			expect(overlayRef.backdropClick).not.toHaveBeenCalled();

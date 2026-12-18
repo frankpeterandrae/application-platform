@@ -135,6 +135,7 @@ describe('ButtonComponent', () => {
 		fixture.componentRef.setInput('type', 'submit');
 		fixture.componentRef.setInput('ariaExpanded', true);
 		fixture.componentRef.setInput('ariaHaspopup', 'menu');
+		fixture.componentRef.setInput('ariaLabel', 'Open menu');
 
 		fixture.detectChanges();
 
@@ -143,6 +144,7 @@ describe('ButtonComponent', () => {
 		expect(button.type).toBe('submit');
 		expect(button.getAttribute('aria-expanded')).toBe('true');
 		expect(button.getAttribute('aria-haspopup')).toBe('menu');
+		expect(button.getAttribute('aria-label')).toBe('Open menu');
 	});
 
 	it('should emit keydown events', () => {

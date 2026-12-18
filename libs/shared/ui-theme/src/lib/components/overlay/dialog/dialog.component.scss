@@ -7,12 +7,18 @@
 	position: static;
 	margin: 0;
 	border: 0;
-}
+	box-sizing: border-box;
+	max-height: var(--dialog-max-height, 90dvh);
+	overflow: hidden;
 
-.dialog-dark-surface {
-	max-height: 90dvh;
+	header,
+	footer {
+		flex-shrink: 0;
+	}
 
 	.dialog-content {
+		flex: 1 1 auto;
+		min-height: 0;
 		overflow-y: auto;
 	}
 }

@@ -98,19 +98,4 @@ describe('TreeViewComponent', () => {
 
 		expect(emitSpy).toHaveBeenCalledWith(items[1]);
 	});
-
-	it('should open a folder with Enter', () => {
-		const folderButton = fixture.nativeElement.querySelector('.theme-tree-view-folder-header') as HTMLButtonElement;
-
-		folderButton.dispatchEvent(
-			new KeyboardEvent('keydown', {
-				key: 'Enter',
-				bubbles: true
-			})
-		);
-
-		fixture.detectChanges();
-
-		expect(fixture.nativeElement.textContent).toContain('File');
-	});
 });

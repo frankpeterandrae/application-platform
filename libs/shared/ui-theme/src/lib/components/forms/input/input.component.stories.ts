@@ -127,23 +127,47 @@ const meta: Meta<InputStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Reusable form input supporting native input types, ' +
-					'floating labels, optional icons and Angular Reactive Forms ' +
-					'through ControlValueAccessor. ' +
-					'Always provide a unique id to associate the label with the input. ' +
-					'The initialValue, formDisabled, required, minLength and ' +
-					'showFormState arguments belong to the Storybook host. ' +
-					'Numeric input values are emitted as strings.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { InputComponent } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+## Reactive Forms
+
+\`\`\`typescript
+protected readonly usernameControl = new FormControl('', {
+  nonNullable: true,
+  validators: [Validators.required, Validators.minLength(3)]
+});
+\`\`\`
+
+Import FormControl, ReactiveFormsModule and Validators from @angular/forms and add ReactiveFormsModule to the consuming component imports.
+
+## Numeric input
+
+\`\`\`html
+<theme-input id="quantity" label="Quantity" type="number"
+  [min]="0" [max]="100" [step]="1"
+  [formControl]="quantityControl" />
+\`\`\`
+
+Use a string FormControl for numeric input: user edits emit strings even with type="number". Convert and validate before using numeric application data. Native min, max and step do not replace Angular validators.
+
+## Form state and accessibility
+
+Initialize and reset through the FormControl; use disable() and enable() for form-level disabled state. The disabled input alone does not disable the FormControl. Prefer the form value over the optional valueChange event. Provide a unique id, meaningful translated label and accessible validation feedback. Placeholder text is not a label.
+
+The initialValue, formDisabled, required, minLength and showFormState controls are Storybook-only.
+				`
 			},
 			source: {
-				code: `<theme-input
-	[id]="'username'"
-	[label]="'Username'"
-	[placeholder]="'Enter your username'"
-	[formControl]="usernameControl"
-	(valueChange)="onValueChange($event)"
-/>`
+				language: 'html',
+				code: `<theme-input id="username" label="Username"
+	[formControl]="usernameControl" />`
 			}
 		}
 	},

@@ -4,33 +4,38 @@
   -->
 
 @for (item of items(); track item.id) {
-	<ng-container [ngTemplateOutlet]="root" [ngTemplateOutletContext]="{ item }"></ng-container>
+	<ng-container [ngTemplateOutlet]="root" [ngTemplateOutletContext]="{ item }" />
 }
 
 <ng-template #root let-item="item">
 	@if (isFolderItem(item)) {
-		<ng-container [ngTemplateOutlet]="folderTemplate" [ngTemplateOutletContext]="{ item }"></ng-container>
+		<ng-container [ngTemplateOutlet]="folderTemplate" [ngTemplateOutletContext]="{ item }" />
 	} @else {
-		<ng-container [ngTemplateOutlet]="leafTemplate" [ngTemplateOutletContext]="{ item }"></ng-container>
+		<ng-container [ngTemplateOutlet]="leafTemplate" [ngTemplateOutletContext]="{ item }" />
 	}
 </ng-template>
 
 <ng-template #folderTemplate let-item="item">
 	<div class="theme-tree-view-folder">
 		<button
+			type="button"
 			class="fpa-button-no-style theme-tree-view-folder-header"
 			[attr.aria-expanded]="isFolderOpen(item)"
 			(click)="toggleFolder(item)"
-			(keydown.enter)="$event.preventDefault(); toggleFolder(item)"
-			(keydown.space)="$event.preventDefault(); toggleFolder(item)"
 		>
-			<span class="theme-tree-view-folder-icon">{{ isFolderOpen(item) ? '📂' : '📁' }}</span>
-			<span class="theme-tree-view-folder-name">{{ item.label }}</span>
+			<span class="theme-tree-view-folder-icon" aria-hidden="true">
+				{{ isFolderOpen(item) ? '📂' : '📁' }}
+			</span>
+
+			<span class="theme-tree-view-folder-name">
+				{{ item.label }}
+			</span>
 		</button>
+
 		@if (isFolderOpen(item)) {
 			<div class="theme-tree-view-folder-children">
 				@for (child of item['children']; track child.id) {
-					<ng-container [ngTemplateOutlet]="root" [ngTemplateOutletContext]="{ item: child }"></ng-container>
+					<ng-container [ngTemplateOutlet]="root" [ngTemplateOutletContext]="{ item: child }" />
 				}
 			</div>
 		}
@@ -38,13 +43,11 @@
 </ng-template>
 
 <ng-template #leafTemplate let-item="item">
-	<button
-		class="fpa-button-no-style theme-tree-view-leaf"
-		(click)="selectLeaf(item)"
-		(keydown.enter)="$event.preventDefault(); selectLeaf(item)"
-		(keydown.space)="$event.preventDefault(); selectLeaf(item)"
-	>
-		<span class="theme-tree-view-leaf-icon">📄</span>
-		<span class="theme-tree-view-leaf-name">{{ item.label }}</span>
+	<button type="button" class="fpa-button-no-style theme-tree-view-leaf" (click)="selectLeaf(item)">
+		<span class="theme-tree-view-leaf-icon" aria-hidden="true"> 📄 </span>
+
+		<span class="theme-tree-view-leaf-name">
+			{{ item.label }}
+		</span>
 	</button>
 </ng-template>

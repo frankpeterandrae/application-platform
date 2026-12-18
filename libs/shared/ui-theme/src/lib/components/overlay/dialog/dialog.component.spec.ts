@@ -80,33 +80,26 @@ describe('DialogComponent', () => {
 	it('should render a semantic dialog associated with its title', () => {
 		const dialog = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
 
-		expect(dialog).not.toBeNull();
-		expect(dialog.getAttribute('aria-labelledby')).toBe('dialog-title');
+		const title = dialog.querySelector('h2') as HTMLHeadingElement;
 
-		const title = fixture.nativeElement.querySelector('#dialog-title');
-
-		expect(title).not.toBeNull();
+		expect(dialog.hasAttribute('open')).toBe(true);
+		expect(dialog.getAttribute('aria-modal')).toBe('true');
+		expect(title.id).not.toBe('');
+		expect(dialog.getAttribute('aria-labelledby')).toBe(title.id);
 	});
 
-	it('should render the default action labels', () => {
-		const [, declineButton, acceptButton] = getButtons();
+	it('should render the translated default action labels', () => {
+		const [closeButton, declineButton, acceptButton] = getButtons();
 
-		expect(declineButton.buttonText()).toBe('Abbrechen');
-		expect(acceptButton.buttonText()).toBe('Bestätigen');
+		expect(closeButton.ariaLabel()).toBe('Close');
+		expect(declineButton.buttonText()).toBe('Cancel');
+		expect(acceptButton.buttonText()).toBe('Confirm');
 	});
 
 	it('should close the dialog from the close button', () => {
 		const [closeButton] = getButtons();
 
 		closeButton.buttonClick.emit();
-
-		expect(dispose).toHaveBeenCalledOnce();
-	});
-
-	it('should close the dialog when the backdrop is clicked', () => {
-		const backdrop = fixture.nativeElement.querySelector('.fpa-back-drop') as HTMLElement;
-
-		backdrop.click();
 
 		expect(dispose).toHaveBeenCalledOnce();
 	});

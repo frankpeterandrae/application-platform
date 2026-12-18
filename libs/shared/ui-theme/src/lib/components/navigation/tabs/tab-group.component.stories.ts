@@ -125,14 +125,27 @@ const meta: Meta<TabsStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'The TabGroupComponent manages projected ' +
-					'TabComponent instances and displays the content ' +
-					'of the currently active tab. ' +
-					'Each tab requires a label and accepts arbitrary ' +
-					'projected content. The first tab is automatically ' +
-					'activated when no tab is selected. ' +
-					'Tabs support mouse and keyboard navigation.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { TabGroupComponent, TabComponent } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Manages projected tabs and their active state. Import both components.
+
+## Usage
+
+Project theme-tab elements directly into theme-tab-group. Each tab requires a label and can contain arbitrary Angular content. The first tab is activated when none is active; the group maintains one active tab when tabs exist.
+
+The active signal belongs to TabComponent; it is not an input or two-way model. The group has no public selected-index input or change output.
+
+## Accessibility
+
+Use meaningful translated tab labels. ArrowLeft and ArrowRight move between tabs and activate them; Home and End select the first and last tab. Space activates the focused tab. Keep projected controls accessible and avoid using tabs as a replacement for route navigation.
+
+The tabs, maxWidth and richContent controls are demonstration-host settings.
+				`
 			},
 			source: {
 				code: `<theme-tab-group>

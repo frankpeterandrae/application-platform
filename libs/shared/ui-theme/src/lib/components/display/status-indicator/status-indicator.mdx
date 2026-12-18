@@ -1,4 +1,3 @@
-
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 
 import * as StatusIndicatorStories from './status-indicator.stories';
@@ -13,64 +12,119 @@ footers and other user interfaces.
 The component is independent of application-specific services
 and does not interpret connection states or color meanings.
 
-## Default
+## Import
+
+```typescript
+import {
+    StatusIndicatorComponent
+} from '@application-platform/shared/ui-theme';
+```
+
+Add StatusIndicatorComponent to the imports of your
+Angular component.
+
+## Playground
 
 <Canvas of={StatusIndicatorStories.Active} />
 
-## Inputs
-
 <Controls of={StatusIndicatorStories.Active} />
 
-- `active`: Controls whether the LED is illuminated.
-- `color`: Defines the CSS color of the illuminated LED.
-- `label`: Optional visible, already translated status text.
-- `ariaLabel`: Accessible status description when no visible label is provided.
+## API
 
-## Usage
+| Input | Type | Default | Description |
+| --- | --- | --- | --- |
+| active | boolean | false | Whether the LED is illuminated |
+| color | string | ThemeColorDefinition.SUCCESS | CSS color of the active LED |
+| label | string | '' | Visible, already translated status description |
+| ariaLabel | string | '' | Accessible status description |
+
+## Reactive status
+
+The component receives its state from the surrounding
+application.
+
+Use signals or computed signals to derive the LED state,
+color and translated label from application data.
+
+```typescript
+import { computed, signal } from '@angular/core';
+import { translateSignal } from '@jsverse/transloco';
+
+protected readonly connected = signal(false);
+
+protected readonly connectedLabel =
+    translateSignal('connection.connected');
+
+protected readonly disconnectedLabel =
+    translateSignal('connection.disconnected');
+
+protected readonly connectionLabel = computed(() =>
+    this.connected()
+        ? this.connectedLabel()
+        : this.disconnectedLabel()
+);
+```
 
 ```html
 <theme-status-indicator
-  [active]="connected()"
-  color="var(--fpa-success)"
-  [label]="connectionLabel()"
+    [active]="connected()"
+    color="var(--fpa-success)"
+    [label]="connectionLabel()"
 />
 ```
 
-## Color and themes
+The translation keys in this example must be provided
+by the consuming application.
 
-Use existing theme tokens wherever possible:
+In a production application, the connection state should
+normally originate from the responsible application service.
 
-- `var(--fpa-success)`
-- `var(--fpa-warning)`
-- `var(--fpa-danger)`
-- `var(--fpa-info)`
+## Active and inactive states
 
-Custom CSS colors are also supported.
+### Active
+
+<Canvas of={StatusIndicatorStories.Active} />
+
+### Inactive
+
+<Canvas of={StatusIndicatorStories.Inactive} />
 
 The active color does not define whether the LED is on or off.
 
 When inactive, the LED uses neutral theme colors and has
 no glow effect.
 
-## Accessibility
+## Semantic colors
 
-The label must communicate the actual status without relying
-on the LED color.
+Use existing theme tokens wherever possible.
 
-Good labels:
-- Connected
-- Disconnected
-- Track power on
-- Track power off
+| Token | Intended meaning |
+| --- | --- |
+| var(--fpa-success) | Successful or operational state |
+| var(--fpa-warning) | Attention required |
+| var(--fpa-danger) | Error or critical state |
+| var(--fpa-info) | Informational state |
 
-Avoid labels that only describe the device:
-- NFC Reader
-- Track power
+### Warning
 
-The LED itself is decorative and hidden from assistive
-technologies.
+<Canvas of={StatusIndicatorStories.Warning} />
 
-Status text changes are announced through a polite live region.
+### Error
+
+<Canvas of={StatusIndicatorStories.ErrorState} />
+
+### Custom color
+
+<Canvas of={StatusIndicatorStories.CustomColor} />
+
+Custom CSS colors are supported, but semantic theme
+tokens should be preferred.
+
+### Inactive with custom color
+
+<Canvas of={StatusIndicatorStories.InactiveWithCustomColor} />
+
+The configured color only affects the illuminated LED.
 
 ## Without visible label
 
@@ -78,13 +132,48 @@ Status text changes are announced through a polite live region.
 
 <Canvas of={StatusIndicatorStories.InactiveWithoutLabel} />
 
-When omitting the visible label, provide an accessible status
-description using `ariaLabel` unless the surrounding context
-already communicates the status.
+When omitting the visible label, provide an accessible
+status description using ariaLabel unless the surrounding
+context already communicates the status.
+
+## Accessibility
+
+The label must communicate the actual status without
+relying on the LED color.
+
+Good labels:
+
+- Connected
+- Disconnected
+- Track power on
+- Track power off
+
+Avoid labels that only describe the device:
+
+- NFC Reader
+- Track power
+
+The LED itself is decorative and hidden from assistive
+technologies.
+
+The component uses a polite, atomic live region to
+announce status updates.
+
+Prefer a visible label whenever possible.
+
+## Guidelines
+
+- Keep application-specific logic outside the component.
+- Derive the status from a single source of truth.
+- Use semantic theme colors.
+- Provide meaningful, translated status labels.
+- Do not communicate status through color alone.
+- Avoid unnecessary status updates.
 
 ## Scope
 
 This component intentionally does not:
+
 - Connect to devices.
 - Subscribe to application services.
 - Interpret status values.

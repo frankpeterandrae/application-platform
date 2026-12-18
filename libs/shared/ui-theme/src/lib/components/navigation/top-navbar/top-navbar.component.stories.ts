@@ -175,14 +175,34 @@ const meta: Meta<TopNavbarStoryHostComponent> = {
 		layout: 'fullscreen',
 		docs: {
 			description: {
-				component:
-					'Displays a horizontal navigation bar with ' +
-					'direct navigation links and dropdown menus. ' +
-					'Navigation items are provided through the ' +
-					'menuItems input. Additional controls can be ' +
-					'projected into the navigation bar. ' +
-					'The current implementation supports nested ' +
-					'menu items and route-based active states.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { TopNavbarComponent, LanguageToggleComponent, type MenuItem } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Displays horizontal route navigation and dropdown menus with projected controls.
+
+## Configuration
+
+\`\`\`typescript
+protected readonly menuItems: MenuItem[] = [
+  { id: 'home', label: 'Home', route: '/home' },
+  { id: 'about', label: 'About', children: [
+    { id: 'contact', label: 'Contact', route: '/contact' }
+  ] }
+];
+\`\`\`
+
+Configure matching Angular Router routes. Items accept optional icons and reactive labels. Child routes can activate their parent navigation item. Use stable IDs and translated labels.
+
+Project additional controls such as theme-language-toggle; import the projected component separately. HeaderComponent already embeds TopNavbarComponent, so do not add a second primary navigation bar unnecessarily.
+
+## Accessibility and layout
+
+Use descriptive link and dropdown labels. Dropdown buttons support native keyboard activation. Test narrow layouts; the current implementation is not a complete responsive navigation system. showLanguageToggle, showPageContent and maxWidth are Storybook-only controls.
+				`
 			},
 			source: {
 				code: `<theme-topnavbar [menuItems]="menuItems">
