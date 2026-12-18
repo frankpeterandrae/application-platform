@@ -16,10 +16,6 @@ const devRoutes: Routes = [
 				path: 'test',
 				loadComponent: () => import('@application-platform/homepage-feature').then((m) => m.Error404Component),
 				canActivate: [EnvGuard]
-			},
-			{
-				path: 'demo',
-				loadChildren: () => import('@application-platform/demo-feature').then((m) => m.demoFeatureRoutes)
 			}
 		]
 	}

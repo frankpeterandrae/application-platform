@@ -18,7 +18,7 @@
 		"nx": "nx",
 		"prepare": "husky",
 		"package:z21": "node tools/package-z21.mjs",
-		"serve": "nx run-many -t serve --projects=homepage,demo --parallel=2",
+		"serve": "nx run-many -t serve --projects=homepage --parallel=2",
 		"start": "nx run homepage:serve",
 		"test": "nx run-many -t test",
 		"test:no-cache": "nx run-many -t test --skip-nx-cache --watch=false",

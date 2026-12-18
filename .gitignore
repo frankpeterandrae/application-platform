@@ -8,8 +8,9 @@ tmp
 # dependencies
 node_modules
 
-# IDEs and editors
-/.idea
+# IntelliJ IDEA
+/.idea/
+*.iml
 .project
 .classpath
 .c9/

@@ -4,7 +4,18 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { appBump, classify, chooseBump, closure, highest, highestImpact, impactKind, increment, isProductPath, withoutCopyright } from './version-rules';
+import {
+	appBump,
+	chooseBump,
+	classify,
+	closure,
+	highest,
+	highestImpact,
+	impactKind,
+	increment,
+	isProductPath,
+	withoutCopyright
+} from './version-rules';
 
 describe('historical version rules', () => {
 	it('increments independent SemVer components', () => {
@@ -42,11 +53,18 @@ describe('historical version rules', () => {
 	});
 
 	it('marks unmatched scopes rather than dropping a product change', () => {
-		expect(chooseBump(classify('fix(other): repair'), new Set(['homepage']), new Set(['other']))).toEqual({ bump: 'patch', uncertain: true });
+		expect(chooseBump(classify('fix(other): repair'), new Set(['homepage']), new Set(['other']))).toEqual({
+			bump: 'patch',
+			uncertain: true
+		});
 	});
 
 	it('traverses transitive dependencies without getting stuck in cycles', () => {
-		const graph = new Map([['app', new Set(['a'])], ['a', new Set(['b'])], ['b', new Set(['a'])]]);
+		const graph = new Map([
+			['app', new Set(['a'])],
+			['a', new Set(['b'])],
+			['b', new Set(['a'])]
+		]);
 		expect([...closure(['app'], graph)].sort()).toEqual(['a', 'app', 'b']);
 	});
 
@@ -60,10 +78,12 @@ describe('historical version rules', () => {
 		'apps/homepage/vitest.config.mts'
 	])('excludes %s', (file) => expect(isProductPath(file)).toBe(false));
 
-	it.each(['apps/homepage/src/main.ts', 'apps/php-api/index.php', 'libs/shared/ui-theme/src/theme.scss', 'apps/starmap/src-tauri/tauri.conf.json'])(
-		'includes %s',
-		(file) => expect(isProductPath(file)).toBe(true)
-	);
+	it.each([
+		'apps/homepage/src/main.ts',
+		'apps/php-api/index.php',
+		'libs/shared/ui-theme/src/theme.scss',
+		'apps/starmap/src-tauri/tauri.conf.json'
+	])('includes %s', (file) => expect(isProductPath(file)).toBe(true));
 });
 
 describe('bootstrap-specific rules', () => {
@@ -90,7 +110,6 @@ describe('bootstrap-specific rules', () => {
 	});
 	it('excludes test helper projects and IDE config', () => {
 		expect(isProductPath('libs/shared/shared-node-test/src/index.ts')).toBe(false);
-		expect(isProductPath('apps/demo/.sonarlint/config.json')).toBe(false);
 	});
 });
 
@@ -98,7 +117,6 @@ describe('product library impact', () => {
 	it.each([
 		['homepage', 'libs/homepage/colour-rack'],
 		['homepage', 'libs/colour-rack'],
-		['demo', 'libs/demo/demo-feature'],
 		['starmap', 'libs/starmap/renderer-3d'],
 		['z21-ui', 'libs/z21-suite/protocol'],
 		['z21-server', 'libs/z21-suite/z21'],
@@ -110,7 +128,7 @@ describe('product library impact', () => {
 		expect(appBump('minor', kind !== 'shared')).toBe('minor');
 	});
 	it('does not promote shared or unrelated libraries', () => {
-		expect(impactKind('homepage', ['apps/homepage'], ['libs/shared/ui-theme', 'libs/demo/demo-feature'])).toBe('shared');
+		expect(impactKind('homepage', ['apps/homepage'], ['libs/shared/ui-theme'])).toBe('shared');
 		expect(impactKind('homepage', ['apps/homepage'], ['libs/homepage-other'])).toBe('shared');
 		expect(impactKind('homepage', ['apps/homepage'], [])).toBe('shared');
 	});
@@ -128,10 +146,15 @@ describe('product library impact', () => {
 	});
 	it('ignores HTML copyright-only edits but not template changes', () => {
 		expect(withoutCopyright('<!-- Copyright 2024 -->\n<div>A</div>')).toBe(withoutCopyright('<!-- Copyright 2026 -->\n<div>A</div>'));
-		expect(withoutCopyright('<!-- Copyright 2024 -->\n<div>A</div>')).not.toBe(withoutCopyright('<!-- Copyright 2026 -->\n<div>B</div>'));
+		expect(withoutCopyright('<!-- Copyright 2024 -->\n<div>A</div>')).not.toBe(
+			withoutCopyright('<!-- Copyright 2026 -->\n<div>B</div>')
+		);
 	});
 	it('keeps mixed test-helper and runtime changes as patch candidates', () => {
-		expect(classify('add end-to-end testing helpers and update configuration for Z21 service', true)[0]).toEqual({ bump: 'patch', uncertain: true });
+		expect(classify('add end-to-end testing helpers and update configuration for Z21 service', true)[0]).toEqual({
+			bump: 'patch',
+			uncertain: true
+		});
 		expect(isProductPath('apps/z21-server/src/main.ts')).toBe(true);
 	});
 });

@@ -5,12 +5,36 @@
 import { execFileSync } from 'node:child_process';
 import { posix } from 'node:path';
 import ts from 'typescript';
-import { appBump, classify, chooseBump, closure, highest, highestImpact, impactKind, increment, isProductPath, withoutCopyright, type Bump, type ImpactKind, type Version } from './version-rules';
+import {
+	appBump,
+	chooseBump,
+	classify,
+	closure,
+	highest,
+	highestImpact,
+	impactKind,
+	increment,
+	isProductPath,
+	withoutCopyright,
+	type Bump,
+	type ImpactKind,
+	type Version
+} from './version-rules';
 
 type Json = Record<string, unknown>;
 type Project = { root: string; name: string; config: Json };
 type App = { name: string; roots: string[]; aliases?: string[] };
-type Event = { sha: string; date: string; subject: string; bump: Bump; uncertain: boolean; reason?: string; direct: boolean; impactKind: ImpactKind; projects: string[] };
+type Event = {
+	sha: string;
+	date: string;
+	subject: string;
+	bump: Bump;
+	uncertain: boolean;
+	reason?: string;
+	direct: boolean;
+	impactKind: ImpactKind;
+	projects: string[];
+};
 type Result = {
 	name: string;
 	version: Version;
@@ -34,14 +58,17 @@ type Snapshot = {
 
 const apps: App[] = [
 	{ name: 'homepage', roots: ['apps/homepage', 'apps/frankpeterandrae.de'], aliases: ['frankpeterandrae.de'] },
-	{ name: 'demo', roots: ['apps/demo'] },
 	{ name: 'php-api', roots: ['apps/php-api'] },
 	{ name: 'starmap', roots: ['apps/starmap'] },
 	{ name: 'stream-overlay-ui', roots: ['apps/stream-overlay-ui'] },
 	{ name: 'stream-overlay-server', roots: ['apps/stream-overlay-server'] },
 	{ name: 'z21-ui', roots: ['apps/z21-ui'] },
 	{ name: 'z21-server', roots: ['apps/z21-server'] },
-	{ name: 'paint-selector-plugin', roots: ['apps/streamdeck/paint-selector-plugin', 'apps/paint-selector-plugin', 'apps/stream-deck-paint-selector'], aliases: ['stream-deck-paint-selector'] },
+	{
+		name: 'paint-selector-plugin',
+		roots: ['apps/streamdeck/paint-selector-plugin', 'apps/paint-selector-plugin', 'apps/stream-deck-paint-selector'],
+		aliases: ['stream-deck-paint-selector']
+	},
 	{
 		name: 'streamdeck-yamaha-tsr700',
 		roots: ['apps/streamdeck/yamaha-tsr700', 'apps/streamdeck-yamaha-tsr700', 'apps/yamaha-tsr700'],
@@ -249,7 +276,11 @@ function snapshot(ref: string): Snapshot {
 		collect(config);
 	}
 	for (const project of projects.values()) {
-		if (project.root.startsWith('apps/') && !project.root.endsWith('-e2e') && ![...appRoots.values()].some((paths) => paths.includes(project.root))) {
+		if (
+			project.root.startsWith('apps/') &&
+			!project.root.endsWith('-e2e') &&
+			![...appRoots.values()].some((paths) => paths.includes(project.root))
+		) {
 			warnings.push('Unmapped historical application: ' + project.name + ' (' + project.root + ')');
 		}
 	}
@@ -278,8 +309,10 @@ function productFiles(paths: string[], before: Snapshot | undefined, after: Snap
 		}
 		if (file.endsWith('/project.json') && before?.files.has(file) && after.files.has(file)) {
 			const directory = posix.dirname(file);
-			return JSON.stringify(projectConfig(before.projects.get(directory)?.config ?? {})) !==
-				JSON.stringify(projectConfig(after.projects.get(directory)?.config ?? {}));
+			return (
+				JSON.stringify(projectConfig(before.projects.get(directory)?.config ?? {})) !==
+				JSON.stringify(projectConfig(after.projects.get(directory)?.config ?? {}))
+			);
 		}
 		return true;
 	});
@@ -320,7 +353,14 @@ function impacts(paths: readonly string[], before: Snapshot | undefined, after: 
 			if (!relevant.length) continue;
 			const impact = result.get(app) ?? { scopes: new Set<string>(), kind: 'shared' as ImpactKind, projects: new Set<string>() };
 			impact.scopes.add(app);
-			impact.kind = highestImpact(impact.kind, impactKind(app, directories, relevant.filter((directory) => directTouched.has(directory))));
+			impact.kind = highestImpact(
+				impact.kind,
+				impactKind(
+					app,
+					directories,
+					relevant.filter((directory) => directTouched.has(directory))
+				)
+			);
 			for (const directory of relevant) {
 				impact.scopes.add(state.projects.get(directory)?.name ?? directory);
 				impact.scopes.add(posix.basename(directory));
@@ -352,7 +392,10 @@ function manifestVersions(state: Snapshot, name: string): Record<string, string>
 function main(): void {
 	const args = process.argv.slice(2);
 	const index = args.indexOf('--ref');
-	if (args.some((arg, i) => arg !== '--json' && arg !== '--ref' && (index === -1 || i !== index + 1)) || (index !== -1 && (!args[index + 1] || args[index + 1].startsWith('-')))) {
+	if (
+		args.some((arg, i) => arg !== '--json' && arg !== '--ref' && (index === -1 || i !== index + 1)) ||
+		(index !== -1 && (!args[index + 1] || args[index + 1].startsWith('-')))
+	) {
 		throw new Error('Usage: tsx tools/versioning/bootstrap-versions.ts [--ref main] [--json]');
 	}
 	if (git(['rev-parse', '--is-shallow-repository']) === 'true') throw new Error('Full Git history is required; shallow clone detected.');
@@ -360,7 +403,10 @@ function main(): void {
 	const sha = git(['rev-parse', '--verify', '--end-of-options', ref + '^{commit}']);
 	const commits = git(['rev-list', '--first-parent', '--reverse', sha]).split('\n').filter(Boolean);
 	const results = new Map<string, Result>(
-		apps.map((app) => [app.name, { name: app.name, version: [0, 1, 0], roots: new Set(), counts: { major: 0, minor: 0, patch: 0 }, events: [] }])
+		apps.map((app) => [
+			app.name,
+			{ name: app.name, version: [0, 1, 0], roots: new Set(), counts: { major: 0, minor: 0, patch: 0 }, events: [] }
+		])
 	);
 	const warnings = new Map<string, { first: string; last: string; count: number }>();
 	const warn = (message: string, commit: string): void => {
@@ -376,7 +422,10 @@ function main(): void {
 		for (const warning of new Set(after.warnings)) warn(warning, commit);
 		const paths = productFiles(changedFiles(previous, commit), before, after);
 		const affected = impacts(paths, before, after);
-		const globalPaths = paths.filter((file) => !/^(?:apps|libs)\//.test(file) && /^(?:package(?:-lock)?\.json|nx\.json|tsconfig.*\.json|scripts\/|tools\/)/.test(file));
+		const globalPaths = paths.filter(
+			(file) =>
+				!/^(?:apps|libs)\//.test(file) && /^(?:package(?:-lock)?\.json|nx\.json|tsconfig.*\.json|scripts\/|tools\/)/.test(file)
+		);
 		if (globalPaths.length) unassigned.push({ sha: commit, files: globalPaths, subject: info.subject });
 		const knownScopes = new Set<string>(apps.flatMap((app) => [app.name, ...(app.aliases ?? [])]));
 		for (const state of [before, after]) {
@@ -390,7 +439,9 @@ function main(): void {
 		const parts: { rules: ReturnType<typeof classify>; affected: Map<string, Impact> }[] = [];
 		if (info.parents.length > 1 && previous) {
 			const netPaths = new Set(paths);
-			for (const side of git(['rev-list', '--no-merges', previous + '..' + commit]).split('\n').filter(Boolean)) {
+			for (const side of git(['rev-list', '--no-merges', previous + '..' + commit])
+				.split('\n')
+				.filter(Boolean)) {
 				const sideInfo = commitInfo(side);
 				const files = changedFiles(sideInfo.parents[0], side).filter((file) => netPaths.has(file));
 				if (files.length) parts.push({ rules: classify(sideInfo.message, true), affected: impacts(files, before, after) });
@@ -414,7 +465,13 @@ function main(): void {
 				const app = apps.find((entry) => entry.name === name)!;
 				for (const alias of app.aliases ?? []) impact.scopes.add(alias);
 				const choice = chooseBump(part.rules, impact.scopes, knownScopes);
-				return [{ ...choice, bump: appBump(choice.bump, impact.kind !== 'shared'), indirectBreaking: impact.kind === 'shared' && choice.bump === 'major' }];
+				return [
+					{
+						...choice,
+						bump: appBump(choice.bump, impact.kind !== 'shared'),
+						indirectBreaking: impact.kind === 'shared' && choice.bump === 'major'
+					}
+				];
 			});
 			const bump = candidates.length ? highest(candidates.map((candidate) => candidate.bump)) : 'patch';
 			const impact = affected.get(name)!;
@@ -422,14 +479,18 @@ function main(): void {
 			if (!candidates.length) reasons.push('Merge mapping unresolved');
 			if (candidates.some((candidate) => candidate.uncertain)) reasons.push('Historical classification or scope uncertain');
 			if (candidates.some((candidate) => candidate.indirectBreaking)) reasons.push('Indirect breaking change requires review');
-			if (impact.kind !== 'shared' && affected.size > 1 && parts.some((part) => part.rules.some((rule) => !rule.scope))) reasons.push('Unscoped multi-app product change');
+			if (impact.kind !== 'shared' && affected.size > 1 && parts.some((part) => part.rules.some((rule) => !rule.scope)))
+				reasons.push('Unscoped multi-app product change');
 			if (bump === 'none') reasons.push('Excluded commit type touches product path; review if functional');
 			if (bump !== 'none') {
 				result.version = increment(result.version, bump);
 				result.counts[bump]++;
 			}
 			result.events.push({
-				sha: commit, date: info.date, subject: info.subject, bump,
+				sha: commit,
+				date: info.date,
+				subject: info.subject,
+				bump,
 				uncertain: reasons.length > 0,
 				reason: reasons.length ? reasons.join('; ') : undefined,
 				direct: impact.kind === 'direct',
@@ -443,13 +504,18 @@ function main(): void {
 	if (!before) throw new Error('No commits found.');
 	const final = before;
 	const report = {
-		ref, sha, commits: commits.length, initialVersion: '0.1.0',
+		ref,
+		sha,
+		commits: commits.length,
+		initialVersion: '0.1.0',
 		method: 'First-parent integrations; historical static graph from project configs, TS aliases/imports, style/path references; not a historical Nx graph execution.',
 		apps: [...results.values()].map((result) => ({
 			name: result.name,
 			version: result.firstCommit && final.apps.has(result.name) ? result.version.join('.') : null,
-			firstCommit: result.firstCommit, firstDate: result.firstDate,
-			roots: [...result.roots].sort(), currentRoots: final.apps.get(result.name) ?? [],
+			firstCommit: result.firstCommit,
+			firstDate: result.firstDate,
+			roots: [...result.roots].sort(),
+			currentRoots: final.apps.get(result.name) ?? [],
 			counts: result.counts,
 			relevantChanges: result.events.filter((event) => event.bump !== 'none').length,
 			uncertainChanges: result.events.filter((event) => event.uncertain).length,
@@ -472,11 +538,18 @@ function main(): void {
 	if (args.includes('--json')) console.log(JSON.stringify(report, null, 2));
 	else {
 		console.log('Reference: ' + sha + ' (' + commits.length + ' first-parent commits)');
-		console.table(report.apps.map((app) => ({
-			app: app.name, version: app.version, major: app.counts.major, minor: app.counts.minor, patch: app.counts.patch,
-			uncertain: app.uncertainChanges, firstCommit: app.firstCommit?.slice(0, 12),
-			manifests: Object.values(app.manifestVersions).join(', ')
-		})));
+		console.table(
+			report.apps.map((app) => ({
+				app: app.name,
+				version: app.version,
+				major: app.counts.major,
+				minor: app.counts.minor,
+				patch: app.counts.patch,
+				uncertain: app.uncertainChanges,
+				firstCommit: app.firstCommit?.slice(0, 12),
+				manifests: Object.values(app.manifestVersions).join(', ')
+			}))
+		);
 		console.log('Historical graph warnings: ' + report.warnings.length + '; global changes to review: ' + unassigned.length);
 		console.log('Use --json for detailed evidence. No tags or files were changed.');
 	}

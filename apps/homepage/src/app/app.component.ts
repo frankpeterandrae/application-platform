@@ -12,8 +12,7 @@ import {
 	IconDefinition,
 	LanguageToggleComponent,
 	type MenuItem,
-	NotificationContainerComponent,
-	ThemeModeSelectComponent
+	NotificationContainerComponent
 } from '@application-platform/shared/ui-theme';
 import { Logger } from '@application-platform/shared-ui';
 import { translateSignal } from '@jsverse/transloco';
@@ -24,15 +23,7 @@ import { i18nTextModules } from './i18n/i18n';
 
 /** Builds the localized navigation and registers site-wide metadata. */
 @Component({
-	imports: [
-		RouterLink,
-		RouterOutlet,
-		HeaderComponent,
-		LanguageToggleComponent,
-		ThemeModeSelectComponent,
-		NotificationContainerComponent,
-		FooterComponent
-	],
+	imports: [RouterLink, RouterOutlet, HeaderComponent, LanguageToggleComponent, NotificationContainerComponent, FooterComponent],
 	selector: 'fpa-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']
@@ -71,10 +62,7 @@ export class AppComponent implements OnInit {
 						label: this.inDevelopmentLabel(),
 						icon: IconDefinition.BRUSH,
 						route: '/dev',
-						children: [
-							{ id: 'test', label: this.testLabel(), route: '/dev/test' },
-							{ id: 'demo', label: 'DEMO', route: '/dev/demo' }
-						]
+						children: [{ id: 'test', label: this.testLabel(), route: '/dev/test' }]
 					}
 				])
 	]);

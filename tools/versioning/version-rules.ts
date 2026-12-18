@@ -20,10 +20,14 @@ export function highest(bumps: readonly Bump[]): Bump {
 
 export function increment([major, minor, patch]: Version, bump: Bump): Version {
 	switch (bump) {
-		case 'major': return [major + 1, 0, 0];
-		case 'minor': return [major, minor + 1, 0];
-		case 'patch': return [major, minor, patch + 1];
-		default: return [major, minor, patch];
+		case 'major':
+			return [major + 1, 0, 0];
+		case 'minor':
+			return [major, minor + 1, 0];
+		case 'patch':
+			return [major, minor, patch + 1];
+		default:
+			return [major, minor, patch];
 	}
 }
 
@@ -35,8 +39,13 @@ export function classify(message: string, historical = false): ChangeRule[] {
 		const [, type, scope, breaking] = match;
 		const raw = type.toLowerCase();
 		const kind = historical && raw === 'feature' ? 'feat' : historical && raw === 'chor' ? 'chore' : raw;
-		const bump: Bump = breaking ? 'major' : kind === 'feat' ? 'minor'
-			: ['docs', 'test', 'ci', 'style'].includes(kind) ? 'none' : 'patch';
+		const bump: Bump = breaking
+			? 'major'
+			: kind === 'feat'
+				? 'minor'
+				: ['docs', 'test', 'ci', 'style'].includes(kind)
+					? 'none'
+					: 'patch';
 		rules.push({ bump, scope, uncertain: !['feat', 'fix', 'perf', 'refactor', 'chore', 'docs', 'test', 'ci', 'style'].includes(kind) });
 	}
 	if (/^BREAKING[ -]CHANGE:\s*/m.test(message)) {
@@ -63,7 +72,9 @@ export function isProductPath(file: string): boolean {
 		/(?:-e2e)(\/|$)/.test(path) ||
 		/(^|\/)(?:shared-node-test|testing|test-utils|test-helpers|\.sonarlint|\.idea|\.vscode)(\/|$)/.test(path) ||
 		/\.(?:spec|test|stories)\.[^.]+$/.test(name) ||
-		/^(?:test-setup|setup-tests|vitest\.config|jest\.config|playwright\.config|eslint\.config|\.eslintrc|\.stylelintrc|tsconfig\.spec|tsconfig\.test)/.test(name) ||
+		/^(?:test-setup|setup-tests|vitest\.config|jest\.config|playwright\.config|eslint\.config|\.eslintrc|\.stylelintrc|tsconfig\.spec|tsconfig\.test)/.test(
+			name
+		) ||
 		/^(?:readme|changelog|license|contributing)(?:\.|$)/.test(name) ||
 		/\.(?:md|mdx|snap)$/.test(name) ||
 		['.gitignore', '.editorconfig', '.prettierrc', '.prettierignore', 'sonar-project.properties', 'tsconfig.editor.json'].includes(name)
@@ -105,9 +116,11 @@ export function appBump(bump: Bump, direct: boolean): Bump {
 
 /** Conservative comparison of leading copyright/license blocks only. */
 export function withoutCopyright(source: string): string {
-	return source.replace(/^(?:\uFEFF)?(\s*(?:<\?php\s*)?)(?:\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->)/, (block, prefix: string) =>
-		/\bcopyright\b/i.test(block) && !/@(?:ts-|vite|angular)|eslint/i.test(block) ? prefix : block
-	).trim();
+	return source
+		.replace(/^(?:\uFEFF)?(\s*(?:<\?php\s*)?)(?:\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->)/, (block, prefix: string) =>
+			/\bcopyright\b/i.test(block) && !/@(?:ts-|vite|angular)|eslint/i.test(block) ? prefix : block
+		)
+		.trim();
 }
 
 export type ImpactKind = 'direct' | 'product-library' | 'shared';
@@ -116,7 +129,6 @@ export type ImpactKind = 'direct' | 'product-library' | 'shared';
 export function impactKind(app: string, appRoots: readonly string[], touchedRoots: Iterable<string>): ImpactKind {
 	const productRoots: Record<string, string[]> = {
 		homepage: ['libs/homepage', 'libs/colour-rack'],
-		demo: ['libs/demo'],
 		starmap: ['libs/starmap'],
 		'z21-ui': ['libs/z21-suite'],
 		'z21-server': ['libs/z21-suite'],
@@ -125,7 +137,8 @@ export function impactKind(app: string, appRoots: readonly string[], touchedRoot
 	};
 	const roots = [...touchedRoots];
 	if (roots.some((root) => appRoots.includes(root))) return 'direct';
-	if (roots.some((root) => (productRoots[app] ?? []).some((prefix) => root === prefix || root.startsWith(prefix + '/')))) return 'product-library';
+	if (roots.some((root) => (productRoots[app] ?? []).some((prefix) => root === prefix || root.startsWith(prefix + '/'))))
+		return 'product-library';
 	return 'shared';
 }
 

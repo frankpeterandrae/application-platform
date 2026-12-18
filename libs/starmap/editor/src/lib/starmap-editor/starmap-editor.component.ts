@@ -14,8 +14,7 @@ import {
 	CardComponent,
 	IconDefinition,
 	MenuItem,
-	SidebarComponent,
-	ThemeModeSelectComponent
+	SidebarComponent
 } from '@application-platform/shared/ui-theme';
 import { createFileName, FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
 import { StarMapFileService, StarMapStore } from '@application-platform/starmap-data-access';
@@ -58,7 +57,6 @@ type MapView = '2d' | '3d';
 		SidebarComponent,
 		ButtonBarComponent,
 		ButtonComponent,
-		ThemeModeSelectComponent,
 		NgClass
 	],
 	templateUrl: './starmap-editor.component.html',
