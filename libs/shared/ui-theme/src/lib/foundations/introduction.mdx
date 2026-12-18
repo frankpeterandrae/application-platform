@@ -1,0 +1,136 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Introduction" />
+
+# Application Platform Design System
+
+The Application Platform Design System provides a shared visual
+language and reusable Angular components across the applications
+of the Application Platform monorepo.
+
+It combines design tokens, application themes, utility classes,
+icons, components and interaction patterns.
+
+## Principles
+
+### Consistency
+
+Components follow common visual and interaction patterns.
+Application-specific differences are expressed through themes
+rather than duplicated component implementations.
+
+### Reusability
+
+Shared components are independent of application-specific
+business logic wherever possible.
+
+### Accessibility
+
+Accessibility is an integral part of component development.
+
+Components should support keyboard navigation, meaningful
+accessible names, sufficient color contrast and appropriate
+focus management.
+
+### Theme independence
+
+Components use semantic CSS custom properties instead of
+hardcoded application colors.
+
+### Internationalization
+
+User-facing content supports internationalization through
+Transloco.
+
+## Applications
+
+| Application | Theme |
+| --- | --- |
+| Homepage | Slate & Teal |
+| Z21 | Carbon & Crimson |
+| Stream-App | Carbon & Violet |
+| Starmap | Graphite & Copper |
+
+All applications share the same component library while
+maintaining their individual visual identity.
+
+## Component library
+
+Reusable Angular components are provided by the shared UI theme
+library.
+
+```typescript
+import {
+    ButtonComponent,
+    InputComponent
+} from '@application-platform/shared/ui-theme';
+```
+
+Components can be imported directly into Angular components.
+
+## Documentation structure
+
+### Foundations
+
+The Foundations section describes the visual and technical
+building blocks of the design system:
+
+- Themes
+- Colors
+- Typography
+- Icons
+- Spacing
+- Layout
+- Surfaces
+- Accessibility
+
+### Shared UI
+
+The Shared UI section documents reusable components and
+directives, including their public APIs, supported states
+and interaction patterns.
+
+## Using Storybook
+
+The Storybook toolbar provides independent controls for:
+
+- Application theme
+- Color scheme
+- Application language
+
+Use these controls to evaluate components across different
+application configurations.
+
+Interactive stories demonstrate supported component states
+and allow their public inputs to be modified through Controls.
+
+## Development
+
+Start the local Storybook development server:
+
+```bash
+nx run ui-storybook:storybook
+```
+
+Run interaction and accessibility tests:
+
+```bash
+nx run ui-storybook:test-storybook
+```
+
+Create a static Storybook build:
+
+```bash
+nx run ui-storybook:build-storybook
+```
+
+## Documentation conventions
+
+Technical documentation, API descriptions and story names
+are written in English.
+
+Rendered example content supports English and German.
+
+Examples use the actual shared UI components, theme tokens
+and utility classes instead of independent visual
+implementations.

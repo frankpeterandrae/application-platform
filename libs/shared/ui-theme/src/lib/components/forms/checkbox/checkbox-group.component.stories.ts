@@ -140,15 +140,50 @@ const meta: Meta<CheckboxGroupStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Groups one or more checkboxes with configurable ' +
-					'colors, labels and disabled states. ' +
-					'Supports standalone usage and Angular Reactive Forms ' +
-					'through ControlValueAccessor. ' +
-					'In standalone mode, checked defines the initial selection. ' +
-					'When using Angular Forms, the FormControl value takes precedence. ' +
-					'Each checkbox requires a unique id and value. ' +
-					'The form-related arguments belong to the Storybook host.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { CheckboxGroupComponent, type CheckboxConfig } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+## Configuration
+
+\`\`\`typescript
+protected readonly checkboxes: CheckboxConfig[] = [
+  { id: 'email', label: 'Email', value: 'email', checked: true },
+  { id: 'push', label: 'Push notifications', value: 'push' }
+];
+\`\`\`
+
+Optional configuration properties are color, disabled, checked and required. Use unique IDs and values and translated labels.
+
+## Reactive Forms
+
+\`\`\`typescript
+protected readonly notificationsControl = new FormControl<string[]>(
+  ['email'], { nonNullable: true }
+);
+\`\`\`
+
+Import FormControl and ReactiveFormsModule from @angular/forms and add ReactiveFormsModule to the consuming component imports.
+
+\`\`\`html
+<theme-checkbox-group label="Notifications"
+  [checkboxes]="checkboxes"
+  [formControl]="notificationsControl" />
+\`\`\`
+
+The form value is an array of selected values. In standalone usage checked defines the initial selection; any form write (including null or undefined) takes precedence. An empty array clears selection. Use the FormControl to disable the group and configure validation.
+
+The changeCheckbox output emits the changed configuration including its current checked state. Use the FormControl for the complete selection.
+
+## Accessibility
+
+Provide a meaningful group label and individual checkbox labels. Form-related story controls are not component inputs.
+				`
 			},
 			source: {
 				code: `<theme-checkbox-group
@@ -347,11 +382,11 @@ export const ReactiveForms: Story = {
 	parameters: {
 		docs: {
 			source: {
+				language: 'html',
 				code: `<theme-checkbox-group
-	[label]="'Options'"
+	label="Notifications"
 	[checkboxes]="checkboxes"
-	[formControl]="optionsControl"
-	(changeCheckbox)="onCheckboxChange($event)"
+	[formControl]="notificationsControl"
 />`
 			}
 		}

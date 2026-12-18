@@ -124,6 +124,7 @@
 		"organize-imports-cli": "^1.0.3",
 		"prettier": "~3.10.3",
 		"prettier-plugin-sql": "^0.20.0",
+		"remark-gfm": "^4.0.1",
 		"rimraf": "^6.1.5",
 		"sass": "^1.109.0",
 		"shx": "^0.4.0",

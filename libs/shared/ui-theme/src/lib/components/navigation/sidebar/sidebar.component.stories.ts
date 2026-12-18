@@ -191,14 +191,38 @@ const meta: Meta<SidebarStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Displays a vertical navigation sidebar with optional ' +
-					'search functionality. Items containing a route are ' +
-					'rendered as navigation links. Items without a route ' +
-					'are rendered as action buttons and emit the selected ' +
-					'item through the menuItemSelected output. ' +
-					'Menu items support optional icons and reactive labels. ' +
-					'The sidebar currently renders a flat list of items.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { SidebarComponent, type MenuItem } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Displays a flat vertical list of navigation links and action buttons.
+
+## Configuration
+
+\`\`\`typescript
+protected readonly menuItems: MenuItem[] = [
+  { id: 'home', label: 'Home', route: '/home' },
+  { id: 'refresh', label: 'Refresh' }
+];
+
+protected selectMenuItem(item: MenuItem): void {
+  if (item.id === 'refresh') {
+    // Refresh application data.
+  }
+}
+\`\`\`
+
+Configure matching Angular Router routes. Items with a route navigate; items without a route emit menuItemSelected. Labels accept strings or signals; icons are optional. Nested children are not rendered by the current sidebar.
+
+Enable searchable to filter menu labels. Width, height and showPageContent are story host settings, not component inputs.
+
+## Accessibility
+
+Use meaningful translated labels and stable IDs. Use links for navigation and buttons for actions.
+				`
 			},
 			source: {
 				code: `<theme-sidebar

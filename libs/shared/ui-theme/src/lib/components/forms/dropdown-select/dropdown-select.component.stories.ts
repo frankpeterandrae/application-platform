@@ -184,24 +184,42 @@ const meta: Meta<DropdownSelectStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Button-based dropdown selection supporting primitive ' +
-					'and object values, optional icons, disabled options ' +
-					'and automatic popup alignment. Selection is managed ' +
-					'through the selected model. The component does not ' +
-					'implement ControlValueAccessor. Object values are ' +
-					'compared by reference identity. The initialValue, ' +
-					'showSelection and edgeAlignment arguments belong ' +
-					'to the Storybook host.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { DropdownSelectComponent, IconDefinition, type DropdownOption } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+## Configuration
+
+\`\`\`typescript
+protected readonly options: DropdownOption<string>[] = [
+  { label: 'Edit', value: 'edit', icon: IconDefinition.BRUSH },
+  { label: 'Delete', value: 'delete', icon: IconDefinition.TRASH_CAN }
+];
+protected readonly selectedValue = signal<string | null>(null);
+\`\`\`
+
+Import signal from @angular/core. Options support optional icon and disabled properties. Object values are compared by reference identity.
+
+## Selection
+
+Use [(selected)] to bind the model. Null represents no selection. selectedChange is the model output; selectionChange reports explicit user selection. Set selectedValue programmatically to change or clear selection.
+
+This component does not implement ControlValueAccessor. Use SelectComponent for direct Reactive Forms integration.
+
+## Accessibility
+
+Provide ariaLabel and meaningful translated option labels. Do not rely on icons alone. initialValue, showSelection and edgeAlignment are Storybook-only controls.
+				`
 			},
 			source: {
-				code: `<theme-dropdown-select
-	[options]="options()"
-	[(selected)]="selectedValue"
-	[placeholder]="'Select an option'"
-	[ariaLabel]="'Available options'"
-	(selectionChange)="onSelectionChange($event)"
-/>`
+				language: 'html',
+				code: `<theme-dropdown-select [options]="options"
+	[(selected)]="selectedValue" ariaLabel="Available options" />`
 			}
 		}
 	},
@@ -238,7 +256,7 @@ const meta: Meta<DropdownSelectStoryHostComponent> = {
 		},
 		ariaLabel: {
 			control: 'text',
-			description: 'Accessible label of the native select.'
+			description: 'Accessible label of the dropdown trigger.'
 		},
 		disabled: {
 			control: 'boolean',

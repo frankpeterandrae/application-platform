@@ -115,23 +115,39 @@ const meta: Meta<TextareaStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Reusable multiline text input supporting static ' +
-					'and floating labels, disabled states and Angular ' +
-					'Reactive Forms through ControlValueAccessor. ' +
-					'Always provide a unique id to associate the label ' +
-					'with the textarea. The initialValue, formDisabled, ' +
-					'required, minLength and showFormState arguments ' +
-					'belong to the Storybook host.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { TextareaComponent } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+## Reactive Forms
+
+\`\`\`typescript
+protected readonly commentsControl = new FormControl('', {
+  nonNullable: true,
+  validators: [Validators.required, Validators.minLength(10)]
+});
+\`\`\`
+
+Import FormControl, ReactiveFormsModule and Validators from @angular/forms; add ReactiveFormsModule to the consuming component imports.
+
+Use setValue(), reset(), disable() and enable() on the FormControl. The valueChange output reports user edits; prefer the FormControl as the source of truth. Set isDynamic to false for a static label.
+
+## Accessibility
+
+Provide a unique id and meaningful translated label. Do not substitute a placeholder for a label. Provide accessible validation feedback in the consuming form.
+
+The initialValue, formDisabled, required, minLength and showFormState controls are Storybook-only.
+				`
 			},
 			source: {
-				code: `<theme-textarea
-	[id]="'comments'"
-	[label]="'Comments'"
-	[placeholder]="'Enter your comments...'"
-	[formControl]="commentControl"
-	(valueChange)="onValueChange($event)"
-/>`
+				language: 'html',
+				code: `<theme-textarea id="comments" label="Comments"
+	[formControl]="commentsControl" />`
 			}
 		}
 	},

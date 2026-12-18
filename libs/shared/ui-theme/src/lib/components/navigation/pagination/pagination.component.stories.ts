@@ -60,23 +60,41 @@ const meta: Meta<PaginationStoryHostComponent> = {
 		layout: 'centered',
 		docs: {
 			description: {
-				component:
-					'Provides navigation for a paginated collection. ' +
-					'The component uses zero-based page indexes and ' +
-					'emits the requested page through the pageChange output. ' +
-					'The parent component is responsible for updating ' +
-					'the current page and loading the corresponding data. ' +
-					'Navigation is hidden when fewer than two pages exist. ' +
-					'Previous and next buttons are automatically disabled ' +
-					'at the corresponding page boundaries.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { PaginationComponent } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Navigates a paginated collection using zero-based page indexes.
+
+## State
+
+\`\`\`typescript
+protected readonly pageIndex = signal(0);
+protected readonly pageCount = signal(5);
+
+protected changePage(index: number): void {
+  this.pageIndex.set(index);
+  // Load or select the requested page.
+}
+\`\`\`
+
+Import signal from @angular/core. Supply the current index and total page count; pageChange emits the requested index. The parent owns data loading and must update pageIndex. Reset or clamp the index when the collection changes.
+
+## Accessibility
+
+Supply translated label, previousLabel and nextLabel strings. Navigation is hidden for fewer than two pages; previous and next are disabled at their respective boundaries. Keep focus and loading feedback meaningful when replacing page content.
+				`
 			},
 			source: {
 				code: `<theme-pagination
 	[pageIndex]="pageIndex()"
 	[pageCount]="pageCount()"
-	[label]="paginationLabel()"
-	[previousLabel]="previousLabel()"
-	[nextLabel]="nextLabel()"
+	label="Pagination"
+	previousLabel="Previous"
+	nextLabel="Next"
 	(pageChange)="changePage($event)"
 />`
 			}

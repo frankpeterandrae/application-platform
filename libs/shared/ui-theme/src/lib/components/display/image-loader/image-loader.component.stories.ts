@@ -61,18 +61,99 @@ const meta: Meta<ImageLoaderStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Displays images with lazy loading, responsive image ' +
-					'sources, a loading indicator and placeholder handling. ' +
-					'The component uses IntersectionObserver to detect ' +
-					'when an image enters the viewport. ' +
-					'Responsive image variants follow the naming convention ' +
-					'example-480w.jpg, example-768w.jpg and example-1200w.jpg.'
+				component: `
+Displays images with lazy loading, responsive image
+sources and placeholder handling.
+
+## Import
+
+\`\`\`typescript
+import {
+	ImageLoaderComponent
+} from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add ImageLoaderComponent to the imports of your
+Angular component.
+
+## Lazy loading
+
+The component uses IntersectionObserver to load
+the image when it approaches the viewport.
+
+A placeholder is displayed before the image is
+loaded and when loading fails.
+
+## Responsive image sources
+
+Responsive image URLs are derived automatically
+from the original image path.
+
+For the following source:
+
+\`\`\`text
+/assets/images/example.jpg
+\`\`\`
+
+Provide the corresponding image files:
+
+| File | Width |
+| --- | --- |
+| example.jpg | Original |
+| example-480w.jpg | 480px |
+| example-768w.jpg | 768px |
+| example-1200w.jpg | 1200px |
+
+The browser selects an appropriate image source
+based on the configured sizes and device pixel ratio.
+
+The component does not generate or resize image files.
+
+## Configured image sizes
+
+| Viewport | Image size |
+| --- | --- |
+| Up to 600px | 480px |
+| Up to 900px | 768px |
+| Above 900px | 1200px |
+
+## Accessibility
+
+- Provide meaningful alternative text for informative images.
+- Use an empty alt attribute for decorative images.
+- Translate alternative text when appropriate.
+- Avoid repeating information already provided by surrounding text.
+
+## Guidelines
+
+- Provide all required responsive image variants.
+- Prefer optimized image formats and file sizes.
+- Use the component for images that benefit from lazy loading.
+- Use application-local image assets with predictable file names.
+
+## Current limitations
+
+Responsive image widths and sizes are currently fixed.
+
+Responsive variant URLs are derived from the source
+pathname and do not preserve an external origin,
+query parameters or URL fragments.
+
+The component does not currently observe source changes
+to restart the image loading lifecycle.
+
+## Storybook controls
+
+The maxWidth and outsideViewport controls belong
+to the demonstration host and are not inputs of
+ImageLoaderComponent.
+			`
 			},
 			source: {
+				language: 'html',
 				code: `<theme-image-loader
-	[src]="imageSource"
-	[alt]="alternativeText"
+	src="/assets/images/example.jpg"
+	alt="Description of the image"
 />`
 			}
 		}
@@ -232,6 +313,13 @@ export const DecorativeImage: Story = {
 					'Demonstrates a decorative image with an empty ' +
 					'alt attribute. Decorative images do not require ' +
 					'an accessible name.'
+			},
+			source: {
+				language: 'html',
+				code: `<theme-image-loader
+	src="/assets/images/example.jpg"
+	alt=""
+/>`
 			}
 		}
 	}

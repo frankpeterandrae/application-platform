@@ -141,22 +141,48 @@ const meta: Meta<SelectStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Angular forms-compatible select supporting ' +
-					'single and multiple selection, static and floating ' +
-					'labels, optional empty selection and keyboard navigation. ' +
-					'The option list is rendered using Angular CDK Overlay. ' +
-					'Single selection returns one value or undefined. ' +
-					'Multiple selection returns an array of selected values. ' +
-					'The form-related arguments belong to the Storybook host.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { SelectComponent, type SelectOption, type SelectValue } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+## Reactive Forms
+
+\`\`\`typescript
+protected readonly options: SelectOption<string>[] = [
+  { label: 'Red', value: 'red' },
+  { label: 'Blue', value: 'blue' }
+];
+protected readonly colorControl = new FormControl<string | undefined>(
+  'red', { nonNullable: true }
+);
+protected readonly colorsControl = new FormControl<string[]>(
+  ['red'], { nonNullable: true }
+);
+\`\`\`
+
+Import FormControl and ReactiveFormsModule from @angular/forms and add ReactiveFormsModule to the consuming component imports.
+
+\`\`\`html
+<theme-select label="Colors" [options]="options"
+  [multiple]="true" [formControl]="colorsControl" />
+\`\`\`
+
+Single selection returns T or undefined; multiple selection returns T[]. Set emptySelection to false to remove the empty single-selection option; configure required validation separately. Object values are compared by reference identity. Prefer stable primitive identifiers.
+
+## Accessibility and form state
+
+Use meaningful translated labels, unique IDs (or the generated ID), and the built-in keyboard navigation. The options use CDK Overlay. Disable via the FormControl. Form-related story controls are not component inputs.
+				`
 			},
 			source: {
-				code: `<theme-select
-	[id]="'country'"
-	[label]="'Select Country'"
-	[options]="countryOptions"
-	[formControl]="countryControl"
-/>`
+				language: 'html',
+				code: `<theme-select label="Color" [options]="options"
+	[formControl]="colorControl" />`
 			}
 		}
 	},
@@ -281,11 +307,12 @@ export const MultipleSelection: Story = {
 	parameters: {
 		docs: {
 			source: {
+				language: 'html',
 				code: `<theme-select
-	[label]="'Select Country'"
-	[options]="countryOptions"
+	label="Colors"
+	[options]="options"
 	[multiple]="true"
-	[formControl]="countriesControl"
+	[formControl]="colorsControl"
 />`
 			}
 		}
@@ -349,6 +376,15 @@ export const MultipleSelection: Story = {
 };
 
 export const MultiplePreselected: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-select label="Colors" [options]="options"
+	[multiple]="true" [formControl]="colorsControl" />`
+			}
+		}
+	},
 	args: {
 		multiple: true,
 		emptySelection: false,
@@ -385,6 +421,15 @@ export const Disabled: Story = {
 };
 
 export const MultipleDisabled: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-select label="Colors" [options]="options"
+	[multiple]="true" [formControl]="colorsControl" />`
+			}
+		}
+	},
 	args: {
 		multiple: true,
 		initialValue: ['de', 'fr'],

@@ -70,10 +70,34 @@ const meta: Meta<ButtonBarComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Renders a right-aligned collection of configured buttons. ' +
-					'Each button is configured using ButtonConfigModel, ' +
-					'including its label, color, icon, disabled state and action callback.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { ButtonBarComponent, ButtonColorDefinition, type ButtonConfigModel } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+Renders an ordered collection of configured buttons.
+
+## Configuration
+
+\`\`\`typescript
+protected readonly buttons: ButtonConfigModel[] = [
+  { buttonText: 'Cancel', color: ButtonColorDefinition.DEFAULT,
+    callback: () => this.cancel() },
+  { buttonText: 'Save', color: ButtonColorDefinition.PRIMARY,
+    callback: () => this.save() }
+];
+\`\`\`
+
+\`\`\`html
+<theme-button-bar [buttons]="buttons" />
+\`\`\`
+
+Each configuration supports optional icon, iconEnd, disabled, color and native button type. Use computed configurations for reactive labels or disabled states. Keep callbacks in the consuming component. Provide meaningful visible labels; the current model has no ariaLabel property.
+				`
 			}
 		}
 	},

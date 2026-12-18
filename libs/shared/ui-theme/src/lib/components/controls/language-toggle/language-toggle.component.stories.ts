@@ -43,16 +43,58 @@ const meta: Meta<LanguageToggleStoryHostComponent> = {
 		layout: 'padded',
 		docs: {
 			description: {
-				component:
-					'Toggles the active application language between ' +
-					'German and English using the shared translation ' +
-					'service. The active language is represented by ' +
-					'a colored flag, while the inactive language uses ' +
-					'a monochrome flag. The accessible button name ' +
-					'announces the target language. No inputs or ' +
-					'outputs are required.'
+				component: `
+Toggles the active application language between German
+and English using the shared translation service.
+
+The active language is represented by a colored flag,
+while the inactive language uses a monochrome flag.
+
+## Import
+
+\`\`\`typescript
+import {
+	LanguageToggleComponent
+} from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add LanguageToggleComponent to the imports of your
+Angular component.
+
+## Requirements
+
+The application must provide:
+
+- Transloco with German and English translations.
+- An implementation of ScopedTranslationServiceInterface.
+- The shared theme translation scope.
+- The shared SVG assets.
+
+## Behavior
+
+- Reads the current language from the shared translation service.
+- Switches between German and English.
+- Updates automatically when the application language changes.
+- Does not require inputs or outputs.
+
+## Accessibility
+
+- Uses a native HTML button.
+- Supports keyboard activation with Enter and Space.
+- Announces the target language through a translated accessible name.
+- Hides decorative flag icons from assistive technologies.
+- Uses the shared theme focus indicator.
+
+## Guidelines
+
+- Place the language toggle in a consistently accessible location.
+- Prefer the application header or navigation area.
+- Use the shared translation service as the single source of truth.
+- Do not maintain a separate language state.
+			`
 			},
 			source: {
+				language: 'html',
 				code: '<theme-language-toggle />'
 			}
 		},

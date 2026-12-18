@@ -60,6 +60,7 @@ export class DialogService {
 
 		if (data.settings.closeOnBackdrop !== false) {
 			overlayRef.backdropClick().subscribe(() => {
+				data.settings.onClose?.();
 				overlayRef.dispose();
 			});
 		}

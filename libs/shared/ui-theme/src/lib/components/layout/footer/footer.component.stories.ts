@@ -23,13 +23,36 @@ const meta: Meta<FooterComponent> = {
 		layout: 'fullscreen',
 		docs: {
 			description: {
-				component:
-					'Displays the application footer with an automatically ' +
-					'generated copyright notice and an optional build version. ' +
-					'Additional content, such as legal links or connection ' +
-					'status indicators, can be projected into the footer. ' +
-					'The layout automatically wraps its content when the ' +
-					'available width is insufficient.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { FooterComponent, StatusIndicatorComponent } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Displays the copyright notice and optional translated build version label.
+
+## Usage
+
+\`\`\`html
+<theme-footer buildVersion="1.2.3" />
+\`\`\`
+
+Omit buildVersion to hide the version. Project additional content such as legal links or connection indicators.
+
+\`\`\`html
+<theme-footer [buildVersion]="version">
+  <theme-status-indicator [active]="connected()"
+    [label]="connectionLabel()" />
+</theme-footer>
+\`\`\`
+
+Import StatusIndicatorComponent as well when projecting it. Supply the version from application build metadata and derive connection state and translated labels from the application service. The footer wraps its content when space is limited.
+
+## Accessibility
+
+Use meaningful link and status labels. Keep the footer in the application shell.
+				`
 			}
 		}
 	},

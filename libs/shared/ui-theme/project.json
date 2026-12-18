@@ -11,6 +11,11 @@
 				"glob": "**/*",
 				"input": "{projectRoot}/src/assets",
 				"output": "assets/theme"
+			},
+			{
+				"glob": "*.json",
+				"input": "{projectRoot}/src/storybook/assets",
+				"output": "assets/storybook"
 			}
 		]
 	},

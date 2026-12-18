@@ -9,13 +9,14 @@
 	[ngClass]="[color() ? 'fpa-' + color() : 'fpa-no-color', ...buttonClasses, disabled() ? 'fpa-disabled' : '']"
 	[attr.aria-expanded]="ariaExpanded()"
 	[attr.aria-haspopup]="ariaHaspopup()"
+	[attr.aria-label]="ariaLabel()"
 	(click)="handleClick()"
 	(keydown)="keydownEvent.emit($event)"
 	[disabled]="disabled()"
 >
 	<div class="fpa-flex fpa-flex-row" [ngClass]="contentClasses" [class.fpa-flex-row-reverse]="iconEnd()">
 		@if (icon(); as iconName) {
-			<fast-svg [name]="iconName" [size]="'16'" [attr.aria-hidden]="buttonText() ? 'true' : null" />
+			<fast-svg [name]="iconName" [size]="'16'" [attr.aria-hidden]="buttonText() || ariaLabel() ? 'true' : null" />
 		}
 		@if (buttonText()) {
 			<span class="fpa-flex-align-content-center">

@@ -1,0 +1,399 @@
+import {
+    Meta,
+    Canvas,
+    Controls,
+    Source
+} from '@storybook/addon-docs/blocks';
+
+import * as UtilityStories from './utility-classes.stories';
+
+<Meta of={UtilityStories} />
+
+# Utility Classes
+
+Utility classes provide reusable CSS behavior without
+requiring component-specific styles.
+
+All shared utility classes use the `fpa-` prefix.
+
+## Related foundations
+
+The following foundations document their own utility
+classes in detail.
+
+| Foundation | Utilities |
+| --- | --- |
+| Colors | Background and foreground colors |
+| Typography | Font sizes, weights and text alignment |
+| Spacing | Margin, padding and gap |
+| Layout | Flexbox, grid, dimensions and overflow |
+| Surfaces | Borders, surface colors and shadows |
+| Accessibility | Focus indicators and interaction semantics |
+
+This page covers additional general-purpose utilities.
+
+## Display
+
+The block utility changes an element to block-level
+display.
+
+<Canvas of={UtilityStories.Display} />
+
+| Utility | CSS property |
+| --- | --- |
+| `fpa-block` | display: block |
+
+<Source
+    language="html"
+    code={`<span class="fpa-block">
+    Block-level content
+</span>`}
+/>
+
+## Visibility
+
+The visibility utility hides an element without
+removing its allocated layout space.
+
+<Canvas of={UtilityStories.Visibility} />
+
+<Controls of={UtilityStories.Visibility} />
+
+| Utility | CSS property |
+| --- | --- |
+| `fpa-visibility-hidden` | visibility: hidden; pointer-events: none |
+
+<Source
+    language="html"
+    code={`<div [class.fpa-visibility-hidden]="hidden()">
+    Content
+</div>`}
+/>
+
+Hidden elements normally cannot receive keyboard
+focus and are excluded from the accessibility tree.
+
+Unlike display: none, visibility: hidden preserves
+the element's layout space.
+
+Do not use this utility to create visually hidden
+screen-reader-only content.
+
+## Positioning
+
+Positioning utilities provide the corresponding
+CSS position values.
+
+<Canvas of={UtilityStories.Positioning} />
+
+| Utility | CSS property |
+| --- | --- |
+| `fpa-pos-rel` | position: relative |
+| `fpa-pos-abs` | position: absolute |
+| `fpa-pos-fix` | position: fixed |
+
+### Relative positioning
+
+Relative positioning preserves the element's
+original layout space.
+
+It can also establish a containing block for
+absolutely positioned descendants.
+
+### Absolute positioning
+
+Absolutely positioned elements are removed from
+the normal document flow.
+
+<Source
+    language="html"
+    code={`<div class="fpa-pos-rel">
+    <div
+        class="fpa-pos-abs"
+        style="top: 0; right: 0"
+    >
+        Positioned content
+    </div>
+</div>`}
+/>
+
+### Fixed positioning
+
+Fixed positioning normally positions an element
+relative to the viewport.
+
+Certain ancestor properties, including transforms,
+can establish a different containing block.
+
+The Storybook example deliberately uses such a
+containing block to prevent the fixed element
+from overlapping unrelated documentation.
+
+<Source
+    language="html"
+    code={`<div
+    class="fpa-pos-fix"
+    style="bottom: 1rem; right: 1rem"
+>
+    Fixed content
+</div>`}
+/>
+
+Positioning utilities do not define inset values,
+dimensions or stacking order.
+
+## Cursors
+
+Cursor utilities change the visual appearance
+of the mouse pointer.
+
+<Canvas of={UtilityStories.Cursors} />
+
+Move the pointer over the examples.
+
+| Utility | CSS property |
+| --- | --- |
+| `fpa-cursor-pointer` | cursor: pointer |
+| `fpa-cursor-not-allowed` | cursor: not-allowed |
+
+<Source
+    language="html"
+    code={`<button
+    type="button"
+    class="fpa-cursor-pointer"
+>
+    Action
+</button>
+
+<button
+    type="button"
+    class="fpa-cursor-not-allowed"
+    disabled
+>
+    Unavailable action
+</button>`}
+/>
+
+Cursor utilities do not change element semantics,
+keyboard behavior or disabled state.
+
+A not-allowed cursor alone does not disable
+an interactive element.
+
+## Buttons without default styling
+
+The button-no-style utility removes the background
+and border of a button and applies a pointer cursor.
+
+<Canvas of={UtilityStories.Buttons} />
+
+| Property | Value |
+| --- | --- |
+| background-color | transparent |
+| border | none |
+| cursor | pointer |
+
+<Source
+    language="html"
+    code={`<button
+    type="button"
+    class="fpa-button-no-style"
+    (click)="performAction()"
+>
+    Action
+</button>`}
+/>
+
+The utility does not reset every browser-specific
+button style.
+
+It preserves the native button semantics and does
+not remove the global focus indicator.
+
+Prefer native buttons over clickable div or
+span elements.
+
+Use the shared ButtonComponent for standard
+application actions.
+
+## Responsive images
+
+The responsive image utility constrains the
+image width to its containing element while
+preserving its aspect ratio.
+
+<Canvas of={UtilityStories.ResponsiveImage} />
+
+<Controls of={UtilityStories.ResponsiveImage} />
+
+| Utility | CSS property |
+| --- | --- |
+| `fpa-responsiv-image` | max-width: 100%; height: auto |
+
+<Source
+    language="html"
+    code={`<img
+    class="fpa-responsiv-image"
+    src="/assets/example.webp"
+    alt="Description of the image"
+    width="640"
+    height="360"
+/>`}
+/>
+
+The utility does not upscale images beyond their
+otherwise specified width.
+
+Provide meaningful alternative text for informative
+images and empty alternative text for decorative images.
+
+Use intrinsic width and height attributes where
+available to reduce layout shifts.
+
+For more advanced image loading behavior, use
+the shared ImageLoaderComponent.
+
+## Links
+
+The link utility provides theme-aware link colors
+and a color transition.
+
+<Canvas of={UtilityStories.Links} />
+
+| State | CSS value |
+| --- | --- |
+| Default | var(--fpa-accent-text) |
+| Hover | var(--fpa-text) |
+| Text decoration | none |
+| Transition | color 0.3s |
+
+<Source
+    language="html"
+    code={`<a
+    class="fpa-link"
+    href="/documentation"
+>
+    Documentation
+</a>`}
+/>
+
+Links must remain recognizable as interactive
+elements.
+
+Because the utility removes the underline,
+additional visual differentiation may be required,
+especially for links embedded in paragraphs.
+
+Use links for navigation and buttons for actions.
+
+## Containers and box sizing
+
+<Canvas of={UtilityStories.Containers} />
+
+### Content container
+
+The content utility combines a vertical flex layout
+with the application background and full height.
+
+| Property | Value |
+| --- | --- |
+| display | flex |
+| flex-direction | column |
+| min-height | 0 |
+| height | 100% |
+| background | var(--fpa-background) |
+
+<Source
+    language="html"
+    code={`<div class="fpa-content">
+    <header>Header</header>
+
+    <main class="fpa-flex-1">
+        Content
+    </main>
+
+    <footer>Footer</footer>
+</div>`}
+/>
+
+The parent layout must provide a suitable height
+for percentage-based sizing.
+
+### Full width
+
+The fpa-with-max utility applies width: 100%.
+
+Prefer fpa-width-100 for new implementations.
+
+### Border box
+
+The border-box utility includes padding and
+borders in an element's specified width and height.
+
+<Source
+    language="html"
+    code={`<div class="fpa-border-box fpa-p-1">
+    Content
+</div>`}
+/>
+
+The theme already applies border-box sizing globally.
+
+The utility is only necessary when explicitly
+restoring that behavior after another style
+has overridden it.
+
+## Global styles
+
+The shared theme applies several global CSS rules.
+
+| Selector | Behavior |
+| --- | --- |
+| `*` | Resets margin and padding |
+| `*`, `*::before`, `*::after` | Applies border-box sizing |
+| `html`, `body` | Full height and shared font family |
+| `body` | Theme background, text and accent colors |
+| `ul` | Removes default list markers |
+| `cdk-virtual-scroll-viewport` | Full width and height |
+
+These rules are applied automatically when
+the shared theme is loaded.
+
+They do not require additional utility classes.
+
+## Naming conventions
+
+Utility names follow the shared fpa- prefix convention.
+
+Some existing utilities contain historical naming
+inconsistencies.
+
+Examples include:
+
+- fpa-responsiv-image
+- fpa-with-max
+
+Use the currently implemented class names until
+their migration has been completed.
+
+## Guidelines
+
+- Prefer existing utilities over duplicated component CSS.
+- Use semantic HTML before applying visual utilities.
+- Do not use visual utilities as substitutes for accessibility semantics.
+- Avoid unnecessary absolute and fixed positioning.
+- Use theme tokens instead of hardcoded application colors.
+- Keep utility combinations readable and maintainable.
+- Use component-specific styles for genuinely component-specific behavior.
+
+## Source files
+
+- `theme/layout/_display.scss`
+- `theme/layout/_dimension.scss`
+- `theme/layout/_component.scss`
+- `theme/layout/_spacing.scss`
+- `theme/components/_button.scss`
+- `theme/components/_image.scss`
+- `theme/components/_link.scss`
+- `theme/elements/_body.scss`
+- `theme/elements/_lists.scss`

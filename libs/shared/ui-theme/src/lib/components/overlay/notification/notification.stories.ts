@@ -287,7 +287,13 @@ const meta: Meta<NotificationStoryHostComponent> = {
 	component: NotificationStoryHostComponent,
 	tags: ['!autodocs'],
 	parameters: {
-		layout: 'fullscreen'
+		layout: 'fullscreen',
+		docs: {
+			source: {
+				language: 'typescript',
+				code: `this.notificationService.success('Changes saved.');`
+			}
+		}
 	},
 	args: {
 		tone: 'info',

@@ -1,5 +1,12 @@
 {
 	"shared-ui-theme": {
+		"Dialog": {
+			"lbl": {
+				"Accept": "Confirm",
+				"Close": "Close",
+				"Decline": "Cancel"
+			}
+		},
 		"Footer": {
 			"lbl": {
 				"Version": "Version: {{version}}"

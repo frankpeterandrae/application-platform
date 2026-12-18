@@ -1,0 +1,253 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as SpacingStories from './spacing.stories';
+
+<Meta of={SpacingStories} />
+
+# Spacing
+
+The design system provides a consistent spacing scale
+for margins, padding and gaps.
+
+Spacing utilities use rem-based values and support
+responsive layouts.
+
+## Spacing scale
+
+<Canvas of={SpacingStories.Scale} />
+
+| Suffix | Value | Pixels at 16px root size |
+| --- | --- | --- |
+| `0` | 0 | 0 |
+| `05` | 0.5rem | 8 |
+| `075` | 0.75rem | 12 |
+| `1` | 1rem | 16 |
+| `15` | 1.5rem | 24 |
+| `2` | 2rem | 32 |
+| `3` | 3rem | 48 |
+| `4` | 4rem | 64 |
+
+All spacing utilities use the same scale.
+
+## Margin
+
+Margins define the space outside an element.
+
+The following catalog displays every available
+margin direction and spacing value.
+
+The highlighted area represents the margin
+surrounding the content.
+
+Use the controls to display all variants
+or filter by a specific direction.
+
+<Controls of={SpacingStories.Margin} />
+
+<Canvas of={SpacingStories.Margin} />
+
+### Available utilities
+
+| Pattern | CSS property |
+| --- | --- |
+| `fpa-m-N` | margin |
+| `fpa-mt-N` | margin-top |
+| `fpa-mb-N` | margin-bottom |
+| `fpa-ml-N` | margin-left |
+| `fpa-mr-N` | margin-right |
+| `fpa-mx-N` | margin-left and margin-right |
+| `fpa-my-N` | margin-top and margin-bottom |
+| `fpa-mbl-N` | margin-block |
+
+Replace N with any supported spacing suffix.
+
+### Individual sides
+
+```html
+<div class="fpa-mt-1">
+    Top margin
+</div>
+
+<div class="fpa-mb-2">
+    Bottom margin
+</div>
+
+<div class="fpa-ml-05">
+    Left margin
+</div>
+
+<div class="fpa-mr-05">
+    Right margin
+</div>
+```
+
+### Combined directions
+
+```html
+<div class="fpa-mx-1">
+    Horizontal margin
+</div>
+
+<div class="fpa-my-2">
+    Vertical margin
+</div>
+
+<div class="fpa-mbl-1">
+    Logical block margin
+</div>
+```
+
+Horizontal and vertical utilities use physical
+CSS properties.
+
+The margin-block utility follows the logical
+block axis of the current writing mode.
+
+## Padding
+
+Padding defines the space between the content
+and the outer boundary of an element.
+
+The highlighted area represents the padding
+inside the element.
+
+<Controls of={SpacingStories.Padding} />
+
+<Canvas of={SpacingStories.Padding} />
+
+### Available utilities
+
+| Pattern | CSS property |
+| --- | --- |
+| `fpa-p-N` | padding |
+| `fpa-pt-N` | padding-top |
+| `fpa-pb-N` | padding-bottom |
+| `fpa-pl-N` | padding-left |
+| `fpa-pr-N` | padding-right |
+| `fpa-px-N` | padding-left and padding-right |
+| `fpa-py-N` | padding-top and padding-bottom |
+
+### Individual sides
+
+```html
+<div class="fpa-pt-1">
+    Top padding
+</div>
+
+<div class="fpa-pb-2">
+    Bottom padding
+</div>
+
+<div class="fpa-pl-05">
+    Left padding
+</div>
+
+<div class="fpa-pr-05">
+    Right padding
+</div>
+```
+
+### Combined directions
+
+```html
+<div class="fpa-px-1">
+    Horizontal padding
+</div>
+
+<div class="fpa-py-2">
+    Vertical padding
+</div>
+```
+
+## Gap
+
+Gap defines the space between flex and grid items.
+
+Unlike margin, gap does not add spacing around
+the outer edges of the container.
+
+<Canvas of={SpacingStories.Gap} />
+
+### Flexbox
+
+```html
+<div class="fpa-flex fpa-gap-1">
+    <div>First item</div>
+    <div>Second item</div>
+</div>
+```
+
+### Grid
+
+```html
+<div class="fpa-grid-column-2 fpa-gap-1">
+    <div>First item</div>
+    <div>Second item</div>
+</div>
+```
+
+Prefer gap over individual child margins when
+spacing elements within a flex or grid container.
+
+## Responsive spacing
+
+All margin, padding and gap utilities support
+breakpoint-specific variants.
+
+The breakpoint identifier is inserted between
+the utility prefix and spacing suffix.
+
+| Pattern | Example |
+| --- | --- |
+| Base | `fpa-p-1` |
+| sm | `fpa-p-sm-1` |
+| md | `fpa-p-md-1` |
+| lg | `fpa-p-lg-1` |
+| xl | `fpa-p-xl-1` |
+| xxl | `fpa-p-xxl-1` |
+| xxxl | `fpa-p-xxxl-1` |
+
+<Canvas of={SpacingStories.Responsive} />
+
+Resize the Storybook viewport to observe how
+the spacing changes at different breakpoints.
+
+```html
+<div class="fpa-p-05 fpa-p-md-1 fpa-p-lg-2">
+    Responsive content
+</div>
+```
+
+This example applies:
+
+- 0.5rem by default.
+- 1rem from the md breakpoint.
+- 2rem from the lg breakpoint.
+
+Responsive utilities follow a mobile-first approach.
+
+See the Layout documentation for the available
+breakpoint definitions.
+
+## Global reset
+
+The theme resets default margins and padding to zero.
+
+Components and layouts must explicitly define
+their required spacing.
+
+## Guidelines
+
+- Prefer existing spacing utilities.
+- Use consistent spacing between related elements.
+- Use larger spacing to separate unrelated sections.
+- Prefer gap for flex and grid layouts.
+- Use margin for external spacing.
+- Use padding for internal spacing.
+- Avoid unnecessary component-specific spacing values.
+- Verify spacing at different viewport sizes.
+
+## Source files
+
+- `theme/layout/_spacing.scss`
+- `theme/base/_variables.scss`

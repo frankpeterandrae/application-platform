@@ -14,6 +14,9 @@ import { StatusIndicatorComponent } from './status-indicator.component';
 const meta: Meta<StatusIndicatorComponent> = {
 	title: 'Shared UI/Display/Status Indicator',
 	component: StatusIndicatorComponent,
+	parameters: {
+		layout: 'centered'
+	},
 	render: (args) => ({
 		props: args,
 		moduleMetadata: { imports: [StoryTextPipe] },

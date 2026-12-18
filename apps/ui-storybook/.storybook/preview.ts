@@ -11,7 +11,13 @@ import { themeDecorator } from './decorators/theme.decorator';
 import { ThemedDocsContainer } from './docs/docs-container';
 import { storybookProviders } from './providers';
 
-const preview: Preview = {
+// Storybook evaluates storySort as plain JavaScript, so type it from outside.
+type SortEntry = { title: string; type: string };
+type SortedPreview = Preview & {
+	parameters: { options: { storySort: (a: SortEntry, b: SortEntry) => number } };
+};
+
+const preview: SortedPreview = {
 	decorators: [
 		applicationConfig({
 			providers: storybookProviders
@@ -68,7 +74,12 @@ const preview: Preview = {
 	},
 	parameters: {
 		docs: {
-			container: ThemedDocsContainer
+			container: ThemedDocsContainer,
+			codePanel: true,
+			source: {
+				transform: (code: string) =>
+					code.replace(/from ['"]\.\/[\w-]+\.(?:component|directive)['"]/g, "from '@application-platform/shared/ui-theme'")
+			}
 		},
 		controls: {
 			matchers: {
@@ -78,6 +89,44 @@ const preview: Preview = {
 		},
 		a11y: {
 			test: 'error'
+		},
+		options: {
+			storySort: (a, b) => {
+				const order = [
+					'Foundations/Introduction',
+					'Foundations/Themes',
+					'Foundations/Colors',
+					'Foundations/Typography',
+					'Foundations/Icons',
+					'Foundations/Spacing',
+					'Foundations/Layout',
+					'Foundations/Surfaces',
+					'Foundations/Utility Classes',
+					'Foundations/Accessibility'
+				];
+
+				const aIndex = order.indexOf(a.title);
+				const bIndex = order.indexOf(b.title);
+
+				const aOrder = aIndex === -1 ? order.length : aIndex;
+				const bOrder = bIndex === -1 ? order.length : bIndex;
+
+				if (aOrder !== bOrder) {
+					return aOrder - bOrder;
+				}
+
+				if (a.title !== b.title) {
+					return a.title.localeCompare(b.title, 'en', {
+						numeric: true
+					});
+				}
+
+				if (a.type !== b.type) {
+					return a.type === 'docs' ? -1 : 1;
+				}
+
+				return 0;
+			}
 		}
 	},
 	tags: ['autodocs']

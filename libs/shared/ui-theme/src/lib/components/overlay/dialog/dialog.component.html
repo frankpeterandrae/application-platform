@@ -3,21 +3,26 @@
   ~ All rights reserved.
   -->
 
-<div class="fpa-pos-fix fpa-back-drop" (click)="close()" (keydown.escape)="close()" aria-hidden="true"></div>
-
 <dialog
+	open
 	class="fpa-flex fpa-flex-column fpa-box-shadow fpa-p-1 dialog-container fpa-raised fpa-width-100"
+	[style.--dialog-max-height]="data.settings.maxHeight ?? '90dvh'"
 	[class.fpa-dark-surface]="darkSurface()"
-	[class.dialog-dark-surface]="darkSurface()"
-	aria-labelledby="dialog-title"
+	[attr.aria-labelledby]="titleId"
+	aria-modal="true"
+	cdkTrapFocus
+	[cdkTrapFocusAutoCapture]="true"
 >
 	<header class="fpa-flex fpa-flex-row fpa-flex-justify-space-between fpa-border-bottom fpa-border-themed-info fpa-mb-05 fpa-p-05">
-		<h2 id="dialog-title">{{ data.settings.title }}</h2>
+		<h2 [id]="titleId">
+			{{ data.settings.title }}
+		</h2>
 
 		<theme-button
 			(buttonClick)="close()"
 			[color]="darkSurface() ? ButtonColorDefinition.DEFAULT : undefined"
 			[icon]="IconDefinition.CLOSE"
+			[ariaLabel]="closeLabel()"
 		/>
 	</header>
 
@@ -34,15 +39,16 @@
 			<theme-button
 				(buttonClick)="decline()"
 				[color]="ButtonColorDefinition.DEFAULT"
-				[buttonText]="data.settings.declineText ?? 'Abbrechen'"
+				[buttonText]="data.settings.declineText ?? declineLabel()"
 			/>
+
 			<theme-button
 				(buttonClick)="accept()"
 				[color]="ButtonColorDefinition.DANGER"
-				[buttonText]="data.settings.acceptText ?? 'Bestätigen'"
+				[buttonText]="data.settings.acceptText ?? acceptLabel()"
 			/>
 		} @else {
-			<theme-button (buttonClick)="close()" [color]="ButtonColorDefinition.SUCCESS" [buttonText]="'Schließen'"></theme-button>
+			<theme-button (buttonClick)="close()" [color]="ButtonColorDefinition.SUCCESS" [buttonText]="closeLabel()" />
 		}
 	</footer>
 </dialog>

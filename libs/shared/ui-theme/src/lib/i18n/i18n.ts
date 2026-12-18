@@ -1,5 +1,12 @@
 export const i18nTextModules = {
 	'shared-ui-theme': {
+		Dialog: {
+			lbl: {
+				Accept: 'shared-ui-theme.Dialog.lbl.Accept',
+				Close: 'shared-ui-theme.Dialog.lbl.Close',
+				Decline: 'shared-ui-theme.Dialog.lbl.Decline'
+			}
+		},
 		Footer: {
 			lbl: {
 				Version: 'shared-ui-theme.Footer.lbl.Version'

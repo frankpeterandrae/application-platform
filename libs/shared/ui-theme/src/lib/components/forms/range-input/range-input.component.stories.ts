@@ -127,9 +127,61 @@ class RangeInputStoryHostComponent {
 const meta: Meta<RangeInputStoryHostComponent> = {
 	title: 'Shared UI/Forms/Range Input',
 	component: RangeInputStoryHostComponent,
-	tags: ['!autodocs'],
+	tags: ['autodocs'],
 	parameters: {
-		layout: 'padded'
+		layout: 'padded',
+		docs: {
+			description: {
+				component: `
+## Import
+
+\`\`\`typescript
+import { RangeInputComponent, type RangeInputValue, type RangeValue } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+Numeric slider with single and range modes, horizontal and vertical orientation and optional numeric inputs.
+
+## Reactive Forms
+
+\`\`\`typescript
+protected readonly volumeControl = new FormControl(40, { nonNullable: true });
+protected readonly rangeControl = new FormControl<RangeValue>(
+  { from: 20, to: 80 }, { nonNullable: true }
+);
+\`\`\`
+
+Import FormControl and ReactiveFormsModule from @angular/forms and add ReactiveFormsModule to the consuming component imports. For the disabled example, initialize disabledRangeControl with new FormControl<RangeValue>({ value: { from: 25, to: 75 }, disabled: true }, { nonNullable: true }).
+
+\`\`\`html
+<theme-range-input mode="range" [min]="0" [max]="100"
+  [step]="5" fromLabel="Minimum" toLabel="Maximum"
+  [formControl]="rangeControl" />
+\`\`\`
+
+Single mode uses a number; range mode uses { from: number; to: number }. RangeInputValue is their union. Supply a valid scale and positive step. Use showInput for precise numeric entry and orientation="vertical" for a vertical slider.
+
+## Template-driven forms
+
+Import FormsModule and bind [(ngModel)] to a numeric property or range object matching the mode.
+
+\`\`\`typescript
+protected volume = 40;
+protected range: RangeValue = { from: 20, to: 80 };
+\`\`\`
+
+## Accessibility and form state
+
+Provide a meaningful label in single mode and distinct fromLabel and toLabel in range mode. Translate labels. Disable via the FormControl. valueChange emits user-driven changes. The value, useReactiveForms, formDisabled and showFormState controls belong to the story host.
+				`
+			},
+			source: {
+				language: 'html',
+				code: `<theme-range-input label="Volume" [min]="0" [max]="100"
+	[formControl]="volumeControl" />`
+			}
+		}
 	},
 	args: {
 		mode: 'single',
@@ -280,6 +332,17 @@ const testOverlappingHandles: NonNullable<Story['play']> = async ({ canvas, user
 };
 
 export const Single: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="100"
+	label="Volume"
+	[ngModel]="40" />`
+			}
+		}
+	},
 	play: async ({ canvas, userEvent, step, globals }) => {
 		const local = expectedText(globals);
 		const slider = canvas.getByRole('slider', {
@@ -302,6 +365,17 @@ export const Single: Story = {
 };
 
 export const Dual: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 25, to: 75 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		value: {
@@ -339,12 +413,34 @@ export const Dual: Story = {
 };
 
 export const SingleDisabled: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="100" [disabled]="true"
+	label="Volume"
+	[ngModel]="40" />`
+			}
+		}
+	},
 	args: {
 		disabled: true
 	}
 };
 
 export const DualDisabled: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100" [disabled]="true"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 25, to: 75 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		disabled: true,
@@ -356,6 +452,17 @@ export const DualDisabled: Story = {
 };
 
 export const CustomStep: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="100" [step]="10"
+	label="Volume"
+	[ngModel]="40" />`
+			}
+		}
+	},
 	args: {
 		step: 10,
 		value: 40
@@ -363,6 +470,17 @@ export const CustomStep: Story = {
 };
 
 export const DecimalValues: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="1" [step]="0.1"
+	label="Opacity"
+	[ngModel]="0.4" />`
+			}
+		}
+	},
 	args: {
 		min: 0,
 		max: 1,
@@ -373,6 +491,17 @@ export const DecimalValues: Story = {
 };
 
 export const UnevenStep: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="100" [step]="30" [showInput]="true"
+	label="Volume"
+	[ngModel]="100" />`
+			}
+		}
+	},
 	args: {
 		min: 0,
 		max: 100,
@@ -383,6 +512,17 @@ export const UnevenStep: Story = {
 };
 
 export const FractionalStep: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="1" [step]="0.025" [showInput]="true"
+	label="Volume"
+	[ngModel]="0.375" />`
+			}
+		}
+	},
 	args: {
 		min: 0,
 		max: 1,
@@ -393,6 +533,17 @@ export const FractionalStep: Story = {
 };
 
 export const ReversedRange: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100" [showInput]="true"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 80, to: 20 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		value: {
@@ -404,6 +555,17 @@ export const ReversedRange: Story = {
 };
 
 export const NegativeValues: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="-50" [max]="50" [step]="5"
+	label="Temperature"
+	[ngModel]="-15" />`
+			}
+		}
+	},
 	args: {
 		min: -50,
 		max: 50,
@@ -414,6 +576,17 @@ export const NegativeValues: Story = {
 };
 
 export const OverlappingHandles: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 50, to: 50 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		value: {
@@ -425,6 +598,17 @@ export const OverlappingHandles: Story = {
 };
 
 export const OverlappingAtMinimum: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 0, to: 0 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		value: {
@@ -435,6 +619,17 @@ export const OverlappingAtMinimum: Story = {
 };
 
 export const OverlappingAtMaximum: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 100, to: 100 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		value: {
@@ -445,6 +640,17 @@ export const OverlappingAtMaximum: Story = {
 };
 
 export const SingleWithInput: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="100" [showInput]="true"
+	label="Volume"
+	[ngModel]="40" />`
+			}
+		}
+	},
 	args: {
 		showInput: true
 	},
@@ -484,6 +690,17 @@ export const SingleWithInput: Story = {
 };
 
 export const DualWithInputs: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100" [showInput]="true"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 25, to: 75 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		showInput: true,
@@ -546,6 +763,17 @@ export const DualWithInputs: Story = {
 };
 
 export const DisabledWithInputs: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100" [disabled]="true" [showInput]="true"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 25, to: 75 }" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		showInput: true,
@@ -577,12 +805,34 @@ export const DisabledWithInputs: Story = {
 };
 
 export const VerticalSingle: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input orientation="vertical"
+	[min]="0" [max]="100"
+	label="Volume"
+	[ngModel]="40" />`
+			}
+		}
+	},
 	args: {
 		orientation: 'vertical'
 	}
 };
 
 export const VerticalDual: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range" orientation="vertical"
+	[min]="0" [max]="100"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 25, to: 75 }" />`
+			}
+		}
+	},
 	args: {
 		orientation: 'vertical',
 		mode: 'range',
@@ -594,6 +844,17 @@ export const VerticalDual: Story = {
 };
 
 export const VerticalWithInputs: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range" orientation="vertical"
+	[min]="0" [max]="100" [showInput]="true"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 25, to: 75 }" />`
+			}
+		}
+	},
 	args: {
 		orientation: 'vertical',
 		mode: 'range',
@@ -645,6 +906,17 @@ export const VerticalWithInputs: Story = {
 };
 
 export const VerticalOverlapping: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range" orientation="vertical"
+	[min]="0" [max]="100"
+	fromLabel="Minimum" toLabel="Maximum"
+	[ngModel]="{ from: 50, to: 50 }" />`
+			}
+		}
+	},
 	args: {
 		orientation: 'vertical',
 		mode: 'range',
@@ -657,6 +929,17 @@ export const VerticalOverlapping: Story = {
 };
 
 export const ReactiveFormsSingle: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input
+	[min]="0" [max]="100" [showInput]="true"
+	label="Volume"
+	[formControl]="volumeControl" />`
+			}
+		}
+	},
 	args: {
 		mode: 'single',
 		value: 40,
@@ -709,6 +992,17 @@ export const ReactiveFormsSingle: Story = {
 };
 
 export const ReactiveFormsDual: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100" [showInput]="true"
+	fromLabel="Minimum" toLabel="Maximum"
+	[formControl]="rangeControl" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		value: {
@@ -788,6 +1082,17 @@ export const ReactiveFormsDual: Story = {
 };
 
 export const ReactiveFormsDisabled: Story = {
+	parameters: {
+		docs: {
+			source: {
+				language: 'html',
+				code: `<theme-range-input mode="range"
+	[min]="0" [max]="100" [showInput]="true"
+	fromLabel="Minimum" toLabel="Maximum"
+	[formControl]="disabledRangeControl" />`
+			}
+		}
+	},
 	args: {
 		mode: 'range',
 		value: {

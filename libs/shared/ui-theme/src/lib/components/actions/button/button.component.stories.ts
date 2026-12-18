@@ -15,20 +15,38 @@ const meta: Meta<ButtonComponent> = {
 	title: 'Shared UI/Actions/Button',
 	component: ButtonComponent,
 	render: (args) => ({
-		props: args,
+		props: { ...args, ariaLabel: args.ariaLabel },
 		moduleMetadata: { imports: [StoryTextPipe] },
-		template: `<theme-button [buttonText]="buttonText | storyText" ${argsToTemplate(args, { exclude: ['buttonText'] })} />`
+		template: `<theme-button [buttonText]="buttonText | storyText" [ariaLabel]="ariaLabel | storyText" ${argsToTemplate(args, { exclude: ['buttonText', 'ariaLabel'] })} />`
 	}),
 	tags: ['autodocs'],
 	parameters: {
 		layout: 'centered',
 		docs: {
 			description: {
-				component:
-					'Reusable button with semantic colors, optional SVG icons, ' +
-					'disabled state and click/keyboard outputs. ' +
-					'Use buttonClick for actions and type="submit" ' +
-					'when the button belongs to a form.'
+				component: `
+## Import
+
+\`\`\`typescript
+import { ButtonComponent, ButtonColorDefinition, IconDefinition } from '@application-platform/shared/ui-theme';
+\`\`\`
+
+Add the component to the imports of your Angular component.
+
+Use buttonClick for actions and type="submit" for native form submission. Expose enum values as readonly class properties for template bindings.
+
+## Usage
+
+\`\`\`html
+<theme-button buttonText="Save"
+  [color]="ButtonColorDefinition.PRIMARY"
+  (buttonClick)="save()" />
+\`\`\`
+
+## Accessibility
+
+Use meaningful translated labels. Icon-only buttons require ariaLabel. Use disabled to prevent interaction and ariaExpanded / ariaHaspopup only when controlling an appropriate popup.
+				`
 			}
 		}
 	},
@@ -42,6 +60,10 @@ const meta: Meta<ButtonComponent> = {
 		keydownEvent: fn()
 	},
 	argTypes: {
+		ariaLabel: {
+			control: 'text',
+			description: 'Accessible name for icon-only buttons.'
+		},
 		buttonText: {
 			control: 'text',
 			description: 'Visible button label.'
@@ -180,19 +202,14 @@ export const TrailingIcon: Story = {
 export const IconOnly: Story = {
 	args: {
 		buttonText: undefined,
-		icon: IconDefinition.SEARCH
+		icon: IconDefinition.SEARCH,
+		ariaLabel: 'Search'
 	},
 	parameters: {
 		docs: {
 			description: {
-				story:
-					'The current component has no ariaLabel input. ' +
-					'Icon-only buttons therefore need an accessibility ' +
-					'improvement before production use.'
+				story: 'Icon-only button with an explicit accessible name.'
 			}
-		},
-		a11y: {
-			disable: true
 		}
 	}
 };
