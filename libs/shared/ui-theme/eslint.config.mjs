@@ -30,7 +30,7 @@ export default [
 					style: 'kebab-case'
 				}
 			],
-			'@angular-eslint/prefer-standalone': 'off'
+
 		}
 	}
 ];

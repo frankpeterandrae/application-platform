@@ -5,7 +5,7 @@
 <theme-dialog cdkTrapFocus [cdkTrapFocusAutoCapture]="true" [darkSurface]="true">
 	@if (data.componentData; as color) {
 		<div class="fpa-grid-12 fpa-gap-1">
-			<fpa-shared-ui-paint-swatch class="swatch fpa-grid-col-end-12 fpa-grid-col-end-sm-5" [paint]="color.paint" />
+			<theme-paint-swatch class="swatch fpa-grid-col-end-12 fpa-grid-col-end-sm-5" [paint]="color.paint" />
 
 			<dl class="fpa-grid-col-end-12 fpa-grid-col-end-sm-7 fpa-grid-12 fpa-gap-05 fpa-m-0">
 				<dt class="fpa-grid-col-end-12 fpa-grid-col-end-sm-5 fpa-font-weight-bold">{{ skuLabel() }}</dt>

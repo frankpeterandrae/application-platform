@@ -18,7 +18,7 @@ export default [
 				'error',
 				{
 					type: 'attribute',
-					prefix: 'fpaSharedUi',
+					prefix: 'sharedAngular',
 					style: 'camelCase'
 				}
 			],
@@ -26,17 +26,11 @@ export default [
 				'error',
 				{
 					type: 'element',
-					prefix: 'fpa-shared-ui',
+					prefix: 'shared-angular',
 					style: 'kebab-case'
 				}
 			],
-			'@angular-eslint/pipe-prefix': [
-				'error',
-				{
-					prefixes: ['fpa']
-				}
-			],
-			'@angular-eslint/prefer-standalone': 'off'
+
 		}
 	}
 ];

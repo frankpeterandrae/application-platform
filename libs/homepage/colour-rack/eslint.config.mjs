@@ -18,7 +18,7 @@ export default [
 				'error',
 				{
 					type: 'attribute',
-					prefix: 'cr',
+					prefix: 'fpa',
 					style: 'camelCase'
 				}
 			],
@@ -26,11 +26,11 @@ export default [
 				'error',
 				{
 					type: 'element',
-					prefix: 'cr',
+					prefix: 'fpa',
 					style: 'kebab-case'
 				}
 			],
-			'@angular-eslint/prefer-standalone': 'off'
+
 		}
 	}
 ];

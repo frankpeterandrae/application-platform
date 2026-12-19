@@ -7,6 +7,7 @@ export * from './lib/components/actions/button-bar/button-bar.component';
 export * from './lib/components/actions/button/button.component';
 export * from './lib/components/controls/language-toggle/language-toggle.component';
 export * from './lib/components/display/image-loader/image-loader.component';
+export * from './lib/components/display/paint-swatch/paint-swatch.component';
 export * from './lib/components/display/status-indicator/status-indicator.component';
 export * from './lib/components/display/tree-view/tree-view.component';
 export * from './lib/components/forms/checkbox/checkbox-config.model';

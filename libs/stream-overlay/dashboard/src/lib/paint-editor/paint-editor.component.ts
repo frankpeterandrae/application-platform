@@ -16,9 +16,10 @@ import {
 	IconDefinition,
 	InputComponent,
 	NotificationService,
+	PaintSwatchComponent,
 	SelectComponent
 } from '@application-platform/shared/ui-theme';
-import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-ui';
 import { NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';

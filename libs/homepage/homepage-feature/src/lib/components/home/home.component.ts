@@ -13,7 +13,7 @@ import { HomeIntroComponent } from '../home-intro/home-intro.component';
 
 /** Renders the homepage and configures its metadata. */
 @Component({
-	selector: 'homepage-feature-home',
+	selector: 'fpa-home',
 	imports: [HomeIntroComponent],
 	providers: [{ provide: LOGGER_SOURCE, useValue: 'HomeComponent' }, provideTranslocoScope(Scopes.HOMEPAGE_FEATURE)],
 	templateUrl: './home.component.html'

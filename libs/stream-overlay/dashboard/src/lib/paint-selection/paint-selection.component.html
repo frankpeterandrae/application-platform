@@ -22,7 +22,7 @@
 							(click)="press(slot.index)"
 						>
 							<span class="sto-paint-selection__color">
-								<fpa-shared-ui-paint-swatch [paint]="slot.button.paint" />
+								<theme-paint-swatch [paint]="slot.button.paint" />
 							</span>
 
 							<span class="fpa-flex fpa-flex-align-items-center fpa-gap-05">
@@ -104,7 +104,7 @@
 							(click)="press(slot.index)"
 						>
 							<span class="sto-paint-selection__color">
-								<fpa-shared-ui-paint-swatch [color]="slot.button.color" />
+								<theme-paint-swatch [color]="slot.button.color" />
 							</span>
 
 							{{ slot.button.label }}

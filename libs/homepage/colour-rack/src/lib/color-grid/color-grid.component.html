@@ -11,7 +11,7 @@
 				class="color-tile fpa-button-no-style fpa-with-max fpa-height-100 fpa-p-0 fpa-text-center"
 				(click)="openDetails(color)"
 			>
-				<fpa-shared-ui-paint-swatch class="swatch" [paint]="color.paint" />
+				<theme-paint-swatch class="swatch" [paint]="color.paint" />
 				<span class="swatch-label fpa-flex fpa-flex-column fpa-max-width-100 fpa-light-text">
 					<strong>{{ color.name }}</strong>
 					<span>{{ color.row }} - {{ color.column }}</span>

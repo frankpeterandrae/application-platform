@@ -20,7 +20,7 @@ const labels = i18nTextModules['homepage-feature'].ImpressumComponent.lbl;
 
 /** Displays the legal notice supplied by the host. */
 @Component({
-	selector: 'homepage-feature-impressum',
+	selector: 'fpa-impressum',
 	imports: [FastSvgComponent],
 	providers: [provideTranslocoScope(Scopes.HOMEPAGE_FEATURE)],
 	templateUrl: './impressum.component.html',

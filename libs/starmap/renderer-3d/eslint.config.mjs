@@ -18,7 +18,7 @@ export default [
 				'error',
 				{
 					type: 'attribute',
-					prefix: 'starmap3d',
+					prefix: 'starmap',
 					style: 'camelCase'
 				}
 			],
@@ -26,7 +26,7 @@ export default [
 				'error',
 				{
 					type: 'element',
-					prefix: 'starmap-3d',
+					prefix: 'starmap',
 					style: 'kebab-case'
 				}
 			]

@@ -2,7 +2,7 @@
 	"name": "colour-rack",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/homepage/colour-rack/src",
-	"prefix": "lib",
+	"prefix": "fpa",
 	"projectType": "library",
 	"tags": ["type:feature", "scope:homepage", "scope:demo", "platform:browser"],
 	"implicitDependencies": ["stream-overlay-paint-data-access"],

@@ -20,7 +20,7 @@ const TURNOUT_PULSE_MS = 200;
  * Root component for locomotive, turnout, track-power and CV controls.
  */
 @Component({
-	selector: 'z21-app-root',
+	selector: 'z21-root',
 	imports: [KeyValuePipe, NotificationContainerComponent],
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss']

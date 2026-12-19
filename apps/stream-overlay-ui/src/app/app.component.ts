@@ -21,7 +21,7 @@ import { i18nTextModules } from './i18n/i18n';
  */
 @Component({
 	imports: [RouterModule, NotificationContainerComponent],
-	selector: 'stream-overlay-root',
+	selector: 'stream-root',
 	templateUrl: './app.component.html'
 })
 export class AppComponent {

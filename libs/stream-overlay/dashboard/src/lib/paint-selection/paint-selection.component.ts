@@ -8,8 +8,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { PaintId } from '@application-platform/paint';
 import { PaintSelector, PaintSelectorSlot } from '@application-platform/paint-selector';
-import { IconDefinition, NotificationService } from '@application-platform/shared/ui-theme';
-import { PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
+import { IconDefinition, NotificationService, PaintSwatchComponent } from '@application-platform/shared/ui-theme';
+import { Scopes } from '@application-platform/shared-ui';
 import { NfcTagService, PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
@@ -27,7 +27,7 @@ import { i18nTextModules } from '../i18n/i18n';
  * through PaintService.
  */
 @Component({
-	selector: 'stream-dashboard-root',
+	selector: 'stream-dashboard-paint-selection',
 	standalone: true,
 	templateUrl: './paint-selection.component.html',
 	providers: [provideTranslocoScope(Scopes.STREAM_DASHBOARD)],

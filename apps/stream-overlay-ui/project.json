@@ -2,7 +2,7 @@
 	"name": "stream-overlay-ui",
 	"$schema": "../../node_modules/nx/schemas/project-schema.json",
 	"projectType": "application",
-	"prefix": "stream-overlay",
+	"prefix": "stream",
 	"sourceRoot": "apps/stream-overlay-ui/src",
 	"tags": ["platform:browser", "scope:stream", "type:ui-app", "release:app"],
 	"implicitDependencies": ["shared-ui-theme"],

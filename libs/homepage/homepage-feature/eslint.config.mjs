@@ -19,7 +19,7 @@ export default [
 				'error',
 				{
 					type: 'attribute',
-					prefix: 'homepage-feature',
+					prefix: 'fpa',
 					style: 'camelCase'
 				}
 			],
@@ -27,11 +27,11 @@ export default [
 				'error',
 				{
 					type: 'element',
-					prefix: 'homepage-feature',
+					prefix: 'fpa',
 					style: 'kebab-case'
 				}
 			],
-			'@angular-eslint/prefer-standalone': 'off'
+
 		}
 	}
 ];
