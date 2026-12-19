@@ -13,7 +13,7 @@ import { i18nTextModules } from '../../i18n/i18n';
 
 /** Displays the not-found page and provides navigation back home. */
 @Component({
-	selector: 'homepage-feature-error404',
+	selector: 'fpa-error404',
 	imports: [ButtonComponent, CardComponent],
 	templateUrl: './error404.component.html',
 	providers: [{ provide: LOGGER_SOURCE, useValue: 'Error404Component' }, provideTranslocoScope(Scopes.HOMEPAGE_FEATURE)]

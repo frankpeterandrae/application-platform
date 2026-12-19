@@ -58,7 +58,7 @@ for (const widget of widgets) {
 		await page.goto(`/overlay/${widget.path}`);
 		const source = page.locator(widget.selector);
 		await expect(source).toBeVisible();
-		await expect(page.locator('stream-overlay-root > :not(router-outlet)')).toHaveCount(1);
+		await expect(page.locator('stream-root > :not(router-outlet)')).toHaveCount(1);
 		for (const colorScheme of ['light', 'dark'] as const) {
 			await page.emulateMedia({ colorScheme });
 			await expect(page.locator('html')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');

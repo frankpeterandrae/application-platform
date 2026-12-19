@@ -17,7 +17,7 @@
 				<div class="fpa-flex fpa-flex-column fpa-gap-1">
 					@if (selectedSystem(); as system) {
 						<theme-card>
-							<starmap-editor-system-editor
+							<starmap-system-editor
 								[system]="system"
 								[systems]="map.systems"
 								[jumpLinks]="map.jumpLinks"
@@ -30,7 +30,7 @@
 						</theme-card>
 					} @else if (selectedNebula(); as nebula) {
 						<theme-card>
-							<starmap-editor-nebula-editor
+							<starmap-nebula-editor
 								[nebula]="nebula"
 								(nebulaChanged)="store.updateNebula($event)"
 								(nebulaDeleted)="deleteNebula($event)"

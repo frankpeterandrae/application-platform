@@ -151,11 +151,11 @@ const meta: Meta<PaintSwatchComponent> = {
 					'accessible text when used to communicate information.'
 			},
 			source: {
-				code: `<fpa-shared-ui-paint-swatch
+				code: `<theme-paint-swatch
 	[paint]="paint"
 />
 
-<fpa-shared-ui-paint-swatch
+<theme-paint-swatch
 	[color]="color"
 />`
 			}
@@ -197,7 +197,7 @@ const meta: Meta<PaintSwatchComponent> = {
 		props: args,
 		template: `
 			<div style="width: 8rem; height: 8rem;">
-				<fpa-shared-ui-paint-swatch
+				<theme-paint-swatch
 					[paint]="paint"
 					[color]="color"
 				/>
@@ -356,7 +356,7 @@ export const MultipleSwatches: Story = {
 						"
 					>
 						<div style="width: 6rem; height: 6rem;">
-							<fpa-shared-ui-paint-swatch
+							<theme-paint-swatch
 								[paint]="example.paint"
 							/>
 						</div>
@@ -410,7 +410,7 @@ export const DifferentSizes: Story = {
 							[style.width]="example.size"
 							[style.height]="example.size"
 						>
-							<fpa-shared-ui-paint-swatch
+							<theme-paint-swatch
 								[paint]="paint"
 								[color]="color"
 							/>

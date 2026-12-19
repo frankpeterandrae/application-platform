@@ -46,7 +46,7 @@ describe('ColorGridComponent', () => {
 
 		const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll('button');
 		expect(buttons).toHaveLength(2);
-		expect(buttons[0].querySelector('fpa-shared-ui-paint-swatch svg stop')?.getAttribute('stop-color')).toBe('#ff0000');
+		expect(buttons[0].querySelector('theme-paint-swatch svg stop')?.getAttribute('stop-color')).toBe('#ff0000');
 		expect(buttons[1].textContent).toContain('2 - 1');
 
 		buttons[1].click();

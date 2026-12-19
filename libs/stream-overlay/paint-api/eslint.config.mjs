@@ -18,7 +18,7 @@ export default [
 				'error',
 				{
 					type: 'attribute',
-					prefix: 'streamOverlayPaintApi',
+					prefix: 'stream',
 					style: 'camelCase'
 				}
 			],
@@ -26,7 +26,7 @@ export default [
 				'error',
 				{
 					type: 'element',
-					prefix: 'stream-overlay-paint-api',
+					prefix: 'stream',
 					style: 'kebab-case'
 				}
 			]

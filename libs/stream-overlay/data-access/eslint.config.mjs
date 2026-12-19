@@ -18,7 +18,7 @@ export default [
 				'error',
 				{
 					type: 'attribute',
-					prefix: 'streamDataAccess',
+					prefix: 'stream',
 					style: 'camelCase'
 				}
 			],
@@ -26,7 +26,7 @@ export default [
 				'error',
 				{
 					type: 'element',
-					prefix: 'stream-data-access',
+					prefix: 'stream',
 					style: 'kebab-case'
 				}
 			]

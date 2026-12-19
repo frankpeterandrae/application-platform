@@ -5,14 +5,13 @@
 
 import { Component, computed, input } from '@angular/core';
 import { Paint, PaintColorGroup } from '@application-platform/paint';
-
-import { BaseComponent } from '../base/base.component';
+import { BaseComponent } from '@application-platform/shared-ui';
 
 /**
  * Renders a paint swatch as an SVG paint blob.
  */
 @Component({
-	selector: 'fpa-shared-ui-paint-swatch',
+	selector: 'theme-paint-swatch',
 	standalone: true,
 	templateUrl: './paint-swatch.component.html',
 	styleUrl: './paint-swatch.component.scss'

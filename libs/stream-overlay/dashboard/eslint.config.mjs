@@ -19,7 +19,7 @@ export default [
 				'error',
 				{
 					type: 'attribute',
-					prefix: 'streamDashboard',
+					prefix: 'stream',
 					style: 'camelCase'
 				}
 			],
@@ -27,7 +27,7 @@ export default [
 				'error',
 				{
 					type: 'element',
-					prefix: 'stream-dashboard',
+					prefix: 'stream',
 					style: 'kebab-case'
 				}
 			]

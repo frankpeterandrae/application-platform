@@ -11,7 +11,7 @@ import { i18nTextModules } from '../../i18n/i18n';
 
 /** Displays the homepage hero content. */
 @Component({
-	selector: 'homepage-feature-intro',
+	selector: 'fpa-home-intro',
 	templateUrl: './home-intro.component.html',
 	styleUrl: './home-intro.component.scss',
 

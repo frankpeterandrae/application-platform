@@ -38,7 +38,7 @@ type PlanetForm = FormGroup<{
  * The SystemEditorComponent is responsible for displaying and editing the details of a selected star system.
  */
 @Component({
-	selector: 'starmap-editor-system-editor',
+	selector: 'starmap-system-editor',
 	providers: [provideTranslocoScope(Scopes.STARMAP_EDITOR)],
 	imports: [FormsModule, ReactiveFormsModule, ButtonComponent, InputComponent, SelectComponent],
 	templateUrl: './system-editor.component.html',

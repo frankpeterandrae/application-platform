@@ -2,7 +2,7 @@
 	"name": "homepage-feature",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/homepage/homepage-feature/src",
-	"prefix": "lib",
+	"prefix": "fpa",
 	"projectType": "library",
 	"tags": ["type:feature", "scope:homepage", "platform:browser"],
 	"metadata": {

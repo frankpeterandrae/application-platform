@@ -4,15 +4,14 @@
  */
 
 import { Component, inject, input } from '@angular/core';
-import { DialogService, DialogType } from '@application-platform/shared/ui-theme';
-import { PaintSwatchComponent } from '@application-platform/shared-ui';
+import { DialogService, DialogType, PaintSwatchComponent } from '@application-platform/shared/ui-theme';
 
 import { ColorDetailsComponent } from '../color-details/color-details.component';
 import type { RackColor } from '../models/color.model';
 
 /** Displays the current page of paints and opens paint details. */
 @Component({
-	selector: 'cr-color-grid',
+	selector: 'fpa-color-grid',
 	imports: [PaintSwatchComponent],
 	templateUrl: './color-grid.component.html',
 	styleUrl: './color-grid.component.scss'

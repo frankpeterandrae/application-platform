@@ -336,7 +336,7 @@ export default [
 				}
 			],
 			'@typescript-eslint/no-require-imports': 'error',
-			'@angular-eslint/prefer-standalone': 'off'
+
 		}
 	},
 

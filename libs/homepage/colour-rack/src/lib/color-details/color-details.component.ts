@@ -6,8 +6,8 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { Component, inject } from '@angular/core';
-import { type DialogConfigModel, DIALOG_DATA, DialogComponent } from '@application-platform/shared/ui-theme';
-import { BaseComponent, LOGGER_SOURCE, PaintSwatchComponent, Scopes } from '@application-platform/shared-ui';
+import { type DialogConfigModel, DIALOG_DATA, DialogComponent, PaintSwatchComponent } from '@application-platform/shared/ui-theme';
+import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../i18n/i18n';
@@ -16,7 +16,7 @@ import type { RackColor } from '../models/color.model';
 
 /** Displays the details of a selected color. */
 @Component({
-	selector: 'cr-color-details',
+	selector: 'fpa-color-details',
 	imports: [CdkTrapFocus, DialogComponent, PaintSwatchComponent],
 	host: { '(keydown.escape)': 'close()' },
 	templateUrl: './color-details.component.html',

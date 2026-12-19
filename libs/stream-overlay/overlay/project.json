@@ -2,7 +2,7 @@
 	"name": "stream-overlay",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/stream-overlay/overlay/src",
-	"prefix": "stream-overlay",
+	"prefix": "stream",
 	"projectType": "library",
 	"tags": ["platform:browser", "scope:stream", "type:feature"],
 	"metadata": {

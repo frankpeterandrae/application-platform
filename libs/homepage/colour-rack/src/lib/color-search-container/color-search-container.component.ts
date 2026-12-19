@@ -32,7 +32,7 @@ const rackColumns = 12;
 
 /** Coordinates asset loading, search, sorting and pagination. */
 @Component({
-	selector: 'cr-color-search-container',
+	selector: 'fpa-color-search-container',
 	templateUrl: './color-search-container.component.html',
 	styleUrl: './color-search-container.component.scss',
 	host: { class: 'fpa-block fpa-min-width-0 fpa-height-100 fpa-overflow-y-auto' },

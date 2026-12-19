@@ -2,7 +2,7 @@
 	"name": "shared-ui",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/shared/shared-ui/src",
-	"prefix": "lib",
+	"prefix": "shared-angular",
 	"projectType": "library",
 	"tags": ["type:util", "scope:shared", "platform:browser"],
 	"targets": {

@@ -2,7 +2,7 @@
 	"name": "stream-overlay-dashboard",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/stream-overlay/dashboard/src",
-	"prefix": "lib",
+	"prefix": "stream",
 	"projectType": "library",
 	"tags": ["platform:browser", "scope:stream", "type:feature"],
 	"metadata": {
