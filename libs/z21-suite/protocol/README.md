@@ -15,17 +15,19 @@ npx nx typecheck protocol
 
 Import from `@application-platform/protocol`.
 
-| Export                   | Purpose                                 |
-| ------------------------ | --------------------------------------- |
-| `PROTOCOL_VERSION`       | Current communication protocol version  |
-| `ClientToServer`         | Supported client messages               |
-| `ServerToClient`         | Supported server messages               |
-| `CommandMessage`         | Client command with request identifier  |
-| `ReplayMessage`          | Server response with request identifier |
-| `Message`                | Informational message                   |
-| `MessageValidator`       | Runtime message validation              |
-| `CLIENT_TO_SERVER_TYPES` | Supported client message types          |
-| `SERVER_TO_CLIENT_TYPES` | Supported server message types          |
+| Export                   | Purpose                                      |
+| ------------------------ | -------------------------------------------- |
+| `PROTOCOL_VERSION`       | Current communication protocol version       |
+| `ClientToServer`         | Union of supported client messages           |
+| `ServerToClient`         | Union of supported server messages           |
+| `Z21CommandName`         | Client command names and their literal union |
+| `Z21ServerMessageName`   | Server message names and their literal union |
+| `CommandMessage`         | Client command with request identifier       |
+| `ReplayMessage`          | Server response with request identifier      |
+| `Message`                | Informational message                        |
+| `MessageValidator`       | Runtime message validation                   |
+| `CLIENT_TO_SERVER_TYPES` | Derived runtime lookup of client commands    |
+| `SERVER_TO_CLIENT_TYPES` | Derived runtime lookup of server messages    |
 
 Individual command and event models are also exported.
 
@@ -33,27 +35,45 @@ Individual command and event models are also exported.
 
 - [Shared](../shared) – common domain types and payloads.
 
-## Message Format
+## Message Names
 
-Messages contain a type discriminator and a payload.
+Use `Z21CommandName` and `Z21ServerMessageName` when creating,
+sending or handling protocol messages.
 
-The discriminator follows the pattern `<domain>.<role>.<action>`.
+Both objects are also exported as literal union types.
 
-Example:
+### Creating a client command
 
-```json
-{
-	"type": "loco.command.drive",
-	"payload": {
-		"requestId": "example-request",
-		"addr": 3,
-		"speedStep": 42,
-		"dir": "FWD",
-		"steps": 128
+```typescript
+import { Z21CommandName, type LocoDrive } from '@application-platform/protocol';
+
+const command = {
+	type: Z21CommandName.LOCO_DRIVE,
+	payload: {
+		requestId: crypto.randomUUID(),
+		addr: 3,
+		speedStep: 42,
+		dir: 'FWD',
+		steps: 128
 	}
-}
+} satisfies LocoDrive;
 ```
 
+### Handling a server message
+
+```typescript
+import { Z21ServerMessageName, type ServerToClient } from '@application-platform/protocol';
+
+const isTrackPowerEnabled = (message: ServerToClient): boolean => {
+	return message.type === Z21ServerMessageName.TRACK_POWER && message.payload.powerOn;
+};
+```
+
+TypeScript narrows the payload type based on the message
+discriminator.
+
+Internal Z21 events are defined separately through `Z21EventName`
+in `@application-platform/z21-shared`.
 Commands and corresponding replay messages include a
 `requestId` for request correlation.
 
@@ -72,6 +92,27 @@ Client messages are validated against supported message types,
 payload structures and applicable value ranges.
 
 Server messages are currently validated by message type only.
+
+## Extending the Protocol
+
+When adding a new protocol message:
+
+1. Define the message model in the corresponding client or server directory.
+2. Export the model through the public API.
+3. Add the model to `ClientToServer` or `ServerToClient`.
+4. Register its name in `Z21CommandName` or `Z21ServerMessageName`.
+5. Update runtime validation and affected message handlers.
+6. Extend the protocol tests with an independent message example.
+
+The runtime lookup objects are derived automatically from the
+registered message names.
+
+Protocol tests verify message name uniqueness, completeness and
+type consistency. Independent examples with explicit message
+strings help detect unintended changes to the WebSocket format.
+
+Changes to existing message names require a protocol compatibility
+review.
 
 ## Documentation
 

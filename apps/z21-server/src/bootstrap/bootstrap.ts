@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { type ServerToClient } from '@application-platform/protocol';
+import { type ServerToClient, Z21ServerMessageName } from '@application-platform/protocol';
 import { Z21BroadcastFlag } from '@application-platform/z21';
 import type { Broadcastflags } from '@application-platform/z21-shared';
 import { type WebSocket as WsWebSocket } from 'ws';
@@ -137,7 +137,7 @@ export class Bootstrap {
 		const stopped = this.providers.locoManager.stopAll();
 		for (const { addr, state } of stopped) {
 			this.providers.wsServer.broadcast({
-				type: 'loco.message.state',
+				type: Z21ServerMessageName.LOCO_STATE,
 				payload: {
 					addr,
 					speed: 0,

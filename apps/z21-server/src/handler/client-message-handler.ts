@@ -4,7 +4,20 @@
  */
 
 import type { LocoManager, LocoState } from '@application-platform/domain';
-import type { ClientToServer, ServerToClient } from '@application-platform/protocol';
+import {
+	Z21CommandName,
+	Z21ServerMessageName,
+	type ClientToServer,
+	type CvRead,
+	type CvWrite,
+	type LocoDrive,
+	type LocoEStop,
+	type LocoFunctionSet,
+	type LocoFunctionToggle,
+	type ServerToClient,
+	type TrackPowerSet,
+	type TurnoutSet
+} from '@application-platform/protocol';
 import { LocoFunctionSwitchType, type Z21CommandService } from '@application-platform/z21';
 import { TurnoutState, type Direction } from '@application-platform/z21-shared';
 import type { WebSocket as WsWebSocket } from 'ws';
@@ -50,58 +63,58 @@ export class ClientMessageHandler {
 	 */
 	public async handle(message: ClientToServer, ws: WsWebSocket): Promise<void> {
 		switch (message.type) {
-			case 'server.command.session.hello':
+			case Z21CommandName.SESSION_HELLO:
 				return;
 
-			case 'system.command.trackpower.set':
+			case Z21CommandName.TRACK_POWER_SET:
 				this.handleTrackPower(message);
 				return;
 
-			case 'loco.command.drive':
+			case Z21CommandName.LOCO_DRIVE:
 				this.handleLocoDrive(message);
 				return;
 
-			case 'loco.command.function.set':
+			case Z21CommandName.LOCO_FUNCTION_SET:
 				this.handleLocoFunctionSet(message);
 				return;
 
-			case 'loco.command.function.toggle':
+			case Z21CommandName.LOCO_FUNCTION_TOGGLE:
 				this.handleLocoFunctionToggle(message);
 				return;
 
-			case 'loco.command.eStop':
+			case Z21CommandName.LOCO_E_STOP:
 				this.handleLocoEmergencyStop(message);
 				return;
 
-			case 'switching.command.turnout.set':
+			case Z21CommandName.TURNOUT_SET:
 				this.handleTurnout(message);
 				return;
 
-			case 'loco.command.stop.all':
+			case Z21CommandName.LOCO_STOP_ALL:
 				this.z21Service.setStop();
 				return;
 
-			case 'programming.command.cv.read':
+			case Z21CommandName.CV_READ:
 				await this.handleCvRead(message, ws);
 				return;
 
-			case 'programming.command.cv.write':
+			case Z21CommandName.CV_WRITE:
 				await this.handleCvWrite(message, ws);
 				return;
 
-			case 'programming.command.pom.cv.read':
-			case 'programming.command.pom.cv.write':
+			case Z21CommandName.POM_CV_READ:
+			case Z21CommandName.POM_CV_WRITE:
 				return;
 		}
 	}
 
-	private handleTrackPower(message: Extract<ClientToServer, { type: 'system.command.trackpower.set' }>): void {
+	private handleTrackPower(message: TrackPowerSet): void {
 		const { powerOn } = message.payload;
 
 		this.z21Service.sendTrackPower(powerOn);
 
 		this.broadcast({
-			type: 'system.message.trackpower',
+			type: Z21ServerMessageName.TRACK_POWER,
 			payload: {
 				powerOn,
 				shortCircuit: false,
@@ -111,7 +124,7 @@ export class ClientMessageHandler {
 		});
 	}
 
-	private handleLocoDrive(message: Extract<ClientToServer, { type: 'loco.command.drive' }>): void {
+	private handleLocoDrive(message: LocoDrive): void {
 		const { addr, speedStep, dir } = message.payload;
 
 		const speed = speedStep / 126;
@@ -127,7 +140,7 @@ export class ClientMessageHandler {
 		this.broadcastLocoState(addr, state);
 	}
 
-	private handleLocoFunctionSet(message: Extract<ClientToServer, { type: 'loco.command.function.set' }>): void {
+	private handleLocoFunctionSet(message: LocoFunctionSet): void {
 		const { addr, fn, on } = message.payload;
 
 		const state = this.locoManager.setFunction(addr, fn, on);
@@ -137,7 +150,7 @@ export class ClientMessageHandler {
 		this.broadcastLocoState(addr, state);
 	}
 
-	private handleLocoFunctionToggle(message: Extract<ClientToServer, { type: 'loco.command.function.toggle' }>): void {
+	private handleLocoFunctionToggle(message: LocoFunctionToggle): void {
 		const { addr, fn } = message.payload;
 
 		const currentState = this.locoManager.getState(addr);
@@ -149,7 +162,7 @@ export class ClientMessageHandler {
 		this.broadcastLocoState(addr, state);
 	}
 
-	private handleLocoEmergencyStop(message: Extract<ClientToServer, { type: 'loco.command.eStop' }>): void {
+	private handleLocoEmergencyStop(message: LocoEStop): void {
 		const { addr } = message.payload;
 
 		const timer = this.driveTimers.get(addr);
@@ -165,14 +178,7 @@ export class ClientMessageHandler {
 		this.z21Service.getLocoInfo(addr);
 	}
 
-	private handleTurnout(
-		message: Extract<
-			ClientToServer,
-			{
-				type: 'switching.command.turnout.set';
-			}
-		>
-	): void {
+	private handleTurnout(message: TurnoutSet): void {
 		const { addr, state, pulseMs } = message.payload;
 
 		const port: 0 | 1 = state === TurnoutState.DIVERGING ? 1 : 0;
@@ -185,14 +191,14 @@ export class ClientMessageHandler {
 		this.z21Service.getTurnoutInfo(addr);
 	}
 
-	private async handleCvRead(message: Extract<ClientToServer, { type: 'programming.command.cv.read' }>, ws: WsWebSocket): Promise<void> {
+	private async handleCvRead(message: CvRead, ws: WsWebSocket): Promise<void> {
 		const { requestId, cvAddress } = message.payload;
 
 		try {
 			const result = await this.cvProgrammingService.readCv(cvAddress);
 
 			this.reply(ws, {
-				type: 'programming.replay.cv.result',
+				type: Z21ServerMessageName.CV_RESULT,
 				payload: {
 					requestId,
 					cvAddress: result.cvAddress,
@@ -204,17 +210,14 @@ export class ClientMessageHandler {
 		}
 	}
 
-	private async handleCvWrite(
-		message: Extract<ClientToServer, { type: 'programming.command.cv.write' }>,
-		ws: WsWebSocket
-	): Promise<void> {
+	private async handleCvWrite(message: CvWrite, ws: WsWebSocket): Promise<void> {
 		const { requestId, cvAddress, cvValue } = message.payload;
 
 		try {
 			await this.cvProgrammingService.writeCv(cvAddress, cvValue);
 
 			this.reply(ws, {
-				type: 'programming.replay.cv.result',
+				type: Z21ServerMessageName.CV_RESULT,
 				payload: {
 					requestId,
 					cvAddress,
@@ -228,7 +231,7 @@ export class ClientMessageHandler {
 
 	private replyCvError(ws: WsWebSocket, requestId: string, error: unknown): void {
 		this.reply(ws, {
-			type: 'programming.replay.cv.nack',
+			type: Z21ServerMessageName.CV_NACK,
 			payload: {
 				requestId,
 				error: this.getErrorMessage(error)
@@ -242,7 +245,7 @@ export class ClientMessageHandler {
 
 	private broadcastLocoState(addr: number, state: LocoState): void {
 		this.broadcast({
-			type: 'loco.message.state',
+			type: Z21ServerMessageName.LOCO_STATE,
 			payload: {
 				addr,
 				speed: state.speed,

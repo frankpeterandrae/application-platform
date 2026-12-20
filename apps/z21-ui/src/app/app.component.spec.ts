@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import type { ClientToServer, ServerToClient } from '@application-platform/protocol';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { Z21CommandName, Z21ServerMessageName, type CvResult, type ServerToClient } from '@application-platform/protocol';
 import { TranslocoService } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -22,9 +22,9 @@ describe('AppComponent', () => {
 
 	let messageHandler: MessageHandler | undefined;
 
-	const send = vi.fn<(message: ClientToServer) => void>();
-	const request = vi.fn();
-	const unsubscribe = vi.fn();
+	const send = vi.fn<WsClientService['send']>();
+	const request = vi.fn<WsClientService['request']>();
+	const unsubscribe = vi.fn<() => void>();
 
 	beforeEach(async () => {
 		send.mockReset();
@@ -100,7 +100,7 @@ describe('AppComponent', () => {
 
 		expect(send).toHaveBeenCalledWith(
 			expect.objectContaining({
-				type: 'loco.command.drive',
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: expect.objectContaining({
 					addr: 42,
 					speedStep: 69,
@@ -121,7 +121,7 @@ describe('AppComponent', () => {
 
 		expect(send).toHaveBeenCalledWith(
 			expect.objectContaining({
-				type: 'loco.command.drive',
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: expect.objectContaining({
 					speedStep: 126
 				})
@@ -152,7 +152,7 @@ describe('AppComponent', () => {
 
 		expect(send).toHaveBeenCalledWith(
 			expect.objectContaining({
-				type: 'loco.command.eStop',
+				type: Z21CommandName.LOCO_E_STOP,
 				payload: expect.objectContaining({
 					addr: 99
 				})
@@ -205,7 +205,7 @@ describe('AppComponent', () => {
 
 		expect(send).toHaveBeenCalledWith(
 			expect.objectContaining({
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: expect.objectContaining({
 					addr: 7,
 					fn: 2,
@@ -235,7 +235,7 @@ describe('AppComponent', () => {
 
 		expect(send).toHaveBeenCalledWith(
 			expect.objectContaining({
-				type: 'switching.command.turnout.set',
+				type: Z21CommandName.TURNOUT_SET,
 				payload: expect.objectContaining({
 					addr: 123,
 					state: 'DIVERGING',
@@ -258,7 +258,7 @@ describe('AppComponent', () => {
 
 		expect(send).toHaveBeenCalledWith(
 			expect.objectContaining({
-				type: 'system.command.trackpower.set',
+				type: Z21CommandName.TRACK_POWER_SET,
 				payload: expect.objectContaining({
 					powerOn: true
 				})
@@ -270,7 +270,7 @@ describe('AppComponent', () => {
 		const updateSpy = vi.spyOn(store, 'updateFromServer');
 
 		const message: ServerToClient = {
-			type: 'system.message.trackpower',
+			type: Z21ServerMessageName.TRACK_POWER,
 			payload: {
 				powerOn: true,
 				shortCircuit: false,
@@ -286,17 +286,17 @@ describe('AppComponent', () => {
 
 	it('reads a CV through the UI', async () => {
 		request.mockResolvedValue({
-			type: 'programming.replay.cv.result',
+			type: Z21ServerMessageName.CV_RESULT,
 			payload: {
 				requestId: 'req-1',
-				cvAddress: 29,
+				cvAddress: 17,
 				cvValue: 7
 			}
-		});
+		} satisfies CvResult);
 
 		const addressInput = fixture.nativeElement.querySelector('#cv') as HTMLInputElement;
 
-		addressInput.value = '29';
+		addressInput.value = '17';
 		addressInput.dispatchEvent(new Event('input'));
 
 		const button = fixture.nativeElement.querySelector('#cv-read') as HTMLButtonElement;
@@ -306,22 +306,37 @@ describe('AppComponent', () => {
 		await fixture.whenStable();
 		fixture.detectChanges();
 
+		expect(request).toHaveBeenCalledOnce();
+
+		const [messageBuilder] = request.mock.calls[0];
+
+		expect(messageBuilder('req-1')).toEqual({
+			type: Z21CommandName.CV_READ,
+			payload: {
+				requestId: 'req-1',
+				cvAddress: 17
+			}
+		});
+
 		const valueInput = fixture.nativeElement.querySelector('#cvValue') as HTMLInputElement;
 
 		expect(valueInput.value).toBe('7');
-
-		expect(request).toHaveBeenCalledOnce();
 	});
 
 	it('writes a CV through the UI', async () => {
 		request.mockResolvedValue({
-			type: 'programming.replay.cv.result',
+			type: Z21ServerMessageName.CV_RESULT,
 			payload: {
 				requestId: 'req-1',
-				cvAddress: 29,
+				cvAddress: 18,
 				cvValue: 12
 			}
-		});
+		} satisfies CvResult);
+
+		const addressInput = fixture.nativeElement.querySelector('#cv') as HTMLInputElement;
+
+		addressInput.value = '18';
+		addressInput.dispatchEvent(new Event('input'));
 
 		const valueInput = fixture.nativeElement.querySelector('#cvValue') as HTMLInputElement;
 
@@ -335,6 +350,17 @@ describe('AppComponent', () => {
 		await fixture.whenStable();
 
 		expect(request).toHaveBeenCalledOnce();
+
+		const [messageBuilder] = request.mock.calls[0];
+
+		expect(messageBuilder('req-1')).toEqual({
+			type: Z21CommandName.CV_WRITE,
+			payload: {
+				requestId: 'req-1',
+				cvAddress: 18,
+				cvValue: 12
+			}
+		});
 	});
 
 	it('unsubscribes from WebSocket messages on destroy', () => {

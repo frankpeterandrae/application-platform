@@ -5,7 +5,7 @@
 
 import { KeyValuePipe, type KeyValue } from '@angular/common';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import type { ServerToClient } from '@application-platform/protocol';
+import { Z21CommandName, type CvResult } from '@application-platform/protocol';
 import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
 import { TurnoutState } from '@application-platform/z21-shared';
 import { translateSignal } from '@jsverse/transloco';
@@ -70,7 +70,7 @@ export class AppComponent {
 		this.store.speedUi.set(normalizedSpeed);
 
 		this.ws.send({
-			type: 'loco.command.drive',
+			type: Z21CommandName.LOCO_DRIVE,
 			payload: {
 				addr: this.store.selectedAddr(),
 				speedStep: this.uiSpeedToStep128(normalizedSpeed),
@@ -91,20 +91,20 @@ export class AppComponent {
 
 	protected sendFn(fn: number, on: boolean): void {
 		const requestId = crypto.randomUUID();
-		this.ws.send({ type: 'loco.command.function.set', payload: { addr: this.store.selectedAddr(), fn, on, requestId } });
+		this.ws.send({ type: Z21CommandName.LOCO_FUNCTION_SET, payload: { addr: this.store.selectedAddr(), fn, on, requestId } });
 	}
 
 	protected sendTurnout(state: TurnoutState): void {
 		const requestId = crypto.randomUUID();
 		this.ws.send({
-			type: 'switching.command.turnout.set',
+			type: Z21CommandName.TURNOUT_SET,
 			payload: { addr: this.store.turnoutAddr(), state, pulseMs: TURNOUT_PULSE_MS, requestId }
 		});
 	}
 
 	protected sendEStop(): void {
 		const requestId = crypto.randomUUID();
-		this.ws.send({ type: 'loco.command.eStop', payload: { addr: this.store.selectedAddr(), requestId } });
+		this.ws.send({ type: Z21CommandName.LOCO_E_STOP, payload: { addr: this.store.selectedAddr(), requestId } });
 	}
 
 	protected togglePower(): void {
@@ -113,7 +113,7 @@ export class AppComponent {
 		this.store.powerOn.set(powerOn);
 
 		this.ws.send({
-			type: 'system.command.trackpower.set',
+			type: Z21CommandName.TRACK_POWER_SET,
 			payload: {
 				powerOn,
 				requestId: crypto.randomUUID()
@@ -126,16 +126,18 @@ export class AppComponent {
 		this.cvValue.set(null);
 
 		try {
-			const res = await this.ws.request<Extract<ServerToClient, { type: 'programming.replay.cv.result' }>>(
+			const result = await this.ws.request<CvResult>(
 				(requestId) => ({
-					type: 'programming.command.cv.read',
-
-					payload: { requestId, cvAddress: this.cvAddress() }
+					type: Z21CommandName.CV_READ,
+					payload: {
+						requestId,
+						cvAddress: this.cvAddress()
+					}
 				}),
 				{ timeoutMs: CV_REQUEST_TIMEOUT_MS }
 			);
 
-			this.cvValue.set(res.payload.cvValue);
+			this.cvValue.set(result.payload.cvValue);
 		} catch (error) {
 			this.cvError.set(this.getErrorMessage(error));
 		}
@@ -149,16 +151,21 @@ export class AppComponent {
 		this.cvError.set(null);
 
 		const value = this.cvValue();
+
 		if (value === null) {
 			this.cvError.set(this.texts.ValueRequired);
 			return;
 		}
 
 		try {
-			await this.ws.request<Extract<ServerToClient, { type: 'programming.replay.cv.result' }>>(
+			await this.ws.request<CvResult>(
 				(requestId) => ({
-					type: 'programming.command.cv.write',
-					payload: { requestId, cvAddress: this.cvAddress(), cvValue: value }
+					type: Z21CommandName.CV_WRITE,
+					payload: {
+						requestId,
+						cvAddress: this.cvAddress(),
+						cvValue: value
+					}
 				}),
 				{ timeoutMs: CV_REQUEST_TIMEOUT_MS }
 			);

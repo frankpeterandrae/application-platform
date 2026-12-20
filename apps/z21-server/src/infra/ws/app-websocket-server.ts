@@ -3,7 +3,13 @@
  * All rights reserved.
  */
 
-import { MessageValidator, PROTOCOL_VERSION, type ClientToServer, type ServerToClient } from '@application-platform/protocol';
+import {
+	MessageValidator,
+	PROTOCOL_VERSION,
+	Z21ServerMessageName,
+	type ClientToServer,
+	type ServerToClient
+} from '@application-platform/protocol';
 import type { ConnectHandler, WsServer } from '@application-platform/server-utils';
 import type { Logger } from '@application-platform/z21-shared';
 import type { WebSocket as WsWebSocket } from 'ws';
@@ -112,7 +118,7 @@ export class AppWsServer {
 
 	private sendSessionReady(ws: WsWebSocket): void {
 		this.sendToClient(ws, {
-			type: 'server.replay.session.ready',
+			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
 				protocolVersion: PROTOCOL_VERSION,
 				serverTime: new Date().toISOString(),

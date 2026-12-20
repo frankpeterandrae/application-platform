@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { ServerToClient } from '@application-platform/protocol';
+import { Z21ServerMessageName, type LocoState, type SystemTrackPower } from '@application-platform/protocol';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Z21UiStore } from './z21-ui-store.service';
@@ -11,20 +11,34 @@ import { Z21UiStore } from './z21-ui-store.service';
 describe('Z21UiStore', () => {
 	let store: Z21UiStore;
 
+	function createLocoState(overrides: Partial<LocoState['payload']> = {}): LocoState {
+		return {
+			type: Z21ServerMessageName.LOCO_STATE,
+			payload: {
+				addr: store.selectedAddr(),
+				speed: 0,
+				dir: 'FWD',
+				fns: {},
+				estop: false,
+				...overrides
+			}
+		};
+	}
+
 	beforeEach(() => {
 		store = new Z21UiStore();
 	});
 
 	it('updates track power state', () => {
-		const powerOnMessage: ServerToClient = {
-			type: 'system.message.trackpower',
+		const powerOnMessage = {
+			type: Z21ServerMessageName.TRACK_POWER,
 			payload: {
 				powerOn: true,
 				shortCircuit: false,
 				emergencyStop: false,
 				programmingMode: false
 			}
-		};
+		} satisfies SystemTrackPower;
 
 		store.updateFromServer(powerOnMessage);
 
@@ -32,23 +46,18 @@ describe('Z21UiStore', () => {
 	});
 
 	it('updates the selected locomotive state', () => {
-		const message: ServerToClient = {
-			type: 'loco.message.state',
-			payload: {
-				addr: store.selectedAddr(),
-				speed: 63,
-				dir: 'REV',
-				fns: {
-					0: true,
-					3: false
-				},
-				estop: false
+		const message = createLocoState({
+			speed: 63,
+			dir: 'REV',
+			fns: {
+				0: true,
+				3: false
 			}
-		};
+		});
 
 		store.updateFromServer(message);
 
-		expect(store.speedUi()).toBeCloseTo(63 / 126);
+		expect(store.speedUi()).toBeCloseTo(0.5);
 		expect(store.dir()).toBe('REV');
 		expect(store.functions()).toEqual({
 			0: true,
@@ -57,18 +66,12 @@ describe('Z21UiStore', () => {
 	});
 
 	it('ignores locomotive state for another address', () => {
-		const message: ServerToClient = {
-			type: 'loco.message.state',
-			payload: {
-				addr: 9999,
-				speed: 126,
-				dir: 'REV',
-				fns: {
-					1: true
-				},
-				estop: false
-			}
-		};
+		const message = createLocoState({
+			addr: 9999,
+			speed: 126,
+			dir: 'REV',
+			fns: { 1: true }
+		});
 
 		store.updateFromServer(message);
 
@@ -81,18 +84,11 @@ describe('Z21UiStore', () => {
 		store.draggingSpeed.set(true);
 		store.speedUi.set(0.25);
 
-		const message: ServerToClient = {
-			type: 'loco.message.state',
-			payload: {
-				addr: store.selectedAddr(),
-				speed: 100,
-				dir: 'REV',
-				fns: {
-					2: true
-				},
-				estop: false
-			}
-		};
+		const message = createLocoState({
+			speed: 100,
+			dir: 'REV',
+			fns: { 2: true }
+		});
 
 		store.updateFromServer(message);
 
@@ -108,54 +104,44 @@ describe('Z21UiStore', () => {
 		[200, 1],
 		[-10, 0]
 	])('maps speed step %i to UI speed %f', (speed, expected) => {
-		const message: ServerToClient = {
-			type: 'loco.message.state',
-			payload: {
-				addr: store.selectedAddr(),
-				speed,
-				dir: 'FWD',
-				fns: {},
-				estop: false
-			}
-		};
-
-		store.updateFromServer(message);
+		store.updateFromServer(createLocoState({ speed }));
 
 		expect(store.speedUi()).toBeCloseTo(expected);
 	});
 
 	it('replaces the locomotive function state', () => {
-		const firstMessage: ServerToClient = {
-			type: 'loco.message.state',
-			payload: {
-				addr: store.selectedAddr(),
-				speed: 10,
-				dir: 'FWD',
-				fns: {
-					1: true
-				},
-				estop: false
-			}
-		};
+		store.updateFromServer(
+			createLocoState({
+				fns: { 1: true }
+			})
+		);
 
-		const secondMessage: ServerToClient = {
-			type: 'loco.message.state',
-			payload: {
-				addr: store.selectedAddr(),
-				speed: 20,
-				dir: 'FWD',
-				fns: {
-					2: false
-				},
-				estop: false
-			}
-		};
-
-		store.updateFromServer(firstMessage);
-		store.updateFromServer(secondMessage);
+		store.updateFromServer(
+			createLocoState({
+				fns: { 2: false }
+			})
+		);
 
 		expect(store.functions()).toEqual({
 			2: false
 		});
+	});
+
+	it.each([true, false])('updates track power to %s', (powerOn) => {
+		store.powerOn.set(!powerOn);
+
+		const message = {
+			type: Z21ServerMessageName.TRACK_POWER,
+			payload: {
+				powerOn,
+				shortCircuit: false,
+				emergencyStop: false,
+				programmingMode: false
+			}
+		} satisfies SystemTrackPower;
+
+		store.updateFromServer(message);
+
+		expect(store.powerOn()).toBe(powerOn);
 	});
 });

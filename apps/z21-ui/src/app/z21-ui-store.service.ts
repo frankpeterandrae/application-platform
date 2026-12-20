@@ -4,7 +4,7 @@
  */
 
 import { Injectable, signal } from '@angular/core';
-import type { ServerToClient } from '@application-platform/protocol';
+import { Z21ServerMessageName, type LocoState, type ServerToClient } from '@application-platform/protocol';
 import type { Direction } from '@application-platform/z21-shared';
 
 /**
@@ -31,32 +31,31 @@ export class Z21UiStore {
 	 */
 	public updateFromServer(message: ServerToClient): void {
 		switch (message.type) {
-			case 'system.message.trackpower':
+			case Z21ServerMessageName.TRACK_POWER:
 				this.powerOn.set(message.payload.powerOn);
 				break;
 
-			case 'loco.message.state':
+			case Z21ServerMessageName.LOCO_STATE:
 				this.updateLocoState(message);
 				break;
 
-			case 'switching.message.turnout.state':
-			case 'programming.replay.cv.nack':
-			case 'programming.replay.cv.result':
-			case 'server.replay.session.ready':
-			case 'feedback.message.changed':
-			case 'loco.message.eStop':
-			case 'system.message.z21.code':
-			case 'system.message.firmware.version':
-			case 'system.message.hardware.info':
-			case 'system.message.stop':
-			case 'system.message.x.bus.version':
-			case 'system.message.z21.rx':
-			default:
+			case Z21ServerMessageName.TURNOUT_STATE:
+			case Z21ServerMessageName.CV_NACK:
+			case Z21ServerMessageName.CV_RESULT:
+			case Z21ServerMessageName.SESSION_READY:
+			case Z21ServerMessageName.FEEDBACK_CHANGED:
+			case Z21ServerMessageName.LOCO_E_STOP:
+			case Z21ServerMessageName.Z21_CODE:
+			case Z21ServerMessageName.FIRMWARE_VERSION:
+			case Z21ServerMessageName.HARDWARE_INFO:
+			case Z21ServerMessageName.SYSTEM_STOP:
+			case Z21ServerMessageName.X_BUS_VERSION:
+			case Z21ServerMessageName.Z21_RX:
 				break;
 		}
 	}
 
-	private updateLocoState(message: Extract<ServerToClient, { type: 'loco.message.state' }>): void {
+	private updateLocoState(message: LocoState): void {
 		if (message.payload.addr !== this.selectedAddr() || this.draggingSpeed()) {
 			return;
 		}
