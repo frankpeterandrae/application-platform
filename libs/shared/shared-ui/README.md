@@ -1,7 +1,80 @@
-# shared-ui
+# Shared UI
 
-This library was generated with [Nx](https://nx.dev).
+Shared Angular infrastructure providing application configuration,
+logging, internationalization, file operations and browser services.
 
-## Running unit tests
+Visual components and application themes are provided by
+[UI Theme](../ui-theme).
 
-Run `nx test shared-ui` to execute the unit tests.
+## Development
+
+```bash
+npx nx test shared-ui
+npx nx lint shared-ui
+npx nx typecheck shared-ui
+```
+
+## Public API
+
+Import from `@application-platform/shared-ui`.
+
+### Application Infrastructure
+
+| Export                  | Purpose                                 |
+| ----------------------- | --------------------------------------- |
+| `BaseComponent`         | Common Angular component base class     |
+| `AppEnvironment`        | Application environment model           |
+| `APP_ENVIRONMENT`       | Environment injection token             |
+| `EnvGuard`              | Environment-dependent route access      |
+| `NetworkStatusService`  | Browser network status                  |
+| `DataConnectionService` | HTTP access to user and list operations |
+
+### Logging
+
+| Export          | Purpose                        |
+| --------------- | ------------------------------ |
+| `Logger`        | Application logging            |
+| `LogLevel`      | Supported logging levels       |
+| `LogOutput`     | Logging output contract        |
+| `LOGGER_SOURCE` | Logging source injection token |
+
+### File Operations
+
+| Export                          | Purpose                          |
+| ------------------------------- | -------------------------------- |
+| `BrowserFileService`            | Browser file operations          |
+| `BrowserFilePersistenceService` | Browser-based file persistence   |
+| `FilePersistence`               | File persistence abstraction     |
+| `FileOpenOptions`               | File selection options           |
+| `FileSaveOptions`               | File saving options              |
+| `FILE_PERSISTENCE`              | File persistence injection token |
+| `createFileName()`              | Generate a file name             |
+
+### Internationalization
+
+| Export                     | Purpose                        |
+| -------------------------- | ------------------------------ |
+| `ScopedTranslationService` | Language management            |
+| `TranslocoHttpLoader`      | HTTP-based translation loading |
+| `Scopes`                   | Available translation scopes   |
+
+## Dependencies
+
+- [Interfaces](../interfaces) – shared translation contracts.
+- Transloco – internationalization.
+
+## Translation Assets
+
+Root translation catalogs are loaded from
+`assets/i18n/<language>.json`.
+
+Scoped translation catalogs are loaded from
+`assets/<scope>/<language>.json`.
+
+Asset URLs are resolved relative to the document base URI.
+
+## Related Libraries
+
+- [Config](../config)
+- [UI Theme](../ui-theme)
+- [Testing](../testing)

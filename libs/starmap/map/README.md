@@ -1,7 +1,47 @@
-# starmap-map
+# Starmap Map
 
-This library was generated with [Nx](https://nx.dev).
+Angular library providing interactive two-dimensional
+SVG visualization of star maps.
 
-## Running unit tests
+## Development
 
-Run `nx test starmap-map` to execute the unit tests.
+```bash
+npx nx test starmap-map
+npx nx lint starmap-map
+npx nx typecheck starmap-map
+```
+
+## Public API
+
+Import from `@application-platform/starmap-map`.
+
+| Component          | Purpose                           |
+| ------------------ | --------------------------------- |
+| `StarmapComponent` | Interactive SVG map visualization |
+
+### Component Methods
+
+| Method            | Purpose                                |
+| ----------------- | -------------------------------------- |
+| `fitToViewport()` | Fit the map to the available viewport  |
+| `exportSvg()`     | Export the rendered map as an SVG file |
+
+## Dependencies
+
+- [Data Access](../data-access) – active map and system selection.
+- [Shared UI](../../shared/shared-ui) – shared Angular utilities.
+
+## Features
+
+- SVG-based map rendering.
+- Zooming and panning.
+- Mouse and keyboard-based system selection.
+- Star system details.
+- SVG export.
+
+## Internationalization
+
+Translation scope: `starmap-map`.
+
+Maintain translations in `src/textmodules`.
+Generated translation assets are located in `src/assets/i18n`.

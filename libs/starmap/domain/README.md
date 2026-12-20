@@ -1,7 +1,38 @@
-# starmap-domain
+# Starmap Domain
 
-This library was generated with [Nx](https://nx.dev).
+Shared TypeScript domain models and utilities for the Starmap application.
 
-## Running unit tests
+## Development
 
-Run `nx test starmap-domain` to execute the unit tests via [Vitest](https://vitest.dev/).
+```bash
+npx nx test starmap-domain
+npx nx lint starmap-domain
+npx nx typecheck starmap-domain
+```
+
+## Public API
+
+Import from `@application-platform/starmap-domain`.
+
+### Domain Models
+
+- Star maps and star systems
+- Stars and planets
+- Jump links
+- Nebulae
+- Positions and map boundaries
+
+### Utilities
+
+| Function                | Purpose                                 |
+| ----------------------- | --------------------------------------- |
+| `randomSpectralType()`  | Generate a random stellar spectral type |
+| `isValidSpectralType()` | Validate a stellar spectral type        |
+
+## Architecture
+
+The domain models are shared across the editor, data access
+and rendering libraries.
+
+Persistence and serialization are handled by
+[Data Access](../data-access).

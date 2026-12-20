@@ -1,28 +1,88 @@
-# colour-rack
+# Colour Rack
 
-The homepage serves the generated `src/assets/colors.json` at `assets/colour-rack/colors.json`.
-The export reads the Two Thin Coats paint and match snapshots in
-`libs/stream-overlay/paint-data-access/data`. Edit paint details and comparison names in those snapshots.
-Comparison names appear in brand order GW, VGC, AP, followed by any remaining names in alphabetical order.
-Edit `tools/rack-layout.json` when paints change physical positions. Its SKU order determines the displayed
-row and column, with twelve slots per row. A catalog paint appears in the rack once its SKU is in the layout.
+Angular feature library for displaying and searching the
+Two Thin Coats paint collection in physical rack order.
 
-Run these commands from the workspace root.
+## Development
 
-- `npm exec -- nx run colour-rack:export-assets` regenerates the asset. Commit it with the source changes.
-- `npm exec -- nx run colour-rack:verify-assets` compares the data and layout order with a fresh export without writing. CI runs the same check.
-- `npm exec -- nx test colour-rack` runs the mapping and feature tests.
+```bash
+npx nx test colour-rack
+npx nx lint colour-rack
+npx nx typecheck colour-rack
+```
 
-## Homepage and demo
+The feature is available at `/paint-rack` in the Homepage application.
 
-The homepage exposes the rack at `/paint-rack`. The demo app exposes the same feature and
-serves the same export at `/demo/paint-rack` after starting `npm exec -- nx serve demo`.
+## Public API
 
-The search matches names, comparison names, SKUs and barcodes. Rack order is the default.
-Selecting alphabetical order keeps the physical row and column shown on each card.
-The grid adapts its column count to the available width and renders up to 48 cards per page.
+Import from `@application-platform/colour-rack`.
 
-For a demo walkthrough, search for `Word Bearers Red` to find Berserker Red by its comparison
-name. Open its details with Enter and close them with Escape. Clear the search, switch to
-name order and go to the next page. Resize the viewport and check that cards wrap and
-remain reachable by scrolling or by using Tab.
+| Component                       | Purpose                                            |
+| ------------------------------- | -------------------------------------------------- |
+| `ColorSearchContainerComponent` | Paint search, sorting, pagination and rack display |
+
+## Dependencies
+
+- Paint – shared paint models and types.
+- Shared UI – shared Angular utilities.
+- UI Theme – UI components and paint swatches.
+- Paint Data Access – source data for asset generation.
+
+## Features
+
+- Search by paint name, comparison name, SKU or barcode.
+- Physical rack order and alphabetical sorting.
+- Responsive grid with 48 paints per page.
+- Paint details including the physical rack position.
+
+## Data Sources
+
+The paint catalogue is generated from the snapshots maintained
+by the Paint Data Access library:
+
+- `paint/two-thin-coats.json`
+- `paint_match.json`
+
+The snapshots are located in `libs/stream-overlay/paint-data-access/data`.
+
+The physical rack layout is maintained in `tools/rack-layout.json`.
+
+The SKU order defines the physical rack positions, with twelve slots per row.
+
+Only paints included in the layout appear in the generated catalogue.
+
+Comparison names are sorted by brand (GW, VGC, AP), followed by remaining names in alphabetical order.
+
+## Asset Generation
+
+```bash
+npx nx run colour-rack:export-assets
+npx nx run colour-rack:verify-assets
+```
+
+The export generates `src/assets/colors.json`.
+
+Commit the generated asset together with changes to its source data or rack layout.
+
+The verification target checks whether the generated asset matches the current source data without modifying any files.
+
+At runtime, the application loads the generated catalogue from assets/colour-rack/colors.json. No running backend is required.
+
+## Internationalization
+
+Translation scope: `colour-rack`.
+
+Maintain translations in `src/textmodules`.
+
+Generated translation assets are located in `src/assets/i18n`.
+
+## Aufgefallene Abweichungen
+
+Bei der Prüfung sind mir zwei Dinge aufgefallen, die unabhängig von der README-Überarbeitung betrachtet werden sollten:
+
+- Das `project.json` von `colour-rack` enthält noch den Tag `scope:demo`.
+- Die bisherige README behauptet, dass `verify-assets` in der CI ausgeführt wird. Im aktuellen wiederverwendbaren CI-Workflow ist dafür jedoch kein entsprechender Aufruf vorhanden.
+
+Letzteres sollten wir gegebenenfalls wieder in die CI aufnehmen, damit veraltete Farbkataloge nicht unbemerkt integriert werden.
+
+Ich habe beide Vorschläge anhand des aktuellen Branches erstellt, aber keine Dateien im Repository verändert und keine Tests ausgeführt.
