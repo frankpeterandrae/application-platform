@@ -27,4 +27,4 @@ async function bootstrap(): Promise<void> {
 	Logger.log(`🚀 Application is running on: http://localhost:${port}/`);
 }
 
-bootstrap();
+void bootstrap();
