@@ -42,11 +42,11 @@ Import from `@application-platform/z21-shared`.
 
 ### Logging
 
-| Export                  | Purpose                  |
-| ----------------------- | ------------------------ |
-| `Logger`                | Shared logging interface |
-| `LogLevel`              | Supported logging levels |
-| `createConsoleLogger()` | Console logger creation  |
+| Export          | Purpose                  |
+| --------------- | ------------------------ |
+| `Logger`        | Shared logging interface |
+| `LogLevel`      | Supported logging levels |
+| `ConsoleLogger` | Console logger creation  |
 
 ## Configuration
 

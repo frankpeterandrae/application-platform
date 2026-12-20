@@ -5,9 +5,9 @@
 
 import path from 'node:path';
 
-import { openDb } from '../../libs/shared/data-db/src';
+import { SqliteDatabase } from '../../libs/shared/data-db/src';
 
-import { importPaintSnapshot, preparePaintDatabase } from '../../libs/stream-overlay/paint-data-access/src';
+import { PaintDatabase } from '../../libs/stream-overlay/paint-data-access/src';
 
 const args = process.argv.slice(2);
 
@@ -15,7 +15,7 @@ const dbPath = path.resolve(process.env['DB_PATH'] ?? getArg('--db'));
 
 const dataDir = path.resolve(getArg('--data'));
 
-const db = openDb(dbPath);
+const db = SqliteDatabase.open(dbPath);
 /**
  * Returns the value belonging to a command-line argument.
  *
@@ -33,11 +33,13 @@ function getArg(name: string): string {
 }
 
 try {
+	const database = new PaintDatabase(db, dataDir);
+
 	if (args.includes('--initialize')) {
-		preparePaintDatabase(db, path.resolve(getArg('--migrations')), dataDir);
+		database.prepare(path.resolve(getArg('--migrations')));
 		console.log(`Datenbank bereit: ${dbPath}`);
 	} else {
-		importPaintSnapshot(db, dataDir);
+		database.importSnapshot();
 		console.log(`Datenbankimport erfolgreich: ${dbPath}`);
 	}
 } finally {

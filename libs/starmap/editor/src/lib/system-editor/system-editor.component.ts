@@ -20,7 +20,7 @@ import {
 	JumpLinkStatus,
 	PLANET_TYPES,
 	PlanetType,
-	randomSpectralType,
+	SpectralType,
 	StarSystem
 } from '@application-platform/starmap-domain';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
@@ -193,7 +193,7 @@ export class SystemEditorComponent {
 	}
 
 	protected addStar(): void {
-		this.stars.push(this.formBuilder.nonNullable.control(randomSpectralType()));
+		this.stars.push(this.formBuilder.nonNullable.control(SpectralType.random()));
 	}
 
 	protected removeStar(index: number): void {
@@ -266,7 +266,7 @@ export class SystemEditorComponent {
 	}
 
 	protected randomizeStar(index: number): void {
-		this.stars.at(index).setValue(randomSpectralType());
+		this.stars.at(index).setValue(SpectralType.random());
 	}
 
 	protected availableTargetsFor(link: JumpLink): StarSystem[] {

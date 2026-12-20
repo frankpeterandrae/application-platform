@@ -2,7 +2,7 @@
  * Copyright (c) 2026. Frank-Peter Andrä
  * All rights reserved.
  */
-import { type Db, exportDatabaseSnapshot } from '@application-platform/data-db';
+import { type Db, DatabaseSnapshotExport } from '@application-platform/data-db';
 import { type OnApplicationShutdown, Logger } from '@nestjs/common';
 
 import { paintSnapshotConfig } from './paint-snapshot.config';
@@ -35,7 +35,7 @@ export class PaintSnapshotService implements OnApplicationShutdown {
 	 */
 	public export(): void {
 		try {
-			exportDatabaseSnapshot(this.db, this.dataDir, paintSnapshotConfig);
+			DatabaseSnapshotExport.run(this.db, this.dataDir, paintSnapshotConfig);
 		} catch (error) {
 			this.dirty = true;
 			this.logger.error('Paint snapshot export failed.', error);

@@ -4,7 +4,7 @@
  */
 
 import * as path from 'node:path';
-import { migrate, openDb } from '../../libs/shared/data-db/src';
+import { DatabaseMigrations, SqliteDatabase } from '../../libs/shared/data-db/src';
 
 const args = process.argv.slice(2);
 
@@ -21,10 +21,10 @@ function getArg(name: string): string {
 const dbPath = path.resolve(process.env['DB_PATH'] ?? getArg('--db'));
 const migrationsDir = path.resolve(getArg('--migrations'));
 const nameSpace = getArg('--namespace');
-const db = openDb(dbPath);
+const db = SqliteDatabase.open(dbPath);
 
 try {
-	migrate(db, migrationsDir, nameSpace);
+	DatabaseMigrations.run(db, migrationsDir, nameSpace);
 
 	console.log(`Migrationen erfolgreich ausgeführt: ${dbPath}`);
 } finally {

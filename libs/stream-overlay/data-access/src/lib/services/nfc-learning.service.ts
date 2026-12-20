@@ -30,6 +30,7 @@ export class NfcLearningService {
 	private readonly learningState = signal<NfcLearningState | null>(null);
 
 	public readonly connected = this.webSocketService.connected;
+	public readonly ready = this.webSocketService.ready;
 
 	public readonly state = computed(() => (this.connected() ? this.learningState() : null));
 
@@ -82,17 +83,18 @@ export class NfcLearningService {
 	 * Requests activation or a target paint change.
 	 *
 	 * @param paintId The target paint.
+	 * @returns Whether the start request was sent.
 	 */
-	public start(paintId: PaintId): void {
+	public start(paintId: PaintId): boolean {
 		if (!this.connected()) {
-			return;
+			return false;
 		}
 
 		const request: NfcLearningRequest = {
 			paintId
 		};
 
-		this.webSocketService.send(NfcEvent.LearningStart, request);
+		return this.webSocketService.send(NfcEvent.LearningStart, request);
 	}
 
 	/**

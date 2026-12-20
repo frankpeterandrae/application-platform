@@ -8,8 +8,8 @@ import { join } from 'node:path';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { withTx, type Db } from './db';
-import { migrate } from './migrate';
+import { SqliteDatabase, type Db } from './db';
+import { DatabaseMigrations } from './migrate';
 
 vi.mock('node:fs', () => ({
 	default: {
@@ -19,10 +19,10 @@ vi.mock('node:fs', () => ({
 }));
 
 vi.mock('./db', () => ({
-	withTx: vi.fn((_db: Db, fn: () => void) => fn())
+	SqliteDatabase: { transaction: vi.fn((_db: Db, fn: () => void) => fn()) }
 }));
 
-describe('migrate', () => {
+describe('DatabaseMigrations.run', () => {
 	const namespace = 'paint';
 	const migrationsDir = 'migrations';
 	beforeEach(() => {
@@ -46,7 +46,7 @@ describe('migrate', () => {
 
 		vi.mocked(fs.readdirSync).mockReturnValue([] as never);
 
-		migrate(db, migrationsDir, namespace);
+		DatabaseMigrations.run(db, migrationsDir, namespace);
 
 		expect(exec).toHaveBeenNthCalledWith(1, expect.stringContaining('CREATE TABLE IF NOT EXISTS migrations'));
 		expect(selectAll).toHaveBeenCalledTimes(1);
@@ -77,7 +77,7 @@ describe('migrate', () => {
 		] as never);
 		vi.mocked(fs.readFileSync).mockImplementation((filePath: unknown) => `-- ${String(filePath)}` as never);
 
-		migrate(db, migrationsDir, namespace);
+		DatabaseMigrations.run(db, migrationsDir, namespace);
 
 		expect(exec).toHaveBeenNthCalledWith(2, `-- ${join(migrationsDir, '002_seed_data.sql')}`);
 		expect(exec).toHaveBeenNthCalledWith(3, `-- ${join(migrationsDir, '010_add_table.sql')}`);
@@ -104,7 +104,7 @@ describe('migrate', () => {
 
 		vi.mocked(fs.readdirSync).mockReturnValue(['002_seed_data.sql', '001_initial.sql'] as never);
 
-		migrate(db, migrationsDir, namespace);
+		DatabaseMigrations.run(db, migrationsDir, namespace);
 
 		expect(exec).toHaveBeenCalledTimes(1);
 		expect(insertRun).not.toHaveBeenCalled();
@@ -128,9 +128,9 @@ describe('migrate', () => {
 
 		vi.mocked(fs.readdirSync).mockReturnValue([] as never);
 
-		migrate(db, migrationsDir, namespace);
+		DatabaseMigrations.run(db, migrationsDir, namespace);
 
-		expect(vi.mocked(withTx)).toHaveBeenCalledTimes(1);
-		expect(vi.mocked(withTx)).toHaveBeenCalledWith(db, expect.any(Function));
+		expect(vi.mocked(SqliteDatabase.transaction)).toHaveBeenCalledTimes(1);
+		expect(vi.mocked(SqliteDatabase.transaction)).toHaveBeenCalledWith(db, expect.any(Function));
 	});
 });

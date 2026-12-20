@@ -5,7 +5,7 @@
 
 import { Z21EventName, type LocoInfoEvent } from '@application-platform/z21-shared';
 
-import { decodeDccAddress, decodeFunctions, decodeSpeed } from './_shared';
+import { LanXPayloadDecoder } from './lan-x-payload-decoder';
 
 /**
  * Decodes LAN-X locomotive information payloads.
@@ -22,9 +22,9 @@ export class LanXLocoInfoDecoder {
 			return [];
 		}
 
-		const addr = decodeDccAddress(payload[0], payload[1]);
-		const speed = decodeSpeed(payload[2], payload[3]);
-		const functions = decodeFunctions(payload, 4);
+		const addr = LanXPayloadDecoder.decodeDccAddress(payload[0], payload[1]);
+		const speed = LanXPayloadDecoder.decodeSpeed(payload[2], payload[3]);
+		const functions = LanXPayloadDecoder.decodeFunctions(payload, 4);
 
 		return [
 			{

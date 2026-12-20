@@ -8,7 +8,7 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { openDb, withTx, type Db } from './db';
+import { SqliteDatabase, type Db } from './db';
 
 vi.mock('node:fs', () => ({
 	default: {
@@ -32,7 +32,7 @@ vi.mock('better-sqlite3', () => ({
 	default: DatabaseMock
 }));
 
-describe('openDb', () => {
+describe('SqliteDatabase.open', () => {
 	const originalDbPath = process.env['DB_PATH'];
 
 	beforeEach(() => {
@@ -53,7 +53,7 @@ describe('openDb', () => {
 		databaseCtorMock.mockReturnValue(dbMock);
 		process.env['DB_PATH'] = 'D:/data/custom.db';
 
-		openDb(process.env['DB_PATH'] ?? path.join(process.cwd(), 'data', 'custom.db'));
+		SqliteDatabase.open(process.env['DB_PATH'] ?? path.join(process.cwd(), 'data', 'custom.db'));
 
 		expect(databaseCtorMock).toHaveBeenCalledWith('D:/data/custom.db');
 	});
@@ -63,7 +63,7 @@ describe('openDb', () => {
 		databaseCtorMock.mockReturnValue(dbMock);
 		process.env['DB_PATH'] = 'D:/x/y/custom.db';
 
-		openDb(process.env['DB_PATH'] ?? path.join(process.cwd(), 'x', 'y', 'custom.db'));
+		SqliteDatabase.open(process.env['DB_PATH'] ?? path.join(process.cwd(), 'x', 'y', 'custom.db'));
 
 		expect(fs.mkdirSync).toHaveBeenCalledWith(path.dirname('D:/x/y/custom.db'), { recursive: true });
 	});
@@ -73,7 +73,7 @@ describe('openDb', () => {
 		const dbMock = { pragma } as unknown as Db;
 		databaseCtorMock.mockReturnValue(dbMock);
 
-		const result = openDb(process.env['DB_PATH'] ?? path.join(process.cwd(), 'data', 'custom.db'));
+		const result = SqliteDatabase.open(process.env['DB_PATH'] ?? path.join(process.cwd(), 'data', 'custom.db'));
 
 		expect(pragma).toHaveBeenNthCalledWith(1, 'journal_mode = WAL');
 		expect(pragma).toHaveBeenNthCalledWith(2, 'synchronous = NORMAL');
@@ -82,7 +82,7 @@ describe('openDb', () => {
 	});
 });
 
-describe('withTx', () => {
+describe('SqliteDatabase.transaction', () => {
 	it('executes function through transaction wrapper and returns its value', () => {
 		const transactionalRunner = vi.fn(() => 42);
 		const transaction = vi.fn(() => transactionalRunner);
@@ -90,7 +90,7 @@ describe('withTx', () => {
 		const fn = vi.fn(() => 42);
 		transactionalRunner.mockImplementation(fn);
 
-		const result = withTx(db, fn);
+		const result = SqliteDatabase.transaction(db, fn);
 
 		expect(transaction).toHaveBeenCalledWith(fn);
 		expect(fn).toHaveBeenCalledTimes(1);
@@ -105,7 +105,7 @@ describe('withTx', () => {
 			throw error;
 		});
 
-		expect(() => withTx(db, fn)).toThrow(error);
+		expect(() => SqliteDatabase.transaction(db, fn)).toThrow(error);
 		expect(transaction).toHaveBeenCalledWith(fn);
 	});
 });

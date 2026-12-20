@@ -87,7 +87,14 @@ describe('PaintEditorDialogComponent', () => {
 				{ provide: NfcTagService, useValue: { available: () => true, findByPaintId: () => [] } },
 				{
 					provide: NfcLearningService,
-					useValue: { connected: () => false, active: () => false, occupied: () => false, tagDetected$: EMPTY, error$: EMPTY }
+					useValue: {
+						connected: () => false,
+						ready: () => false,
+						active: () => false,
+						occupied: () => false,
+						tagDetected$: EMPTY,
+						error$: EMPTY
+					}
 				}
 			]
 		});

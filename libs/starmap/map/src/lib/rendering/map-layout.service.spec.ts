@@ -139,6 +139,12 @@ describe('MapLayoutService', () => {
 		expect(service.getCoordinatePosition(-10, -10)).toBe(150);
 	});
 
+	it('should account for different minimum coordinates on each axis', () => {
+		const position = service.getPosition({ x: -7, y: 4, z: 0 }, { minX: -12, maxX: 10, minY: -3, maxY: 10, minZ: -10, maxZ: 10 });
+
+		expect(position).toEqual({ x: 900, y: 1200 });
+	});
+
 	it('should convert a 3d position to an svg position', () => {
 		const position = service.getPosition(
 			{

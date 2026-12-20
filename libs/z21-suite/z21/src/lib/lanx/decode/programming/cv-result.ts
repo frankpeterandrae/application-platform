@@ -5,7 +5,7 @@
 
 import { Z21EventName, type CvResultEvent } from '@application-platform/z21-shared';
 
-import { decodeCvAddress } from '../_shared';
+import { LanXPayloadDecoder } from '../lan-x-payload-decoder';
 
 /**
  * Decodes LAN-X CV programming results.
@@ -26,7 +26,7 @@ export class LanXCvResultDecoder {
 			{
 				event: Z21EventName.CV_RESULT,
 				payload: {
-					cv: decodeCvAddress(payload[1], payload[2]),
+					cv: LanXPayloadDecoder.decodeCvAddress(payload[1], payload[2]),
 					value: payload[3],
 					raw: Array.from(payload)
 				}

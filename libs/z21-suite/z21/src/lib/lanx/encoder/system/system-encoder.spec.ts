@@ -6,7 +6,7 @@
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
 import { Z21LanHeader } from '@application-platform/z21-shared';
 
-import type { Z21Codec } from '../../../codec/codec';
+import { Z21Codec } from '../../../codec/codec';
 import { Z21BroadcastFlag } from '../../../constants';
 
 import { SystemEncoder } from './system-encoder';
@@ -56,6 +56,10 @@ describe('SystemEncoder', () => {
 	});
 
 	describe('direct LAN commands', () => {
+		beforeEach(() => {
+			encoder = new SystemEncoder(new Z21Codec());
+		});
+
 		it.each([
 			['getHardwareInfo', Z21LanHeader.LAN_GET_HWINFO],
 			['getCode', Z21LanHeader.LAN_GET_CODE],

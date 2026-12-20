@@ -34,7 +34,6 @@ Import from `@application-platform/z21`.
 | `LanXCommandResolver`   | LAN X command resolution               |
 | `SystemInfoDecoder`     | Command station information decoding   |
 | `SystemStateDecoder`    | System state and track flag decoding   |
-| `encodeZ21LanFrame()`   | Z21 LAN frame creation                 |
 
 ### Command Handling
 

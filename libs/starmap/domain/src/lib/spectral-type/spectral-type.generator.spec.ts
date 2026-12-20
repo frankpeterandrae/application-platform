@@ -5,9 +5,9 @@
 
 import { vi } from 'vitest';
 
-import { randomSpectralType } from './spectral-type.generator';
+import { SpectralType } from './spectral-type';
 
-describe('randomSpectralType', () => {
+describe('SpectralType.random', () => {
 	afterEach(() => {
 		vi.restoreAllMocks();
 	});
@@ -23,67 +23,67 @@ describe('randomSpectralType', () => {
 	it('should create a brown dwarf', () => {
 		mockRandom(0);
 
-		expect(randomSpectralType()).toBe('BD');
+		expect(SpectralType.random()).toBe('BD');
 	});
 
 	it('should create an M class star', () => {
 		mockRandom(0.08, 0.5);
 
-		expect(randomSpectralType()).toBe('M5');
+		expect(SpectralType.random()).toBe('M5');
 	});
 
 	it('should create a K class star', () => {
 		mockRandom(0.83, 0.5);
 
-		expect(randomSpectralType()).toBe('K5');
+		expect(SpectralType.random()).toBe('K5');
 	});
 
 	it('should create a G class star', () => {
 		mockRandom(0.9, 0.5);
 
-		expect(randomSpectralType()).toBe('G5');
+		expect(SpectralType.random()).toBe('G5');
 	});
 
 	it('should create an F class star', () => {
 		mockRandom(0.93, 0.5);
 
-		expect(randomSpectralType()).toBe('F5');
+		expect(SpectralType.random()).toBe('F5');
 	});
 
 	it('should create a white dwarf', () => {
 		mockRandom(0.95);
 
-		expect(randomSpectralType()).toBe('WD');
+		expect(SpectralType.random()).toBe('WD');
 	});
 
 	it('should create an A class star', () => {
 		mockRandom(0.999, 0, 0.5);
 
-		expect(randomSpectralType()).toBe('A5');
+		expect(SpectralType.random()).toBe('A5');
 	});
 
 	it('should create a B class star', () => {
 		mockRandom(0.999, 0.6, 0.3);
 
-		expect(randomSpectralType()).toBe('B5');
+		expect(SpectralType.random()).toBe('B5');
 	});
 
 	it('should create a giant star', () => {
 		mockRandom(0.999, 0.8, 0, 0.5);
 
-		expect(randomSpectralType()).toBe('M5III');
+		expect(SpectralType.random()).toBe('M5III');
 	});
 
 	it('should create an O class star', () => {
 		mockRandom(0.999, 0.999, 0, 0);
 
-		expect(randomSpectralType()).toBe('O5');
+		expect(SpectralType.random()).toBe('O5');
 	});
 
 	it('should create a supergiant star', () => {
 		mockRandom(0.999, 0.999, 0.5, 0, 0.5);
 
-		expect(randomSpectralType()).toBe('M5I');
+		expect(SpectralType.random()).toBe('M5I');
 	});
 
 	it('should create a neutron star', () => {
@@ -91,7 +91,7 @@ describe('randomSpectralType', () => {
 
 		mockRandom(0.999, 0.999, 0.999, 0);
 
-		expect(randomSpectralType()).toBe('NS');
+		expect(SpectralType.random()).toBe('NS');
 	});
 
 	it('should create a black hole', () => {
@@ -99,31 +99,31 @@ describe('randomSpectralType', () => {
 
 		mockRandom(0.999, 0.999, 0.999, 0.999);
 
-		expect(randomSpectralType()).toBe('BH');
+		expect(SpectralType.random()).toBe('BH');
 	});
 
 	it('should create a K giant star', () => {
 		mockRandom(0.999, 0.8, 0.85, 0.5);
 
-		expect(randomSpectralType()).toBe('K5III');
+		expect(SpectralType.random()).toBe('K5III');
 	});
 
 	it('should create a G giant star', () => {
 		mockRandom(0.999, 0.8, 0.9, 0.5);
 
-		expect(randomSpectralType()).toBe('G5III');
+		expect(SpectralType.random()).toBe('G5III');
 	});
 
 	it('should create an F giant star', () => {
 		mockRandom(0.999, 0.8, 0.93, 0.5);
 
-		expect(randomSpectralType()).toBe('F5III');
+		expect(SpectralType.random()).toBe('F5III');
 	});
 
 	it('should use K as fallback giant class', () => {
 		mockRandom(0.999, 0.8, 0.99, 0.5);
 
-		expect(randomSpectralType()).toBe('K5III');
+		expect(SpectralType.random()).toBe('K5III');
 	});
 
 	it.each([
@@ -140,7 +140,7 @@ describe('randomSpectralType', () => {
 	])('should generate M subtype %s', (subtypeRoll, expected) => {
 		mockRandom(0.08, subtypeRoll);
 
-		expect(randomSpectralType()).toBe(expected);
+		expect(SpectralType.random()).toBe(expected);
 	});
 
 	it.each([
@@ -157,7 +157,7 @@ describe('randomSpectralType', () => {
 	])('should generate B subtype %s', (subtypeRoll, expected) => {
 		mockRandom(0.999, 0.6, subtypeRoll);
 
-		expect(randomSpectralType()).toBe(expected);
+		expect(SpectralType.random()).toBe(expected);
 	});
 
 	it.each([
@@ -169,6 +169,6 @@ describe('randomSpectralType', () => {
 	])('should generate O subtype %s', (subtypeRoll, expected) => {
 		mockRandom(0.999, 0.999, 0, subtypeRoll);
 
-		expect(randomSpectralType()).toBe(expected);
+		expect(SpectralType.random()).toBe(expected);
 	});
 });

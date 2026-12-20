@@ -200,7 +200,7 @@ describe('SystemEditorComponent', () => {
 
 		/*
 		 * Nicht auf "ungleich vorher" testen:
-		 * randomSpectralType() darf zufällig denselben
+		 * SpectralType.random() darf zufällig denselben
 		 * Typ erneut liefern.
 		 */
 		expect(previousValue).toBeTruthy();

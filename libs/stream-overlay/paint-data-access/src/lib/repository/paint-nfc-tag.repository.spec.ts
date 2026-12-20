@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { type Db, exportDatabaseSnapshot, importDatabaseSnapshot } from '@application-platform/data-db';
+import { type Db, DatabaseSnapshotExport, DatabaseSnapshotImport } from '@application-platform/data-db';
 import type { PaintNfcTag } from '@application-platform/paint';
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -374,7 +374,7 @@ describe('PaintNfcTagRepository', () => {
 		it('should export NFC associations', () => {
 			repository.insert(FIRST_TAG);
 
-			exportDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, snapshotConfig);
 
 			expect(JSON.parse(readFileSync(tagFile, 'utf8'))).toEqual([
 				{
@@ -388,11 +388,11 @@ describe('PaintNfcTagRepository', () => {
 			repository.insert(FIRST_TAG);
 			repository.insert(SECOND_TAG);
 
-			exportDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, snapshotConfig);
 
 			repository.deleteAll();
 
-			importDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotImport.run(db, dataDir, snapshotConfig);
 
 			expect(repository.findAll()).toEqual([FIRST_TAG, SECOND_TAG]);
 		});
@@ -400,10 +400,10 @@ describe('PaintNfcTagRepository', () => {
 		it('should preserve associations when the tag snapshot is missing', () => {
 			repository.insert(FIRST_TAG);
 
-			exportDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, snapshotConfig);
 			rmSync(tagFile);
 
-			importDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotImport.run(db, dataDir, snapshotConfig);
 
 			expect(repository.findAll()).toEqual([FIRST_TAG]);
 		});
@@ -411,10 +411,10 @@ describe('PaintNfcTagRepository', () => {
 		it('should clear associations when importing an empty snapshot', () => {
 			repository.insert(FIRST_TAG);
 
-			exportDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, snapshotConfig);
 			writeFileSync(tagFile, '[]');
 
-			importDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotImport.run(db, dataDir, snapshotConfig);
 
 			expect(repository.findAll()).toEqual([]);
 		});
@@ -422,7 +422,7 @@ describe('PaintNfcTagRepository', () => {
 		it('should rollback imports with invalid paint references', () => {
 			repository.insert(FIRST_TAG);
 
-			exportDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, snapshotConfig);
 
 			writeFileSync(
 				tagFile,
@@ -434,7 +434,7 @@ describe('PaintNfcTagRepository', () => {
 				])
 			);
 
-			expect(() => importDatabaseSnapshot(db, dataDir, snapshotConfig)).toThrow('Foreign key validation failed');
+			expect(() => DatabaseSnapshotImport.run(db, dataDir, snapshotConfig)).toThrow('Foreign key validation failed');
 
 			expect(repository.findAll()).toEqual([FIRST_TAG]);
 		});
@@ -442,7 +442,7 @@ describe('PaintNfcTagRepository', () => {
 		it('should rollback imports with invalid UIDs', () => {
 			repository.insert(FIRST_TAG);
 
-			exportDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, snapshotConfig);
 
 			writeFileSync(
 				tagFile,
@@ -454,7 +454,7 @@ describe('PaintNfcTagRepository', () => {
 				])
 			);
 
-			expect(() => importDatabaseSnapshot(db, dataDir, snapshotConfig)).toThrow();
+			expect(() => DatabaseSnapshotImport.run(db, dataDir, snapshotConfig)).toThrow();
 
 			expect(repository.findAll()).toEqual([FIRST_TAG]);
 		});
@@ -462,7 +462,7 @@ describe('PaintNfcTagRepository', () => {
 		it('should rollback imports with duplicate UIDs', () => {
 			repository.insert(FIRST_TAG);
 
-			exportDatabaseSnapshot(db, dataDir, snapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, snapshotConfig);
 
 			writeFileSync(
 				tagFile,
@@ -478,7 +478,7 @@ describe('PaintNfcTagRepository', () => {
 				])
 			);
 
-			expect(() => importDatabaseSnapshot(db, dataDir, snapshotConfig)).toThrow();
+			expect(() => DatabaseSnapshotImport.run(db, dataDir, snapshotConfig)).toThrow();
 
 			expect(repository.findAll()).toEqual([FIRST_TAG]);
 		});

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { openDb } from '@application-platform/data-db';
+import { SqliteDatabase } from '@application-platform/data-db';
 import { PaintBrandRepository, PaintSnapshotService } from '@application-platform/paint-data-access';
 import { Test } from '@nestjs/testing';
 
@@ -18,7 +18,7 @@ describe('Paint snapshot lifecycle', () => {
 	it('flushes pending changes before closing the database', async () => {
 		const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'paint-snapshot-lifecycle-'));
 		const dataDir = path.join(tempDir, 'snapshot');
-		const db = openDb(path.join(tempDir, 'test.db'));
+		const db = SqliteDatabase.open(path.join(tempDir, 'test.db'));
 
 		try {
 			db.exec('CREATE TABLE paint_brand (id TEXT PRIMARY KEY, label TEXT NOT NULL)');

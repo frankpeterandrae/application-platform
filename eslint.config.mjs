@@ -42,7 +42,7 @@ export default [
 			'**/global.d.ts',
 			'scripts/**',
 			'**/src-tauri/target/**',
-			'**/storybook-static/**',
+			'**/storybook-static/**'
 		]
 	},
 
@@ -55,10 +55,10 @@ export default [
 			'@nx/enforce-module-boundaries': [
 				'error',
 				{
-					// libs müssen nicht zwingend buildable sein -> weniger Schmerz im Merge
+					// Libraries do not necessarily have to be buildable -> less hassle during the merge
 					enforceBuildableLibDependency: false,
 
-					// eslint config files dürfen importiert werden
+					// ESLint configuration files may be imported
 					allow: [String.raw`^.*/eslint\\.config\\.[cm]?[jt]s$`],
 
 					depConstraints: [
@@ -335,8 +335,7 @@ export default [
 					}
 				}
 			],
-			'@typescript-eslint/no-require-imports': 'error',
-
+			'@typescript-eslint/no-require-imports': 'error'
 		}
 	},
 
@@ -359,15 +358,94 @@ export default [
 			'@typescript-eslint/no-floating-promises': 'error',
 			'@typescript-eslint/no-misused-promises': 'error',
 			'@typescript-eslint/await-thenable': 'error',
-
-			// sehr gut für eure Protocol/Message unions
 			'@typescript-eslint/switch-exhaustiveness-check': 'error',
-
 			'@typescript-eslint/no-unnecessary-condition': 'error'
 		}
 	}),
 
-	// tests: weniger streng
+	// -----------------------------
+	// Class-based architecture
+	{
+		files: ['**/src/**/*.ts'],
+		ignores: [
+			// Type declarations
+			'**/*.d.ts',
+
+			// Tests
+			'**/*.spec.ts',
+			'**/*.test.ts',
+			'**/test-setup.ts',
+			'**/testing/**',
+			'**/mocks/**',
+			'**/test-utils/**',
+
+			// Test infrastructure
+			'**/e2e-helpers.ts',
+			'**/lan-x-test-helpers.ts',
+			'**/vi-mocks.ts',
+			'**/test-utils.ts',
+
+			// Storybook helpers
+			'**/story-text.ts',
+
+			// Storybook
+			'**/*.stories.ts',
+			'**/.storybook/**',
+
+			// Angular functional APIs
+			'**/*.guard.ts',
+			'**/*.interceptor.ts',
+			'**/*.resolver.ts',
+			'**/*.validator.ts',
+			'**/*.provider.ts',
+			'**/*.providers.ts',
+			'**/*.factory.ts',
+
+			// Application bootstrap and configuration
+			'**/main.ts',
+			'**/*.config.ts',
+			'**/*.routes.ts'
+		],
+		rules: {
+			'@typescript-eslint/no-extraneous-class': [
+				'error',
+				{
+					allowStaticOnly: true,
+					allowWithDecorator: true
+				}
+			],
+
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector: ':matches(Program, ExportNamedDeclaration, ExportDefaultDeclaration) > FunctionDeclaration',
+					message: 'Standalone functions are not allowed. Use an instance or static class method instead.'
+				},
+				{
+					selector:
+						':matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator > :matches(ArrowFunctionExpression, FunctionExpression)',
+					message: 'Standalone function expressions are not allowed. Use an instance or static class method instead.'
+				},
+				{
+					selector: 'ExportDefaultDeclaration > :matches(ArrowFunctionExpression, FunctionExpression)',
+					message: 'Standalone default-exported functions are not allowed. Use an instance or static class method instead.'
+				},
+				{
+					selector:
+						':matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator > :matches(TSAsExpression, TSSatisfiesExpression, TSTypeAssertion) > :matches(ArrowFunctionExpression, FunctionExpression)',
+					message: 'Standalone functions with type assertions are not allowed. Use an instance or static class method instead.'
+				},
+				{
+					selector:
+						'ExportDefaultDeclaration > :matches(TSAsExpression, TSSatisfiesExpression, TSTypeAssertion) > :matches(ArrowFunctionExpression, FunctionExpression)',
+					message:
+						'Standalone default-exported functions with type assertions are not allowed. Use an instance or static class method instead.'
+				}
+			]
+		}
+	},
+
+	// tests: less rigorous
 	{
 		files: ['**/*.spec.ts', '**/*test*.ts', '**/*e2e*.ts'],
 		rules: {

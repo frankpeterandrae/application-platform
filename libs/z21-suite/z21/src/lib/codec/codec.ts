@@ -16,6 +16,24 @@ type ByteLike = ReadonlyArray<number> | Uint8Array;
  */
 export class Z21Codec {
 	/**
+	 * Encodes a Z21 LAN frame.
+	 *
+	 * @param header - Z21 LAN header.
+	 * @param payload - Optional frame payload.
+	 * @returns Encoded frame ready for UDP transmission.
+	 */
+	public encodeLanFrame(header: number, payload?: Buffer): Buffer {
+		const length = 4 + (payload?.length ?? 0);
+		const buffer = Buffer.alloc(length);
+
+		buffer.writeUInt16LE(length, 0);
+		buffer.writeUInt16LE(header, 2);
+		payload?.copy(buffer, 4);
+
+		return buffer;
+	}
+
+	/**
 	 * Parses one or more concatenated Z21 frames from a UDP datagram.
 	 *
 	 * Malformed or unsupported frames are represented as diagnostic datasets

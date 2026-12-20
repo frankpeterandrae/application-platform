@@ -24,10 +24,10 @@ Import from `@application-platform/starmap-domain`.
 
 ### Utilities
 
-| Function                | Purpose                                 |
-| ----------------------- | --------------------------------------- |
-| `randomSpectralType()`  | Generate a random stellar spectral type |
-| `isValidSpectralType()` | Validate a stellar spectral type        |
+| Method                   | Purpose                                 |
+| ------------------------ | --------------------------------------- |
+| `SpectralType.random()`  | Generate a random stellar spectral type |
+| `SpectralType.isValid()` | Validate a stellar spectral type        |
 
 ## Architecture
 

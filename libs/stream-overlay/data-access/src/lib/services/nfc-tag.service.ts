@@ -6,7 +6,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { normalizeNfcUid, type PaintId, type PaintNfcTag, type PaintNfcTagUpdate } from '@application-platform/paint';
+import { NfcUid, type PaintId, type PaintNfcTag, type PaintNfcTagUpdate } from '@application-platform/paint';
 import { catchError, defer, EMPTY, finalize, type Observable, startWith, Subject, switchMap, tap } from 'rxjs';
 
 import { NfcTagApiService } from './nfc-tag-api.service';
@@ -104,7 +104,7 @@ export class NfcTagService {
 	 * @returns The association or undefined.
 	 */
 	public findByUid(uid: string): PaintNfcTag | undefined {
-		return this.tagsByUid().get(normalizeNfcUid(uid));
+		return this.tagsByUid().get(NfcUid.normalize(uid));
 	}
 
 	/**

@@ -6,11 +6,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { type Db, openDb } from '../db';
+import { type Db, SqliteDatabase } from '../db';
 
-import { importDatabaseSnapshot } from './database-snapshot-import';
+import { DatabaseSnapshotImport } from './database-snapshot-import';
 
-describe('importDatabaseSnapshot', () => {
+describe('DatabaseSnapshotImport.run', () => {
 	let tempDir: string;
 	let dataDir: string;
 	let dbPath: string;
@@ -26,7 +26,7 @@ describe('importDatabaseSnapshot', () => {
 			recursive: true
 		});
 
-		db = openDb(dbPath);
+		db = SqliteDatabase.open(dbPath);
 
 		db.exec(`
 		CREATE TABLE paint_brand (
@@ -66,7 +66,7 @@ describe('importDatabaseSnapshot', () => {
 			}
 		]);
 
-		importDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotImport.run(db, dataDir, {
 			tablePrefix: 'paint'
 		});
 
@@ -88,7 +88,7 @@ describe('importDatabaseSnapshot', () => {
 			`
 		).run();
 
-		importDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotImport.run(db, dataDir, {
 			tablePrefix: 'paint'
 		});
 
@@ -115,7 +115,7 @@ describe('importDatabaseSnapshot', () => {
 			}
 		]);
 
-		importDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotImport.run(db, dataDir, {
 			tablePrefix: 'paint',
 			tables: {
 				paint_recent_selection: {
@@ -149,7 +149,7 @@ describe('importDatabaseSnapshot', () => {
 			}
 		]);
 
-		importDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotImport.run(db, dataDir, {
 			tablePrefix: 'paint',
 			tables: {
 				paint: {
@@ -185,7 +185,7 @@ describe('importDatabaseSnapshot', () => {
 		]);
 
 		expect(() =>
-			importDatabaseSnapshot(db, dataDir, {
+			DatabaseSnapshotImport.run(db, dataDir, {
 				tablePrefix: 'paint'
 			})
 		).toThrow('Unknown column "does_not_exist"');
@@ -215,7 +215,7 @@ describe('importDatabaseSnapshot', () => {
 			}
 		]);
 
-		importDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotImport.run(db, dataDir, {
 			tablePrefix: 'paint'
 		});
 
@@ -242,7 +242,7 @@ describe('importDatabaseSnapshot', () => {
 		]);
 
 		expect(() =>
-			importDatabaseSnapshot(db, dataDir, {
+			DatabaseSnapshotImport.run(db, dataDir, {
 				tablePrefix: 'paint'
 			})
 		).toThrow('Foreign key validation failed during snapshot import.');

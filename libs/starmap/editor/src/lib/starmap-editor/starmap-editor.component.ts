@@ -16,10 +16,10 @@ import {
 	MenuItem,
 	SidebarComponent
 } from '@application-platform/shared/ui-theme';
-import { createFileName, FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
+import { FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
 import { StarMapFileService, StarMapStore } from '@application-platform/starmap-data-access';
-import { Nebula, randomSpectralType, StarSystem } from '@application-platform/starmap-domain';
-import { StarmapComponent } from '@application-platform/starmap-map';
+import { Nebula, SpectralType, StarSystem } from '@application-platform/starmap-domain';
+import { StarmapComponent, StarMapFileName } from '@application-platform/starmap-map';
 import { StarMap3dComponent } from '@application-platform/starmap-renderer-3d';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
@@ -236,7 +236,7 @@ export class StarmapEditorComponent {
 			},
 			stars: [
 				{
-					spectralType: randomSpectralType()
+					spectralType: SpectralType.random()
 				}
 			],
 			planets: []
@@ -348,7 +348,7 @@ export class StarmapEditorComponent {
 		const content = this.starMapFileService.serialize(map);
 
 		await this.filePersistence.save(content, {
-			fileName: `${createFileName(map.name)}.json`,
+			fileName: StarMapFileName.create(map.name, 'json'),
 			extensions: ['json'],
 			mimeType: 'application/json;charset=utf-8'
 		});

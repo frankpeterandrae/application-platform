@@ -15,9 +15,10 @@ npx nx typecheck starmap-editor
 
 Import from `@application-platform/starmap-editor`.
 
-| Component                | Purpose                |
-| ------------------------ | ---------------------- |
-| `StarmapEditorComponent` | Main editing workspace |
+| Component                | Purpose                                            |
+| ------------------------ | -------------------------------------------------- |
+| `StarmapEditorComponent` | Main editing workspace                             |
+| `StarMapFileName`        | Generate normalized JSON and SVG export file names |
 
 ## Dependencies
 

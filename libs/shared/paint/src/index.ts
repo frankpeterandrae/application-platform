@@ -8,6 +8,5 @@ export * from './lib/model/paint-color-group.model';
 export * from './lib/model/paint-match.model';
 export * from './lib/model/paint-nfc-tag.model';
 export * from './lib/model/paint.model';
-export * from './lib/util/define-paint-matches';
-export * from './lib/util/define-paints';
-export * from './lib/util/normalize-nfc-uid';
+export * from './lib/util/nfc-uid';
+export * from './lib/util/paint-catalog';

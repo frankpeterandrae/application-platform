@@ -48,7 +48,6 @@ Import from `@application-platform/shared-ui`.
 | `FileOpenOptions`               | File selection options           |
 | `FileSaveOptions`               | File saving options              |
 | `FILE_PERSISTENCE`              | File persistence injection token |
-| `createFileName()`              | Generate a file name             |
 
 ### Internationalization
 

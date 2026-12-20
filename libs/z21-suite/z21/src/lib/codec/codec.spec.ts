@@ -49,6 +49,28 @@ describe('Z21Codec', () => {
 		decoder = new Z21Codec();
 	});
 
+	describe('encodeLanFrame', () => {
+		it('encodes a frame without payload', () => {
+			const buffer = decoder.encodeLanFrame(Z21LanHeader.LAN_GET_SERIAL_NUMBER);
+
+			expect(buffer).toEqual(Buffer.from([0x04, 0x00, 0x10, 0x00]));
+		});
+
+		it('encodes header and payload', () => {
+			const buffer = decoder.encodeLanFrame(Z21LanHeader.LAN_SET_BROADCASTFLAGS, Buffer.from([0x01, 0x02, 0x03]));
+
+			expect(buffer.readUInt16LE(0)).toBe(7);
+			expect(buffer.readUInt16LE(2)).toBe(Z21LanHeader.LAN_SET_BROADCASTFLAGS);
+			expect(buffer.subarray(4)).toEqual(Buffer.from([0x01, 0x02, 0x03]));
+		});
+
+		it('treats an empty payload like no payload', () => {
+			expect(decoder.encodeLanFrame(Z21LanHeader.LAN_GET_SERIAL_NUMBER, Buffer.alloc(0))).toEqual(
+				decoder.encodeLanFrame(Z21LanHeader.LAN_GET_SERIAL_NUMBER)
+			);
+		});
+	});
+
 	describe('X-Bus frames', () => {
 		it('parses an X-Bus frame and removes the checksum', () => {
 			const buffer = makeFrame(Z21LanHeader.LAN_X, makeXBusPayload([0x10, 0x01, 0x02]));

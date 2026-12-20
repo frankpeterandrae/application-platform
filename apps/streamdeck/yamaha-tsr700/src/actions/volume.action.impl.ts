@@ -12,7 +12,7 @@ import streamDeck, {
 import { featuresService, statusService, yamaha } from '../services';
 import { GetVolumeZonesPayload, VolumeDirection, VolumeSettings, Zone, ZoneOption, ZoneStatus } from '../yamaha';
 
-import { createVolumeImage, hasReachedVolumeLimit } from './volume.helpers';
+import { VolumeFader } from './volume-fader';
 
 type VolumeRepeatTimer = {
 	delay?: ReturnType<typeof setTimeout>;
@@ -142,7 +142,7 @@ export class VolumeActionImpl extends SingletonAction<VolumeSettings> {
 		const zoneLabel = await this.getZoneLabel(zone);
 
 		await action.setTitle(`${zoneLabel}`);
-		await action.setImage(createVolumeImage(status, direction));
+		await action.setImage(VolumeFader.createImage(status, direction));
 	}
 
 	private getZone(settings: VolumeSettings): Zone {
@@ -183,7 +183,7 @@ export class VolumeActionImpl extends SingletonAction<VolumeSettings> {
 	}
 
 	private hasReachedLimit(zone: Zone, direction: VolumeDirection): boolean {
-		return hasReachedVolumeLimit(statusService.getStatus(zone), direction);
+		return VolumeFader.hasReachedLimit(statusService.getStatus(zone), direction);
 	}
 
 	private stopRepeating(actionId: string): void {
