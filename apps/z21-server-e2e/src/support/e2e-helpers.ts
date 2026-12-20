@@ -3,22 +3,23 @@
  * All rights reserved.
  */
 
-import { type ChildProcessWithoutNullStreams, spawn } from 'node:child_process';
+import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import * as dgram from 'node:dgram';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 
+import { MessageValidator, Z21ServerMessageName, type ServerToClient } from '@application-platform/protocol';
 import type { ServerConfig } from '@application-platform/z21-shared';
 import WebSocket from 'ws';
 
-export type WsMessage = { type: string; payload: { [key: string]: unknown } };
+type MessageOf<T extends Z21ServerMessageName> = Extract<ServerToClient, { type: T }>;
 
 export type E2eCtx = {
 	proc: ChildProcessWithoutNullStreams;
 	logs: string[];
 	ws?: WebSocket;
-	messages?: WsMessage[];
+	messages?: ServerToClient[];
 	httpPort: number;
 	fakeZ21Port: number;
 };
@@ -66,6 +67,32 @@ function wsDataToString(data: unknown): string | undefined {
 		if (parts.length) return Buffer.concat(parts).toString('utf8');
 	}
 	return undefined;
+}
+
+/**
+ * Parses and collects recognized server messages.
+ *
+ * @param data - Raw WebSocket message data.
+ * @param messages - Collected server messages.
+ */
+function collectMessage(data: unknown, messages: ServerToClient[]): void {
+	const raw = wsDataToString(data);
+
+	if (!raw) {
+		return;
+	}
+
+	let message: unknown;
+
+	try {
+		message = JSON.parse(raw);
+	} catch {
+		return;
+	}
+
+	if (MessageValidator.isServerToClientMessage(message)) {
+		messages.push(message);
+	}
 }
 
 export function mkTmpConfig(httpPort: number, fakeZ21Port: number, listenPort?: number): string {
@@ -116,7 +143,7 @@ export async function startServerAndConnectWs(): Promise<E2eCtx> {
 
 	await waitFor(() => (logs.join('').includes('server.started') ? true : undefined), { label: 'server.started', timeoutMs: 12000 });
 
-	const messages: WsMessage[] = [];
+	const messages: ServerToClient[] = [];
 
 	// Retry loop für WS connect
 	const ws = await (async () => {
@@ -125,13 +152,7 @@ export async function startServerAndConnectWs(): Promise<E2eCtx> {
 			const candidate = new WebSocket(`ws://127.0.0.1:${httpPort}`);
 
 			candidate.on('message', (data) => {
-				const s = wsDataToString(data);
-				if (!s) return;
-				try {
-					messages.push(JSON.parse(s));
-				} catch {
-					// ignore
-				}
+				collectMessage(data, messages);
 			});
 
 			try {
@@ -152,8 +173,8 @@ export async function startServerAndConnectWs(): Promise<E2eCtx> {
 		throw new Error(`timeout (ws connect) ws://127.0.0.1:${httpPort}`);
 	})();
 
-	await waitFor(() => messages.find((m) => m?.type === 'server.replay.session.ready'), {
-		label: 'server.replay.session.ready',
+	await waitFor(() => messages.find((m) => m?.type === Z21ServerMessageName.SESSION_READY), {
+		label: Z21ServerMessageName.SESSION_READY,
 		timeoutMs: 12000,
 		dump: () => `\nWS:\n${messages.map((m) => JSON.stringify(m)).join('\n')}\n\nLOGS:\n${logs.join('')}`
 	});
@@ -200,12 +221,20 @@ export async function sendUdpHex(hex: string, port = 21105): Promise<void> {
 	udp.close();
 }
 
-export async function waitForWsType<T = unknown>(ctx: E2eCtx, type: string, timeoutMs = 4000): Promise<T> {
-	return (await waitFor(() => ctx.messages?.find((m) => m?.type === type), {
+/**
+ * Waits for a server message of the requested type.
+ *
+ * @param ctx - End-to-end test context.
+ * @param type - Expected server message type.
+ * @param timeoutMs - Maximum waiting time in milliseconds.
+ * @returns The matching server message.
+ */
+export function waitForWsType<T extends Z21ServerMessageName>(ctx: E2eCtx, type: T, timeoutMs = 4000): Promise<MessageOf<T>> {
+	return waitFor<MessageOf<T>>(() => ctx.messages?.find((message): message is MessageOf<T> => message.type === type), {
 		label: `ws ${type}`,
 		timeoutMs,
-		dump: () => `\nWS:\n${ctx.messages?.map((m) => JSON.stringify(m)).join('\n')}`
-	})) as T;
+		dump: () => `\nWS:\n${ctx.messages?.map((message) => JSON.stringify(message)).join('\n')}`
+	});
 }
 
 export type FakeZ21 = {
@@ -282,24 +311,18 @@ export async function startServer(): Promise<E2eCtx> {
 	return { proc, logs, httpPort, fakeZ21Port };
 }
 
-export async function connectWs(httpPort: number): Promise<{ ws: WebSocket; messages: WsMessage[] }> {
+export async function connectWs(httpPort: number): Promise<{ ws: WebSocket; messages: ServerToClient[] }> {
 	const url = `ws://127.0.0.1:${httpPort}`;
 	const ws = new WebSocket(url);
+	const messages: ServerToClient[] = [];
+
+	ws.on('message', (data) => {
+		collectMessage(data, messages);
+	});
 
 	await new Promise<void>((resolve, reject) => {
 		ws.once('open', resolve);
 		ws.once('error', reject);
-	});
-
-	const messages: WsMessage[] = [];
-	ws.on('message', (data) => {
-		const s = wsDataToString(data);
-		if (!s) return;
-		try {
-			messages.push(JSON.parse(s));
-		} catch {
-			// ignore non-json
-		}
 	});
 
 	return { ws, messages };

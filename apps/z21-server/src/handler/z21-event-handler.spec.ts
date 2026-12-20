@@ -4,6 +4,7 @@
  */
 
 import type { CommandStationInfo, LocoManager } from '@application-platform/domain';
+import { Z21ServerMessageName } from '@application-platform/protocol';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
 import type { SystemStateDecoder, Z21Codec, Z21Dataset, Z21DatasetEventMapper, Z21UdpDatagram } from '@application-platform/z21';
 import {
@@ -171,7 +172,7 @@ describe('Z21EventHandler', () => {
 		);
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.z21.rx',
+			type: Z21ServerMessageName.Z21_RX,
 			payload: {
 				rawHex: '080010007b000000',
 				datasets: [
@@ -225,7 +226,7 @@ describe('Z21EventHandler', () => {
 		expect(broadcast).toHaveBeenCalledOnce();
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.trackpower',
+			type: Z21ServerMessageName.TRACK_POWER,
 			payload: {
 				powerOn: true,
 				emergencyStop: false,
@@ -255,7 +256,7 @@ describe('Z21EventHandler', () => {
 		);
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.trackpower',
+			type: Z21ServerMessageName.TRACK_POWER,
 			payload: {
 				powerOn: true,
 				emergencyStop: false,
@@ -309,7 +310,7 @@ describe('Z21EventHandler', () => {
 		expect(locoManager.updateLocoInfoFromZ21).toHaveBeenCalledWith(locoInfo);
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'loco.message.state',
+			type: Z21ServerMessageName.LOCO_STATE,
 			payload: {
 				addr: 12,
 				speed: 0.5,
@@ -340,7 +341,7 @@ describe('Z21EventHandler', () => {
 		);
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'switching.message.turnout.state',
+			type: Z21ServerMessageName.TURNOUT_STATE,
 			payload: {
 				addr: 42,
 				state: TurnoutState.DIVERGING
@@ -373,14 +374,14 @@ describe('Z21EventHandler', () => {
 		expect(commandStationInfo.setHardwareType).toHaveBeenCalledWith('Z21_OLD');
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.hardware.info',
+			type: Z21ServerMessageName.HARDWARE_INFO,
 			payload: {
 				hardwareType: 'Z21_OLD'
 			}
 		});
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.x.bus.version',
+			type: Z21ServerMessageName.X_BUS_VERSION,
 			payload: {
 				version: '3.0',
 				cmdsId: 0x12
@@ -437,7 +438,7 @@ describe('Z21EventHandler', () => {
 		});
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.firmware.version',
+			type: Z21ServerMessageName.FIRMWARE_VERSION,
 			payload: {
 				major: 1,
 				minor: 42
@@ -474,6 +475,23 @@ describe('Z21EventHandler', () => {
 
 		expect(commandStationInfo.setHardwareType).toHaveBeenCalledWith('z21_START');
 
+		expect(broadcast).toHaveBeenCalledTimes(2);
+
+		expect(broadcast).toHaveBeenCalledWith({
+			type: Z21ServerMessageName.FIRMWARE_VERSION,
+			payload: {
+				major: 1,
+				minor: 25
+			}
+		});
+
+		expect(broadcast).toHaveBeenCalledWith({
+			type: Z21ServerMessageName.HARDWARE_INFO,
+			payload: {
+				hardwareType: 'z21_START'
+			}
+		});
+
 		expect(csInfoOrchestrator.ack).toHaveBeenCalledWith('hwinfo');
 
 		expect(csInfoOrchestrator.ack.mock.invocationCallOrder[0]).toBeLessThan(csInfoOrchestrator.poke.mock.invocationCallOrder[0]);
@@ -497,7 +515,7 @@ describe('Z21EventHandler', () => {
 		expect(commandStationInfo.setCode).toHaveBeenCalledWith(2);
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.z21.code',
+			type: Z21ServerMessageName.Z21_CODE,
 			payload: {
 				code: 2
 			}
@@ -522,7 +540,7 @@ describe('Z21EventHandler', () => {
 		);
 
 		expect(broadcast).toHaveBeenCalledWith({
-			type: 'system.message.stop',
+			type: Z21ServerMessageName.SYSTEM_STOP,
 			payload: {}
 		});
 	});

@@ -3,12 +3,16 @@
  * All rights reserved.
  */
 
-import { CLIENT_TO_SERVER_TYPES, SERVER_TO_CLIENT_TYPES } from './message-types';
+import { expectTypeOf } from 'vitest';
+
+import { CLIENT_TO_SERVER_TYPES, Z21CommandName } from './command-name';
+import type { ClientToServer, ServerToClient } from './message-types';
 import { MessageValidator } from './messages';
+import { SERVER_TO_CLIENT_TYPES, Z21ServerMessageName } from './server-message-name';
 
 describe('MessageValidator', () => {
 	describe('isClientToServerMessage', () => {
-		it.each([
+		const validMessages = [
 			{
 				type: 'loco.command.drive',
 				payload: {
@@ -105,7 +109,28 @@ describe('MessageValidator', () => {
 					powerOn: true
 				}
 			}
-		])('accepts valid client message $type', (message) => {
+		] as const;
+
+		it('should match all client command types', () => {
+			expectTypeOf<Z21CommandName>().toEqualTypeOf<ClientToServer['type']>();
+
+			expectTypeOf<keyof typeof CLIENT_TO_SERVER_TYPES>().toEqualTypeOf<ClientToServer['type']>();
+		});
+
+		it('should contain unique command names', () => {
+			const names = Object.values(Z21CommandName);
+
+			expect(new Set(names).size).toBe(names.length);
+		});
+
+		it('should cover every registered command with a valid message', () => {
+			const messageTypes = new Set(validMessages.map(({ type }) => type));
+			const registeredTypes = new Set(Object.keys(CLIENT_TO_SERVER_TYPES));
+
+			expect(messageTypes).toEqual(registeredTypes);
+		});
+
+		it.each(validMessages)('accepts valid client message $type', (message) => {
 			expect(MessageValidator.isClientToServerMessage(message)).toBe(true);
 		});
 
@@ -411,7 +436,38 @@ describe('MessageValidator', () => {
 	});
 
 	describe('isServerToClientMessage', () => {
-		it.each(Object.keys(SERVER_TO_CLIENT_TYPES))('accepts known server-to-client type %s', (type) => {
+		it('should match all server message types', () => {
+			expectTypeOf<Z21ServerMessageName>().toEqualTypeOf<ServerToClient['type']>();
+
+			expectTypeOf<keyof typeof SERVER_TO_CLIENT_TYPES>().toEqualTypeOf<ServerToClient['type']>();
+		});
+
+		it('should contain unique server message names', () => {
+			const names = Object.values(Z21ServerMessageName);
+
+			expect(new Set(names).size).toBe(names.length);
+		});
+
+		it('should preserve the server message names of protocol 1.0.0', () => {
+			expect(Z21ServerMessageName).toEqual({
+				FEEDBACK_CHANGED: 'feedback.message.changed',
+				LOCO_E_STOP: 'loco.message.eStop',
+				LOCO_STATE: 'loco.message.state',
+				CV_NACK: 'programming.replay.cv.nack',
+				CV_RESULT: 'programming.replay.cv.result',
+				SESSION_READY: 'server.replay.session.ready',
+				TURNOUT_STATE: 'switching.message.turnout.state',
+				FIRMWARE_VERSION: 'system.message.firmware.version',
+				HARDWARE_INFO: 'system.message.hardware.info',
+				SYSTEM_STOP: 'system.message.stop',
+				TRACK_POWER: 'system.message.trackpower',
+				X_BUS_VERSION: 'system.message.x.bus.version',
+				Z21_CODE: 'system.message.z21.code',
+				Z21_RX: 'system.message.z21.rx'
+			});
+		});
+
+		it.each(Object.values(Z21ServerMessageName))('accepts known server-to-client type %s', (type) => {
 			expect(MessageValidator.isServerToClientMessage({ type })).toBe(true);
 		});
 
@@ -437,14 +493,6 @@ describe('MessageValidator', () => {
 			{ type: 'unknown.message' }
 		])('rejects invalid value %p', (value) => {
 			expect(MessageValidator.isServerToClientMessage(value)).toBe(false);
-		});
-
-		it('validates only the server-to-client discriminator', () => {
-			expect(
-				MessageValidator.isServerToClientMessage({
-					type: 'system.message.trackpower'
-				})
-			).toBe(true);
 		});
 	});
 });

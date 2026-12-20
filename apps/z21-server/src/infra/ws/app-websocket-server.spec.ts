@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { PROTOCOL_VERSION, type ClientToServer } from '@application-platform/protocol';
+import { PROTOCOL_VERSION, Z21CommandName, Z21ServerMessageName, type ClientToServer } from '@application-platform/protocol';
 import type { WsServer } from '@application-platform/server-utils';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
 import type { Logger } from '@application-platform/z21-shared';
@@ -59,7 +59,7 @@ describe('AppWsServer', () => {
 		handlers.onConnect?.(ws);
 
 		expect(wsServer.send).toHaveBeenCalledWith(ws, {
-			type: 'server.replay.session.ready',
+			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
 				protocolVersion: PROTOCOL_VERSION,
 				serverTime: expect.any(String),
@@ -74,7 +74,7 @@ describe('AppWsServer', () => {
 		const onMessage = vi.fn();
 
 		const message: ClientToServer = {
-			type: 'system.command.trackpower.set',
+			type: Z21CommandName.TRACK_POWER_SET,
 			payload: {
 				powerOn: true,
 				requestId: 'req-1'
@@ -147,7 +147,7 @@ describe('AppWsServer', () => {
 		const onMessage = vi.fn().mockRejectedValue(error);
 
 		const message: ClientToServer = {
-			type: 'system.command.trackpower.set',
+			type: Z21CommandName.TRACK_POWER_SET,
 			payload: {
 				powerOn: true,
 				requestId: 'req-1'
@@ -168,7 +168,7 @@ describe('AppWsServer', () => {
 
 	it('delegates sendToClient to the underlying server', () => {
 		const message = {
-			type: 'server.replay.session.ready',
+			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
 				protocolVersion: PROTOCOL_VERSION,
 				serverTime: '2026-01-01T00:00:00.000Z',
@@ -183,7 +183,7 @@ describe('AppWsServer', () => {
 
 	it('delegates broadcast to the underlying server', () => {
 		const message = {
-			type: 'server.replay.session.ready',
+			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
 				protocolVersion: PROTOCOL_VERSION,
 				serverTime: '2026-01-01T00:00:00.000Z',

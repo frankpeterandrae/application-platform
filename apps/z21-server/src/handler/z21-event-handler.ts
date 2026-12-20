@@ -4,7 +4,7 @@
  */
 
 import { TrackStatusManager, type CommandStationInfo, type LocoManager } from '@application-platform/domain';
-import type { ServerToClient } from '@application-platform/protocol';
+import { Z21ServerMessageName, type ServerToClient } from '@application-platform/protocol';
 import type {
 	SystemStateDecoder,
 	Z21Codec,
@@ -149,7 +149,7 @@ export class Z21EventHandler {
 
 			case Z21EventName.TURNOUT_INFO:
 				this.broadcast({
-					type: 'switching.message.turnout.state',
+					type: Z21ServerMessageName.TURNOUT_STATE,
 					payload: {
 						addr: event.payload.addr,
 						state: event.payload.state
@@ -207,7 +207,7 @@ export class Z21EventHandler {
 
 			case Z21EventName.SERIAL:
 				this.broadcast({
-					type: 'system.message.z21.rx',
+					type: Z21ServerMessageName.Z21_RX,
 					payload: {
 						rawHex: datagram.rawHex,
 						datasets: [
@@ -231,10 +231,10 @@ export class Z21EventHandler {
 		if (event.payload.cmdsId === 0x12 || event.payload.cmdsId === 0x13) {
 			const hardwareType: HardwareType = event.payload.cmdsId === 0x12 ? 'Z21_OLD' : 'z21_START';
 			this.commandStationInfo.setHardwareType(hardwareType);
-			this.broadcast({ type: 'system.message.hardware.info', payload: { hardwareType } });
+			this.broadcast({ type: Z21ServerMessageName.HARDWARE_INFO, payload: { hardwareType } });
 		}
 		this.broadcast({
-			type: 'system.message.x.bus.version',
+			type: Z21ServerMessageName.X_BUS_VERSION,
 			payload: { version: event.payload.xBusVersionString, cmdsId: event.payload.cmdsId }
 		});
 		this.csInfoOrchestrator.ack('xBusVersion');
@@ -244,7 +244,10 @@ export class Z21EventHandler {
 	private handleFirmwareVersion(event: Z21FirmwareVersionEvent): void {
 		this.logger.info('z21.firmware.version', event);
 		this.commandStationInfo.setFirmwareVersion(event.payload);
-		this.broadcast({ type: 'system.message.firmware.version', payload: { major: event.payload.major, minor: event.payload.minor } });
+		this.broadcast({
+			type: Z21ServerMessageName.FIRMWARE_VERSION,
+			payload: { major: event.payload.major, minor: event.payload.minor }
+		});
 		this.csInfoOrchestrator.ack('firmware');
 		this.csInfoOrchestrator.poke();
 	}
@@ -252,7 +255,7 @@ export class Z21EventHandler {
 	private handleStopped(event: Z21StoppedEvent): void {
 		this.logger.info('z21.stopped', event);
 		this.trackStatusManager.setEmergencyStop(true, 'ds.lan.x');
-		this.broadcast({ type: 'system.message.stop', payload: {} });
+		this.broadcast({ type: Z21ServerMessageName.SYSTEM_STOP, payload: {} });
 	}
 
 	private handleHwInfo(event: Z21HwinfoEvent): void {
@@ -260,10 +263,10 @@ export class Z21EventHandler {
 		this.commandStationInfo.setFirmwareVersion({ major: event.payload.majorVersion, minor: event.payload.minorVersion });
 		this.commandStationInfo.setHardwareType(event.payload.hardwareType);
 		this.broadcast({
-			type: 'system.message.firmware.version',
+			type: Z21ServerMessageName.FIRMWARE_VERSION,
 			payload: { major: event.payload.majorVersion, minor: event.payload.minorVersion }
 		});
-		this.broadcast({ type: 'system.message.hardware.info', payload: { hardwareType: event.payload.hardwareType } });
+		this.broadcast({ type: Z21ServerMessageName.HARDWARE_INFO, payload: { hardwareType: event.payload.hardwareType } });
 		this.csInfoOrchestrator.ack('hwinfo');
 		this.csInfoOrchestrator.poke();
 	}
@@ -271,7 +274,7 @@ export class Z21EventHandler {
 	private handleCode(event: Z21CodeEvent): void {
 		this.logger.info('z21.code', event);
 		this.commandStationInfo.setCode(event.payload.code);
-		this.broadcast({ type: 'system.message.z21.code', payload: { code: event.payload.code } });
+		this.broadcast({ type: Z21ServerMessageName.Z21_CODE, payload: { code: event.payload.code } });
 		this.csInfoOrchestrator.ack('code');
 	}
 
@@ -286,7 +289,7 @@ export class Z21EventHandler {
 	private updateTrackPower(payload: PowerPayload, source: 'ds.x.bus' | 'ds.system.state' | 'ds.lan.x'): void {
 		const status = this.trackStatusManager.updateStatus(payload, source);
 		this.broadcast({
-			type: 'system.message.trackpower',
+			type: Z21ServerMessageName.TRACK_POWER,
 			payload: status
 		});
 	}
@@ -294,7 +297,7 @@ export class Z21EventHandler {
 	private updateLocoInfoFromZ21(locoInfo: LocoInfoEventPayload): void {
 		const locoState = this.locoManager.updateLocoInfoFromZ21(locoInfo);
 		this.broadcast({
-			type: 'loco.message.state',
+			type: Z21ServerMessageName.LOCO_STATE,
 			payload: {
 				addr: locoState.addr,
 				speed: locoState.state.speed,

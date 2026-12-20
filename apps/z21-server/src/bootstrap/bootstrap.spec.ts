@@ -6,11 +6,12 @@
 import type http from 'node:http';
 
 import type { CommandStationInfo, LocoManager } from '@application-platform/domain';
-import type { LocoDrive } from '@application-platform/protocol';
+import { Z21CommandName, Z21ServerMessageName, type LocoDrive } from '@application-platform/protocol';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
 import type { Z21CommandService, Z21Udp } from '@application-platform/z21';
 import type { Logger, ServerConfig } from '@application-platform/z21-shared';
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { WebSocket as WsWebSocket } from 'ws';
 
 import type { Z21EventHandler } from '../handler/z21-event-handler';
 import type { AppWsServer } from '../infra/ws/app-websocket-server';
@@ -20,10 +21,7 @@ import type { CvProgrammingService } from '../services/cv-programming-service';
 import { Bootstrap } from './bootstrap';
 import type { Providers } from './providers';
 
-type TestProviders = DeepMocked<Providers> & {
-	onConnection: Mock;
-	broadcast: Mock;
-};
+type TestProviders = DeepMocked<Providers>;
 
 describe('Bootstrap', () => {
 	let providers: TestProviders;
@@ -39,12 +37,6 @@ describe('Bootstrap', () => {
 		const commandStationInfo = DeepMock<CommandStationInfo>();
 		const logger = DeepMock<Logger>();
 		const httpServer = DeepMock<http.Server>();
-
-		const onConnection = vi.fn();
-		const broadcast = vi.fn();
-
-		wsServer.onConnection = onConnection;
-		wsServer.broadcast = broadcast;
 
 		httpServer.listen.mockImplementation((_port, callback) => {
 			callback?.();
@@ -85,9 +77,7 @@ describe('Bootstrap', () => {
 			csInfoOrchestrator,
 			locoManager,
 			z21EventHandler,
-			cvProgrammingService,
-			onConnection,
-			broadcast
+			cvProgrammingService
 		};
 	}
 
@@ -142,12 +132,12 @@ describe('Bootstrap', () => {
 		it('wires WebSocket handlers', () => {
 			new Bootstrap(providers).start();
 
-			expect(providers.onConnection).toHaveBeenCalledWith(expect.any(Function), expect.any(Function), expect.any(Function));
+			expect(providers.wsServer.onConnection).toHaveBeenCalledWith(expect.any(Function), expect.any(Function), expect.any(Function));
 		});
 	});
 
 	describe('client messages', () => {
-		it('delegates locomotive drive commands through the client message handler', () => {
+		it('delegates locomotive drive commands through the client message handler', async () => {
 			providers.locoManager.setSpeed.mockReturnValue({
 				speed: 0.5,
 				dir: 'FWD',
@@ -157,18 +147,20 @@ describe('Bootstrap', () => {
 
 			new Bootstrap(providers).start();
 
-			const [onMessage] = providers.onConnection.mock.calls[0];
+			const [onMessage] = providers.wsServer.onConnection.mock.calls[0];
+			const ws = DeepMock<WsWebSocket>();
 
-			const message: LocoDrive = {
-				type: 'loco.command.drive',
+			const message = {
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: {
+					requestId: 'drive-1',
 					addr: 5,
 					speedStep: 63,
 					dir: 'FWD'
-				} as LocoDrive['payload']
-			};
+				}
+			} satisfies LocoDrive;
 
-			onMessage(message);
+			await onMessage(message, ws);
 
 			expect(providers.locoManager.setSpeed).toHaveBeenCalledWith(5, 0.5, 'FWD');
 		});
@@ -184,9 +176,9 @@ describe('Bootstrap', () => {
 
 			new Bootstrap(providers).start();
 
-			const [, , onConnect] = providers.onConnection.mock.calls[0];
+			const [, , onConnect] = providers.wsServer.onConnection.mock.calls[0];
 
-			onConnect({});
+			onConnect?.(DeepMock<WsWebSocket>());
 
 			expect(providers.locoManager.subscribeLocoInfoOnce).toHaveBeenCalledWith(1845);
 
@@ -202,9 +194,9 @@ describe('Bootstrap', () => {
 
 			new Bootstrap(providers).start();
 
-			const [, , onConnect] = providers.onConnection.mock.calls[0];
+			const [, , onConnect] = providers.wsServer.onConnection.mock.calls[0];
 
-			onConnect({});
+			onConnect?.(DeepMock<WsWebSocket>());
 
 			expect(providers.z21CommandService.getLocoInfo).not.toHaveBeenCalled();
 		});
@@ -212,9 +204,9 @@ describe('Bootstrap', () => {
 		it('does not subscribe when no development locomotive is configured', () => {
 			new Bootstrap(providers).start();
 
-			const [, , onConnect] = providers.onConnection.mock.calls[0];
+			const [, , onConnect] = providers.wsServer.onConnection.mock.calls[0];
 
-			onConnect({});
+			onConnect?.(DeepMock<WsWebSocket>());
 
 			expect(providers.locoManager.subscribeLocoInfoOnce).not.toHaveBeenCalled();
 
@@ -247,14 +239,16 @@ describe('Bootstrap', () => {
 
 			new Bootstrap(providers).start();
 
-			const [, onDisconnect] = providers.onConnection.mock.calls[0];
+			const [, onDisconnect] = providers.wsServer.onConnection.mock.calls[0];
 
-			onDisconnect({});
+			onDisconnect?.(DeepMock<WsWebSocket>());
 
 			expect(providers.locoManager.stopAll).toHaveBeenCalledOnce();
 
-			expect(providers.broadcast).toHaveBeenNthCalledWith(1, {
-				type: 'loco.message.state',
+			expect(providers.wsServer.broadcast).toHaveBeenCalledTimes(2);
+
+			expect(providers.wsServer.broadcast).toHaveBeenNthCalledWith(1, {
+				type: Z21ServerMessageName.LOCO_STATE,
 				payload: {
 					addr: 3,
 					speed: 0,
@@ -264,8 +258,8 @@ describe('Bootstrap', () => {
 				}
 			});
 
-			expect(providers.broadcast).toHaveBeenNthCalledWith(2, {
-				type: 'loco.message.state',
+			expect(providers.wsServer.broadcast).toHaveBeenNthCalledWith(2, {
+				type: Z21ServerMessageName.LOCO_STATE,
 				payload: {
 					addr: 7,
 					speed: 0,
@@ -281,13 +275,15 @@ describe('Bootstrap', () => {
 
 			new Bootstrap(providers).start();
 
-			const [, onDisconnect] = providers.onConnection.mock.calls[0];
+			const [, onDisconnect] = providers.wsServer.onConnection.mock.calls[0];
 
-			onDisconnect({});
+			expect(onDisconnect).toBeDefined();
+
+			onDisconnect?.(DeepMock<WsWebSocket>());
 
 			expect(providers.locoManager.stopAll).not.toHaveBeenCalled();
 
-			expect(providers.broadcast).not.toHaveBeenCalled();
+			expect(providers.wsServer.broadcast).not.toHaveBeenCalled();
 		});
 
 		it('does not broadcast when no locomotives were stopped', () => {
@@ -295,11 +291,13 @@ describe('Bootstrap', () => {
 
 			new Bootstrap(providers).start();
 
-			const [, onDisconnect] = providers.onConnection.mock.calls[0];
+			const [, onDisconnect] = providers.wsServer.onConnection.mock.calls[0];
 
-			onDisconnect({});
+			onDisconnect?.(DeepMock<WsWebSocket>());
 
-			expect(providers.broadcast).not.toHaveBeenCalled();
+			expect(providers.locoManager.stopAll).toHaveBeenCalledOnce();
+
+			expect(providers.wsServer.broadcast).not.toHaveBeenCalled();
 		});
 	});
 

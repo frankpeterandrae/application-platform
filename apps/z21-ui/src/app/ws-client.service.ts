@@ -4,7 +4,14 @@
  */
 
 import { computed, Injectable, signal } from '@angular/core';
-import { MessageValidator, PROTOCOL_VERSION, type ClientToServer, type ServerToClient } from '@application-platform/protocol';
+import {
+	MessageValidator,
+	PROTOCOL_VERSION,
+	Z21CommandName,
+	Z21ServerMessageName,
+	type ClientToServer,
+	type ServerToClient
+} from '@application-platform/protocol';
 
 type PendingRequest = {
 	resolve: (message: ServerToClient) => void;
@@ -59,10 +66,16 @@ export class WsClientService {
 
 		this.ws.onopen = (): void => {
 			this.status.set('connected');
+
 			const requestId = crypto.randomUUID();
+
 			this.send({
-				type: 'server.command.session.hello',
-				payload: { protocolVersion: PROTOCOL_VERSION, clientName: 'ui', requestId }
+				type: Z21CommandName.SESSION_HELLO,
+				payload: {
+					protocolVersion: PROTOCOL_VERSION,
+					clientName: 'ui',
+					requestId
+				}
 			});
 		};
 
@@ -131,12 +144,13 @@ export class WsClientService {
 	private handleIncoming(message: ServerToClient): void {
 		this.emit(message);
 
-		if (message.type !== 'programming.replay.cv.result' && message.type !== 'programming.replay.cv.nack') {
+		if (message.type !== Z21ServerMessageName.CV_RESULT && message.type !== Z21ServerMessageName.CV_NACK) {
 			return;
 		}
 
 		const requestId = message.payload.requestId;
 		const pending = this.pending.get(requestId);
+
 		if (!pending) {
 			return;
 		}
@@ -144,7 +158,7 @@ export class WsClientService {
 		globalThis.clearTimeout(pending.timer);
 		this.pending.delete(requestId);
 
-		if (message.type === 'programming.replay.cv.result') {
+		if (message.type === Z21ServerMessageName.CV_RESULT) {
 			pending.resolve(message);
 		} else {
 			pending.reject(new Error(message.payload.error));

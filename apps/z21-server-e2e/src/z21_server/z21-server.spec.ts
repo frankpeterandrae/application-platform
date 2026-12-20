@@ -3,28 +3,21 @@
  * All rights reserved.
  */
 
-import type {
-	CvNack,
-	CvRead,
-	CvResult,
-	CvWrite,
-	LocoDrive,
-	LocoEStop,
-	LocoFunctionSet,
-	LocoState,
-	SystemCode,
-	SystemFirmwareVersion,
-	SystemHardwareInfo,
-	SystemTrackPower,
-	TrackPowerSet,
-	TurnoutSet,
-	TurnoutStateMessage
+import {
+	Z21CommandName,
+	Z21ServerMessageName,
+	type CvRead,
+	type CvWrite,
+	type LocoDrive,
+	type LocoEStop,
+	type LocoFunctionSet,
+	type TrackPowerSet,
+	type TurnoutSet
 } from '@application-platform/protocol';
 import { TurnoutState } from '@application-platform/z21-shared';
 import { describe, expect, it } from 'vitest';
 
 import {
-	type WsMessage,
 	connectWs,
 	delay,
 	sendUdpHex,
@@ -42,7 +35,7 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 
 			await sendUdpHex('0f004000efc735048004000000009d'); // dein funktionierendes Frame
-			const locoState: LocoState = await waitForWsType<any>(ctx, 'loco.message.state');
+			const locoState = await waitForWsType(ctx, Z21ServerMessageName.LOCO_STATE);
 
 			expect(locoState.payload.addr).toBe(1845);
 			expect(locoState.payload.speed).toBe(0);
@@ -89,7 +82,7 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 
 			await sendUdpHex('0f004000efc735044315000000004f'); // dein funktionierendes Frame
-			const locoState: LocoState = await waitForWsType<any>(ctx, 'loco.message.state');
+			const locoState = await waitForWsType(ctx, Z21ServerMessageName.LOCO_STATE);
 
 			expect(locoState.payload.addr).toBe(1845);
 			expect(locoState.payload.speed).toBe(66);
@@ -137,7 +130,7 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 
 			await sendUdpHex('15004000efc73504813500000000000000000000ad'); // dein funktionierendes Frame
-			const locoState: LocoState = await waitForWsType<any>(ctx, 'loco.message.state');
+			const locoState = await waitForWsType(ctx, Z21ServerMessageName.LOCO_STATE);
 
 			expect(locoState.payload.addr).toBe(1845);
 			expect(locoState.payload.speed).toBe(0);
@@ -187,10 +180,10 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 
 			await sendUdpHex('0900400043000c014e'); // dein funktionierendes Frame
-			const locoState: TurnoutStateMessage = await waitForWsType<any>(ctx, 'switching.message.turnout.state');
+			const turnoutState = await waitForWsType(ctx, Z21ServerMessageName.TURNOUT_STATE);
 
-			expect(locoState.payload.addr).toBe(12);
-			expect(locoState.payload.state).toBe(TurnoutState.STRAIGHT);
+			expect(turnoutState.payload.addr).toBe(12);
+			expect(turnoutState.payload.state).toBe(TurnoutState.STRAIGHT);
 
 			await stopCtx(ctx);
 		}, 20000);
@@ -199,10 +192,10 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 
 			await sendUdpHex('0900400043000c024d'); // dein funktionierendes Frame
-			const locoState: TurnoutStateMessage = await waitForWsType<any>(ctx, 'switching.message.turnout.state');
+			const turnoutState = await waitForWsType(ctx, Z21ServerMessageName.TURNOUT_STATE);
 
-			expect(locoState.payload.addr).toBe(12);
-			expect(locoState.payload.state).toBe(TurnoutState.DIVERGING);
+			expect(turnoutState.payload.addr).toBe(12);
+			expect(turnoutState.payload.state).toBe(TurnoutState.DIVERGING);
 
 			await stopCtx(ctx);
 		}, 20000);
@@ -213,10 +206,10 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 
 			await sendUdpHex('07004000610160'); // dein funktionierendes Frame
-			const locoState: SystemTrackPower = await waitForWsType<any>(ctx, 'system.message.trackpower');
+			const trackPower = await waitForWsType(ctx, Z21ServerMessageName.TRACK_POWER);
 
-			expect(locoState.payload.powerOn).toBe(true);
-			expect(locoState.payload.shortCircuit).toBe(false);
+			expect(trackPower.payload.powerOn).toBe(true);
+			expect(trackPower.payload.shortCircuit).toBe(false);
 
 			await stopCtx(ctx);
 		}, 20000);
@@ -225,10 +218,10 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 
 			await sendUdpHex('07004000610061'); // dein funktionierendes Frame
-			const locoState: SystemTrackPower = await waitForWsType<any>(ctx, 'system.message.trackpower');
+			const trackPower = await waitForWsType(ctx, Z21ServerMessageName.TRACK_POWER);
 
-			expect(locoState.payload.powerOn).toBe(false);
-			expect(locoState.payload.shortCircuit).toBe(false);
+			expect(trackPower.payload.powerOn).toBe(false);
+			expect(trackPower.payload.shortCircuit).toBe(false);
 
 			await stopCtx(ctx);
 		}, 20000);
@@ -239,7 +232,7 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 			const command: LocoDrive = {
-				type: 'loco.command.drive',
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: { addr: 1845, speedStep: 47, dir: 'FWD', steps: 128, requestId: 'req-001' }
 			};
 			// WS command wie bei dir im Log:
@@ -265,7 +258,7 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 			const command: TurnoutSet = {
-				type: 'switching.command.turnout.set',
+				type: Z21CommandName.TURNOUT_SET,
 				payload: { addr: 12, state: TurnoutState.STRAIGHT, pulseMs: 200, requestId: 'req-002' }
 			};
 			// WS command wie bei dir im Log:
@@ -290,7 +283,7 @@ describe('server e2e', () => {
 		it('sends TRACK_POWER ON to Z21 when UI sends system.command.trackpower.set on', async () => {
 			const ctx = await startServerAndConnectWs();
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
-			const command: TrackPowerSet = { type: 'system.command.trackpower.set', payload: { powerOn: true, requestId: 'req-003' } };
+			const command: TrackPowerSet = { type: Z21CommandName.TRACK_POWER_SET, payload: { powerOn: true, requestId: 'req-003' } };
 			// WS command wie bei dir im Log:
 			ctx.ws?.send(JSON.stringify(command));
 
@@ -315,7 +308,7 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
-			const command: LocoEStop = { type: 'loco.command.eStop', payload: { addr: 1845, requestId: 'req-004' } };
+			const command: LocoEStop = { type: Z21CommandName.LOCO_E_STOP, payload: { addr: 1845, requestId: 'req-004' } };
 			// WS command wie bei dir im Log:
 			ctx.ws?.send(JSON.stringify(command));
 
@@ -340,7 +333,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			const command: LocoFunctionSet = {
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: { addr: 1845, fn: 7, on: true, requestId: 'req-005' }
 			};
 			// WS command wie bei dir im Log:
@@ -544,7 +537,7 @@ describe('server e2e', () => {
 		await sendUdpHex('09004000f30a0123db'); // to server listen port (default in helper)
 
 		// Expect WS broadcast with firmware version
-		const fw: SystemFirmwareVersion = await waitForWsType<any>(ctx, 'system.message.firmware.version');
+		const fw = await waitForWsType(ctx, Z21ServerMessageName.FIRMWARE_VERSION);
 		expect(fw.payload.major).toBe(1);
 		expect(fw.payload.minor).toBe(23);
 
@@ -559,7 +552,7 @@ describe('server e2e', () => {
 		await sendUdpHex('0c001a000402000001230000');
 
 		// Expect WS broadcast with hardware info
-		const hw: SystemHardwareInfo = await waitForWsType<any>(ctx, 'system.message.hardware.info');
+		const hw = await waitForWsType(ctx, Z21ServerMessageName.HARDWARE_INFO);
 		expect(hw.payload.hardwareType).toBe('z21_START');
 
 		// 3) For z21_START, server should request LAN_GET_CODE
@@ -572,7 +565,7 @@ describe('server e2e', () => {
 		// send code reply: unlocked (0x02)
 		await sendUdpHex('0500180002');
 
-		const code: SystemCode = await waitForWsType<any>(ctx, 'system.message.z21.code');
+		const code = await waitForWsType(ctx, Z21ServerMessageName.Z21_CODE);
 		expect(code.payload.code).toBe(2);
 
 		await stopCtx({ ...base, ws: ws.ws });
@@ -586,8 +579,10 @@ describe('server e2e', () => {
 			// Test with loco 1845 - use proven working frame
 			await sendUdpHex('0f004000efc735048004000000009d');
 			await delay(200);
-			const loco1Messages = ctx.messages?.filter((m: WsMessage) => m.type === 'loco.message.state' && m.payload['addr'] === 1845);
-			expect(loco1Messages?.length).toBeGreaterThan(0);
+			const locoMessages = ctx.messages?.filter(
+				(message) => message.type === Z21ServerMessageName.LOCO_STATE && message.payload.addr === 1845
+			);
+			expect(locoMessages?.length).toBeGreaterThan(0);
 
 			await stopCtx(ctx);
 		}, 20000);
@@ -598,13 +593,13 @@ describe('server e2e', () => {
 
 			// Send drive commands for two locos
 			const command: LocoDrive = {
-				type: 'loco.command.drive',
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: { addr: 1845, speedStep: 47, dir: 'FWD', steps: 128, requestId: 'req-006' }
 			};
 			ctx.ws?.send(JSON.stringify(command));
 			await delay(50);
 			const command2: LocoDrive = {
-				type: 'loco.command.drive',
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: { addr: 100, speedStep: 20, dir: 'REV', steps: 128, requestId: 'req-007' }
 			};
 			ctx.ws?.send(JSON.stringify(command2));
@@ -629,19 +624,19 @@ describe('server e2e', () => {
 
 			// Toggle F0, F1, F2 rapidly
 			const command: LocoFunctionSet = {
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: { addr: 1845, fn: 0, on: true, requestId: 'req-008' }
 			};
 			ctx.ws?.send(JSON.stringify(command));
 			await delay(50);
 			const command2: LocoFunctionSet = {
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: { addr: 1845, fn: 1, on: true, requestId: 'req-009' }
 			};
 			ctx.ws?.send(JSON.stringify(command2));
 			await delay(50);
 			const command3: LocoFunctionSet = {
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: { addr: 1845, fn: 2, on: true, requestId: 'req-010' }
 			};
 			ctx.ws?.send(JSON.stringify(command3));
@@ -664,19 +659,19 @@ describe('server e2e', () => {
 
 			// Set F3, F7, F15
 			const command: LocoFunctionSet = {
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: { addr: 1845, fn: 3, on: true, requestId: 'req-011' }
 			};
 			ctx.ws?.send(JSON.stringify(command));
 			await delay(50);
 			const command2: LocoFunctionSet = {
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: { addr: 1845, fn: 7, on: true, requestId: 'req-012' }
 			};
 			ctx.ws?.send(JSON.stringify(command2));
 			await delay(50);
 			const command3: LocoFunctionSet = {
-				type: 'loco.command.function.set',
+				type: Z21CommandName.LOCO_FUNCTION_SET,
 				payload: { addr: 1845, fn: 15, on: true, requestId: 'req-013' }
 			};
 			ctx.ws?.send(JSON.stringify(command3));
@@ -701,19 +696,19 @@ describe('server e2e', () => {
 
 			// Set multiple turnouts
 			const command: TurnoutSet = {
-				type: 'switching.command.turnout.set',
+				type: Z21CommandName.TURNOUT_SET,
 				payload: { addr: 1, state: 'STRAIGHT', pulseMs: 100, requestId: 'req-014' }
 			};
 			ctx.ws?.send(JSON.stringify(command));
 			await delay(50);
 			const command2: TurnoutSet = {
-				type: 'switching.command.turnout.set',
+				type: Z21CommandName.TURNOUT_SET,
 				payload: { addr: 2, state: 'DIVERGING', pulseMs: 100, requestId: 'req-015' }
 			};
 			ctx.ws?.send(JSON.stringify(command2));
 			await delay(50);
 			const command3: TurnoutSet = {
-				type: 'switching.command.turnout.set',
+				type: Z21CommandName.TURNOUT_SET,
 				payload: { addr: 3, state: 'STRAIGHT', pulseMs: 100, requestId: 'req-016' }
 			};
 			ctx.ws?.send(JSON.stringify(command3));
@@ -736,13 +731,13 @@ describe('server e2e', () => {
 
 			// Same turnout, different directions
 			const command: TurnoutSet = {
-				type: 'switching.command.turnout.set',
+				type: Z21CommandName.TURNOUT_SET,
 				payload: { addr: 10, state: 'STRAIGHT', pulseMs: 100, requestId: 'req-017' }
 			};
 			ctx.ws?.send(JSON.stringify(command));
 			await delay(50);
 			const command2: TurnoutSet = {
-				type: 'switching.command.turnout.set',
+				type: Z21CommandName.TURNOUT_SET,
 				payload: { addr: 10, state: 'DIVERGING', pulseMs: 100, requestId: 'req-018' }
 			};
 			ctx.ws?.send(JSON.stringify(command2));
@@ -770,7 +765,7 @@ describe('server e2e', () => {
 			// LAN_X_BC_STOPPED frame
 			await sendUdpHex('07004000810081');
 
-			const stopped = await waitForWsType<any>(ctx, 'system.message.stop', 5000);
+			const stopped = await waitForWsType(ctx, Z21ServerMessageName.SYSTEM_STOP, 5000);
 			expect(stopped).toBeDefined();
 
 			await stopCtx(ctx);
@@ -780,7 +775,7 @@ describe('server e2e', () => {
 			const ctx = await startServerAndConnectWs();
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
-			const command: LocoEStop = { type: 'loco.command.eStop', payload: { addr: 1845, requestId: 'req-019' } };
+			const command: LocoEStop = { type: Z21CommandName.LOCO_E_STOP, payload: { addr: 1845, requestId: 'req-019' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			await waitFor(() => z21.rx.find((b: any) => b.toString('hex') === '0800400092c73560'), {
@@ -846,7 +841,7 @@ describe('server e2e', () => {
 			await delay(300);
 
 			// Server should still be responsive - send valid command
-			const command: TrackPowerSet = { type: 'system.command.trackpower.set', payload: { powerOn: true, requestId: 'req-020' } };
+			const command: TrackPowerSet = { type: Z21CommandName.TRACK_POWER_SET, payload: { powerOn: true, requestId: 'req-020' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for the valid command to be processed
@@ -870,7 +865,7 @@ describe('server e2e', () => {
 
 			// Short address (< 100)
 			const command: LocoDrive = {
-				type: 'loco.command.drive',
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: { addr: 3, speedStep: 10, dir: 'FWD', steps: 128, requestId: 'req-021' }
 			};
 			ctx.ws?.send(JSON.stringify(command));
@@ -878,7 +873,7 @@ describe('server e2e', () => {
 
 			// Long address (>= 100)
 			const command2: LocoDrive = {
-				type: 'loco.command.drive',
+				type: Z21CommandName.LOCO_DRIVE,
 				payload: { addr: 1845, speedStep: 10, dir: 'FWD', steps: 128, requestId: 'req-022' }
 			};
 			ctx.ws?.send(JSON.stringify(command2));
@@ -902,7 +897,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// UI sends CV read request for CV29
-			const command: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 29, requestId: 'req-1' } };
+			const command: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 29, requestId: 'req-1' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for LAN_X_CV_READ command to be sent to Z21
@@ -926,7 +921,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// UI sends CV read request
-			const command: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 29, requestId: 'req-2' } };
+			const command: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 29, requestId: 'req-2' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for read command with sub-command 0x11 and MSB-first address (00 1c)
@@ -943,7 +938,7 @@ describe('server e2e', () => {
 			await sendUdpHex('0a0040006414001c2a5a');
 
 			// Wait for WS broadcast with CV result
-			const cvResult: CvResult = await waitForWsType<any>(ctx, 'programming.replay.cv.result', 4000);
+			const cvResult = await waitForWsType(ctx, Z21ServerMessageName.CV_RESULT, 4000);
 			expect(cvResult.payload.cvAddress).toBe(29);
 			expect(cvResult.payload.cvValue).toBe(42);
 
@@ -956,7 +951,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// UI sends CV write request: set CV29 to 14
-			const command: CvWrite = { type: 'programming.command.cv.write', payload: { cvAddress: 29, cvValue: 14, requestId: 'req-3' } };
+			const command: CvWrite = { type: Z21CommandName.CV_WRITE, payload: { cvAddress: 29, cvValue: 14, requestId: 'req-3' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for LAN_X_CV_WRITE command to be sent to Z21
@@ -980,7 +975,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// UI sends CV write request
-			const command: CvWrite = { type: 'programming.command.cv.write', payload: { cvAddress: 29, cvValue: 14, requestId: 'req-4' } };
+			const command: CvWrite = { type: Z21CommandName.CV_WRITE, payload: { cvAddress: 29, cvValue: 14, requestId: 'req-4' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for write command with MSB-first address (00 1c)
@@ -995,7 +990,7 @@ describe('server e2e', () => {
 			await sendUdpHex('0a0040006414001c0e62');
 
 			// Wait for WS broadcast with CV result
-			const cvResult: CvResult = await waitForWsType<any>(ctx, 'programming.replay.cv.result', 4000);
+			const cvResult = await waitForWsType(ctx, Z21ServerMessageName.CV_RESULT, 4000);
 			expect(cvResult.payload.cvAddress).toBe(29);
 			expect(cvResult.payload.cvValue).toBe(14);
 
@@ -1008,7 +1003,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// UI sends CV read request
-			const command: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 29, requestId: 'req-5' } };
+			const command: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 29, requestId: 'req-5' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for read command
@@ -1021,7 +1016,7 @@ describe('server e2e', () => {
 			await sendUdpHex('07004000611312');
 
 			// Wait for WS broadcast with CV NACK
-			const cvNack: CvNack = await waitForWsType<any>(ctx, 'programming.replay.cv.nack', 4000);
+			const cvNack = await waitForWsType(ctx, Z21ServerMessageName.CV_NACK, 4000);
 			expect(cvNack.payload.error).toBeDefined();
 			expect(cvNack.payload.error).toContain('NACK');
 
@@ -1034,7 +1029,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// UI sends CV read request
-			const command: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 1, requestId: 'req-6' } };
+			const command: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 1, requestId: 'req-6' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for read command (CV1 = address 0x0000)
@@ -1047,7 +1042,7 @@ describe('server e2e', () => {
 			await sendUdpHex('07004000611212');
 
 			// Wait for WS broadcast with CV NACK Short Circuit
-			const cvNack: CvNack = await waitForWsType<any>(ctx, 'programming.replay.cv.nack', 4000);
+			const cvNack = await waitForWsType(ctx, Z21ServerMessageName.CV_NACK, 4000);
 			expect(cvNack.payload.error).toBeDefined();
 			expect(cvNack.payload.error).toContain('CV programming short circuit detected');
 
@@ -1060,7 +1055,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// Read CV1 and respond
-			const command: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 1, requestId: 'req-7' } };
+			const command: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 1, requestId: 'req-7' } };
 			ctx.ws?.send(JSON.stringify(command));
 			await waitFor(() => z21.rx.length >= 1, { label: 'cv1 read', timeoutMs: 2000 });
 			// CV1 = 1: 64 14 00 00 01 => XOR = 0x71
@@ -1068,7 +1063,7 @@ describe('server e2e', () => {
 			await delay(100);
 
 			// Read CV17 and respond
-			const command2: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 17, requestId: 'req-8' } };
+			const command2: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 17, requestId: 'req-8' } };
 			ctx.ws?.send(JSON.stringify(command2));
 			await waitFor(() => z21.rx.length >= 2, { label: 'cv17 read', timeoutMs: 2000 });
 			// CV17 = 17: 64 14 00 10 11 => XOR = 0x75
@@ -1076,7 +1071,7 @@ describe('server e2e', () => {
 			await delay(100);
 
 			// Read CV29 and respond
-			const command3: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 29, requestId: 'req-9' } };
+			const command3: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 29, requestId: 'req-9' } };
 			ctx.ws?.send(JSON.stringify(command3));
 			await waitFor(() => z21.rx.length >= 3, { label: 'cv29 read', timeoutMs: 2000 });
 
@@ -1092,7 +1087,7 @@ describe('server e2e', () => {
 			const z21 = await startFakeZ21(ctx.fakeZ21Port);
 
 			// UI sends CV read request
-			const command: CvRead = { type: 'programming.command.cv.read', payload: { cvAddress: 29, requestId: 'req-10' } };
+			const command: CvRead = { type: Z21CommandName.CV_READ, payload: { cvAddress: 29, requestId: 'req-10' } };
 			ctx.ws?.send(JSON.stringify(command));
 
 			// Wait for read command
@@ -1109,7 +1104,7 @@ describe('server e2e', () => {
 
 			// Server should still be responsive
 			const command2: TrackPowerSet = {
-				type: 'system.command.trackpower.set',
+				type: Z21CommandName.TRACK_POWER_SET,
 				payload: { powerOn: true, requestId: 'req-023' }
 			};
 			ctx.ws?.send(JSON.stringify(command2));

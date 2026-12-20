@@ -3,7 +3,9 @@
  * All rights reserved.
  */
 
-import { CLIENT_TO_SERVER_TYPES, SERVER_TO_CLIENT_TYPES, type ClientToServer, type ServerToClient } from './message-types';
+import { CLIENT_TO_SERVER_TYPES, Z21CommandName } from './command-name';
+import type { ClientToServer, ServerToClient } from './message-types';
+import { SERVER_TO_CLIENT_TYPES } from './server-message-name';
 
 /**
  * Current protocol version used for client-server communication.
@@ -44,13 +46,13 @@ export class MessageValidator {
 		}
 
 		switch (type) {
-			case 'loco.command.drive':
+			case Z21CommandName.LOCO_DRIVE:
 				return this.isLocoDrive(payload);
 
-			case 'loco.command.eStop':
+			case Z21CommandName.LOCO_E_STOP:
 				return this.hasRequestId(payload) && this.isLocoAddress(payload['addr']);
 
-			case 'loco.command.function.set':
+			case Z21CommandName.LOCO_FUNCTION_SET:
 				return (
 					this.hasRequestId(payload) &&
 					this.isLocoAddress(payload['addr']) &&
@@ -58,22 +60,22 @@ export class MessageValidator {
 					typeof payload['on'] === 'boolean'
 				);
 
-			case 'loco.command.function.toggle':
+			case Z21CommandName.LOCO_FUNCTION_TOGGLE:
 				return this.hasRequestId(payload) && this.isLocoAddress(payload['addr']) && this.isFunctionNumber(payload['fn']);
 
-			case 'loco.command.stop.all':
+			case Z21CommandName.LOCO_STOP_ALL:
 				return this.hasRequestId(payload);
 
-			case 'programming.command.cv.read':
+			case Z21CommandName.CV_READ:
 				return this.hasRequestId(payload) && this.isCvAddress(payload['cvAddress']);
 
-			case 'programming.command.cv.write':
+			case Z21CommandName.CV_WRITE:
 				return this.hasRequestId(payload) && this.isCvAddress(payload['cvAddress']) && this.isByte(payload['cvValue']);
 
-			case 'programming.command.pom.cv.read':
+			case Z21CommandName.POM_CV_READ:
 				return this.hasRequestId(payload) && this.isLocoAddress(payload['address']) && this.isCvAddress(payload['cvAddress']);
 
-			case 'programming.command.pom.cv.write':
+			case Z21CommandName.POM_CV_WRITE:
 				return (
 					this.hasRequestId(payload) &&
 					this.isLocoAddress(payload['address']) &&
@@ -81,21 +83,19 @@ export class MessageValidator {
 					this.isByte(payload['cvValue'])
 				);
 
-			case 'server.command.session.hello':
+			case Z21CommandName.SESSION_HELLO:
 				return (
 					this.hasRequestId(payload) &&
 					typeof payload['protocolVersion'] === 'string' &&
 					(payload['clientName'] === undefined || typeof payload['clientName'] === 'string')
 				);
 
-			case 'switching.command.turnout.set':
+			case Z21CommandName.TURNOUT_SET:
 				return this.isTurnoutSet(payload);
 
-			case 'system.command.trackpower.set':
+			case Z21CommandName.TRACK_POWER_SET:
 				return this.hasRequestId(payload) && typeof payload['powerOn'] === 'boolean';
 		}
-
-		return false;
 	}
 
 	/**
@@ -156,7 +156,7 @@ export class MessageValidator {
 	}
 
 	private static isIntegerInRange(value: unknown, min: number, max: number): boolean {
-		return Number.isInteger(value) && (value as number) >= min && (value as number) <= max;
+		return typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
 	}
 
 	private static isRecord(value: unknown): value is RecordValue {

@@ -29,7 +29,9 @@ export function DeepMock<T extends object>(): DeepMocked<T> {
 			{
 				get(_target, prop: PropertyKey): any {
 					// Wichtig: verhindert, dass vi/Node das Ding als Promise interpretiert
-					if (prop === 'then') return undefined;
+					if (prop === 'then' || typeof prop === 'symbol') {
+						return undefined;
+					}
 
 					if (cache.has(prop)) return cache.get(prop);
 

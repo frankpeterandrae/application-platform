@@ -6,6 +6,8 @@
 import { TestBed } from '@angular/core/testing';
 import {
 	PROTOCOL_VERSION,
+	Z21CommandName,
+	Z21ServerMessageName,
 	type ClientToServer,
 	type CvNack,
 	type CvRead,
@@ -17,12 +19,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setupTestingModule } from '../test-setup';
 
 import { WsClientService } from './ws-client.service';
-
-type WebSocketHandlerMap = {
-	onopen: ((event: Event) => void) | null;
-	onclose: ((event: CloseEvent) => void) | null;
-	onmessage: ((event: MessageEvent) => void) | null;
-};
 
 class MockWebSocket {
 	public static readonly OPEN = 1;
@@ -44,9 +40,23 @@ describe('WsClientService', () => {
 	let originalWebSocket: typeof WebSocket;
 	let socket: MockWebSocket;
 
-	const captureSocket = (instance: MockWebSocket): void => {
-		socket = instance;
-	};
+	const trackPowerCommand = {
+		type: Z21CommandName.TRACK_POWER_SET,
+		payload: {
+			powerOn: true,
+			requestId: 'req-1'
+		}
+	} satisfies ClientToServer;
+
+	const trackPowerMessage = {
+		type: Z21ServerMessageName.TRACK_POWER,
+		payload: {
+			powerOn: true,
+			shortCircuit: false,
+			emergencyStop: false,
+			programmingMode: false
+		}
+	} satisfies ServerToClient;
 
 	beforeEach(async () => {
 		originalWebSocket = globalThis.WebSocket;
@@ -92,7 +102,7 @@ describe('WsClientService', () => {
 
 		expect(sent).toEqual(
 			expect.objectContaining({
-				type: 'server.command.session.hello',
+				type: Z21CommandName.SESSION_HELLO,
 				payload: expect.objectContaining({
 					protocolVersion: PROTOCOL_VERSION,
 					clientName: 'ui'
@@ -104,17 +114,9 @@ describe('WsClientService', () => {
 	it('serializes and sends protocol messages when the socket is open', () => {
 		const service = TestBed.inject(WsClientService);
 
-		const message: ClientToServer = {
-			type: 'system.command.trackpower.set',
-			payload: {
-				powerOn: true,
-				requestId: 'req-1'
-			}
-		};
+		expect(service.send(trackPowerCommand)).toBe(true);
 
-		expect(service.send(message)).toBe(true);
-
-		expect(socket.send).toHaveBeenCalledWith(JSON.stringify(message));
+		expect(socket.send).toHaveBeenCalledWith(JSON.stringify(trackPowerCommand));
 	});
 
 	it('does not send protocol messages when the socket is closed', () => {
@@ -122,15 +124,7 @@ describe('WsClientService', () => {
 
 		socket.readyState = MockWebSocket.CLOSED;
 
-		const message: ClientToServer = {
-			type: 'system.command.trackpower.set',
-			payload: {
-				powerOn: true,
-				requestId: 'req-1'
-			}
-		};
-
-		expect(service.send(message)).toBe(false);
+		expect(service.send(trackPowerCommand)).toBe(false);
 		expect(socket.send).not.toHaveBeenCalled();
 	});
 
@@ -140,45 +134,25 @@ describe('WsClientService', () => {
 
 		service.onMessage(handler);
 
-		const message: ServerToClient = {
-			type: 'system.message.trackpower',
-			payload: {
-				powerOn: true,
-				shortCircuit: false,
-				emergencyStop: false,
-				programmingMode: false
-			}
-		};
-
 		socket.onmessage?.(
 			new MessageEvent('message', {
-				data: JSON.stringify(message)
+				data: JSON.stringify(trackPowerMessage)
 			})
 		);
 
-		expect(handler).toHaveBeenCalledWith(message);
+		expect(handler).toHaveBeenCalledWith(trackPowerMessage);
 	});
 
 	it('updates lastMessage for valid incoming messages', () => {
 		const service = TestBed.inject(WsClientService);
 
-		const message: ServerToClient = {
-			type: 'system.message.trackpower',
-			payload: {
-				powerOn: true,
-				shortCircuit: false,
-				emergencyStop: false,
-				programmingMode: false
-			}
-		};
-
 		socket.onmessage?.(
 			new MessageEvent('message', {
-				data: JSON.stringify(message)
+				data: JSON.stringify(trackPowerMessage)
 			})
 		);
 
-		expect(JSON.parse(service.lastMessage())).toEqual([message]);
+		expect(JSON.parse(service.lastMessage())).toEqual([trackPowerMessage]);
 	});
 
 	it('ignores malformed JSON messages', () => {
@@ -223,19 +197,9 @@ describe('WsClientService', () => {
 
 		unregister();
 
-		const message: ServerToClient = {
-			type: 'system.message.trackpower',
-			payload: {
-				powerOn: true,
-				shortCircuit: false,
-				emergencyStop: false,
-				programmingMode: false
-			}
-		};
-
 		socket.onmessage?.(
 			new MessageEvent('message', {
-				data: JSON.stringify(message)
+				data: JSON.stringify(trackPowerMessage)
 			})
 		);
 
@@ -245,18 +209,12 @@ describe('WsClientService', () => {
 	it('resolves a request when a matching CV result is received', async () => {
 		const service = TestBed.inject(WsClientService);
 
-		const promise = service.request<CvResult>((requestId): CvRead => ({
-			type: 'programming.command.cv.read',
-			payload: {
-				requestId,
-				cvAddress: 29
-			}
-		}));
+		const promise = service.request<CvResult>(createCvRead);
 
 		const sent = JSON.parse(socket.send.mock.calls[0][0]) as CvRead;
 
 		const response: CvResult = {
-			type: 'programming.replay.cv.result',
+			type: Z21ServerMessageName.CV_RESULT,
 			payload: {
 				requestId: sent.payload.requestId,
 				cvAddress: 29,
@@ -276,18 +234,12 @@ describe('WsClientService', () => {
 	it('rejects a request when a matching CV nack is received', async () => {
 		const service = TestBed.inject(WsClientService);
 
-		const promise = service.request<CvResult>((requestId): CvRead => ({
-			type: 'programming.command.cv.read',
-			payload: {
-				requestId,
-				cvAddress: 29
-			}
-		}));
+		const promise = service.request<CvResult>(createCvRead);
 
 		const sent = JSON.parse(socket.send.mock.calls[0][0]) as CvRead;
 
 		const response: CvNack = {
-			type: 'programming.replay.cv.nack',
+			type: Z21ServerMessageName.CV_NACK,
 			payload: {
 				requestId: sent.payload.requestId,
 				error: 'boom'
@@ -308,13 +260,7 @@ describe('WsClientService', () => {
 
 		socket.readyState = MockWebSocket.CLOSED;
 
-		const promise = service.request<CvResult>((requestId): CvRead => ({
-			type: 'programming.command.cv.read',
-			payload: {
-				requestId,
-				cvAddress: 29
-			}
-		}));
+		const promise = service.request<CvResult>(createCvRead);
 
 		await expect(promise).rejects.toThrow('WebSocket is not connected');
 	});
@@ -322,13 +268,7 @@ describe('WsClientService', () => {
 	it('rejects pending requests when the connection closes', async () => {
 		const service = TestBed.inject(WsClientService);
 
-		const promise = service.request<CvResult>((requestId): CvRead => ({
-			type: 'programming.command.cv.read',
-			payload: {
-				requestId,
-				cvAddress: 29
-			}
-		}));
+		const promise = service.request<CvResult>(createCvRead);
 
 		socket.onclose?.(new CloseEvent('close'));
 
@@ -342,18 +282,9 @@ describe('WsClientService', () => {
 
 		const service = TestBed.inject(WsClientService);
 
-		const promise = service.request<CvResult>(
-			(requestId): CvRead => ({
-				type: 'programming.command.cv.read',
-				payload: {
-					requestId,
-					cvAddress: 29
-				}
-			}),
-			{
-				timeoutMs: 10
-			}
-		);
+		const promise = service.request<CvResult>(createCvRead, {
+			timeoutMs: 10
+		});
 
 		const expectation = expect(promise).rejects.toThrow('Request timed out');
 
@@ -362,3 +293,13 @@ describe('WsClientService', () => {
 		await expectation;
 	});
 });
+
+function createCvRead(requestId: string): CvRead {
+	return {
+		type: Z21CommandName.CV_READ,
+		payload: {
+			requestId,
+			cvAddress: 29
+		}
+	};
+}
