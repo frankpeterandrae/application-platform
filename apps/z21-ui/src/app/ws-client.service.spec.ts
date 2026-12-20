@@ -17,11 +17,13 @@ import {
 	type ServerToClient,
 	type SessionReady
 } from '@application-platform/protocol';
+import { Logger } from '@application-platform/shared-ui';
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../test-setup';
 
 import { WsClientService } from './ws-client.service';
+import { Z21UiStore } from './z21-ui-store.service';
 
 class MockWebSocket {
 	public static readonly OPEN = 1;
@@ -82,12 +84,14 @@ describe('WsClientService', () => {
 		}
 	} satisfies ServerToClient;
 
+	const warn = vi.fn<Logger['warn']>();
+
+	function receiveRawMessage(data: string): void {
+		socket.onmessage?.(new MessageEvent('message', { data }));
+	}
+
 	function receiveMessage(message: ServerToClient): void {
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: JSON.stringify(message)
-			})
-		);
+		receiveRawMessage(JSON.stringify(message));
 	}
 
 	function getSentCvRead(index = 0): CvRead {
@@ -103,6 +107,8 @@ describe('WsClientService', () => {
 	beforeEach(async () => {
 		originalWebSocket = globalThis.WebSocket;
 
+		warn.mockReset();
+
 		const captureSocket = (instance: MockWebSocket): void => {
 			socket = instance;
 		};
@@ -117,7 +123,13 @@ describe('WsClientService', () => {
 		globalThis.WebSocket = TestWebSocket as unknown as typeof WebSocket;
 
 		await setupTestingModule({
-			providers: [WsClientService]
+			providers: [
+				WsClientService,
+				{
+					provide: Logger,
+					useValue: { warn }
+				}
+			]
 		});
 	});
 
@@ -189,38 +201,70 @@ describe('WsClientService', () => {
 		expect(JSON.parse(service.lastMessage())).toEqual([trackPowerMessage]);
 	});
 
-	it('ignores malformed JSON messages', () => {
+	it('rejects malformed JSON and logs a warning', () => {
 		const service = TestBed.inject(WsClientService);
 		const handler = vi.fn();
 
 		service.onMessage(handler);
 
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: '{not-json'
-			})
-		);
+		receiveRawMessage('{not-json');
 
 		expect(handler).not.toHaveBeenCalled();
 		expect(service.lastMessage()).toBe('[]');
+
+		expect(warn).toHaveBeenCalledOnce();
+		expect(warn).toHaveBeenCalledWith('ws.message.rejected', {
+			reason: 'invalid json'
+		});
 	});
 
-	it('ignores messages rejected by the protocol validator', () => {
+	it('rejects unknown message types and logs a warning', () => {
 		const service = TestBed.inject(WsClientService);
 		const handler = vi.fn();
 
 		service.onMessage(handler);
 
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: JSON.stringify({
-					type: 'unknown.message'
-				})
+		receiveRawMessage(
+			JSON.stringify({
+				type: 'unknown.message',
+				payload: {}
 			})
 		);
 
 		expect(handler).not.toHaveBeenCalled();
 		expect(service.lastMessage()).toBe('[]');
+
+		expect(warn).toHaveBeenCalledOnce();
+		expect(warn).toHaveBeenCalledWith('ws.message.rejected', {
+			reason: 'invalid server message'
+		});
+	});
+
+	it('rejects invalid payloads without logging their contents', () => {
+		const service = TestBed.inject(WsClientService);
+		const handler = vi.fn();
+
+		service.onMessage(handler);
+
+		receiveRawMessage(
+			JSON.stringify({
+				type: Z21ServerMessageName.TRACK_POWER,
+				payload: {
+					powerOn: 'invalid',
+					sensitiveData: 'must-not-be-logged'
+				}
+			})
+		);
+
+		expect(handler).not.toHaveBeenCalled();
+		expect(service.lastMessage()).toBe('[]');
+
+		expect(warn).toHaveBeenCalledOnce();
+		expect(warn).toHaveBeenCalledWith('ws.message.rejected', {
+			reason: 'invalid server message'
+		});
+
+		expect(JSON.stringify(warn.mock.calls)).not.toContain('must-not-be-logged');
 	});
 
 	it('unregisters message handlers', () => {
@@ -411,6 +455,49 @@ describe('WsClientService', () => {
 		receiveMessage(response);
 
 		await expect(firstRequest).resolves.toEqual(response);
+	});
+
+	it('preserves the last valid state and continues processing after an invalid payload', () => {
+		const service = TestBed.inject(WsClientService);
+		const store = TestBed.inject(Z21UiStore);
+
+		service.onMessage((message) => store.updateFromServer(message));
+
+		receiveMessage(trackPowerMessage);
+
+		expect(store.powerOn()).toBe(true);
+		expect(warn).not.toHaveBeenCalled();
+
+		const lastValidMessage = service.lastMessage();
+
+		receiveRawMessage(
+			JSON.stringify({
+				type: Z21ServerMessageName.TRACK_POWER,
+				payload: {
+					powerOn: false
+				}
+			})
+		);
+
+		expect(store.powerOn()).toBe(true);
+		expect(service.lastMessage()).toBe(lastValidMessage);
+		expect(warn).toHaveBeenCalledOnce();
+
+		const powerOffMessage = {
+			...trackPowerMessage,
+			payload: {
+				...trackPowerMessage.payload,
+				powerOn: false
+			}
+		} satisfies ServerToClient;
+
+		receiveMessage(powerOffMessage);
+
+		expect(store.powerOn()).toBe(false);
+
+		expect(JSON.parse(service.lastMessage())).toEqual([trackPowerMessage, powerOffMessage]);
+
+		expect(warn).toHaveBeenCalledOnce();
 	});
 
 	describe('request cleanup', () => {

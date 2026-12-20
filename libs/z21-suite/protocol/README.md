@@ -74,8 +74,10 @@ discriminator.
 
 Internal Z21 events are defined separately through `Z21EventName`
 in `@application-platform/z21-shared`.
+
 Commands and corresponding replay messages include a
-`requestId` for request correlation.
+`requestId` for request correlation. The initial `SESSION_READY`
+message uses an empty request identifier.
 
 ## Supported Operations
 
@@ -88,10 +90,94 @@ Commands and corresponding replay messages include a
 
 ## Validation
 
-Client messages are validated against supported message types,
-payload structures and applicable value ranges.
+The `MessageValidator` provides runtime type guards for both
+directions of the WebSocket protocol.
 
-Server messages are currently validated by message type only.
+| Method                    | Validates                         |
+| ------------------------- | --------------------------------- |
+| `isClientToServerMessage` | Commands received from clients    |
+| `isServerToClientMessage` | Messages received from the server |
+
+Both methods accept `unknown` values and narrow them to the
+corresponding TypeScript message union after successful validation.
+
+### Validation rules
+
+The validator checks:
+
+- Recognized message types.
+- Presence and structure of the payload.
+- Required and optional properties.
+- Primitive value types and supported enumeration values.
+- Applicable numeric ranges and integer constraints.
+- Nested structures such as locomotive function maps.
+- Request identifiers where required by the message contract.
+
+Additional payload properties are permitted.
+
+### Server message validation
+
+| Message type       | Validated payload properties                            |
+| ------------------ | ------------------------------------------------------- |
+| `CV_RESULT`        | Request ID, CV address and byte value                   |
+| `CV_NACK`          | Request ID and error message                            |
+| `SESSION_READY`    | Request ID, protocol version and optional server time   |
+| `LOCO_STATE`       | Address, speed, direction, functions and emergency stop |
+| `LOCO_E_STOP`      | Locomotive address                                      |
+| `TURNOUT_STATE`    | Turnout address and state                               |
+| `FEEDBACK_CHANGED` | Feedback source, address and binary value               |
+| `TRACK_POWER`      | Track power and fault flags                             |
+| `SYSTEM_STOP`      | Payload object without additional required fields       |
+| `FIRMWARE_VERSION` | Major and minor firmware version                        |
+| `HARDWARE_INFO`    | Known hardware type or `UNKNOWN`                        |
+| `X_BUS_VERSION`    | X-Bus version and command station identifier            |
+| `Z21_CODE`         | Command station code                                    |
+| `Z21_RX`           | Hexadecimal frame representation and diagnostic arrays  |
+
+### Validation boundaries
+
+- Initial `SESSION_READY` messages may contain an empty request ID.
+- `LOCO_STATE` accepts finite numeric speed values. Speed-step
+  ranges and normalization are tracked separately in
+  [#134](https://github.com/frankpeterandrae/application-platform-tasks/issues/134).
+- Feedback addresses must be non-negative safe integers.
+  Bus-specific address ranges are currently not enforced.
+- `Z21_RX` validates `datasets` and `events` as arrays without
+  inspecting their individual entries. Truncated hexadecimal
+  representations may end with an ellipsis (`…`).
+
+### Example
+
+```typescript
+import { MessageValidator, Z21ServerMessageName } from '@application-platform/protocol';
+
+const message: unknown = {
+	type: Z21ServerMessageName.TRACK_POWER,
+	payload: {
+		powerOn: true,
+		emergencyStop: false,
+		programmingMode: false,
+		shortCircuit: false
+	}
+};
+
+if (MessageValidator.isServerToClientMessage(message)) {
+	// TypeScript now treats message as ServerToClient.
+}
+```
+
+### Handling invalid messages
+
+Applications validate incoming messages at the WebSocket boundary
+before forwarding them to application handlers.
+
+The Z21 UI discards malformed JSON, unknown message types and
+invalid payloads. Rejected messages leave the last valid application
+state and message history unchanged.
+
+The WebSocket client logs a warning containing the rejection reason
+without including the rejected payload. Subsequent valid messages
+continue to be processed normally.
 
 ## Extending the Protocol
 
@@ -101,8 +187,11 @@ When adding a new protocol message:
 2. Export the model through the public API.
 3. Add the model to `ClientToServer` or `ServerToClient`.
 4. Register its name in `Z21CommandName` or `Z21ServerMessageName`.
-5. Update runtime validation and affected message handlers.
-6. Extend the protocol tests with an independent message example.
+5. Implement payload validation in the corresponding `MessageValidator` method.
+6. Update affected message handlers.
+7. Add tests for valid messages, missing properties, invalid types
+   and applicable boundary values.
+8. Update the protocol documentation.
 
 The runtime lookup objects are derived automatically from the
 registered message names.
@@ -111,8 +200,8 @@ Protocol tests verify message name uniqueness, completeness and
 type consistency. Independent examples with explicit message
 strings help detect unintended changes to the WebSocket format.
 
-Changes to existing message names require a protocol compatibility
-review.
+Changes to existing message names or payload requirements require
+a protocol compatibility review.
 
 ## Documentation
 
