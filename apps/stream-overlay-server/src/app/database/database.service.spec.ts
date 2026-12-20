@@ -3,13 +3,13 @@
  * All rights reserved.
  */
 
-import { openDb } from '@application-platform/data-db';
+import { SqliteDatabase } from '@application-platform/data-db';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DatabaseService } from './database.service';
 
 vi.mock('@application-platform/data-db', () => ({
-	openDb: vi.fn()
+	SqliteDatabase: { open: vi.fn() }
 }));
 
 describe('DatabaseService', () => {
@@ -21,7 +21,7 @@ describe('DatabaseService', () => {
 		vi.clearAllMocks();
 		delete process.env['DB_PATH'];
 
-		vi.mocked(openDb).mockReturnValue(db as never);
+		vi.mocked(SqliteDatabase.open).mockReturnValue(db as never);
 	});
 
 	afterEach(() => {
@@ -33,7 +33,7 @@ describe('DatabaseService', () => {
 
 		const service = new DatabaseService();
 
-		expect(openDb).toHaveBeenCalledWith('custom/database.db');
+		expect(SqliteDatabase.open).toHaveBeenCalledWith('custom/database.db');
 
 		expect(service.db).toBe(db);
 	});
@@ -43,7 +43,7 @@ describe('DatabaseService', () => {
 
 		new DatabaseService();
 
-		expect(openDb).toHaveBeenCalledWith(expect.stringMatching(/[\\/]workspace[\\/]data[\\/]stream-overlay\.db$/));
+		expect(SqliteDatabase.open).toHaveBeenCalledWith(expect.stringMatching(/[\\/]workspace[\\/]data[\\/]stream-overlay\.db$/));
 
 		cwdSpy.mockRestore();
 	});

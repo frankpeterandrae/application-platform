@@ -4,7 +4,7 @@
  */
 
 import type { Db } from '@application-platform/data-db';
-import { type PaintId, type PaintNfcTag, normalizeNfcUid } from '@application-platform/paint';
+import { NfcUid, type PaintId, type PaintNfcTag } from '@application-platform/paint';
 
 import type { PaintSnapshotService } from '../services/paint-snapshot.service';
 
@@ -56,7 +56,7 @@ export class PaintNfcTagRepository {
 				WHERE uid = ?
 			`
 			)
-			.get(normalizeNfcUid(uid)) as PaintNfcTagRow | undefined;
+			.get(NfcUid.normalize(uid)) as PaintNfcTagRow | undefined;
 
 		return row ? this.mapRow(row) : undefined;
 	}
@@ -95,7 +95,7 @@ export class PaintNfcTagRepository {
 				VALUES (?, ?)
 			`
 			)
-			.run(normalizeNfcUid(tag.uid), tag.paintId);
+			.run(NfcUid.normalize(tag.uid), tag.paintId);
 
 		this.paintSnapshotService.markDirty();
 	}
@@ -106,7 +106,7 @@ export class PaintNfcTagRepository {
 	 * @param tag The updated NFC tag association.
 	 */
 	public update(tag: PaintNfcTag): void {
-		const uid = normalizeNfcUid(tag.uid);
+		const uid = NfcUid.normalize(tag.uid);
 		const result = this.db
 			.prepare(
 				`
@@ -129,7 +129,7 @@ export class PaintNfcTagRepository {
 	 * @param uid The NFC tag UID.
 	 */
 	public delete(uid: string): void {
-		const normalizedUid = normalizeNfcUid(uid);
+		const normalizedUid = NfcUid.normalize(uid);
 		const result = this.db
 			.prepare(
 				`

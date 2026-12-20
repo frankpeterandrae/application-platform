@@ -5,9 +5,9 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { normalizeNfcUid } from './normalize-nfc-uid';
+import { NfcUid } from './nfc-uid';
 
-describe('normalizeNfcUid', () => {
+describe('NfcUid.normalize', () => {
 	it.each([
 		['0431D66DD72A81', '0431D66DD72A81'],
 		['0431d66dd72a81', '0431D66DD72A81'],
@@ -18,7 +18,7 @@ describe('normalizeNfcUid', () => {
 		['A1B2C3D4', 'A1B2C3D4'],
 		['00112233445566778899', '00112233445566778899']
 	])('should normalize UID %s', (input, expected) => {
-		expect(normalizeNfcUid(input)).toBe(expected);
+		expect(NfcUid.normalize(input)).toBe(expected);
 	});
 
 	it.each([
@@ -33,6 +33,6 @@ describe('normalizeNfcUid', () => {
 		'123456',
 		'1234567890123456'
 	])('should reject invalid UID %s', (input) => {
-		expect(() => normalizeNfcUid(input)).toThrow('Invalid NFC tag UID.');
+		expect(() => NfcUid.normalize(input)).toThrow('Invalid NFC tag UID.');
 	});
 });

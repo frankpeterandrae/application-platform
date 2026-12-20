@@ -35,19 +35,18 @@ Import from `@application-platform/paint`.
 
 ### Utilities
 
-| Export                 | Purpose                                    |
-| ---------------------- | ------------------------------------------ |
-| `definePaints()`       | Create typed paint collections             |
-| `definePaintMatches()` | Define paint comparisons                   |
-| `normalizeNfcUid()`    | Normalize and validate NFC tag identifiers |
-| `paintColorGroups`     | Available color group definitions          |
+| Export                         | Purpose                                    |
+| ------------------------------ | ------------------------------------------ |
+| `PaintCatalog.definePaints()`  | Create typed paint collections             |
+| `PaintCatalog.defineMatches()` | Define paint comparisons                   |
+| `NfcUid.normalize()`           | Normalize and validate NFC tag identifiers |
+| `paintColorGroups`             | Available color group definitions          |
 
 ## Paint Identifiers
 
 Paint identifiers follow the format `<brand>:<sku>`.
 
-The `definePaints()` utility derives the identifier from
-the brand and SKU automatically.
+The `PaintCatalog.definePaints()` utility derives the identifier from the brand and SKU automatically.
 
 ## NFC Identifiers
 

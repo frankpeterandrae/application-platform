@@ -26,12 +26,15 @@ Import from `@application-platform/paint-data-access`.
 
 ### Database and Snapshots
 
-| Export                 | Purpose                               |
-| ---------------------- | ------------------------------------- |
-| `preparePaintDatabase` | Database initialization and migration |
-| `importPaintSnapshot`  | Transactional snapshot import         |
-| `paintSnapshotConfig`  | Snapshot configuration                |
-| `PaintSnapshotService` | Snapshot export and change tracking   |
+| Export                 | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `PaintDatabase`        | Initialization and snapshot import  |
+| `paintSnapshotConfig`  | Snapshot configuration              |
+| `PaintSnapshotService` | Snapshot export and change tracking |
+
+Create an instance with `new PaintDatabase(db, dataDir)`. Call
+`prepare(migrationsDir)` on startup or `importSnapshot()` for an explicit
+import. The caller owns the database connection and closes it after use.
 
 ## Dependencies
 

@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { normalizeNfcUid } from '@application-platform/paint';
+import { NfcUid } from '@application-platform/paint';
 import { NfcStatus } from '@application-platform/paint-protocol';
 import { Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
@@ -113,7 +113,7 @@ export class NfcService implements OnApplicationBootstrap, OnModuleDestroy {
 		let uid: string;
 
 		try {
-			uid = normalizeNfcUid(rawUid);
+			uid = NfcUid.normalize(rawUid);
 		} catch (error) {
 			this.handleError(error instanceof Error ? error : new Error(String(error)));
 			return;

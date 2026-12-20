@@ -6,11 +6,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { type Db, openDb } from '../db';
+import { type Db, SqliteDatabase } from '../db';
 
-import { exportDatabaseSnapshot } from './database-snapshot-export';
+import { DatabaseSnapshotExport } from './database-snapshot-export';
 
-describe('exportDatabaseSnapshot', () => {
+describe('DatabaseSnapshotExport.run', () => {
 	let tempDir: string;
 	let dataDir: string;
 	let dbPath: string;
@@ -22,7 +22,7 @@ describe('exportDatabaseSnapshot', () => {
 		dataDir = path.join(tempDir, 'snapshot');
 		dbPath = path.join(tempDir, 'test.db');
 
-		db = openDb(dbPath);
+		db = SqliteDatabase.open(dbPath);
 
 		db.exec(`
 		CREATE TABLE paint_brand (
@@ -62,7 +62,7 @@ describe('exportDatabaseSnapshot', () => {
 	`
 		).run('citadel', 'Citadel');
 
-		exportDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotExport.run(db, dataDir, {
 			tablePrefix: 'paint'
 		});
 
@@ -77,7 +77,7 @@ describe('exportDatabaseSnapshot', () => {
 	});
 
 	it('should exclude explicitly disabled tables', () => {
-		exportDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotExport.run(db, dataDir, {
 			tablePrefix: 'paint',
 			tables: {
 				paint_recent_selection: {
@@ -104,7 +104,7 @@ describe('exportDatabaseSnapshot', () => {
 	`
 		).run('citadel:1', 'citadel', '1', 'Abaddon Black');
 
-		exportDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotExport.run(db, dataDir, {
 			tablePrefix: 'paint',
 			tables: {
 				paint: {
@@ -120,7 +120,7 @@ describe('exportDatabaseSnapshot', () => {
 		fs.mkdirSync(dataDir, { recursive: true });
 		fs.writeFileSync(path.join(dataDir, 'obsolete.json'), '[]');
 
-		exportDatabaseSnapshot(db, dataDir, {
+		DatabaseSnapshotExport.run(db, dataDir, {
 			tablePrefix: 'paint'
 		});
 
@@ -129,12 +129,12 @@ describe('exportDatabaseSnapshot', () => {
 	});
 
 	it('should preserve the existing snapshot when writing staging fails', () => {
-		exportDatabaseSnapshot(db, dataDir, { tablePrefix: 'paint' });
+		DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' });
 		const existingFiles = fs.readdirSync(tempDir);
 		db.prepare('INSERT INTO paint_brand (id, label) VALUES (?, ?)').run('citadel', 'Citadel');
 
 		expect(() =>
-			exportDatabaseSnapshot(db, dataDir, {
+			DatabaseSnapshotExport.run(db, dataDir, {
 				tablePrefix: 'paint',
 				tables: { paint_brand: { groupBy: 'missing_column' } }
 			})
@@ -144,42 +144,53 @@ describe('exportDatabaseSnapshot', () => {
 		expect(fs.readdirSync(tempDir)).toEqual(existingFiles);
 	});
 
-	it('should retain the completed snapshot and report the cause when publication fails', () => {
-		exportDatabaseSnapshot(db, dataDir, { tablePrefix: 'paint' });
-		const renameError = new Error('Destination is locked');
-		const rename = vi.spyOn(fs, 'renameSync').mockImplementationOnce(() => {
-			throw renameError;
-		});
-
-		expect(() => exportDatabaseSnapshot(db, dataDir, { tablePrefix: 'paint' })).toThrow(
-			expect.objectContaining({ message: expect.stringContaining('Could not replace snapshot'), cause: renameError })
-		);
-
-		const [stagingDir, target] = rename.mock.calls[0];
-		expect(target).toBe(dataDir);
-		expect(fs.readFileSync(path.join(String(stagingDir), 'paint_brand.json'), 'utf8')).toBe('[]\n');
-		expect(fs.existsSync(dataDir)).toBe(false);
-
-		exportDatabaseSnapshot(db, dataDir, { tablePrefix: 'paint' });
+	it('rejects empty staging without touching the previous snapshot', () => {
+		DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' });
+		expect(() => DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'missing' })).toThrow('empty snapshot');
 		expect(fs.existsSync(path.join(dataDir, 'paint_brand.json'))).toBe(true);
 	});
 
-	it('should retain the staged snapshot when removing the existing target fails', () => {
-		exportDatabaseSnapshot(db, dataDir, { tablePrefix: 'paint' });
-		const removeError = new Error('Existing snapshot is locked');
-		vi.spyOn(fs, 'rmSync').mockImplementationOnce(() => {
-			throw removeError;
+	it('preserves both snapshots when the existing directory is locked', () => {
+		DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' });
+		const error = new Error('Locked');
+		vi.spyOn(fs, 'renameSync').mockImplementationOnce(() => {
+			throw error;
 		});
-		const rename = vi.spyOn(fs, 'renameSync');
 
-		expect(() => exportDatabaseSnapshot(db, dataDir, { tablePrefix: 'paint' })).toThrow(
-			expect.objectContaining({ message: expect.stringContaining('Could not replace snapshot'), cause: removeError })
-		);
-
-		expect(rename).not.toHaveBeenCalled();
+		expect(() => DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' })).toThrow(expect.objectContaining({ cause: error }));
 		expect(fs.existsSync(path.join(dataDir, 'paint_brand.json'))).toBe(true);
-		const stagedFiles = fs.readdirSync(tempDir).filter((entry) => entry.startsWith('snapshot.__staging-'));
-		expect(stagedFiles).toHaveLength(1);
-		expect(fs.existsSync(path.join(tempDir, stagedFiles[0], 'paint_brand.json'))).toBe(true);
+		expect(fs.readdirSync(tempDir).filter((entry) => entry.startsWith('snapshot.__staging-'))).toHaveLength(1);
+	});
+
+	it('restores the old snapshot and retains the new data when publication fails', () => {
+		DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' });
+		db.exec("INSERT INTO paint_brand VALUES ('citadel', 'Citadel')");
+		const rename = fs.renameSync;
+		const error = new Error('Publication failed');
+		const spy = vi
+			.spyOn(fs, 'renameSync')
+			.mockImplementationOnce(rename)
+			.mockImplementationOnce(() => {
+				throw error;
+			});
+
+		expect(() => DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' })).toThrow(expect.objectContaining({ cause: error }));
+		expect(fs.readFileSync(path.join(dataDir, 'paint_brand.json'), 'utf8')).toBe('[]\n');
+		expect(fs.readFileSync(path.join(String(spy.mock.calls[1][0]), 'paint_brand.json'), 'utf8')).toContain('Citadel');
+	});
+
+	it('keeps both snapshots if publication and rollback fail', () => {
+		DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' });
+		const rename = fs.renameSync;
+		const spy = vi
+			.spyOn(fs, 'renameSync')
+			.mockImplementationOnce(rename)
+			.mockImplementation(() => {
+				throw new Error('Locked');
+			});
+
+		expect(() => DatabaseSnapshotExport.run(db, dataDir, { tablePrefix: 'paint' })).toThrow(AggregateError);
+		expect(fs.existsSync(path.join(String(spy.mock.calls[0][1]), 'paint_brand.json'))).toBe(true);
+		expect(fs.existsSync(path.join(String(spy.mock.calls[1][0]), 'paint_brand.json'))).toBe(true);
 	});
 });

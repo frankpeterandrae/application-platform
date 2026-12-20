@@ -5,7 +5,7 @@
 
 import { TurnoutState, Z21EventName, type TurnoutInfoEvent } from '@application-platform/z21-shared';
 
-import { decodeDccAddress } from './_shared';
+import { LanXPayloadDecoder } from './lan-x-payload-decoder';
 
 /**
  * Decodes LAN-X turnout information payloads.
@@ -36,7 +36,7 @@ export class LanXTurnoutInfoDecoder {
 			{
 				event: Z21EventName.TURNOUT_INFO,
 				payload: {
-					addr: decodeDccAddress(payload[0], payload[1]),
+					addr: LanXPayloadDecoder.decodeDccAddress(payload[0], payload[1]),
 					state,
 					raw: Array.from(payload)
 				}

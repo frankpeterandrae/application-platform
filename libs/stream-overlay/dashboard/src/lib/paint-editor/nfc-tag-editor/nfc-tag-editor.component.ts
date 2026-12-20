@@ -5,7 +5,7 @@
 
 import type { OverlayRef } from '@angular/cdk/overlay';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, DestroyRef, inject, Injector, input, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, Injector, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { NfcLearningTagDetection } from '@application-platform/paint-protocol';
@@ -113,7 +113,7 @@ export class NfcTagEditorComponent implements OnInit {
 	private destroyed = false;
 
 	/**
-	 * Subscribes to NFC events and starts learning mode if the reader is connected.
+	 * Subscribes to NFC events and requests learning once the initial WebSocket state is synchronized.
 	 */
 	public ngOnInit(): void {
 		this.learningService.tagDetected$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((detection) => {
@@ -137,10 +137,16 @@ export class NfcTagEditorComponent implements OnInit {
 			}
 		});
 
-		if (this.learningService.connected()) {
-			this.startRequested = true;
-			this.learningService.start(this.paint().id);
-		}
+		effect(
+			() => {
+				if (this.startRequested || !this.learningService.ready()) {
+					return;
+				}
+
+				this.startRequested = this.learningService.start(this.paint().id);
+			},
+			{ injector: this.injector }
+		);
 	}
 
 	protected removeTag(tag: PaintNfcTag): void {

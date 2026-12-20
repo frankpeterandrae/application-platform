@@ -5,7 +5,7 @@
 
 import path from 'node:path';
 
-import { Db, openDb } from '@application-platform/data-db';
+import { Db, SqliteDatabase } from '@application-platform/data-db';
 import { Injectable, OnApplicationShutdown } from '@nestjs/common';
 
 /**
@@ -18,7 +18,7 @@ export class DatabaseService implements OnApplicationShutdown {
 	constructor() {
 		const dbPath = process.env['DB_PATH'] ?? path.join(process.cwd(), 'data', 'stream-overlay.db');
 
-		this.db = openDb(dbPath);
+		this.db = SqliteDatabase.open(dbPath);
 	}
 
 	/**

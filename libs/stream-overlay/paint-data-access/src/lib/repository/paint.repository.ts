@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { type Db, withTx } from '@application-platform/data-db';
+import { type Db, SqliteDatabase } from '@application-platform/data-db';
 import type { HexColor, Paint, PaintColorGroup, PaintId } from '@application-platform/paint';
 
 import type { PaintSnapshotService } from '../services/paint-snapshot.service';
@@ -178,7 +178,7 @@ export class PaintRepository {
 	 * @param paint The paint object to insert.
 	 */
 	public insert(paint: Paint): void {
-		withTx(this.db, () => {
+		SqliteDatabase.transaction(this.db, () => {
 			this.db
 				.prepare(
 					`
@@ -223,7 +223,7 @@ export class PaintRepository {
 	 * @param paint The paint data to update.
 	 */
 	public update(paint: Paint): void {
-		withTx(this.db, () => {
+		SqliteDatabase.transaction(this.db, () => {
 			const result = this.db
 				.prepare(
 					`

@@ -23,7 +23,7 @@ import {
 	Z21DatasetEventMapper,
 	Z21Udp
 } from '@application-platform/z21';
-import { createConsoleLogger, type Logger, type ServerConfig } from '@application-platform/z21-shared';
+import { ConsoleLogger, type Logger, type ServerConfig } from '@application-platform/z21-shared';
 
 import { Z21EventHandler } from '../handler/z21-event-handler';
 import { ServerConfigLoader } from '../infra/config/server-config-loader';
@@ -101,7 +101,7 @@ export class ProviderFactory {
 	}
 
 	private createLogger(cfg: ServerConfig): Logger {
-		return createConsoleLogger({
+		return new ConsoleLogger({
 			level: cfg.dev?.logLevel ?? 'debug',
 			pretty: cfg.dev?.pretty ?? true,
 			context: {

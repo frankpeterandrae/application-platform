@@ -49,6 +49,7 @@ describe('NfcTagEditorComponent', () => {
 	const messages = i18nTextModules['stream-overlay-dashboard'].NfcTagEditor.msg;
 
 	const connected = signal(true);
+	const ready = signal(true);
 	const active = signal(true);
 	const occupied = signal(false);
 	const available = signal(true);
@@ -57,6 +58,7 @@ describe('NfcTagEditorComponent', () => {
 
 	const learningService = {
 		connected: connected.asReadonly(),
+		ready: ready.asReadonly(),
 		active: active.asReadonly(),
 		occupied: occupied.asReadonly(),
 		paintId: () => paint.id,
@@ -103,6 +105,8 @@ describe('NfcTagEditorComponent', () => {
 		vi.clearAllMocks();
 
 		connected.set(true);
+		ready.set(true);
+		learningService.start.mockReturnValue(true);
 		active.set(true);
 		occupied.set(false);
 		available.set(true);
@@ -156,12 +160,47 @@ describe('NfcTagEditorComponent', () => {
 			]
 		});
 
+		createEditor();
+	});
+
+	function createEditor(): void {
 		fixture = TestBed.createComponent(NfcTagEditorComponent);
 
 		fixture.componentRef.setInput('paint', paint);
 		fixture.componentRef.setInput('paints', [paint]);
 
 		fixture.detectChanges();
+	}
+
+	it('should wait for synchronization and start only once per dialog', () => {
+		fixture.destroy();
+		vi.clearAllMocks();
+		ready.set(false);
+		createEditor();
+		expect(learningService.start).not.toHaveBeenCalled();
+
+		ready.set(true);
+		fixture.detectChanges();
+		expect(learningService.start).toHaveBeenCalledExactlyOnceWith(paint.id);
+
+		ready.set(false);
+		fixture.detectChanges();
+		ready.set(true);
+		fixture.detectChanges();
+		expect(learningService.start).toHaveBeenCalledOnce();
+	});
+
+	it('should cancel a pending start when closed before synchronization', () => {
+		fixture.destroy();
+		vi.clearAllMocks();
+		ready.set(false);
+		createEditor();
+		fixture.destroy();
+		ready.set(true);
+		TestBed.tick();
+
+		expect(learningService.start).not.toHaveBeenCalled();
+		expect(learningService.stop).not.toHaveBeenCalled();
 	});
 
 	it('should activate learning when initialized', () => {

@@ -5,9 +5,9 @@
 
 import { vi } from 'vitest';
 
-import { createConsoleLogger, type LogLevel } from './logger';
+import { ConsoleLogger, type LogLevel } from './logger';
 
-describe('createConsoleLogger', () => {
+describe('ConsoleLogger', () => {
 	const fixedTimestamp = '2026-01-05T12:00:00.000Z';
 	let consoleLogSpy: ReturnType<typeof vi.spyOn>;
 
@@ -22,6 +22,15 @@ describe('createConsoleLogger', () => {
 		vi.restoreAllMocks();
 	});
 
+	it('keeps the logging context when used as a callback', () => {
+		const logger = new ConsoleLogger({ level: 'info', context: { source: 'z21' } });
+		const log = logger.info;
+
+		log('ready');
+
+		expect(consoleLogSpy).toHaveBeenCalledWith(JSON.stringify({ ts: fixedTimestamp, level: 'info', msg: 'ready', source: 'z21' }));
+	});
+
 	describe('log levels', () => {
 		it.each([
 			['debug', 'debug'],
@@ -29,7 +38,7 @@ describe('createConsoleLogger', () => {
 			['warn', 'warn'],
 			['error', 'error']
 		] as const)('logs %s messages when level is %s', (level, method) => {
-			const logger = createConsoleLogger({ level });
+			const logger = new ConsoleLogger({ level });
 
 			logger[method](`test ${method} message`);
 
@@ -49,7 +58,7 @@ describe('createConsoleLogger', () => {
 			['error', 1],
 			['silent', 0]
 		] satisfies Array<[LogLevel, number]>)('logs the expected messages at %s level', (level, expectedCalls) => {
-			const logger = createConsoleLogger({ level });
+			const logger = new ConsoleLogger({ level });
 
 			logger.debug('debug');
 			logger.info('info');
@@ -62,7 +71,7 @@ describe('createConsoleLogger', () => {
 
 	describe('metadata and context', () => {
 		it('includes metadata in the log entry', () => {
-			const logger = createConsoleLogger({ level: 'info' });
+			const logger = new ConsoleLogger({ level: 'info' });
 
 			logger.info('message', {
 				userId: 123,
@@ -81,7 +90,7 @@ describe('createConsoleLogger', () => {
 		});
 
 		it('includes logger context in the log entry', () => {
-			const logger = createConsoleLogger({
+			const logger = new ConsoleLogger({
 				level: 'info',
 				context: {
 					service: 'test-service',
@@ -103,7 +112,7 @@ describe('createConsoleLogger', () => {
 		});
 
 		it('allows metadata to override context values', () => {
-			const logger = createConsoleLogger({
+			const logger = new ConsoleLogger({
 				level: 'info',
 				context: {
 					service: 'test-service',
@@ -125,7 +134,7 @@ describe('createConsoleLogger', () => {
 		});
 
 		it('supports null metadata values', () => {
-			const logger = createConsoleLogger({ level: 'info' });
+			const logger = new ConsoleLogger({ level: 'info' });
 
 			logger.info('message', { value: null });
 
@@ -142,7 +151,7 @@ describe('createConsoleLogger', () => {
 
 	describe('child logger', () => {
 		it('merges parent and child context', () => {
-			const logger = createConsoleLogger({
+			const logger = new ConsoleLogger({
 				level: 'info',
 				context: { service: 'main' }
 			});
@@ -163,7 +172,7 @@ describe('createConsoleLogger', () => {
 		});
 
 		it('supports nested child loggers', () => {
-			const logger = createConsoleLogger({
+			const logger = new ConsoleLogger({
 				level: 'info',
 				context: { service: 'main' }
 			});
@@ -185,7 +194,7 @@ describe('createConsoleLogger', () => {
 		});
 
 		it('inherits the parent log level', () => {
-			const logger = createConsoleLogger({ level: 'warn' });
+			const logger = new ConsoleLogger({ level: 'warn' });
 			const child = logger.child({ module: 'test' });
 
 			child.info('ignored');
@@ -205,7 +214,7 @@ describe('createConsoleLogger', () => {
 
 	describe('pretty output', () => {
 		it('prints a compact entry without metadata', () => {
-			const logger = createConsoleLogger({
+			const logger = new ConsoleLogger({
 				level: 'info',
 				pretty: true
 			});
@@ -216,7 +225,7 @@ describe('createConsoleLogger', () => {
 		});
 
 		it('includes the structured entry when metadata is present', () => {
-			const logger = createConsoleLogger({
+			const logger = new ConsoleLogger({
 				level: 'info',
 				pretty: true
 			});

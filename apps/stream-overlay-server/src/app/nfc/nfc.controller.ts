@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { normalizeNfcUid, PaintId, PaintNfcTag } from '@application-platform/paint';
+import { NfcUid, PaintId, PaintNfcTag } from '@application-platform/paint';
 import { PaintNfcTagRepository, PaintRepository } from '@application-platform/paint-data-access';
 import { NfcStatus } from '@application-platform/paint-protocol';
 import {
@@ -171,7 +171,7 @@ export class NfcController {
 		}
 
 		try {
-			return normalizeNfcUid(uid);
+			return NfcUid.normalize(uid);
 		} catch (error) {
 			if (error instanceof TypeError) {
 				throw new BadRequestException(error.message);

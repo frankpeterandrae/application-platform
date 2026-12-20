@@ -7,7 +7,6 @@ import { Z21LanHeader } from '@application-platform/z21-shared';
 
 import type { Z21Codec } from '../../../codec/codec';
 import type { Z21BroadcastFlag } from '../../../constants';
-import { encodeZ21LanFrame } from '../../../helper/x-bus-encoder';
 
 /**
  * Encodes LAN-X and Z21 command station requests.
@@ -47,17 +46,17 @@ export class SystemEncoder {
 
 	/** Encodes a hardware information request. */
 	public getHardwareInfo(): Buffer {
-		return encodeZ21LanFrame(Z21LanHeader.LAN_GET_HWINFO);
+		return this.codec.encodeLanFrame(Z21LanHeader.LAN_GET_HWINFO);
 	}
 
 	/** Encodes a command station code request. */
 	public getCode(): Buffer {
-		return encodeZ21LanFrame(Z21LanHeader.LAN_GET_CODE);
+		return this.codec.encodeLanFrame(Z21LanHeader.LAN_GET_CODE);
 	}
 
 	/** Encodes a broadcast flags request. */
 	public getBroadcastFlags(): Buffer {
-		return encodeZ21LanFrame(Z21LanHeader.LAN_GET_BROADCASTFLAGS);
+		return this.codec.encodeLanFrame(Z21LanHeader.LAN_GET_BROADCASTFLAGS);
 	}
 
 	/** Encodes a broadcast flags set command. */
@@ -65,16 +64,16 @@ export class SystemEncoder {
 		const payload = Buffer.alloc(4);
 		payload.writeUInt32LE(flags >>> 0, 0);
 
-		return encodeZ21LanFrame(Z21LanHeader.LAN_SET_BROADCASTFLAGS, payload);
+		return this.codec.encodeLanFrame(Z21LanHeader.LAN_SET_BROADCASTFLAGS, payload);
 	}
 
 	/** Encodes a system-state request. */
 	public getSystemState(): Buffer {
-		return encodeZ21LanFrame(Z21LanHeader.LAN_SYSTEMSTATE_GETDATA);
+		return this.codec.encodeLanFrame(Z21LanHeader.LAN_SYSTEMSTATE_GETDATA);
 	}
 
 	/** Encodes a session logoff command. */
 	public logOff(): Buffer {
-		return encodeZ21LanFrame(Z21LanHeader.LAN_LOGOFF);
+		return this.codec.encodeLanFrame(Z21LanHeader.LAN_LOGOFF);
 	}
 }

@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { type Db, withTx } from '@application-platform/data-db';
+import { type Db, SqliteDatabase } from '@application-platform/data-db';
 import type { PaintId } from '@application-platform/paint';
 
 /**
@@ -43,7 +43,7 @@ export class PaintRecentSelectionRepository {
 	 * @param paintId The ID of the paint to select.
 	 */
 	public select(paintId: PaintId): void {
-		withTx(this.db, () => {
+		SqliteDatabase.transaction(this.db, () => {
 			this.db
 				.prepare(
 					`

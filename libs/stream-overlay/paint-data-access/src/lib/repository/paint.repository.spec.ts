@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { type Db, exportDatabaseSnapshot, importDatabaseSnapshot } from '@application-platform/data-db';
+import { type Db, DatabaseSnapshotExport, DatabaseSnapshotImport } from '@application-platform/data-db';
 import { type Paint, PaintColorGroup } from '@application-platform/paint';
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -345,19 +345,19 @@ describe('PaintRepository', () => {
 		const matchFile = join(dataDir, 'paint_match.json');
 
 		try {
-			exportDatabaseSnapshot(db, dataDir, paintSnapshotConfig);
+			DatabaseSnapshotExport.run(db, dataDir, paintSnapshotConfig);
 			expect(JSON.parse(readFileSync(matchFile, 'utf8'))).toEqual([{ paint_id: paint.id, name: alternative }]);
 
 			repository.deleteAll();
-			importDatabaseSnapshot(db, dataDir, paintSnapshotConfig);
+			DatabaseSnapshotImport.run(db, dataDir, paintSnapshotConfig);
 			expect(repository.findById(paint.id)).toEqual(source);
 
 			writeFileSync(matchFile, JSON.stringify([{ paint_id: 'unknown:1', name: alternative }]));
-			expect(() => importDatabaseSnapshot(db, dataDir, paintSnapshotConfig)).toThrow('Foreign key validation failed');
+			expect(() => DatabaseSnapshotImport.run(db, dataDir, paintSnapshotConfig)).toThrow('Foreign key validation failed');
 			expect(repository.findById(paint.id)).toEqual(source);
 
 			rmSync(matchFile);
-			importDatabaseSnapshot(db, dataDir, paintSnapshotConfig);
+			DatabaseSnapshotImport.run(db, dataDir, paintSnapshotConfig);
 			expect(repository.findById(paint.id)).not.toHaveProperty('matchColor');
 		} finally {
 			rmSync(directory, { recursive: true, force: true });

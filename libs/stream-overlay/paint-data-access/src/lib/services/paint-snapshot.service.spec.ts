@@ -12,7 +12,7 @@ const { exportDatabaseSnapshotMock } = vi.hoisted(() => ({
 }));
 
 vi.mock('@application-platform/data-db', () => ({
-	exportDatabaseSnapshot: exportDatabaseSnapshotMock
+	DatabaseSnapshotExport: { run: exportDatabaseSnapshotMock }
 }));
 
 vi.mock('node:fs', () => ({

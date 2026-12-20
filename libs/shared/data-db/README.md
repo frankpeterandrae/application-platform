@@ -20,23 +20,22 @@ Import from `@application-platform/data-db`.
 
 ### Database
 
-| Export      | Purpose                                 |
-| ----------- | --------------------------------------- |
-| `Db`        | SQLite database connection type         |
-| `openDb()`  | Open and configure a database           |
-| `withTx()`  | Execute operations within a transaction |
-| `migrate()` | Apply pending SQL migrations            |
-| `nowIso()`  | Generate an ISO timestamp               |
+| Export                         | Purpose                                 |
+| ------------------------------ | --------------------------------------- |
+| `Db`                           | SQLite database connection type         |
+| `SqliteDatabase.open()`        | Open and configure a database           |
+| `SqliteDatabase.transaction()` | Execute operations within a transaction |
+| `DatabaseMigrations.run()`     | Apply pending SQL migrations            |
 
 ### Snapshots
 
-| Export                        | Purpose                               |
-| ----------------------------- | ------------------------------------- |
-| `exportDatabaseSnapshot()`    | Export database content to JSON       |
-| `importDatabaseSnapshot()`    | Import database content from JSON     |
-| `DatabaseSnapshotConfig`      | Snapshot configuration                |
-| `DatabaseSnapshotTableConfig` | Table-specific snapshot configuration |
-| `DatabaseSnapshotRow`         | Generic snapshot row                  |
+| Export                         | Purpose                               |
+| ------------------------------ | ------------------------------------- |
+| `DatabaseSnapshotExport.run()` | Export database content to JSON       |
+| `DatabaseSnapshotImport.run()` | Import database content from JSON     |
+| `DatabaseSnapshotConfig`       | Snapshot configuration                |
+| `DatabaseSnapshotTableConfig`  | Table-specific snapshot configuration |
+| `DatabaseSnapshotRow`          | Generic snapshot row                  |
 
 ## Dependencies
 

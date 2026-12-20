@@ -48,6 +48,7 @@ describe('NfcLearningService', () => {
 	const webSocketService = {
 		connectionChanges$: new Subject<boolean>(),
 		connected: connected.asReadonly(),
+		ready: signal(false).asReadonly(),
 		on: vi.fn(),
 		send: vi.fn(),
 		sendWhenConnected: vi.fn()
@@ -104,9 +105,16 @@ describe('NfcLearningService', () => {
 	it('should request activation of learning', () => {
 		connected.set(true);
 
-		service.start(PAINT_ID);
+		webSocketService.send.mockReturnValueOnce(true);
+		expect(service.start(PAINT_ID)).toBe(true);
 
 		expect(webSocketService.send).toHaveBeenCalledExactlyOnceWith(NfcEvent.LearningStart, { paintId: PAINT_ID });
+	});
+
+	it('should report a start rejected by the WebSocket client', () => {
+		connected.set(true);
+		webSocketService.send.mockReturnValueOnce(false);
+		expect(service.start(PAINT_ID)).toBe(false);
 	});
 
 	it('should wait for server confirmation before activating', () => {
