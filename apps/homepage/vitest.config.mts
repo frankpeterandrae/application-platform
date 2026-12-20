@@ -5,20 +5,20 @@
 
 import { resolve } from 'node:path';
 
-import { defineConfig } from 'vitest/config';
+import angular from '@analogjs/vite-plugin-angular';
+import { mergeConfig } from 'vitest/config';
 
-export default defineConfig({
-	test: {
-		coverage: {
-			reportsDirectory: resolve(process.cwd(), 'test-result/apps/homepage/coverage'),
-			include: ['apps/homepage/src/**/*.ts'],
-			exclude: [
-				'apps/homepage/src/**/*.spec.ts',
-				'apps/homepage/src/**/*.test.ts',
-				'apps/homepage/src/test-setup.ts',
-				'apps/homepage/src/index.ts',
-				'apps/homepage/src/lib/**/*.model.ts'
-			]
+import { unitProject } from '../../vitest.project';
+
+export default mergeConfig(unitProject(import.meta.dirname), {
+	plugins: [angular()],
+	css: {
+		preprocessorOptions: {
+			scss: { loadPaths: [resolve(import.meta.dirname, '../../libs/shared/ui-theme/sass')] }
 		}
+	},
+	test: {
+		environment: 'jsdom',
+		setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '../../vitest.setup.ts')]
 	}
 });

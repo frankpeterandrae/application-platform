@@ -78,18 +78,6 @@
 			},
 			"dependsOn": ["version-metadata"]
 		},
-		"test": {
-			"executor": "@angular/build:unit-test",
-			"options": {
-				"tsConfig": "apps/z21-ui/tsconfig.spec.json",
-				"runnerConfig": "apps/z21-ui/vitest.config.mts",
-				"coverage": true,
-				"coverageInclude": ["apps/z21-ui/src/**/*.ts"],
-				"coverageExclude": ["libs/**/*.ts"],
-				"coverageReporters": ["html", "text", "lcov"],
-				"reporters": [["html", { "outputDir": "test-result/apps/z21-ui" }], "default", "verbose"]
-			}
-		},
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",

@@ -154,18 +154,6 @@
 			},
 			"dependsOn": ["build"]
 		},
-		"test": {
-			"executor": "@angular/build:unit-test",
-			"options": {
-				"tsConfig": "apps/homepage/tsconfig.spec.json",
-				"runnerConfig": "apps/homepage/vitest.config.mts",
-				"coverage": true,
-				"coverageInclude": ["apps/homepage/src/**/*.ts"],
-				"coverageExclude": ["libs/**/*.ts"],
-				"coverageReporters": ["html", "text", "lcov"],
-				"reporters": [["html", { "outputDir": "test-result/apps/homepage" }], "default", "verbose"]
-			}
-		},
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",

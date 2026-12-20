@@ -97,18 +97,6 @@
 			},
 			"dependsOn": ["version-metadata"]
 		},
-		"test": {
-			"executor": "@angular/build:unit-test",
-			"options": {
-				"tsConfig": "apps/starmap/tsconfig.spec.json",
-				"runnerConfig": "apps/starmap/vitest.config.mts",
-				"coverage": true,
-				"coverageInclude": ["apps/starmap/src/**/*.ts"],
-				"coverageExclude": ["libs/**/*.ts"],
-				"coverageReporters": ["html", "text", "lcov"],
-				"reporters": [["html", { "outputDir": "test-result/apps/starmap" }], "default", "verbose"]
-			}
-		},
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",

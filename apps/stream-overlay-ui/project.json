@@ -92,18 +92,6 @@
 				}
 			}
 		},
-		"test": {
-			"executor": "@angular/build:unit-test",
-			"options": {
-				"tsConfig": "apps/stream-overlay-ui/tsconfig.spec.json",
-				"runnerConfig": "apps/stream-overlay-ui/vitest.config.mts",
-				"coverage": true,
-				"coverageInclude": ["apps/stream-overlay-ui/src/**/*.ts"],
-				"coverageExclude": ["libs/**/*.ts"],
-				"coverageReporters": ["html", "text", "lcov"],
-				"reporters": [["html", { "outputDir": "test-result/apps/stream-overlay-ui" }], "default", "verbose"]
-			}
-		},
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",

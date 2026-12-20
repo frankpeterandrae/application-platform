@@ -5,20 +5,20 @@
 
 import { resolve } from 'node:path';
 
-import { defineConfig } from 'vitest/config';
+import angular from '@analogjs/vite-plugin-angular';
+import { mergeConfig } from 'vitest/config';
 
-export default defineConfig({
-	test: {
-		coverage: {
-			reportsDirectory: resolve(process.cwd(), 'test-result/apps/stream-overlay-ui/coverage'),
-			include: ['apps/stream-overlay-ui/src/**/*.ts'],
-			exclude: [
-				'apps/stream-overlay-ui/src/**/*.spec.ts',
-				'apps/stream-overlay-ui/src/**/*.test.ts',
-				'apps/stream-overlay-ui/src/test-setup.ts',
-				'apps/stream-overlay-ui/src/index.ts',
-				'apps/stream-overlay-ui/src/lib/**/*.model.ts'
-			]
+import { unitProject } from '../../vitest.project';
+
+export default mergeConfig(unitProject(import.meta.dirname), {
+	plugins: [angular()],
+	css: {
+		preprocessorOptions: {
+			scss: { loadPaths: [resolve(import.meta.dirname, '../../libs/shared/ui-theme/sass')] }
 		}
+	},
+	test: {
+		environment: 'jsdom',
+		setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '../../vitest.setup.ts')]
 	}
 });

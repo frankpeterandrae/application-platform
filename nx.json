@@ -47,18 +47,12 @@
 			"dependsOn": ["^build"],
 			"inputs": ["production", "^production"]
 		},
-		"@angular/build:unit-test": {
-			"cache": true,
-			"inputs": ["default", "^production"],
-			"options": {
-				"watch": false
-			}
-		},
 		"test": [
 			{
 				"filter": {
 					"plugin": "@nx/vitest"
 				},
+				"inputs": ["...", "{workspaceRoot}/vitest.project.ts"],
 				"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 				"configurations": {
 					"ci": {
@@ -147,6 +141,10 @@
 				"testTargetName": "test"
 			},
 			"include": [
+				"apps/homepage/**/*",
+				"apps/starmap/**/*",
+				"apps/stream-overlay-ui/**/*",
+				"apps/z21-ui/**/*",
 				"apps/stream-overlay-server/**/*",
 				"apps/streamdeck/paint-selector-plugin/**/*",
 				"apps/streamdeck/yamaha-tsr700/**/*",
@@ -227,7 +225,7 @@
 			"e2eTestRunner": "playwright",
 			"linter": "eslint",
 			"style": "scss",
-			"unitTestRunner": "vitest-angular"
+			"unitTestRunner": "vitest-analog"
 		},
 		"@nx/angular:component": {
 			"style": "scss"

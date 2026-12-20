@@ -6,25 +6,14 @@
 import { resolve } from 'node:path';
 
 import angular from '@analogjs/vite-plugin-angular';
-import { defineConfig } from 'vitest/config';
+import { mergeConfig } from 'vitest/config';
 
-export default defineConfig({
-	root: import.meta.dirname,
-	cacheDir: resolve(process.cwd(), 'node_modules/.vite/libs/homepage/colour-rack'),
+import { unitProject } from '../../../vitest.project';
+
+export default mergeConfig(unitProject(import.meta.dirname, ['tools/**/*.spec.ts'], ['tools/colour-rack-asset.ts']), {
 	plugins: [angular()],
-	resolve: { tsconfigPaths: true },
 	test: {
 		environment: 'jsdom',
-		globals: true,
-		setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '../../../vitest.setup.ts')],
-		reporters: [['html', { outputDir: resolve(process.cwd(), 'test-result/libs/homepage/colour-rack') }], 'default', 'verbose'],
-		include: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'tools/**/*.spec.ts'],
-		coverage: {
-			reportsDirectory: resolve(import.meta.dirname, '../../../test-result/libs/homepage/colour-rack/coverage'),
-			provider: 'v8',
-			reporter: ['html', 'text', 'lcov'],
-			include: ['src/**/*.ts', 'tools/colour-rack-asset.ts'],
-			exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'src/test-setup.ts', 'src/index.ts', 'src/lib/**/*.model.ts']
-		}
+		setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '../../../vitest.setup.ts')]
 	}
 });

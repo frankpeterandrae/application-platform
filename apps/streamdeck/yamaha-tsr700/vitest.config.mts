@@ -3,26 +3,29 @@
  * All rights reserved.
  */
 
-import { resolve } from 'node:path';
+import { ModuleKind, ScriptTarget, transpileModule } from 'typescript';
+import { mergeConfig } from 'vitest/config';
 
-import { defineConfig } from 'vitest/config';
+import { unitProject } from '../../../vitest.project';
 
-export default defineConfig({
-	root: import.meta.dirname,
-	cacheDir: resolve(process.cwd(), 'node_modules/.vite/apps/streamdeck/yamaha-tsr700'),
-	resolve: { tsconfigPaths: true },
-	test: {
-		environment: 'node',
-		globals: true,
-		reporters: [['html', { outputDir: resolve(process.cwd(), 'test-result/apps/streamdeck/yamaha-tsr700') }], 'default', 'verbose'],
-		include: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
-		passWithNoTests: true,
-		coverage: {
-			reportsDirectory: resolve(import.meta.dirname, '../../../test-result/apps/streamdeck/yamaha-tsr700/coverage'),
-			provider: 'v8',
-			reporter: ['html', 'text', 'lcov'],
-			include: ['src/**/*.ts'],
-			exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'src/main.ts']
+export default mergeConfig(unitProject(import.meta.dirname), {
+	// Lower action decorators before V8 remaps uncovered modules.
+	plugins: [
+		{
+			name: 'streamdeck-action-decorators',
+			enforce: 'pre',
+			transform(code: string, id: string) {
+				if (!id.endsWith('.action.ts')) return;
+
+				const result = transpileModule(code, {
+					fileName: id,
+					compilerOptions: { module: ModuleKind.ESNext, target: ScriptTarget.ES2022, sourceMap: true }
+				});
+				return { code: result.outputText, map: result.sourceMapText };
+			}
 		}
+	],
+	test: {
+		environment: 'node'
 	}
 });
