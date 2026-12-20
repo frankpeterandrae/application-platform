@@ -5,6 +5,7 @@
 
 import { TestBed } from '@angular/core/testing';
 import {
+	MessageValidator,
 	PROTOCOL_VERSION,
 	Z21CommandName,
 	Z21ServerMessageName,
@@ -12,9 +13,11 @@ import {
 	type CvNack,
 	type CvRead,
 	type CvResult,
-	type ServerToClient
+	type CvWrite,
+	type ServerToClient,
+	type SessionReady
 } from '@application-platform/protocol';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../test-setup';
 
@@ -35,6 +38,27 @@ class MockWebSocket {
 
 	constructor(public readonly url: string) {}
 }
+
+describe('WsClientService type safety', () => {
+	type Request = WsClientService['request'];
+	type MessageBuilder = Parameters<Request>[0];
+
+	it('accepts only CV read and write commands', () => {
+		expectTypeOf<MessageBuilder>().toEqualTypeOf<(requestId: string) => CvRead | CvWrite>();
+	});
+
+	it('returns a promise resolving to a CV result', () => {
+		expectTypeOf<ReturnType<Request>>().toEqualTypeOf<Promise<CvResult>>();
+	});
+
+	it('does not allow a session-ready response for CV requests', () => {
+		expectTypeOf<ReturnType<Request>>().not.toEqualTypeOf<Promise<SessionReady>>();
+	});
+
+	it('allows all client commands through send', () => {
+		expectTypeOf<WsClientService['send']>().toEqualTypeOf<(message: ClientToServer) => boolean>();
+	});
+});
 
 describe('WsClientService', () => {
 	let originalWebSocket: typeof WebSocket;
@@ -57,6 +81,24 @@ describe('WsClientService', () => {
 			programmingMode: false
 		}
 	} satisfies ServerToClient;
+
+	function receiveMessage(message: ServerToClient): void {
+		socket.onmessage?.(
+			new MessageEvent('message', {
+				data: JSON.stringify(message)
+			})
+		);
+	}
+
+	function getSentCvRead(index = 0): CvRead {
+		const message: unknown = JSON.parse(socket.send.mock.calls[index][0]);
+
+		if (!MessageValidator.isClientToServerMessage(message) || message.type !== Z21CommandName.CV_READ) {
+			throw new Error(`Expected a CV read command at index ${index}`);
+		}
+
+		return message;
+	}
 
 	beforeEach(async () => {
 		originalWebSocket = globalThis.WebSocket;
@@ -134,11 +176,7 @@ describe('WsClientService', () => {
 
 		service.onMessage(handler);
 
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: JSON.stringify(trackPowerMessage)
-			})
-		);
+		receiveMessage(trackPowerMessage);
 
 		expect(handler).toHaveBeenCalledWith(trackPowerMessage);
 	});
@@ -146,11 +184,7 @@ describe('WsClientService', () => {
 	it('updates lastMessage for valid incoming messages', () => {
 		const service = TestBed.inject(WsClientService);
 
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: JSON.stringify(trackPowerMessage)
-			})
-		);
+		receiveMessage(trackPowerMessage);
 
 		expect(JSON.parse(service.lastMessage())).toEqual([trackPowerMessage]);
 	});
@@ -197,100 +231,333 @@ describe('WsClientService', () => {
 
 		unregister();
 
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: JSON.stringify(trackPowerMessage)
-			})
-		);
+		receiveMessage(trackPowerMessage);
 
 		expect(handler).not.toHaveBeenCalled();
 	});
 
-	it('resolves a request when a matching CV result is received', async () => {
+	it('resolves parallel requests in reverse response order', async () => {
 		const service = TestBed.inject(WsClientService);
 
-		const promise = service.request<CvResult>(createCvRead);
+		const firstRequest = service.request(createCvRead);
+		const secondRequest = service.request(createCvRead);
 
-		const sent = JSON.parse(socket.send.mock.calls[0][0]) as CvRead;
+		expect(socket.send).toHaveBeenCalledTimes(2);
 
-		const response: CvResult = {
+		const firstCommand = getSentCvRead();
+		const secondCommand = getSentCvRead(1);
+
+		expect(firstCommand.payload.requestId).not.toBe(secondCommand.payload.requestId);
+
+		const firstResponse: CvResult = {
 			type: Z21ServerMessageName.CV_RESULT,
 			payload: {
-				requestId: sent.payload.requestId,
+				requestId: firstCommand.payload.requestId,
 				cvAddress: 29,
 				cvValue: 7
 			}
 		};
 
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: JSON.stringify(response)
-			})
-		);
+		const secondResponse: CvResult = {
+			type: Z21ServerMessageName.CV_RESULT,
+			payload: {
+				requestId: secondCommand.payload.requestId,
+				cvAddress: 29,
+				cvValue: 12
+			}
+		};
+
+		const firstSettled = vi.fn();
+
+		void firstRequest.then(firstSettled, firstSettled);
+
+		receiveMessage(secondResponse);
+
+		await expect(secondRequest).resolves.toEqual(secondResponse);
+
+		expect(firstSettled).not.toHaveBeenCalled();
+
+		receiveMessage(firstResponse);
+
+		await expect(firstRequest).resolves.toEqual(firstResponse);
+	});
+
+	it.each([
+		{
+			type: Z21ServerMessageName.CV_RESULT,
+			payload: {
+				requestId: 'unknown-request',
+				cvAddress: 29,
+				cvValue: 12
+			}
+		},
+		{
+			type: Z21ServerMessageName.CV_NACK,
+			payload: {
+				requestId: 'unknown-request',
+				error: 'Unexpected CV error'
+			}
+		}
+	] satisfies (CvResult | CvNack)[])('keeps pending requests open when receiving $type with an unknown request ID', async (message) => {
+		const service = TestBed.inject(WsClientService);
+		const handler = vi.fn();
+
+		service.onMessage(handler);
+
+		const promise = service.request(createCvRead);
+		const command = getSentCvRead();
+		const settled = vi.fn();
+
+		void promise.then(settled, settled);
+
+		receiveMessage(message);
+
+		await Promise.resolve();
+
+		expect(handler).toHaveBeenCalledWith(message);
+		expect(settled).not.toHaveBeenCalled();
+
+		const response: CvResult = {
+			type: Z21ServerMessageName.CV_RESULT,
+			payload: {
+				requestId: command.payload.requestId,
+				cvAddress: 29,
+				cvValue: 7
+			}
+		};
+
+		receiveMessage(response);
 
 		await expect(promise).resolves.toEqual(response);
 	});
 
-	it('rejects a request when a matching CV nack is received', async () => {
+	it('keeps a CV request open when an unrelated message has the same request ID', async () => {
 		const service = TestBed.inject(WsClientService);
+		const promise = service.request(createCvRead);
 
-		const promise = service.request<CvResult>(createCvRead);
+		const command = getSentCvRead();
+		const settled = vi.fn();
 
-		const sent = JSON.parse(socket.send.mock.calls[0][0]) as CvRead;
+		void promise.then(settled, settled);
 
-		const response: CvNack = {
-			type: Z21ServerMessageName.CV_NACK,
+		const sessionReady: SessionReady = {
+			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
-				requestId: sent.payload.requestId,
-				error: 'boom'
+				requestId: command.payload.requestId,
+				protocolVersion: PROTOCOL_VERSION
 			}
 		};
 
-		socket.onmessage?.(
-			new MessageEvent('message', {
-				data: JSON.stringify(response)
-			})
-		);
+		receiveMessage(sessionReady);
 
-		await expect(promise).rejects.toThrow('boom');
+		await Promise.resolve();
+
+		expect(settled).not.toHaveBeenCalled();
+
+		const response: CvResult = {
+			type: Z21ServerMessageName.CV_RESULT,
+			payload: {
+				requestId: command.payload.requestId,
+				cvAddress: 29,
+				cvValue: 7
+			}
+		};
+
+		receiveMessage(response);
+
+		await expect(promise).resolves.toEqual(response);
 	});
 
-	it('rejects a request immediately when the socket is not connected', async () => {
+	it('rejects only the matching parallel request when receiving a CV nack', async () => {
 		const service = TestBed.inject(WsClientService);
 
-		socket.readyState = MockWebSocket.CLOSED;
+		const firstRequest = service.request(createCvRead);
+		const secondRequest = service.request(createCvRead);
 
-		const promise = service.request<CvResult>(createCvRead);
+		expect(socket.send).toHaveBeenCalledTimes(2);
 
-		await expect(promise).rejects.toThrow('WebSocket is not connected');
+		const firstCommand = JSON.parse(socket.send.mock.calls[0][0]) as CvRead;
+		const secondCommand = JSON.parse(socket.send.mock.calls[1][0]) as CvRead;
+
+		const response: CvResult = {
+			type: Z21ServerMessageName.CV_RESULT,
+			payload: {
+				requestId: firstCommand.payload.requestId,
+				cvAddress: 29,
+				cvValue: 7
+			}
+		};
+
+		const nack: CvNack = {
+			type: Z21ServerMessageName.CV_NACK,
+			payload: {
+				requestId: secondCommand.payload.requestId,
+				error: 'CV read failed'
+			}
+		};
+
+		const firstSettled = vi.fn();
+
+		void firstRequest.then(firstSettled, firstSettled);
+
+		const rejection = expect(secondRequest).rejects.toThrow('CV read failed');
+
+		receiveMessage(nack);
+
+		await rejection;
+
+		expect(firstSettled).not.toHaveBeenCalled();
+
+		receiveMessage(response);
+
+		await expect(firstRequest).resolves.toEqual(response);
 	});
 
-	it('rejects pending requests when the connection closes', async () => {
-		const service = TestBed.inject(WsClientService);
+	describe('request cleanup', () => {
+		let service: WsClientService;
+		let initialTimerCount: number;
 
-		const promise = service.request<CvResult>(createCvRead);
+		beforeEach(() => {
+			vi.useFakeTimers();
 
-		socket.onclose?.(new CloseEvent('close'));
-
-		expect(service.status()).toBe('disconnected');
-
-		await expect(promise).rejects.toThrow('WebSocket connection closed');
-	});
-
-	it('rejects a request after its timeout', async () => {
-		vi.useFakeTimers();
-
-		const service = TestBed.inject(WsClientService);
-
-		const promise = service.request<CvResult>(createCvRead, {
-			timeoutMs: 10
+			service = TestBed.inject(WsClientService);
+			initialTimerCount = vi.getTimerCount();
 		});
 
-		const expectation = expect(promise).rejects.toThrow('Request timed out');
+		afterEach(() => {
+			expect(vi.getTimerCount()).toBe(initialTimerCount);
+			expect(service['pending'].size).toBe(0);
+		});
 
-		await vi.advanceTimersByTimeAsync(10);
+		it('rejects the request when the message builder throws', async () => {
+			const error = new Error('Failed to build message');
 
-		await expectation;
+			const promise = service.request(() => {
+				throw error;
+			});
+
+			await expect(promise).rejects.toBe(error);
+
+			expect(socket.send).not.toHaveBeenCalled();
+		});
+
+		it('rejects the request when sending throws', async () => {
+			const error = new Error('Failed to send message');
+
+			socket.send.mockImplementationOnce(() => {
+				throw error;
+			});
+
+			const promise = service.request(createCvRead);
+
+			await expect(promise).rejects.toBe(error);
+
+			expect(socket.send).toHaveBeenCalledOnce();
+		});
+
+		it('keeps existing requests pending when sending another request fails', async () => {
+			const firstRequest = service.request(createCvRead);
+			const firstCommand = getSentCvRead();
+
+			const error = new Error('Failed to send second request');
+
+			socket.send.mockImplementationOnce(() => {
+				throw error;
+			});
+
+			const secondRequest = service.request(createCvRead);
+
+			await expect(secondRequest).rejects.toBe(error);
+
+			expect(vi.getTimerCount()).toBe(initialTimerCount + 1);
+			expect(service['pending'].size).toBe(1);
+
+			const response: CvResult = {
+				type: Z21ServerMessageName.CV_RESULT,
+				payload: {
+					requestId: firstCommand.payload.requestId,
+					cvAddress: 29,
+					cvValue: 7
+				}
+			};
+
+			receiveMessage(response);
+
+			await expect(firstRequest).resolves.toEqual(response);
+		});
+
+		it('rejects a request immediately when the socket is not connected', async () => {
+			socket.readyState = MockWebSocket.CLOSED;
+
+			const promise = service.request(createCvRead);
+
+			await expect(promise).rejects.toThrow('WebSocket is not connected');
+
+			expect(socket.send).not.toHaveBeenCalled();
+		});
+
+		it('rejects all pending requests when the connection closes', async () => {
+			const firstRequest = service.request(createCvRead);
+			const secondRequest = service.request(createCvRead);
+
+			expect(vi.getTimerCount()).toBe(initialTimerCount + 2);
+
+			const firstRejection = expect(firstRequest).rejects.toThrow('WebSocket connection closed');
+			const secondRejection = expect(secondRequest).rejects.toThrow('WebSocket connection closed');
+
+			socket.onclose?.(new CloseEvent('close'));
+
+			await Promise.all([firstRejection, secondRejection]);
+
+			expect(service.status()).toBe('disconnected');
+		});
+
+		it('rejects a request after its timeout', async () => {
+			const promise = service.request(createCvRead, {
+				timeoutMs: 10
+			});
+
+			const expectation = expect(promise).rejects.toThrow('Request timed out');
+
+			await vi.advanceTimersByTimeAsync(10);
+
+			await expectation;
+		});
+
+		it('resolves a request when a matching CV result is received', async () => {
+			const promise = service.request(createCvRead);
+			const sent = getSentCvRead();
+
+			const response: CvResult = {
+				type: Z21ServerMessageName.CV_RESULT,
+				payload: {
+					requestId: sent.payload.requestId,
+					cvAddress: 29,
+					cvValue: 7
+				}
+			};
+
+			receiveMessage(response);
+
+			await expect(promise).resolves.toEqual(response);
+		});
+
+		it('rejects a request when a matching CV nack is received', async () => {
+			const promise = service.request(createCvRead);
+			const sent = getSentCvRead();
+
+			const response: CvNack = {
+				type: Z21ServerMessageName.CV_NACK,
+				payload: {
+					requestId: sent.payload.requestId,
+					error: 'boom'
+				}
+			};
+
+			receiveMessage(response);
+
+			await expect(promise).rejects.toThrow('boom');
+		});
 	});
 });
 
