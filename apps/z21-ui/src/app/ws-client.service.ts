@@ -10,11 +10,16 @@ import {
 	Z21CommandName,
 	Z21ServerMessageName,
 	type ClientToServer,
+	type CvRead,
+	type CvResult,
+	type CvWrite,
 	type ServerToClient
 } from '@application-platform/protocol';
 
+type CvRequest = CvRead | CvWrite;
+
 type PendingRequest = {
-	resolve: (message: ServerToClient) => void;
+	resolve: (message: CvResult) => void;
 	reject: (error: Error) => void;
 	timer: ReturnType<typeof setTimeout>;
 };
@@ -102,38 +107,35 @@ export class WsClientService {
 	}
 
 	/**
-	 * Sends a request message and returns a promise that resolves with the corresponding response.
-	 * @param messageBuilder - Function that builds the request message given a unique requestId
-	 * @param options - Optional settings for the request
-	 *  - timeoutMs: Duration in milliseconds to wait for a response before rejecting (default: 50000ms)
-	 * @returns Promise that resolves with the response message of type TOk
+	 * Sends a CV read or write request.
+	 *
+	 * @param messageBuilder - Builds the CV command using the generated request ID.
+	 * @param options - Optional request timeout in milliseconds.
+	 * @returns A promise that resolves with the matching CV result.
 	 */
-	public request<TOk extends ServerToClient>(
-		messageBuilder: (requestId: string) => ClientToServer,
-		options?: { timeoutMs?: number }
-	): Promise<TOk> {
-		const requestId = crypto.randomUUID();
-		const timeoutMs = options?.timeoutMs ?? 50_000;
+	public request(messageBuilder: (requestId: string) => CvRequest, options?: { timeoutMs?: number }): Promise<CvResult> {
+		return new Promise<CvResult>((resolve, reject) => {
+			const requestId = crypto.randomUUID();
+			const message = messageBuilder(requestId);
 
-		return new Promise<TOk>((resolve, reject) => {
 			const timer = globalThis.setTimeout(() => {
-				this.pending.delete(requestId);
-				reject(new Error('Request timed out'));
-			}, timeoutMs);
+				this.takePendingRequest(requestId)?.reject(new Error('Request timed out'));
+			}, options?.timeoutMs ?? 50_000);
 
 			this.pending.set(requestId, {
-				resolve: (response) => resolve(response as TOk),
+				resolve,
 				reject,
 				timer
 			});
 
-			if (this.send(messageBuilder(requestId))) {
-				return;
+			try {
+				if (!this.send(message)) {
+					this.takePendingRequest(requestId)?.reject(new Error('WebSocket is not connected'));
+				}
+			} catch (error) {
+				this.takePendingRequest(requestId);
+				reject(error);
 			}
-
-			globalThis.clearTimeout(timer);
-			this.pending.delete(requestId);
-			reject(new Error('WebSocket is not connected'));
 		});
 	}
 
@@ -148,15 +150,11 @@ export class WsClientService {
 			return;
 		}
 
-		const requestId = message.payload.requestId;
-		const pending = this.pending.get(requestId);
+		const pending = this.takePendingRequest(message.payload.requestId);
 
 		if (!pending) {
 			return;
 		}
-
-		globalThis.clearTimeout(pending.timer);
-		this.pending.delete(requestId);
 
 		if (message.type === Z21ServerMessageName.CV_RESULT) {
 			pending.resolve(message);
@@ -165,13 +163,29 @@ export class WsClientService {
 		}
 	}
 
-	private rejectPendingRequests(error: Error): void {
-		for (const pending of this.pending.values()) {
-			globalThis.clearTimeout(pending.timer);
-			pending.reject(error);
+	/**
+	 * Removes a pending request and clears its timeout.
+	 *
+	 * @param requestId - Identifier of the pending request.
+	 * @returns The removed request or undefined if no request exists.
+	 */
+	private takePendingRequest(requestId: string): PendingRequest | undefined {
+		const pending = this.pending.get(requestId);
+
+		if (!pending) {
+			return undefined;
 		}
 
-		this.pending.clear();
+		this.pending.delete(requestId);
+		globalThis.clearTimeout(pending.timer);
+
+		return pending;
+	}
+
+	private rejectPendingRequests(error: Error): void {
+		for (const requestId of this.pending.keys()) {
+			this.takePendingRequest(requestId)?.reject(error);
+		}
 	}
 
 	private handleMessage(event: MessageEvent): void {

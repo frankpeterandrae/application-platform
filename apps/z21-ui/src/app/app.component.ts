@@ -5,7 +5,7 @@
 
 import { KeyValuePipe, type KeyValue } from '@angular/common';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { Z21CommandName, type CvResult } from '@application-platform/protocol';
+import { Z21CommandName } from '@application-platform/protocol';
 import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
 import { TurnoutState } from '@application-platform/z21-shared';
 import { translateSignal } from '@jsverse/transloco';
@@ -126,7 +126,7 @@ export class AppComponent {
 		this.cvValue.set(null);
 
 		try {
-			const result = await this.ws.request<CvResult>(
+			const result = await this.ws.request(
 				(requestId) => ({
 					type: Z21CommandName.CV_READ,
 					payload: {
@@ -158,7 +158,7 @@ export class AppComponent {
 		}
 
 		try {
-			await this.ws.request<CvResult>(
+			await this.ws.request(
 				(requestId) => ({
 					type: Z21CommandName.CV_WRITE,
 					payload: {
