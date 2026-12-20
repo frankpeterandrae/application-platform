@@ -5,20 +5,20 @@
 
 import { resolve } from 'node:path';
 
-import { defineConfig } from 'vitest/config';
+import angular from '@analogjs/vite-plugin-angular';
+import { mergeConfig } from 'vitest/config';
 
-export default defineConfig({
-	test: {
-		coverage: {
-			reportsDirectory: resolve(process.cwd(), 'test-result/apps/starmap/coverage'),
-			include: ['apps/starmap/src/**/*.ts'],
-			exclude: [
-				'apps/starmap/src/**/*.spec.ts',
-				'apps/starmap/src/**/*.test.ts',
-				'apps/starmap/src/test-setup.ts',
-				'apps/starmap/src/index.ts',
-				'apps/starmap/src/lib/**/*.model.ts'
-			]
+import { unitProject } from '../../vitest.project';
+
+export default mergeConfig(unitProject(import.meta.dirname), {
+	plugins: [angular()],
+	css: {
+		preprocessorOptions: {
+			scss: { loadPaths: [resolve(import.meta.dirname, '../../libs/shared/ui-theme/sass')] }
 		}
+	},
+	test: {
+		environment: 'jsdom',
+		setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '../../vitest.setup.ts')]
 	}
 });

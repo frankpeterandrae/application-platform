@@ -23,6 +23,31 @@ npm run e2e
 On Linux, use `npm exec -- playwright install --with-deps chromium firefox webkit` to also install the required system libraries; CI runs this step automatically.
 All E2E projects run together through Nx. Reports and test artifacts are collected under `test-result/apps/<e2e-project>/`.
 
+## Unit tests and coverage
+
+Use the inferred `test` target from `@nx/vitest` for apps and libraries. In this Nx version the plugin
+runs Vitest through `nx:run-commands`. Register new project paths in the unit-test plugin's include list
+in `nx.json` and extend `unitProject(import.meta.dirname)` in the project's `vitest.config.mts`.
+
+Angular apps use Analog, jsdom and the shared Angular TestBed setup. The previous
+`@angular/build:unit-test` builder also used Vitest, but its application build included imported
+workspace libraries in coverage. With a project-local Vitest root, the same source globs work for
+apps and libraries. Analog does not run the Angular application build. Keep the separate build and
+type checks in CI to catch template, compiler and asset configuration errors.
+
+Run the full CI test and coverage steps from the workspace root.
+
+```sh
+npm exec -- nx run-many -t test --configuration=ci
+npm run coverage:report
+```
+
+`vitest.project.ts` sets the console and HTML reporters, V8 coverage and output paths.
+Each project writes HTML to `test-result/<projectRoot>/index.html` and LCOV to
+`test-result/<projectRoot>/coverage/lcov.info`. The merge resolves project-relative source paths,
+applies the Sonar exclusions and writes `tmp/coverage/lcov.info` for SonarCloud.
+It reads all existing reports, so use a clean workspace for affected-only runs.
+
 ## Translations
 
 Edit the `.tm` sources under each participating project's `src/textmodules` directory with the IntelliJ Textmodules plug-in **0.2.0**. Run **Textmodule Actions → Generate i18n.json** on that directory. Commit the updated language catalogs and any generated `i18n.ts` with the sources so Nx builds can use them in CI. Angular apps load the German and English catalogs through Transloco. Each catalog uses the Nx project name as its key prefix. The Stream Deck packaging targets copy the project catalog into the corresponding `.sdPlugin` directory in the format the SDK expects.
