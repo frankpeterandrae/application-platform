@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import {
 	MessageValidator,
 	PROTOCOL_VERSION,
@@ -15,6 +15,7 @@ import {
 	type CvWrite,
 	type ServerToClient
 } from '@application-platform/protocol';
+import { Logger } from '@application-platform/shared-ui';
 
 type CvRequest = CvRead | CvWrite;
 
@@ -34,6 +35,8 @@ type MessageHandler = (message: ServerToClient) => void;
 	providedIn: 'root'
 })
 export class WsClientService {
+	private readonly logger = inject(Logger);
+
 	public readonly status = signal<'disconnected' | 'connected'>('disconnected');
 
 	private readonly messages = signal<ServerToClient[]>([]);
@@ -194,10 +197,18 @@ export class WsClientService {
 		try {
 			parsed = JSON.parse(event.data);
 		} catch {
+			this.logger.warn('ws.message.rejected', {
+				reason: 'invalid json'
+			});
+
 			return;
 		}
 
 		if (!MessageValidator.isServerToClientMessage(parsed)) {
+			this.logger.warn('ws.message.rejected', {
+				reason: 'invalid server message'
+			});
+
 			return;
 		}
 
