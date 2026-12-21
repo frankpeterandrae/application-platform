@@ -6,9 +6,24 @@
 	"sourceRoot": "apps/stream-overlay-ui/src",
 	"tags": ["platform:browser", "scope:stream", "type:ui-app", "release:app"],
 	"implicitDependencies": ["shared-ui-theme"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/public",
+				"output": "/"
+			},
+			{
+				"glob": "version.json",
+				"input": "tmp/versioning/stream-overlay-ui",
+				"output": "/",
+				"consumers": ["application"]
+			}
+		]
+	},
 	"targets": {
 		"build": {
-			"executor": "@angular/build:application",
+			"executor": "@application-platform/assets-nx-plugin:application",
 			"outputs": ["{options.outputPath}"],
 			"defaultConfiguration": "production",
 			"options": {
@@ -19,32 +34,6 @@
 				"stylePreprocessorOptions": {
 					"includePaths": ["libs/shared/ui-theme/sass"]
 				},
-				"assets": [
-					{
-						"glob": "**/*",
-						"input": "apps/stream-overlay-ui/public"
-					},
-					{
-						"glob": "**/*",
-						"input": "libs/shared/ui-theme/src/assets",
-						"output": "assets/theme"
-					},
-					{
-						"glob": "**/*",
-						"input": "libs/stream-overlay/overlay/src/assets",
-						"output": "assets/stream-overlay"
-					},
-					{
-						"glob": "*.json",
-						"input": "libs/stream-overlay/dashboard/src/assets/i18n",
-						"output": "assets/stream-dashboard/i18n"
-					},
-					{
-						"glob": "version.json",
-						"input": "tmp/versioning/stream-overlay-ui",
-						"output": "/"
-					}
-				],
 				"styles": ["apps/stream-overlay-ui/src/styles.scss", "libs/shared/ui-theme/src/lib/theme/themes/stream-overlay.scss"]
 			},
 			"configurations": {
@@ -66,12 +55,10 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			},
-			"dependsOn": ["^build", "version-metadata"],
-			"inputs": ["production", "^production", "versionedBuild"]
+			}
 		},
 		"serve": {
-			"executor": "@angular/build:dev-server",
+			"executor": "@application-platform/assets-nx-plugin:dev-server",
 			"defaultConfiguration": "development",
 			"continuous": true,
 			"dependsOn": ["stream-overlay-server:serve", "version-metadata"],

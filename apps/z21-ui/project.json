@@ -6,9 +6,24 @@
 	"sourceRoot": "apps/z21-ui/src",
 	"tags": ["type:ui-app", "scope:z21", "platform:browser", "release:app"],
 	"implicitDependencies": ["shared-ui-theme"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/public",
+				"output": "/"
+			},
+			{
+				"glob": "version.json",
+				"input": "tmp/versioning/z21-ui",
+				"output": "/",
+				"consumers": ["application"]
+			}
+		]
+	},
 	"targets": {
 		"build": {
-			"executor": "@angular/build:application",
+			"executor": "@application-platform/assets-nx-plugin:application",
 			"outputs": ["{options.outputPath}"],
 			"defaultConfiguration": "production",
 			"options": {
@@ -53,13 +68,11 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			},
-			"dependsOn": ["^build", "version-metadata"],
-			"inputs": ["production", "^production", "versionedBuild"]
+			}
 		},
 		"serve": {
 			"continuous": true,
-			"executor": "@angular/build:dev-server",
+			"executor": "@application-platform/assets-nx-plugin:dev-server",
 			"defaultConfiguration": "development",
 			"readyWhen": {
 				"signal": true

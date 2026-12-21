@@ -6,9 +6,25 @@
 	"sourceRoot": "apps/homepage/src",
 	"tags": ["type:ui-app", "scope:homepage", "platform:browser", "release:app"],
 	"implicitDependencies": ["shared-ui-theme"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/public",
+				"output": "/",
+				"ignore": ["**/impressum.json"]
+			},
+			{
+				"glob": "version.json",
+				"input": "tmp/versioning/homepage",
+				"output": "/",
+				"consumers": ["application"]
+			}
+		]
+	},
 	"targets": {
 		"build": {
-			"executor": "@angular/build:application",
+			"executor": "@application-platform/assets-nx-plugin:application",
 			"outputs": ["{options.outputPath}"],
 			"defaultConfiguration": "production",
 			"options": {
@@ -20,33 +36,6 @@
 				"stylePreprocessorOptions": {
 					"includePaths": ["libs/shared/ui-theme/sass"]
 				},
-				"assets": [
-					{
-						"glob": "**/*",
-						"input": "apps/homepage/public",
-						"ignore": ["**/impressum.json"]
-					},
-					{
-						"glob": "**/*",
-						"input": "libs/homepage/colour-rack/src/assets",
-						"output": "assets/colour-rack"
-					},
-					{
-						"glob": "**/*",
-						"input": "libs/shared/ui-theme/src/assets",
-						"output": "assets/theme"
-					},
-					{
-						"glob": "**/*",
-						"input": "libs/homepage/homepage-feature/src/assets",
-						"output": "assets/homepage-feature"
-					},
-					{
-						"glob": "version.json",
-						"input": "tmp/versioning/homepage",
-						"output": "/"
-					}
-				],
 				"styles": [
 					"apps/homepage/src/styles.scss",
 					"libs/shared/ui-theme/src/lib/theme/themes/homepage-theme.scss",
@@ -88,12 +77,10 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			},
-			"dependsOn": ["^build", "version-metadata"],
-			"inputs": ["production", "^production", "versionedBuild"]
+			}
 		},
 		"serve": {
-			"executor": "@angular/build:dev-server",
+			"executor": "@application-platform/assets-nx-plugin:dev-server",
 			"defaultConfiguration": "development",
 			"continuous": true,
 			"readyWhen": {

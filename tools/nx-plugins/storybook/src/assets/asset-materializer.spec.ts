@@ -9,9 +9,9 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { materializeStorybookAssets } from './asset-materializer.ts';
+import { StorybookAssetMaterializer } from './asset-materializer.ts';
 
-describe('Asset Materializer', () => {
+describe('StorybookAssetMaterializer', () => {
 	let workspaceRoot: string;
 	let outputRoot: string;
 
@@ -33,7 +33,7 @@ describe('Asset Materializer', () => {
 
 		writeFileSync(source, '{"hello":"Hallo"}');
 
-		const result = materializeStorybookAssets(outputRoot, [
+		const result = StorybookAssetMaterializer.materialize(outputRoot, [
 			{
 				projectName: 'theme',
 				source,
@@ -53,7 +53,7 @@ describe('Asset Materializer', () => {
 
 		writeFileSync(staleFile, '<svg/>');
 
-		materializeStorybookAssets(outputRoot, []);
+		StorybookAssetMaterializer.materialize(outputRoot, []);
 
 		expect(existsSync(staleFile)).toBe(false);
 		expect(existsSync(outputRoot)).toBe(true);
@@ -71,10 +71,10 @@ describe('Asset Materializer', () => {
 		];
 
 		writeFileSync(source, 'old');
-		materializeStorybookAssets(outputRoot, assets);
+		StorybookAssetMaterializer.materialize(outputRoot, assets);
 
 		writeFileSync(source, 'new');
-		materializeStorybookAssets(outputRoot, assets);
+		StorybookAssetMaterializer.materialize(outputRoot, assets);
 
 		expect(readFileSync(join(outputRoot, 'example.txt'), 'utf8')).toBe('new');
 	});

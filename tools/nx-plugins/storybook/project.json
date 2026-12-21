@@ -3,11 +3,13 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"projectType": "library",
 	"sourceRoot": "tools/nx-plugins/storybook/src",
+	"implicitDependencies": ["assets-nx-plugin"],
 	"tags": ["type:util", "platform:node"],
 	"targets": {
 		"test": {
 			"executor": "nx:run-commands",
 			"cache": true,
+			"inputs": ["default", "^production"],
 			"options": {
 				"command": "vitest run --config tools/nx-plugins/storybook/vitest.config.mts",
 				"forwardAllArgs": false
@@ -18,6 +20,7 @@
 			"cache": true,
 			"inputs": [
 				"default",
+				"^production",
 				"{workspaceRoot}/tsconfig.tools.json",
 				"{workspaceRoot}/tsconfig.base.json",
 				"{workspaceRoot}/global.d.ts"

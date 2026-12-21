@@ -6,9 +6,7 @@ Local Nx plugin for automatic Storybook project and asset discovery.
 
 - Discover Nx applications and libraries containing stories or MDX documentation.
 - Create implicit project graph dependencies.
-- Resolve transitive workspace dependencies.
-- Discover and validate asset declarations.
-- Detect duplicate asset mappings and destination collisions.
+- Resolve transitive workspace dependencies using the Assets Nx Plugin.
 - Materialize static assets for Storybook.
 - Generate the dynamic Storybook configuration.
 
@@ -58,36 +56,17 @@ The Storybook configuration resolves the completed project graph lazily to avoid
 
 ## Asset discovery
 
-Asset declarations are read from project metadata and application build configurations.
+Asset discovery is provided by the
+[Assets Nx Plugin](../assets/README.md).
 
-Library example:
+Storybook includes assets from discovered projects and their transitive
+workspace dependencies that are available to the `storybook` consumer.
 
-```json
-{
-	"metadata": {
-		"assets": [
-			{
-				"glob": "**/*",
-				"input": "{projectRoot}/src/assets",
-				"output": "assets/example",
-				"ignore": ["**/*.test.json"]
-			}
-		]
-	}
-}
-```
+Identical asset mappings are deduplicated.
+Conflicting destination paths cause the build to fail.
 
-Asset processing consists of:
-
-1. Reading and validating declarations.
-2. Resolving source and destination paths.
-3. Applying glob and ignore patterns.
-4. Expanding declarations into individual files.
-5. Deduplicating identical mappings.
-6. Rejecting conflicting destination paths.
-7. Materializing the resulting asset manifest.
-
-Assets with different sources must not silently overwrite each other.
+See the [asset configuration](../assets/README.md#asset-configuration)
+for declaration examples and consumer restrictions.
 
 ## Temporary assets
 

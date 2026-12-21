@@ -30,11 +30,11 @@
 						</theme-card>
 					} @else if (selectedNebula(); as nebula) {
 						<theme-card>
-							<starmap-nebula-editor
+							<starmap-editor-nebula-editor
 								[nebula]="nebula"
 								(nebulaChanged)="store.updateNebula($event)"
 								(nebulaDeleted)="deleteNebula($event)"
-							/>
+							></starmap-editor-nebula-editor>
 						</theme-card>
 					} @else {
 						<theme-card>

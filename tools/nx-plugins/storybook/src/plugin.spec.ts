@@ -8,7 +8,7 @@ import { DependencyType, validateDependency } from '@nx/devkit';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createDependencies } from './plugin.ts';
-import { discoverStorybookProjects } from './project-discovery.ts';
+import { StorybookProjectDiscovery } from './project-discovery.ts';
 
 vi.mock('@nx/devkit', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@nx/devkit')>()),
@@ -16,7 +16,9 @@ vi.mock('@nx/devkit', async (importOriginal) => ({
 }));
 
 vi.mock('./project-discovery.ts', () => ({
-	discoverStorybookProjects: vi.fn()
+	StorybookProjectDiscovery: {
+		discover: vi.fn()
+	}
 }));
 
 describe('Storybook Nx Plugin', () => {
@@ -51,7 +53,7 @@ describe('Storybook Nx Plugin', () => {
 	});
 
 	it('creates implicit dependencies for discovered projects', async () => {
-		vi.mocked(discoverStorybookProjects).mockReturnValue([
+		vi.mocked(StorybookProjectDiscovery.discover).mockReturnValue([
 			{
 				name: 'theme',
 				configuration: context.projects['theme']
@@ -81,11 +83,11 @@ describe('Storybook Nx Plugin', () => {
 		);
 
 		expect(result).toEqual([]);
-		expect(discoverStorybookProjects).not.toHaveBeenCalled();
+		expect(StorybookProjectDiscovery.discover).not.toHaveBeenCalled();
 	});
 
 	it('returns no dependencies without discovered stories', async () => {
-		vi.mocked(discoverStorybookProjects).mockReturnValue([]);
+		vi.mocked(StorybookProjectDiscovery.discover).mockReturnValue([]);
 
 		expect(await createDependencies({}, context)).toEqual([]);
 	});

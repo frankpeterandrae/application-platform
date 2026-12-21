@@ -10,11 +10,12 @@ import remarkGfm from 'remark-gfm';
 import { mergeConfig } from 'vite';
 
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import { createStorybookConfig, DynamicStorybookConfig } from '../../../tools/nx-plugins/storybook/src/storybook-config';
+import { StorybookConfigFactory, type DynamicStorybookConfig } from '../../../tools/nx-plugins/storybook/src/storybook-config';
 
 // Nx loads this file while building the graph. Resolve it only when Storybook applies the presets.
-let dynamicConfig: ReturnType<typeof createStorybookConfig> | undefined;
-const getDynamicConfig = (): Promise<DynamicStorybookConfig> => (dynamicConfig ??= createStorybookConfig(import.meta.dirname));
+let dynamicConfig: Promise<DynamicStorybookConfig> | undefined;
+
+const getDynamicConfig = (): Promise<DynamicStorybookConfig> => (dynamicConfig ??= StorybookConfigFactory.create(import.meta.dirname));
 
 const config: StorybookConfig = {
 	framework: {

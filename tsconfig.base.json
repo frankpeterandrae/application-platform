@@ -49,7 +49,9 @@
 			"@application-platform/starmap-data-access": ["./libs/starmap/data-access/src/index.ts"],
 			"@application-platform/starmap-editor": ["./libs/starmap/editor/src/index.ts"],
 			"@application-platform/starmap-map": ["./libs/starmap/map/src/index.ts"],
-			"@application-platform/starmap-renderer-3d": ["./libs/starmap/renderer-3d/src/index.ts"]
+			"@application-platform/starmap-renderer-3d": ["./libs/starmap/renderer-3d/src/index.ts"],
+			"@application-platform/assets-nx-plugin": ["./tools/nx-plugins/assets/src/index.ts"],
+			"@application-platform/storybook": ["./tools/nx-plugins/storybook/src/index.ts"]
 		},
 		"noImplicitOverride": true,
 		"noPropertyAccessFromIndexSignature": true,
