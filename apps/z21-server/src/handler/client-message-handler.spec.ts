@@ -4,7 +4,7 @@
  */
 
 import type { LocoManager } from '@application-platform/domain';
-import { PROTOCOL_VERSION, Z21CommandName, Z21ServerMessageName, type PomCvRead, type PomCvWrite } from '@application-platform/protocol';
+import { Z21CommandName, Z21ServerMessageName, type PomCvRead, type PomCvWrite } from '@application-platform/protocol';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
 import { LocoFunctionSwitchType, type Z21CommandService } from '@application-platform/z21';
 import { TurnoutState } from '@application-platform/z21-shared';
@@ -48,8 +48,7 @@ describe('ClientMessageHandler', () => {
 			{
 				type: Z21CommandName.SESSION_HELLO,
 				payload: {
-					requestId: 'session-1',
-					protocolVersion: PROTOCOL_VERSION
+					requestId: 'session-1'
 				}
 			},
 			ws

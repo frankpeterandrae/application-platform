@@ -6,7 +6,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import {
 	MessageValidator,
-	PROTOCOL_VERSION,
 	Z21CommandName,
 	Z21ServerMessageName,
 	type ClientToServer,
@@ -80,7 +79,6 @@ export class WsClientService {
 			this.send({
 				type: Z21CommandName.SESSION_HELLO,
 				payload: {
-					protocolVersion: PROTOCOL_VERSION,
 					clientName: 'ui',
 					requestId
 				}

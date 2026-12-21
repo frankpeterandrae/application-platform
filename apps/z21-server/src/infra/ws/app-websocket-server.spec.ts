@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { PROTOCOL_VERSION, Z21CommandName, Z21ServerMessageName, type ClientToServer } from '@application-platform/protocol';
+import { Z21CommandName, Z21ServerMessageName, type ClientToServer } from '@application-platform/protocol';
 import type { WsServer } from '@application-platform/server-utils';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
 import type { Logger } from '@application-platform/z21-shared';
@@ -61,7 +61,6 @@ describe('AppWsServer', () => {
 		expect(wsServer.send).toHaveBeenCalledWith(ws, {
 			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
-				protocolVersion: PROTOCOL_VERSION,
 				serverTime: expect.any(String),
 				requestId: ''
 			}
@@ -170,7 +169,6 @@ describe('AppWsServer', () => {
 		const message = {
 			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
-				protocolVersion: PROTOCOL_VERSION,
 				serverTime: '2026-01-01T00:00:00.000Z',
 				requestId: 'req-1'
 			}
@@ -185,7 +183,6 @@ describe('AppWsServer', () => {
 		const message = {
 			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
-				protocolVersion: PROTOCOL_VERSION,
 				serverTime: '2026-01-01T00:00:00.000Z',
 				requestId: 'req-1'
 			}

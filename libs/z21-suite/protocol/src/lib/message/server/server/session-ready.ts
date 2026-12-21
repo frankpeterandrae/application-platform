@@ -3,16 +3,15 @@
  * All rights reserved.
  */
 
-import type { ReplayMessage } from '../../message-types';
+import type { ReplyMessage } from '../../message-types';
 
 /**
- * Confirms server readiness and reports the active protocol version.
+ * Confirms server readiness.
  */
-export type SessionReady = ReplayMessage<
+export type SessionReady = ReplyMessage<
 	'server',
 	'session.ready',
 	{
-		protocolVersion: string;
 		serverTime?: string;
 	}
 >;

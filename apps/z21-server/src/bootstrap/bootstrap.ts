@@ -54,13 +54,13 @@ export class Bootstrap {
 	constructor(private readonly providers: Providers) {
 		const broadcast = (msg: ServerToClient): void => this.providers.wsServer.broadcast(msg);
 
-		const replay = (ws: WsWebSocket, msg: ServerToClient): void => this.providers.wsServer.sendToClient(ws, msg);
+		const reply = (ws: WsWebSocket, msg: ServerToClient): void => this.providers.wsServer.sendToClient(ws, msg);
 
 		this.clientMessageHandler = new ClientMessageHandler(
 			this.providers.locoManager,
 			this.providers.z21CommandService,
 			this.providers.cvProgrammingService,
-			replay,
+			reply,
 			broadcast
 		);
 	}

@@ -77,7 +77,7 @@ export type ServerToClient =
 /**
  * Supported roles within protocol message type strings.
  */
-type RoleType = 'command' | 'replay' | 'message';
+type RoleType = 'command' | 'reply' | 'message';
 
 /**
  * Constructs a protocol message discriminator in the form
@@ -96,8 +96,8 @@ export type CommandMessage<Domain extends string, Action extends string, TPayloa
 /**
  * Defines a server response associated with a client request.
  */
-export type ReplayMessage<Domain extends string, Action extends string, TPayload = Record<string, unknown>> = {
-	type: MessageType<Domain, 'replay', Action>;
+export type ReplyMessage<Domain extends string, Action extends string, TPayload = Record<string, unknown>> = {
+	type: MessageType<Domain, 'reply', Action>;
 	payload: Payload<TPayload>;
 };
 

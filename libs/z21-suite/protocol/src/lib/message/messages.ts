@@ -10,11 +10,6 @@ import type { ClientToServer, ServerToClient } from './message-types';
 import { FeedbackSource } from './server';
 import { SERVER_TO_CLIENT_TYPES, Z21ServerMessageName } from './server-message-name';
 
-/**
- * Current protocol version used for client-server communication.
- */
-export const PROTOCOL_VERSION = '1.0.0' as const;
-
 type RecordValue = Record<string, unknown>;
 
 /**
@@ -91,11 +86,7 @@ export class MessageValidator {
 				);
 
 			case Z21CommandName.SESSION_HELLO:
-				return (
-					this.hasRequestId(payload) &&
-					typeof payload['protocolVersion'] === 'string' &&
-					(payload['clientName'] === undefined || typeof payload['clientName'] === 'string')
-				);
+				return this.hasRequestId(payload) && (payload['clientName'] === undefined || typeof payload['clientName'] === 'string');
 
 			case Z21CommandName.TURNOUT_SET:
 				return this.isTurnoutSet(payload);
@@ -175,9 +166,7 @@ export class MessageValidator {
 
 	private static isSessionReady(payload: RecordValue): boolean {
 		return (
-			typeof payload['requestId'] === 'string' &&
-			typeof payload['protocolVersion'] === 'string' &&
-			(payload['serverTime'] === undefined || typeof payload['serverTime'] === 'string')
+			typeof payload['requestId'] === 'string' && (payload['serverTime'] === undefined || typeof payload['serverTime'] === 'string')
 		);
 	}
 

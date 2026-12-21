@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import type { ReplayMessage } from '../../message-types';
+import type { ReplyMessage } from '../../message-types';
 
-export type CvNack = ReplayMessage<
+export type CvNack = ReplyMessage<
 	'programming',
 	'cv.nack',
 	{
