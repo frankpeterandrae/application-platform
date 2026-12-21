@@ -8,7 +8,7 @@ import { expectTypeOf } from 'vitest';
 
 import { CLIENT_TO_SERVER_TYPES, Z21CommandName } from './command-name';
 import type { ClientToServer, ServerToClient } from './message-types';
-import { MessageValidator, PROTOCOL_VERSION } from './messages';
+import { MessageValidator } from './messages';
 import type {
 	CvNack,
 	CvResult,
@@ -105,7 +105,6 @@ describe('MessageValidator', () => {
 				type: 'server.command.session.hello',
 				payload: {
 					requestId: 'req-1',
-					protocolVersion: '1.0.0',
 					clientName: 'ui'
 				}
 			},
@@ -405,23 +404,10 @@ describe('MessageValidator', () => {
 					type: 'server.command.session.hello',
 					payload: {
 						requestId: 'req-1',
-						protocolVersion: '1.0.0',
 						clientName
 					}
 				})
 			).toBe(expected);
-		});
-
-		it('rejects invalid protocol version', () => {
-			expect(
-				MessageValidator.isClientToServerMessage({
-					type: 'server.command.session.hello',
-					payload: {
-						requestId: 'req-1',
-						protocolVersion: 1
-					}
-				})
-			).toBe(false);
 		});
 
 		it('rejects invalid track power state', () => {
@@ -464,14 +450,14 @@ describe('MessageValidator', () => {
 			expect(new Set(names).size).toBe(names.length);
 		});
 
-		it('should preserve the server message names of protocol 1.0.0', () => {
+		it('should preserve the server message names', () => {
 			expect(Z21ServerMessageName).toEqual({
 				FEEDBACK_CHANGED: 'feedback.message.changed',
 				LOCO_E_STOP: 'loco.message.eStop',
 				LOCO_STATE: 'loco.message.state',
-				CV_NACK: 'programming.replay.cv.nack',
-				CV_RESULT: 'programming.replay.cv.result',
-				SESSION_READY: 'server.replay.session.ready',
+				CV_NACK: 'programming.reply.cv.nack',
+				CV_RESULT: 'programming.reply.cv.result',
+				SESSION_READY: 'server.reply.session.ready',
 				TURNOUT_STATE: 'switching.message.turnout.state',
 				FIRMWARE_VERSION: 'system.message.firmware.version',
 				HARDWARE_INFO: 'system.message.hardware.info',
@@ -609,8 +595,7 @@ describe('SESSION_READY', () => {
 	const message = {
 		type: Z21ServerMessageName.SESSION_READY,
 		payload: {
-			requestId: 'req-1',
-			protocolVersion: PROTOCOL_VERSION
+			requestId: 'req-1'
 		}
 	} satisfies SessionReady;
 
@@ -636,15 +621,6 @@ describe('SESSION_READY', () => {
 			MessageValidator.isServerToClientMessage({
 				...message,
 				payload: { ...message.payload, requestId }
-			})
-		).toBe(false);
-	});
-
-	it.each([undefined, null, 42])('rejects invalid protocol version %p', (protocolVersion) => {
-		expect(
-			MessageValidator.isServerToClientMessage({
-				...message,
-				payload: { ...message.payload, protocolVersion }
 			})
 		).toBe(false);
 	});

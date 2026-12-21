@@ -6,6 +6,6 @@
 import type { CommandMessage } from '../../message-types';
 
 /**
- * Starts the client-server handshake and reports the client's protocol version.
+ * Starts the client-server handshake.
  */
-export type SessionHello = CommandMessage<'server', 'session.hello', { protocolVersion: string; clientName?: string }>;
+export type SessionHello = CommandMessage<'server', 'session.hello', { clientName?: string }>;

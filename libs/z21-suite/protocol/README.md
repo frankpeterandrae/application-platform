@@ -17,13 +17,12 @@ Import from `@application-platform/protocol`.
 
 | Export                   | Purpose                                      |
 | ------------------------ | -------------------------------------------- |
-| `PROTOCOL_VERSION`       | Current communication protocol version       |
 | `ClientToServer`         | Union of supported client messages           |
 | `ServerToClient`         | Union of supported server messages           |
 | `Z21CommandName`         | Client command names and their literal union |
 | `Z21ServerMessageName`   | Server message names and their literal union |
 | `CommandMessage`         | Client command with request identifier       |
-| `ReplayMessage`          | Server response with request identifier      |
+| `ReplyMessage`           | Server response with request identifier      |
 | `Message`                | Informational message                        |
 | `MessageValidator`       | Runtime message validation                   |
 | `CLIENT_TO_SERVER_TYPES` | Derived runtime lookup of client commands    |
@@ -75,9 +74,9 @@ discriminator.
 Internal Z21 events are defined separately through `Z21EventName`
 in `@application-platform/z21-shared`.
 
-Commands and corresponding replay messages include a
-`requestId` for request correlation. The initial `SESSION_READY`
-message uses an empty request identifier.
+Commands and corresponding replies include a `requestId`
+for request correlation. The initial `SESSION_READY` message
+uses an empty request identifier.
 
 ## Supported Operations
 
@@ -121,7 +120,7 @@ Additional payload properties are permitted.
 | ------------------ | ------------------------------------------------------- |
 | `CV_RESULT`        | Request ID, CV address and byte value                   |
 | `CV_NACK`          | Request ID and error message                            |
-| `SESSION_READY`    | Request ID, protocol version and optional server time   |
+| `SESSION_READY`    | Request ID and optional server time                     |
 | `LOCO_STATE`       | Address, speed, direction, functions and emergency stop |
 | `LOCO_E_STOP`      | Locomotive address                                      |
 | `TURNOUT_STATE`    | Turnout address and state                               |

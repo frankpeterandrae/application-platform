@@ -6,7 +6,6 @@
 import { TestBed } from '@angular/core/testing';
 import {
 	MessageValidator,
-	PROTOCOL_VERSION,
 	Z21CommandName,
 	Z21ServerMessageName,
 	type ClientToServer,
@@ -158,7 +157,6 @@ describe('WsClientService', () => {
 			expect.objectContaining({
 				type: Z21CommandName.SESSION_HELLO,
 				payload: expect.objectContaining({
-					protocolVersion: PROTOCOL_VERSION,
 					clientName: 'ui'
 				})
 			})
@@ -387,8 +385,7 @@ describe('WsClientService', () => {
 		const sessionReady: SessionReady = {
 			type: Z21ServerMessageName.SESSION_READY,
 			payload: {
-				requestId: command.payload.requestId,
-				protocolVersion: PROTOCOL_VERSION
+				requestId: command.payload.requestId
 			}
 		};
 
