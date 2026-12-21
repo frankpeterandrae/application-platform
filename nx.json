@@ -25,10 +25,10 @@
 				"lintFilePatterns": ["{projectRoot}/**/*.css", "{projectRoot}/**/*.scss"]
 			}
 		},
-		"@angular/build:application": {
+		"@application-platform/assets-nx-plugin:application": {
 			"cache": true,
-			"dependsOn": ["^build"],
-			"inputs": ["production", "^production"]
+			"dependsOn": ["^build", "version-metadata"],
+			"inputs": ["production", "^production", "versionedBuild", "{workspaceRoot}/tools/nx-plugins/assets/**/*"]
 		},
 		"@nx/esbuild:esbuild": {
 			"cache": true,
@@ -116,6 +116,7 @@
 			"{workspaceRoot}/tsconfig.tools.json",
 			"{workspaceRoot}/global.d.ts",
 			"{workspaceRoot}/tools/nx-plugins/storybook/**/*",
+			"{workspaceRoot}/tools/nx-plugins/assets/**/*",
 			{
 				"runtime": "node --version"
 			}

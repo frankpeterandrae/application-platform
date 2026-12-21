@@ -6,27 +6,41 @@
 import { type CreateDependencies, DependencyType, type RawProjectGraphDependency, validateDependency } from '@nx/devkit';
 
 import { STORYBOOK_PROJECT_NAME } from './models.ts';
-import { discoverStorybookProjects } from './project-discovery.ts';
+import { StorybookProjectDiscovery } from './project-discovery.ts';
 
 export const name = 'application-platform-storybook';
 
 /**
- * Creates dependencies between Storybook and projects containing stories.
+ * Provides Storybook integration for the Nx project graph.
  */
-export const createDependencies: CreateDependencies = (_options, context): RawProjectGraphDependency[] => {
-	if (!context.projects[STORYBOOK_PROJECT_NAME]) {
-		return [];
+class StorybookNxPlugin {
+	/**
+	 * Creates implicit dependencies between Storybook and projects containing stories.
+	 *
+	 * @param _options Nx plugin options.
+	 * @param context Nx dependency creation context.
+	 * @returns Implicit Storybook project dependencies.
+	 */
+	public static createDependencies(
+		_options: Parameters<CreateDependencies>[0],
+		context: Parameters<CreateDependencies>[1]
+	): RawProjectGraphDependency[] {
+		if (!context.projects[STORYBOOK_PROJECT_NAME]) {
+			return [];
+		}
+
+		return StorybookProjectDiscovery.discover(context.workspaceRoot, context.projects).map(({ name }): RawProjectGraphDependency => {
+			const dependency: RawProjectGraphDependency = {
+				source: STORYBOOK_PROJECT_NAME,
+				target: name,
+				type: DependencyType.implicit
+			};
+
+			validateDependency(dependency, context);
+
+			return dependency;
+		});
 	}
+}
 
-	return discoverStorybookProjects(context.workspaceRoot, context.projects).map(({ name }): RawProjectGraphDependency => {
-		const dependency: RawProjectGraphDependency = {
-			source: STORYBOOK_PROJECT_NAME,
-			target: name,
-			type: DependencyType.implicit
-		};
-
-		validateDependency(dependency, context);
-
-		return dependency;
-	});
-};
+export const createDependencies: CreateDependencies = StorybookNxPlugin.createDependencies;

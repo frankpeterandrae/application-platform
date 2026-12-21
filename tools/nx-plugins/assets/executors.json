@@ -1,0 +1,14 @@
+{
+	"executors": {
+		"application": {
+			"implementation": "./src/angular-assets.executor",
+			"schema": "./schema.json",
+			"description": "Builds an Angular application with dynamically resolved workspace assets."
+		},
+		"dev-server": {
+			"implementation": "./src/angular-assets.executor",
+			"schema": "./schema.json",
+			"description": "Serves an Angular application with dynamically resolved workspace assets."
+		}
+	}
+}

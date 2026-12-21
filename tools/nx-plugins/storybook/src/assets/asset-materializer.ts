@@ -6,34 +6,39 @@
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-import type { StorybookAssetFile } from '../models.ts';
+import type { ProjectAssetFile } from '@application-platform/assets-nx-plugin';
 
 /**
- * Materializes the discovered assets into a directory.
- *
- * @param outputRoot Absolute output directory.
- * @param assets Discovered asset files.
- * @returns Absolute output directory.
+ * Materializes discovered assets for Storybook.
  */
-export function materializeStorybookAssets(outputRoot: string, assets: readonly StorybookAssetFile[]): string {
-	rmSync(outputRoot, {
-		recursive: true,
-		force: true
-	});
+export class StorybookAssetMaterializer {
+	/**
+	 * Copies discovered assets into the output directory.
+	 *
+	 * @param outputRoot Absolute output directory.
+	 * @param assets Discovered asset files.
+	 * @returns Absolute output directory.
+	 */
+	public static materialize(outputRoot: string, assets: readonly ProjectAssetFile[]): string {
+		rmSync(outputRoot, {
+			recursive: true,
+			force: true
+		});
 
-	mkdirSync(outputRoot, {
-		recursive: true
-	});
-
-	for (const asset of assets) {
-		const destination = resolve(outputRoot, asset.destination);
-
-		mkdirSync(dirname(destination), {
+		mkdirSync(outputRoot, {
 			recursive: true
 		});
 
-		copyFileSync(asset.source, destination);
-	}
+		for (const asset of assets) {
+			const destination = resolve(outputRoot, asset.destination);
 
-	return outputRoot;
+			mkdirSync(dirname(destination), {
+				recursive: true
+			});
+
+			copyFileSync(asset.source, destination);
+		}
+
+		return outputRoot;
+	}
 }

@@ -7,12 +7,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import type { ProjectConfiguration, ProjectGraph } from '@nx/devkit';
+import type { ProjectConfiguration } from '@nx/devkit';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { collectProjectDependencies, discoverStorybookProjects, hasStories } from './project-discovery.ts';
+import { StorybookProjectDiscovery } from './project-discovery.ts';
 
-describe('Project Discovery', () => {
+describe('StorybookProjectDiscovery', () => {
 	let workspaceRoot: string;
 
 	const project: ProjectConfiguration = {
@@ -42,44 +42,44 @@ describe('Project Discovery', () => {
 		it('detects TypeScript stories', () => {
 			createFile('libs/example/src/button.stories.ts');
 
-			expect(hasStories(workspaceRoot, project)).toBe(true);
+			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, project)).toBe(true);
 		});
 
 		it('detects MDX documentation', () => {
 			createFile('libs/example/docs/button.mdx');
 
-			expect(hasStories(workspaceRoot, project)).toBe(true);
+			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, project)).toBe(true);
 		});
 
 		it('ignores regular TypeScript files', () => {
 			createFile('libs/example/src/button.component.ts');
 
-			expect(hasStories(workspaceRoot, project)).toBe(false);
+			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, project)).toBe(false);
 		});
 
 		it('ignores unit tests', () => {
 			createFile('libs/example/src/button.spec.ts');
 
-			expect(hasStories(workspaceRoot, project)).toBe(false);
+			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, project)).toBe(false);
 		});
 
 		it('returns false for missing directories', () => {
-			expect(hasStories(workspaceRoot, project)).toBe(false);
+			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, project)).toBe(false);
 		});
 
 		it.each(['node_modules', 'dist', 'storybook-static', '.angular', '.nx', 'coverage'])('ignores stories in %s', (directory) => {
 			createFile(`libs/example/${directory}/button.stories.ts`);
 
-			expect(hasStories(workspaceRoot, project)).toBe(false);
+			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, project)).toBe(false);
 		});
 	});
 
-	describe('discoverStorybookProjects', () => {
+	describe('discover', () => {
 		it('discovers applications and libraries with stories', () => {
 			createFile('libs/example/src/button.stories.ts');
 			createFile('apps/example/src/page.stories.ts');
 
-			const result = discoverStorybookProjects(workspaceRoot, {
+			const result = StorybookProjectDiscovery.discover(workspaceRoot, {
 				'example-lib': project,
 				'example-app': {
 					root: 'apps/example',
@@ -95,16 +95,16 @@ describe('Project Discovery', () => {
 			const file = 'libs/example/child/src/button.stories.ts';
 
 			createFile(file);
-			expect(discoverStorybookProjects(workspaceRoot, projects).map(({ name }) => name)).toEqual(['child']);
+			expect(StorybookProjectDiscovery.discover(workspaceRoot, projects).map(({ name }) => name)).toEqual(['child']);
 			rmSync(join(workspaceRoot, file));
-			expect(discoverStorybookProjects(workspaceRoot, projects)).toEqual([]);
+			expect(StorybookProjectDiscovery.discover(workspaceRoot, projects)).toEqual([]);
 		});
 
 		it('excludes projects without stories', () => {
 			createFile('libs/example/src/button.component.ts');
 
 			expect(
-				discoverStorybookProjects(workspaceRoot, {
+				StorybookProjectDiscovery.discover(workspaceRoot, {
 					example: project
 				})
 			).toEqual([]);
@@ -114,7 +114,7 @@ describe('Project Discovery', () => {
 			createFile('apps/ui-storybook/src/smoke.stories.ts');
 
 			expect(
-				discoverStorybookProjects(workspaceRoot, {
+				StorybookProjectDiscovery.discover(workspaceRoot, {
 					'ui-storybook': {
 						root: 'apps/ui-storybook',
 						projectType: 'application'
@@ -126,67 +126,15 @@ describe('Project Discovery', () => {
 		it('updates discovery when stories are added or removed', () => {
 			const projects = { example: project };
 
-			expect(discoverStorybookProjects(workspaceRoot, projects)).toHaveLength(0);
+			expect(StorybookProjectDiscovery.discover(workspaceRoot, projects)).toHaveLength(0);
 
 			createFile('libs/example/src/button.stories.ts');
 
-			expect(discoverStorybookProjects(workspaceRoot, projects)).toHaveLength(1);
+			expect(StorybookProjectDiscovery.discover(workspaceRoot, projects)).toHaveLength(1);
 
 			rmSync(join(workspaceRoot, 'libs/example/src/button.stories.ts'));
 
-			expect(discoverStorybookProjects(workspaceRoot, projects)).toHaveLength(0);
+			expect(StorybookProjectDiscovery.discover(workspaceRoot, projects)).toHaveLength(0);
 		});
-	});
-});
-
-describe('collectProjectDependencies', () => {
-	const graph: ProjectGraph = {
-		nodes: {
-			app: {
-				name: 'app',
-				type: 'app',
-				data: { root: 'apps/app' }
-			},
-			a: {
-				name: 'a',
-				type: 'lib',
-				data: { root: 'libs/a' }
-			},
-			b: {
-				name: 'b',
-				type: 'lib',
-				data: { root: 'libs/b' }
-			},
-			unrelated: {
-				name: 'unrelated',
-				type: 'lib',
-				data: { root: 'libs/unrelated' }
-			}
-		},
-		dependencies: {
-			app: [{ source: 'app', target: 'a', type: 'static' }],
-			a: [{ source: 'a', target: 'b', type: 'static' }],
-			b: [
-				{ source: 'b', target: 'a', type: 'static' },
-				{
-					source: 'b',
-					target: 'npm:rxjs',
-					type: 'static'
-				}
-			],
-			unrelated: []
-		}
-	};
-
-	it('collects transitive dependencies without cycles', () => {
-		expect(collectProjectDependencies(graph, ['app']).map(({ name }) => name)).toEqual(['a', 'app', 'b']);
-	});
-
-	it('ignores unknown projects', () => {
-		expect(collectProjectDependencies(graph, ['unknown'])).toEqual([]);
-	});
-
-	it('deduplicates initial projects', () => {
-		expect(collectProjectDependencies(graph, ['app', 'a', 'b']).map(({ name }) => name)).toEqual(['a', 'app', 'b']);
 	});
 });

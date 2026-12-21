@@ -15,7 +15,8 @@
 			{
 				"glob": "*.json",
 				"input": "{projectRoot}/src/storybook/assets",
-				"output": "assets/storybook"
+				"output": "assets/storybook",
+				"consumers": ["storybook"]
 			}
 		]
 	},
