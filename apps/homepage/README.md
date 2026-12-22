@@ -16,7 +16,7 @@ Available at http://127.0.0.1:4200.
 
 ## Architecture
 
-- [Homepage Features](../../libs/homepage/homepage-feature) – website content and pages.
+- [Homepage Features](../../libs/homepage/feature) – website content and pages.
 - [Colour Rack](../../libs/homepage/colour-rack) – paint catalogue and search.
 
 ## Configuration
