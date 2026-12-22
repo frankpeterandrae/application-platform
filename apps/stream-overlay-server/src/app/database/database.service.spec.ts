@@ -39,11 +39,11 @@ describe('DatabaseService', () => {
 	});
 
 	it('should use default database path', () => {
-		const cwdSpy = vi.spyOn(process, 'cwd').mockReturnValue('/workspace');
+		const cwdSpy = vi.spyOn(process, 'cwd').mockReturnValue('/workspace/application-platform');
 
 		new DatabaseService();
 
-		expect(SqliteDatabase.open).toHaveBeenCalledWith(expect.stringMatching(/[\\/]workspace[\\/]data[\\/]stream-overlay\.db$/));
+		expect(SqliteDatabase.open).toHaveBeenCalledWith(expect.stringMatching(/[\\/]workspace[\\/]databases[\\/]stream-overlay\.db$/));
 
 		cwdSpy.mockRestore();
 	});
