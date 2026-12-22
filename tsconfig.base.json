@@ -21,7 +21,6 @@
 		"baseUrl": ".",
 		"ignoreDeprecations": "6.0",
 		"paths": {
-			"@application-platform/config": ["libs/shared/config/src/index.ts"],
 			"@application-platform/homepage-colour-rack": ["libs/homepage/colour-rack/src/index.ts"],
 			"@application-platform/homepage-feature": ["libs/homepage/feature/src/index.ts"],
 			"@application-platform/interfaces": ["libs/shared/interfaces/src/index.ts"],

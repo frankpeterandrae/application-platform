@@ -5,8 +5,7 @@
 
 import { NgClass } from '@angular/common';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
-import { FeatureToggleService } from '@application-platform/config';
-import { FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
+import { FeatureToggleService, FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonBarComponent,
 	ButtonColorDefinition,

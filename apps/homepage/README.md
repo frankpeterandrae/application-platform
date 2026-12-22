@@ -40,7 +40,9 @@ npx nx run homepage:build-production
 ```
 
 The deployment package is generated in `dist/production/`, including the
-required web server configuration and SEO assets.
+required web server configuration and SEO assets. The build copies
+`robots.txt` and the Google verification file from `public/`. The deployment
+scripts generate `.htaccess` and `sitemap.xml` directly in `dist/production/`.
 
 Deployment is handled automatically by GitHub Actions via FTPS.
 

@@ -6,9 +6,8 @@
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { type ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
-import { createTranslocoConfig } from '@application-platform/config';
 import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
-import { APP_ENVIRONMENT, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
+import { APP_ENVIRONMENT, createTranslocoConfig, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideFastSVG } from '@push-based/ngx-fast-svg';
 

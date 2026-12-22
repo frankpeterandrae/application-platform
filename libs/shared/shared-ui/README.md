@@ -28,6 +28,12 @@ Import from `@application-platform/shared-ui`.
 | `EnvGuard`             | Environment-dependent route access  |
 | `NetworkStatusService` | Browser network status              |
 
+### Feature toggles
+
+Provide a `FEATURE_TOGGLES` value of type `FeatureToggles` in the application.
+`FeatureToggleService.isEnabled()` returns `false` for unconfigured features,
+including when no value is provided.
+
 ### Logging
 
 | Export          | Purpose                        |
@@ -56,6 +62,9 @@ Import from `@application-platform/shared-ui`.
 | `TranslocoHttpLoader`      | HTTP-based translation loading |
 | `Scopes`                   | Available translation scopes   |
 
+Use `createTranslocoConfig(production)` for German and English translations.
+German is the default language.
+
 ## Dependencies
 
 - [Interfaces](../interfaces) – shared translation contracts.
@@ -73,6 +82,5 @@ Asset URLs are resolved relative to the document base URI.
 
 ## Related Libraries
 
-- [Config](../config)
 - [UI Theme](../ui-theme)
 - [Testing](../testing)
