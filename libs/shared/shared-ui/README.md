@@ -20,14 +20,13 @@ Import from `@application-platform/shared-ui`.
 
 ### Application Infrastructure
 
-| Export                  | Purpose                                 |
-| ----------------------- | --------------------------------------- |
-| `BaseComponent`         | Common Angular component base class     |
-| `AppEnvironment`        | Application environment model           |
-| `APP_ENVIRONMENT`       | Environment injection token             |
-| `EnvGuard`              | Environment-dependent route access      |
-| `NetworkStatusService`  | Browser network status                  |
-| `DataConnectionService` | HTTP access to user and list operations |
+| Export                 | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `BaseComponent`        | Common Angular component base class |
+| `AppEnvironment`       | Application environment model       |
+| `APP_ENVIRONMENT`      | Environment injection token         |
+| `EnvGuard`             | Environment-dependent route access  |
+| `NetworkStatusService` | Browser network status              |
 
 ### Logging
 

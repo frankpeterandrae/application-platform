@@ -7,7 +7,6 @@ export * from './lib/components/base/base.component';
 export * from './lib/config/app-environment';
 export * from './lib/guards/env.guard';
 export * from './lib/services/browser-file/browser-file.service';
-export * from './lib/services/data-connection/data.connection.service';
 export * from './lib/services/file-persistence/browser-file-persistence.service';
 export * from './lib/services/file-persistence/file-persistence';
 export * from './lib/services/logger/logger.service';

@@ -17,8 +17,7 @@ describe('EnvGuard', () => {
 	let router: Router;
 
 	const environment = {
-		production: false,
-		baseUrl: ''
+		production: false
 	};
 
 	beforeEach(async () => {
