@@ -6,7 +6,7 @@
 import { Component, computed, inject, type OnInit } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { Logger } from '@application-platform/shared-ui';
+import { Logger } from '@application-platform/shared-angular';
 import {
 	FooterComponent,
 	HeaderComponent,

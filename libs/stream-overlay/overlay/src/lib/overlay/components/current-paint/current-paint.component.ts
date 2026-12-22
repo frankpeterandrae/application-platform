@@ -4,8 +4,8 @@
  */
 
 import { Component, effect, inject, signal } from '@angular/core';
+import { Scopes } from '@application-platform/shared-angular';
 import { Paint } from '@application-platform/shared-paint';
-import { Scopes } from '@application-platform/shared-ui';
 import { PaintSwatchComponent } from '@application-platform/shared-ui-theme';
 import { PaintService, WebSocketService } from '@application-platform/stream-overlay-data-access';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';

@@ -4,7 +4,7 @@
  */
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { BrowserFilePersistenceService, BrowserFileService, FEATURE_TOGGLES, FILE_PERSISTENCE } from '@application-platform/shared-ui';
+import { BrowserFilePersistenceService, BrowserFileService, FEATURE_TOGGLES, FILE_PERSISTENCE } from '@application-platform/shared-angular';
 import { IconDefinition } from '@application-platform/shared-ui-theme';
 import { StarMapStore } from '@application-platform/starmap-data-access';
 import type { StarMap } from '@application-platform/starmap-domain';

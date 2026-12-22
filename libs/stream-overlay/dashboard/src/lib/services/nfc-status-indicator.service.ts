@@ -4,7 +4,7 @@
  */
 
 import { computed, inject, Injectable } from '@angular/core';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { ThemeColorDefinition } from '@application-platform/shared-ui-theme';
 import { NfcService } from '@application-platform/stream-overlay-data-access';
 import { translateSignal } from '@jsverse/transloco';

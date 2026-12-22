@@ -5,7 +5,7 @@
 
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { TranslocoService } from '@jsverse/transloco';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, waitFor } from 'storybook/test';

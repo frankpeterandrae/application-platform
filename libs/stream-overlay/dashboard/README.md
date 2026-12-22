@@ -35,7 +35,7 @@ Import from `@application-platform/stream-overlay-dashboard`.
 - [Data Access](../data-access) – application state and backend communication.
 - [Paint API](../paint-api) – paint and brand management.
 - [Paint](../../shared/paint) – shared paint models.
-- [Shared UI](../../shared/shared-ui) – shared Angular utilities.
+- [Shared Angular](../../shared/angular) – shared Angular utilities.
 - [UI Theme](../../shared/ui-theme) – shared UI components.
 
 ## Internationalization

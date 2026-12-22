@@ -4,7 +4,7 @@
  */
 
 import { Component, input } from '@angular/core';
-import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
+import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-angular';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';

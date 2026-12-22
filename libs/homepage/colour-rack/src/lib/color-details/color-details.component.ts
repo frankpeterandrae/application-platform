@@ -6,7 +6,7 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { Component, inject } from '@angular/core';
-import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
+import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-angular';
 import { type DialogConfigModel, DIALOG_DATA, DialogComponent, PaintSwatchComponent } from '@application-platform/shared-ui-theme';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 

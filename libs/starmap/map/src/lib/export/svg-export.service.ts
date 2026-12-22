@@ -4,7 +4,7 @@
  */
 
 import { inject, Injectable } from '@angular/core';
-import { FILE_PERSISTENCE } from '@application-platform/shared-ui';
+import { FILE_PERSISTENCE } from '@application-platform/shared-angular';
 
 import { StarMapFileName } from './star-map-file-name';
 

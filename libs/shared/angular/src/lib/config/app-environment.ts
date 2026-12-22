@@ -6,7 +6,7 @@
 import { InjectionToken } from '@angular/core';
 
 /**
- * Runtime environment configuration used by shared UI services.
+ * Runtime environment configuration used by shared Angular services.
  */
 export interface AppEnvironment {
 	production: boolean;

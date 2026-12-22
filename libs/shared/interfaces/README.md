@@ -27,5 +27,5 @@ used to retrieve, update and synchronize stream information.
 
 ## Related Libraries
 
-- [Shared UI](../shared-ui)
+- [Shared Angular](../angular)
 - [Stream Data Access](../../stream-overlay/data-access)

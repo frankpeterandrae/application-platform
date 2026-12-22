@@ -4,8 +4,8 @@
  */
 
 import { Component, computed, input } from '@angular/core';
+import { BaseComponent } from '@application-platform/shared-angular';
 import { Paint, PaintColorGroup } from '@application-platform/shared-paint';
-import { BaseComponent } from '@application-platform/shared-ui';
 
 /**
  * Renders a paint swatch as an SVG paint blob.

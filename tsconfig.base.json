@@ -33,7 +33,6 @@
 			"@application-platform/shared-paint": ["./libs/shared/paint/src/index.ts"],
 			"@application-platform/shared-testing": ["libs/shared/testing/src/index.ts"],
 			"@application-platform/shared-testing/analog": ["libs/shared/testing/src/analog.ts"],
-			"@application-platform/shared-ui": ["libs/shared/shared-ui/src/index.ts"],
 			"@application-platform/shared-ui-theme": ["libs/shared/ui-theme/src/index.ts"],
 			"@application-platform/shared-websocket-client": ["./libs/shared/websocket-client/src/index.ts"],
 			"@application-platform/starmap-data-access": ["./libs/starmap/data-access/src/index.ts"],
@@ -51,7 +50,8 @@
 			"@application-platform/z21-suite-shared": ["libs/z21-suite/shared/src/index.ts"],
 			"@application-platform/assets-nx-plugin": ["./tools/nx-plugins/assets/src/index.ts"],
 			"@application-platform/storybook-nx-plugin": ["./tools/nx-plugins/storybook/src/index.ts"],
-			"@application-platform/workspace-nx-plugin": ["./tools/nx-plugins/workspace/src/index.ts"]
+			"@application-platform/workspace-nx-plugin": ["./tools/nx-plugins/workspace/src/index.ts"],
+			"@application-platform/shared-angular": ["libs/shared/angular/src/index.ts"]
 		},
 		"noImplicitOverride": true,
 		"noPropertyAccessFromIndexSignature": true,

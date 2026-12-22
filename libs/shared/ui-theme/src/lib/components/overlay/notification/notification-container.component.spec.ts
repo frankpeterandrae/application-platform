@@ -4,7 +4,7 @@
  */
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { TranslocoService } from '@jsverse/transloco';
 
 import { setupTestingModule } from '../../../../test-setup';

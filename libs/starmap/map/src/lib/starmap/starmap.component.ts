@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
-import { Logger } from '@application-platform/shared-ui';
+import { Logger } from '@application-platform/shared-angular';
 import { StarMapStore } from '@application-platform/starmap-data-access';
 
 import { SvgExportService } from '../export/svg-export.service';

@@ -5,7 +5,7 @@
 
 import { createEnvironmentInjector, EnvironmentInjector, ErrorHandler, type Signal, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom, Subject } from 'rxjs';
 

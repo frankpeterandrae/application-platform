@@ -4,7 +4,7 @@
  */
 
 import { DestroyRef, inject, provideAppInitializer } from '@angular/core';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { TranslocoService } from '@jsverse/transloco';
 import { applicationConfig, type Decorator } from '@storybook/angular-vite';
 import { BehaviorSubject, distinctUntilChanged, firstValueFrom, forkJoin } from 'rxjs';

@@ -4,7 +4,7 @@
  */
 
 import { Component, inject } from '@angular/core';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { FooterComponent, MenuItem, SidebarComponent, StatusIndicatorComponent } from '@application-platform/shared-ui-theme';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 

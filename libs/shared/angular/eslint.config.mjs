@@ -29,8 +29,7 @@ export default [
 					prefix: 'shared-angular',
 					style: 'kebab-case'
 				}
-			],
-
+			]
 		}
 	}
 ];

@@ -24,7 +24,7 @@ Import from `@application-platform/homepage-colour-rack`.
 ## Dependencies
 
 - Paint – shared paint models and types.
-- Shared UI – shared Angular utilities.
+- Shared Angular – shared Angular utilities.
 - UI Theme – UI components and paint swatches.
 - Paint Data Access – source data for asset generation.
 
