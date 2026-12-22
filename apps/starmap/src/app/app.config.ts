@@ -6,8 +6,13 @@
 import { provideHttpClient } from '@angular/common/http';
 import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { createTranslocoConfig, FEATURE_TOGGLES } from '@application-platform/config';
-import { BrowserFilePersistenceService, FILE_PERSISTENCE, TranslocoHttpLoader } from '@application-platform/shared-ui';
+import {
+	BrowserFilePersistenceService,
+	createTranslocoConfig,
+	FEATURE_TOGGLES,
+	FILE_PERSISTENCE,
+	TranslocoHttpLoader
+} from '@application-platform/shared-ui';
 import { STAR_MAP_WORKSPACE } from '@application-platform/starmap-data-access';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideFastSVG } from '@push-based/ngx-fast-svg';

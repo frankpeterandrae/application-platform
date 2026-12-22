@@ -1,0 +1,517 @@
+diff --git a/.gitignore b/.gitignore
+index cd35a0f..b9c4383 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -44,8 +44,6 @@ Thumbs.db
+ .nx/workspace-data
+ .angular
+ /libs/shared/ui-theme/src/lib/styles.css
+-/libs/shared/config/src/lib/htaccess/.htaccess
+-/libs/shared/config/src/lib/sitemap/sitemap.xml
+ /apps/homepage/public/images/
+ impressum.json
+ *.xlsm
+diff --git a/apps/homepage/README.md b/apps/homepage/README.md
+index 6afefc9..483909e 100644
+--- a/apps/homepage/README.md
++++ b/apps/homepage/README.md
+@@ -40,7 +40,9 @@ npx nx run homepage:build-production
+ ```
+ 
+ The deployment package is generated in `dist/production/`, including the
+-required web server configuration and SEO assets.
++required web server configuration and SEO assets. The build copies
++`robots.txt` and the Google verification file from `public/`. The deployment
++scripts generate `.htaccess` and `sitemap.xml` directly in `dist/production/`.
+ 
+ Deployment is handled automatically by GitHub Actions via FTPS.
+ 
+diff --git a/apps/homepage/project.json b/apps/homepage/project.json
+index aa6ee49..ecf5d1e 100644
+--- a/apps/homepage/project.json
++++ b/apps/homepage/project.json
+@@ -120,21 +120,9 @@
+ 					{
+ 						"command": "node ./scripts/generate-htaccess.js"
+ 					},
+-					{
+-						"command": "shx cp -r libs/shared/config/src/lib/htaccess/.htaccess dist/production/"
+-					},
+ 					{
+ 						"command": "node ./scripts/generate-sitemap.js"
+ 					},
+-					{
+-						"command": "shx cp -r libs/shared/config/src/lib/sitemap/sitemap.xml dist/production/"
+-					},
+-					{
+-						"command": "shx cp -r libs/shared/config/src/lib/robots/robots.txt dist/production/"
+-					},
+-					{
+-						"command": "shx cp -r libs/shared/config/src/lib/config/google1fa4ec9361425ee2.html dist/production/"
+-					},
+ 					{
+ 						"command": "npm run foss"
+ 					}
+diff --git a/libs/shared/config/src/lib/config/google1fa4ec9361425ee2.html b/apps/homepage/public/google1fa4ec9361425ee2.html
+similarity index 100%
+rename from libs/shared/config/src/lib/config/google1fa4ec9361425ee2.html
+rename to apps/homepage/public/google1fa4ec9361425ee2.html
+diff --git a/libs/shared/config/src/lib/robots/robots.txt b/apps/homepage/public/robots.txt
+similarity index 100%
+rename from libs/shared/config/src/lib/robots/robots.txt
+rename to apps/homepage/public/robots.txt
+diff --git a/apps/homepage/src/app/app.config.ts b/apps/homepage/src/app/app.config.ts
+index 29c6c1a..2554e10 100644
+--- a/apps/homepage/src/app/app.config.ts
++++ b/apps/homepage/src/app/app.config.ts
+@@ -6,9 +6,8 @@
+ import { provideHttpClient, withXhr } from '@angular/common/http';
+ import { type ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+ import { provideRouter } from '@angular/router';
+-import { createTranslocoConfig } from '@application-platform/config';
+ import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
+-import { APP_ENVIRONMENT, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
++import { APP_ENVIRONMENT, createTranslocoConfig, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
+ import { provideTransloco } from '@jsverse/transloco';
+ import { provideFastSVG } from '@push-based/ngx-fast-svg';
+ 
+diff --git a/apps/starmap/src/app/app.config.ts b/apps/starmap/src/app/app.config.ts
+index b04cc31..f2eab17 100644
+--- a/apps/starmap/src/app/app.config.ts
++++ b/apps/starmap/src/app/app.config.ts
+@@ -6,8 +6,13 @@
+ import { provideHttpClient } from '@angular/common/http';
+ import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+ import { provideRouter } from '@angular/router';
+-import { createTranslocoConfig, FEATURE_TOGGLES } from '@application-platform/config';
+-import { BrowserFilePersistenceService, FILE_PERSISTENCE, TranslocoHttpLoader } from '@application-platform/shared-ui';
++import {
++	BrowserFilePersistenceService,
++	createTranslocoConfig,
++	FEATURE_TOGGLES,
++	FILE_PERSISTENCE,
++	TranslocoHttpLoader
++} from '@application-platform/shared-ui';
+ import { STAR_MAP_WORKSPACE } from '@application-platform/starmap-data-access';
+ import { provideTransloco } from '@jsverse/transloco';
+ import { provideFastSVG } from '@push-based/ngx-fast-svg';
+diff --git a/apps/stream-overlay-ui/src/app/app.config.ts b/apps/stream-overlay-ui/src/app/app.config.ts
+index dd326c5..f6e5ec2 100644
+--- a/apps/stream-overlay-ui/src/app/app.config.ts
++++ b/apps/stream-overlay-ui/src/app/app.config.ts
+@@ -6,9 +6,8 @@
+ import { provideHttpClient, withXhr } from '@angular/common/http';
+ import { type ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+ import { provideRouter } from '@angular/router';
+-import { createTranslocoConfig } from '@application-platform/config';
+ import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
+-import { APP_ENVIRONMENT, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
++import { APP_ENVIRONMENT, createTranslocoConfig, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
+ import { provideTransloco } from '@jsverse/transloco';
+ import { provideFastSVG } from '@push-based/ngx-fast-svg';
+ 
+diff --git a/apps/ui-storybook/.storybook/providers.ts b/apps/ui-storybook/.storybook/providers.ts
+index b46508a..0aedabf 100644
+--- a/apps/ui-storybook/.storybook/providers.ts
++++ b/apps/ui-storybook/.storybook/providers.ts
+@@ -6,9 +6,8 @@
+ import { provideHttpClient, withXhr } from '@angular/common/http';
+ import { type ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+ import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
+-import { createTranslocoConfig } from '@application-platform/config';
+ import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
+-import { APP_ENVIRONMENT, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
++import { APP_ENVIRONMENT, createTranslocoConfig, ScopedTranslationService, TranslocoHttpLoader } from '@application-platform/shared-ui';
+ import { provideTransloco } from '@jsverse/transloco';
+ import { provideFastSVG } from '@push-based/ngx-fast-svg';
+ 
+diff --git a/apps/z21-ui/src/app/app.config.ts b/apps/z21-ui/src/app/app.config.ts
+index 4483b67..1905c0c 100644
+--- a/apps/z21-ui/src/app/app.config.ts
++++ b/apps/z21-ui/src/app/app.config.ts
+@@ -6,8 +6,7 @@
+ import { provideHttpClient } from '@angular/common/http';
+ import { type ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+ import { provideRouter } from '@angular/router';
+-import { createTranslocoConfig } from '@application-platform/config';
+-import { TranslocoHttpLoader } from '@application-platform/shared-ui';
++import { createTranslocoConfig, TranslocoHttpLoader } from '@application-platform/shared-ui';
+ import { provideTransloco } from '@jsverse/transloco';
+ 
+ import { appRoutes } from './app.routes';
+diff --git a/libs/shared/config/README.md b/libs/shared/config/README.md
+deleted file mode 100644
+index 6aba39c..0000000
+--- a/libs/shared/config/README.md
++++ /dev/null
+@@ -1,49 +0,0 @@
+-# Shared Config
+-
+-Shared configuration utilities for internationalization
+-and application feature toggles.
+-
+-## Development
+-
+-```bash
+-npx nx test config
+-npx nx lint config
+-npx nx typecheck config
+-```
+-
+-## Public API
+-
+-Import from `@application-platform/config`.
+-
+-| Export                    | Purpose                                           |
+-| ------------------------- | ------------------------------------------------- |
+-| `createTranslocoConfig()` | Create the shared Transloco configuration         |
+-| `FeatureToggleService`    | Query enabled application features                |
+-| `FeatureToggles`          | Feature toggle configuration model                |
+-| `FEATURE_TOGGLES`         | Angular injection token for feature configuration |
+-
+-## Internationalization
+-
+-The default Transloco configuration supports English and German.
+-
+-- Default language: German.
+-- Automatic rendering updates on language changes.
+-- Production mode configured by the consuming application.
+-
+-## Feature Toggles
+-
+-Applications provide their feature configuration through
+-the `FEATURE_TOGGLES` injection token.
+-
+-```typescript
+-{
+-    provide: FEATURE_TOGGLES,
+-    useValue: {
+-        'starmap.renderer3d': true
+-    }
+-}
+-```
+-
+-Use `FeatureToggleService.isEnabled()` to query a feature.
+-
+-Features that are not explicitly configured are disabled by default.
+diff --git a/libs/shared/config/eslint.config.mjs b/libs/shared/config/eslint.config.mjs
+deleted file mode 100644
+index b8f4535..0000000
+--- a/libs/shared/config/eslint.config.mjs
++++ /dev/null
+@@ -1,14 +0,0 @@
+-/*
+- * Copyright (c) 2026. Frank-Peter Andrä
+- * All rights reserved.
+- */
+-
+-import nx from '@nx/eslint-plugin';
+-
+-import baseConfig from '../../../eslint.config.mjs';
+-
+-export default [
+-	...baseConfig,
+-	...nx.configs['flat/angular'],
+-	...nx.configs['flat/angular-template'],
+-];
+diff --git a/libs/shared/config/project.json b/libs/shared/config/project.json
+deleted file mode 100644
+index 52334b9..0000000
+--- a/libs/shared/config/project.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-	"name": "config",
+-	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+-	"sourceRoot": "libs/shared/config/src",
+-	"prefix": "lib",
+-	"projectType": "library",
+-	"tags": ["type:util", "scope:shared", "platform:agnostic"],
+-	"targets": {
+-		"test": {
+-			"options": {
+-				"cwd": ".",
+-				"command": "vitest --config libs/shared/config/vitest.config.mts"
+-			},
+-			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"]
+-		},
+-		"typecheck": {
+-			"executor": "nx:noop",
+-			"dependsOn": ["typecheck-lib", "typecheck-test"]
+-		},
+-		"typecheck-test": {
+-			"executor": "nx:run-commands",
+-			"options": {
+-				"command": "npx tsc -p {projectRoot}/tsconfig.spec.json --noEmit"
+-			}
+-		},
+-		"typecheck-lib": {
+-			"executor": "nx:run-commands",
+-			"options": {
+-				"command": "npx tsc -p {projectRoot}/tsconfig.lib.json --noEmit"
+-			}
+-		}
+-	}
+-}
+diff --git a/libs/shared/config/src/index.ts b/libs/shared/config/src/index.ts
+deleted file mode 100644
+index c7f65f7..0000000
+--- a/libs/shared/config/src/index.ts
++++ /dev/null
+@@ -1,9 +0,0 @@
+-/*
+- * Copyright (c) 2024-2026. Frank-Peter Andrä
+- * All rights reserved.
+- */
+-
+-export * from './lib/config/transloco/transloco.config';
+-export * from './lib/feature-toggle/feature-toggle.model';
+-export * from './lib/feature-toggle/feature-toggle.service';
+-export * from './lib/feature-toggle/feature-toggle.token';
+diff --git a/libs/shared/config/src/test-setup.ts b/libs/shared/config/src/test-setup.ts
+deleted file mode 100644
+index a7225e0..0000000
+--- a/libs/shared/config/src/test-setup.ts
++++ /dev/null
+@@ -1,16 +0,0 @@
+-/*
+- * Copyright (c) 2024-2026. Frank-Peter Andrä
+- * All rights reserved.
+- */
+-
+-import '@angular/compiler';
+-import type { TestModuleMetadata } from '@angular/core/testing';
+-import { setupTestingModule as sharedSetup } from '@application-platform/shared-testing';
+-import '@application-platform/shared-testing/analog';
+-
+-/**
+- * Sets up the shared Angular test environment for this library.
+- */
+-export function setupTestingModule({ imports = [], providers = [], declarations }: TestModuleMetadata): Promise<void> {
+-	return sharedSetup({ imports, providers, declarations });
+-}
+diff --git a/libs/shared/config/tsconfig.json b/libs/shared/config/tsconfig.json
+deleted file mode 100644
+index 8cfbd08..0000000
+--- a/libs/shared/config/tsconfig.json
++++ /dev/null
+@@ -1,19 +0,0 @@
+-{
+-	"extends": "../../../tsconfig.base.json",
+-	"compilerOptions": {
+-		"noImplicitOverride": true,
+-		"noPropertyAccessFromIndexSignature": true,
+-		"noImplicitReturns": true,
+-		"noFallthroughCasesInSwitch": true,
+-		"moduleResolution": "bundler",
+-		"allowJs": true,
+-		"ignoreDeprecations": "6.0"
+-	},
+-	"files": [],
+-	"include": ["**/*.ts", "**/*.mjs", "**/*.js", "eslint.config.mjs"],
+-	"references": [
+-		{
+-			"path": "./tsconfig.lib.json"
+-		}
+-	]
+-}
+diff --git a/libs/shared/config/tsconfig.lib.json b/libs/shared/config/tsconfig.lib.json
+deleted file mode 100644
+index 095dd0e..0000000
+--- a/libs/shared/config/tsconfig.lib.json
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{
+-	"extends": "./tsconfig.json",
+-	"compilerOptions": {
+-		"outDir": "../../../dist/out-tsc",
+-		"declaration": false,
+-		"declarationMap": false,
+-		"inlineSources": true,
+-		"types": []
+-	},
+-	"exclude": ["src/**/*.spec.ts", "src/test-setup.ts", "vitest.config.mts", "src/**/*.test.ts", "src/**/*.stories.ts"],
+-	"include": ["src/**/*.ts"]
+-}
+diff --git a/libs/shared/config/tsconfig.spec.json b/libs/shared/config/tsconfig.spec.json
+deleted file mode 100644
+index c48edd9..0000000
+--- a/libs/shared/config/tsconfig.spec.json
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{
+-	"extends": "./tsconfig.json",
+-	"compilerOptions": {
+-		"outDir": "../../../dist/out-tsc",
+-		"types": ["vitest/globals", "vitest/importMeta", "vite/client", "node", "vitest"],
+-		"moduleResolution": "bundler",
+-		"isolatedModules": true
+-	},
+-	"files": ["src/test-setup.ts"],
+-	"include": ["../../../global.d.ts", "src/**/*.spec.ts", "src/**/*.test.ts", "src/**/*.d.ts"],
+-	"angularCompilerOptions": { "strictTemplates": false }
+-}
+diff --git a/libs/shared/config/vitest.config.mts b/libs/shared/config/vitest.config.mts
+deleted file mode 100644
+index dad2b51..0000000
+--- a/libs/shared/config/vitest.config.mts
++++ /dev/null
+@@ -1,19 +0,0 @@
+-/*
+- * Copyright (c) 2026. Frank-Peter Andrä
+- * All rights reserved.
+- */
+-
+-import { resolve } from 'node:path';
+-
+-import angular from '@analogjs/vite-plugin-angular';
+-import { mergeConfig } from 'vitest/config';
+-
+-import { unitProject } from '../../../vitest.project';
+-
+-export default mergeConfig(unitProject(import.meta.dirname), {
+-	plugins: [angular()],
+-	test: {
+-		environment: 'jsdom',
+-		setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '../../../vitest.setup.ts')]
+-	}
+-});
+diff --git a/libs/shared/shared-ui/README.md b/libs/shared/shared-ui/README.md
+index 2f77c2d..b1ef721 100644
+--- a/libs/shared/shared-ui/README.md
++++ b/libs/shared/shared-ui/README.md
+@@ -28,6 +28,12 @@ Import from `@application-platform/shared-ui`.
+ | `EnvGuard`             | Environment-dependent route access  |
+ | `NetworkStatusService` | Browser network status              |
+ 
++### Feature toggles
++
++Provide a `FEATURE_TOGGLES` value of type `FeatureToggles` in the application.
++`FeatureToggleService.isEnabled()` returns `false` for unconfigured features,
++including when no value is provided.
++
+ ### Logging
+ 
+ | Export          | Purpose                        |
+@@ -56,6 +62,9 @@ Import from `@application-platform/shared-ui`.
+ | `TranslocoHttpLoader`      | HTTP-based translation loading |
+ | `Scopes`                   | Available translation scopes   |
+ 
++Use `createTranslocoConfig(production)` for German and English translations.
++German is the default language.
++
+ ## Dependencies
+ 
+ - [Interfaces](../interfaces) – shared translation contracts.
+@@ -73,6 +82,5 @@ Asset URLs are resolved relative to the document base URI.
+ 
+ ## Related Libraries
+ 
+-- [Config](../config)
+ - [UI Theme](../ui-theme)
+ - [Testing](../testing)
+diff --git a/libs/shared/shared-ui/src/index.ts b/libs/shared/shared-ui/src/index.ts
+index d320083..82dedbf 100644
+--- a/libs/shared/shared-ui/src/index.ts
++++ b/libs/shared/shared-ui/src/index.ts
+@@ -5,6 +5,10 @@
+ 
+ export * from './lib/components/base/base.component';
+ export * from './lib/config/app-environment';
++export * from './lib/config/transloco/transloco.config';
++export * from './lib/feature-toggle/feature-toggle.model';
++export * from './lib/feature-toggle/feature-toggle.service';
++export * from './lib/feature-toggle/feature-toggle.token';
+ export * from './lib/guards/env.guard';
+ export * from './lib/services/browser-file/browser-file.service';
+ export * from './lib/services/file-persistence/browser-file-persistence.service';
+diff --git a/libs/shared/config/src/lib/config/transloco/transloco.config.spec.ts b/libs/shared/shared-ui/src/lib/config/transloco/transloco.config.spec.ts
+similarity index 100%
+rename from libs/shared/config/src/lib/config/transloco/transloco.config.spec.ts
+rename to libs/shared/shared-ui/src/lib/config/transloco/transloco.config.spec.ts
+diff --git a/libs/shared/config/src/lib/config/transloco/transloco.config.ts b/libs/shared/shared-ui/src/lib/config/transloco/transloco.config.ts
+similarity index 100%
+rename from libs/shared/config/src/lib/config/transloco/transloco.config.ts
+rename to libs/shared/shared-ui/src/lib/config/transloco/transloco.config.ts
+diff --git a/libs/shared/config/src/lib/feature-toggle/feature-toggle.model.ts b/libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.model.ts
+similarity index 100%
+rename from libs/shared/config/src/lib/feature-toggle/feature-toggle.model.ts
+rename to libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.model.ts
+diff --git a/libs/shared/config/src/lib/feature-toggle/feature-toggle.service.spec.ts b/libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.service.spec.ts
+similarity index 100%
+rename from libs/shared/config/src/lib/feature-toggle/feature-toggle.service.spec.ts
+rename to libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.service.spec.ts
+diff --git a/libs/shared/config/src/lib/feature-toggle/feature-toggle.service.ts b/libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.service.ts
+similarity index 100%
+rename from libs/shared/config/src/lib/feature-toggle/feature-toggle.service.ts
+rename to libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.service.ts
+diff --git a/libs/shared/config/src/lib/feature-toggle/feature-toggle.token.ts b/libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.token.ts
+similarity index 100%
+rename from libs/shared/config/src/lib/feature-toggle/feature-toggle.token.ts
+rename to libs/shared/shared-ui/src/lib/feature-toggle/feature-toggle.token.ts
+diff --git a/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.spec.ts b/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.spec.ts
+index a33f14f..ca7e632 100644
+--- a/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.spec.ts
++++ b/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.spec.ts
+@@ -4,8 +4,7 @@
+  */
+ 
+ import { type ComponentFixture, TestBed } from '@angular/core/testing';
+-import { FEATURE_TOGGLES } from '@application-platform/config';
+-import { BrowserFilePersistenceService, BrowserFileService, FILE_PERSISTENCE } from '@application-platform/shared-ui';
++import { BrowserFilePersistenceService, BrowserFileService, FEATURE_TOGGLES, FILE_PERSISTENCE } from '@application-platform/shared-ui';
+ import { IconDefinition } from '@application-platform/shared-ui-theme';
+ import { StarMapStore } from '@application-platform/starmap-data-access';
+ import type { StarMap } from '@application-platform/starmap-domain';
+diff --git a/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.ts b/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.ts
+index bf8347e..0682cba 100644
+--- a/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.ts
++++ b/libs/starmap/editor/src/lib/starmap-editor/starmap-editor.component.ts
+@@ -5,8 +5,7 @@
+ 
+ import { NgClass } from '@angular/common';
+ import { Component, computed, inject, signal, viewChild } from '@angular/core';
+-import { FeatureToggleService } from '@application-platform/config';
+-import { FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
++import { FeatureToggleService, FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
+ import {
+ 	ButtonBarComponent,
+ 	ButtonColorDefinition,
+diff --git a/scripts/generate-htaccess.js b/scripts/generate-htaccess.js
+index ad0bf3e..f7908b6 100644
+--- a/scripts/generate-htaccess.js
++++ b/scripts/generate-htaccess.js
+@@ -118,6 +118,6 @@ RewriteRule ^ /index.html [R=404,L]
+ ErrorDocument 404 /index.html
+ `;
+ 
+-fs.mkdirSync('./libs/shared/config/src/lib/htaccess', { recursive: true });
+-fs.writeFileSync('./libs/shared/config/src/lib/htaccess/.htaccess', htaccessContent);
++fs.mkdirSync('./dist/production', { recursive: true });
++fs.writeFileSync('./dist/production/.htaccess', htaccessContent);
+ console.log('.htaccess file has been updated.');
+diff --git a/scripts/generate-sitemap.js b/scripts/generate-sitemap.js
+index 601b696..d073192 100644
+--- a/scripts/generate-sitemap.js
++++ b/scripts/generate-sitemap.js
+@@ -50,6 +50,6 @@ routes.forEach((route) => {
+ 
+ sitemapContent += `</urlset>`;
+ 
+-fs.mkdirSync('./libs/shared/config/src/lib/sitemap', { recursive: true });
+-fs.writeFileSync('./libs/shared/config/src/lib/sitemap/sitemap.xml', sitemapContent.trim());
++fs.mkdirSync('./dist/production', { recursive: true });
++fs.writeFileSync('./dist/production/sitemap.xml', sitemapContent.trim());
+ console.log('sitemap.xml has been generated.');
+diff --git a/tsconfig.base.json b/tsconfig.base.json
+index fa0e098..0b14b47 100644
+--- a/tsconfig.base.json
++++ b/tsconfig.base.json
+@@ -21,7 +21,6 @@
+ 		"baseUrl": ".",
+ 		"ignoreDeprecations": "6.0",
+ 		"paths": {
+-			"@application-platform/config": ["libs/shared/config/src/index.ts"],
+ 			"@application-platform/homepage-colour-rack": ["libs/homepage/colour-rack/src/index.ts"],
+ 			"@application-platform/homepage-feature": ["libs/homepage/feature/src/index.ts"],
+ 			"@application-platform/interfaces": ["libs/shared/interfaces/src/index.ts"],

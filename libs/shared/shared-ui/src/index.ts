@@ -5,6 +5,10 @@
 
 export * from './lib/components/base/base.component';
 export * from './lib/config/app-environment';
+export * from './lib/config/transloco/transloco.config';
+export * from './lib/feature-toggle/feature-toggle.model';
+export * from './lib/feature-toggle/feature-toggle.service';
+export * from './lib/feature-toggle/feature-toggle.token';
 export * from './lib/guards/env.guard';
 export * from './lib/services/browser-file/browser-file.service';
 export * from './lib/services/file-persistence/browser-file-persistence.service';
