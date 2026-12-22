@@ -4,7 +4,7 @@
  */
 
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Logger } from '@application-platform/shared-ui';
+import { Logger } from '@application-platform/shared-angular';
 import {
 	MessageValidator,
 	Z21CommandName,

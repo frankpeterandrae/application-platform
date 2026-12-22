@@ -4,7 +4,7 @@
  */
 
 import { Component, inject } from '@angular/core';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { StreamStateService, WebSocketService } from '@application-platform/stream-overlay-data-access';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 

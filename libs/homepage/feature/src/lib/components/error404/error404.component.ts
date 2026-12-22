@@ -5,7 +5,7 @@
 
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
+import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-angular';
 import { ButtonColorDefinition, ButtonComponent, CardComponent } from '@application-platform/shared-ui-theme';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 

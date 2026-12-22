@@ -4,7 +4,7 @@
  */
 
 import { Injectable } from '@angular/core';
-import { FileOpenOptions, FilePersistence, FileSaveOptions } from '@application-platform/shared-ui';
+import { FileOpenOptions, FilePersistence, FileSaveOptions } from '@application-platform/shared-angular';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { readTextFile, writeTextFile } from '@tauri-apps/plugin-fs';
 

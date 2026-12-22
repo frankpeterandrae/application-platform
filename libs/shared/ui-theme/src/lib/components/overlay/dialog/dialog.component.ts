@@ -6,7 +6,7 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { Component, inject, input } from '@angular/core';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { ButtonColorDefinition, IconDefinition } from '../../../enums';

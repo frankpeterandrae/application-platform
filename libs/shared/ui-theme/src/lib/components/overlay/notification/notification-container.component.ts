@@ -4,7 +4,7 @@
  */
 
 import { Component, computed, inject, OnDestroy } from '@angular/core';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../../i18n/i18n';

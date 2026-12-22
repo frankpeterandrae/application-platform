@@ -4,7 +4,7 @@
  */
 
 import type { Routes } from '@angular/router';
-import { EnvGuard } from '@application-platform/shared-ui';
+import { EnvGuard } from '@application-platform/shared-angular';
 
 import { environment } from '../environments/environment';
 

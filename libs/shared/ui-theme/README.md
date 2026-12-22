@@ -56,7 +56,7 @@ The complete public API is available in
 
 ## Dependencies
 
-- [Shared UI](../shared-ui) – shared Angular infrastructure.
+- [Shared Angular](../angular) – shared Angular infrastructure.
 - [Paint](../paint) – paint models and color groups.
 
 ## Themes

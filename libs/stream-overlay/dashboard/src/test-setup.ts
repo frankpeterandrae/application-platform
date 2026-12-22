@@ -7,9 +7,9 @@
 import '@angular/compiler';
 import { signal } from '@angular/core';
 import { TestBed, type TestModuleMetadata } from '@angular/core/testing';
+import { Scopes } from '@application-platform/shared-angular';
 import { setupTestingModule as sharedSetup } from '@application-platform/shared-testing';
 import '@application-platform/shared-testing/analog';
-import { Scopes } from '@application-platform/shared-ui';
 import { NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';

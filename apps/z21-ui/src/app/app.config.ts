@@ -6,7 +6,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { type ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { createTranslocoConfig, TranslocoHttpLoader } from '@application-platform/shared-ui';
+import { createTranslocoConfig, TranslocoHttpLoader } from '@application-platform/shared-angular';
 import { provideTransloco } from '@jsverse/transloco';
 
 import { appRoutes } from './app.routes';

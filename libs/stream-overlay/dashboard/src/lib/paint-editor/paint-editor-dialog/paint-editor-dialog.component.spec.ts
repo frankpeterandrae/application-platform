@@ -5,8 +5,8 @@
 
 import { OverlayRef } from '@angular/cdk/overlay';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { Scopes } from '@application-platform/shared-angular';
 import type { Paint } from '@application-platform/shared-paint';
-import { Scopes } from '@application-platform/shared-ui';
 import {
 	DIALOG_DATA,
 	DialogComponent,

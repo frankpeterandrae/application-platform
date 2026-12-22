@@ -6,8 +6,8 @@
 import { signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
+import { Scopes } from '@application-platform/shared-angular';
 import type { Paint, PaintId } from '@application-platform/shared-paint';
-import { Scopes } from '@application-platform/shared-ui';
 import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared-ui-theme';
 import { NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';

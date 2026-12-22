@@ -7,8 +7,8 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
+import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-angular';
 import { PaintColorGroup } from '@application-platform/shared-paint';
-import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,

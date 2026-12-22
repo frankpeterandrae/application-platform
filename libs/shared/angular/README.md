@@ -1,4 +1,4 @@
-# Shared UI
+# Shared Angular
 
 Shared Angular infrastructure providing application configuration,
 logging, internationalization, file operations and browser services.
@@ -9,14 +9,14 @@ Visual components and application themes are provided by
 ## Development
 
 ```bash
-npx nx test shared-ui
-npx nx lint shared-ui
-npx nx typecheck shared-ui
+npx nx test shared-angular
+npx nx lint shared-angular
+npx nx typecheck shared-angular
 ```
 
 ## Public API
 
-Import from `@application-platform/shared-ui`.
+Import from `@application-platform/shared-angular`.
 
 ### Application Infrastructure
 

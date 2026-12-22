@@ -8,8 +8,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, effect, inject, Injector, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { NfcLearningTagDetection } from '@application-platform/paint-protocol';
+import { Scopes } from '@application-platform/shared-angular';
 import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
-import { Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,

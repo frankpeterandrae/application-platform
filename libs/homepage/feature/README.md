@@ -24,7 +24,7 @@ Import from `@application-platform/homepage-feature.`
 
 ## Dependencies
 
-- Shared UI – shared Angular utilities.
+- Shared Angular – shared Angular utilities.
 - UI Theme – shared UI components and icons.
 
 ## Configuration

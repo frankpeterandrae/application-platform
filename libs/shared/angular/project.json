@@ -1,17 +1,17 @@
 {
-	"name": "shared-ui",
+	"name": "shared-angular",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
-	"sourceRoot": "libs/shared/shared-ui/src",
+	"sourceRoot": "libs/shared/angular/src",
 	"prefix": "shared-angular",
 	"projectType": "library",
 	"tags": ["type:util", "scope:shared", "platform:browser"],
 	"targets": {
 		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
-				"command": "vitest --config libs/shared/shared-ui/vitest.config.mts"
-			},
-			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"]
+				"command": "vitest --config libs/shared/angular/vitest.config.mts"
+			}
 		},
 		"typecheck": {
 			"executor": "nx:noop",

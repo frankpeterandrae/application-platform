@@ -4,7 +4,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
-import { Logger } from '@application-platform/shared-ui';
+import { Logger } from '@application-platform/shared-angular';
 import {
 	MessageValidator,
 	Z21CommandName,

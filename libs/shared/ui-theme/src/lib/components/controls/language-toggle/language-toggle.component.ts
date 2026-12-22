@@ -5,7 +5,7 @@
 
 import { Component, computed, inject } from '@angular/core';
 import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
-import { Scopes } from '@application-platform/shared-ui';
+import { Scopes } from '@application-platform/shared-angular';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 

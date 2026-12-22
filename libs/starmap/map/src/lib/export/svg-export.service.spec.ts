@@ -4,7 +4,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
-import { FILE_PERSISTENCE } from '@application-platform/shared-ui';
+import { FILE_PERSISTENCE } from '@application-platform/shared-angular';
 import { vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';

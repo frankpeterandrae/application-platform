@@ -12,7 +12,7 @@ import {
 	FEATURE_TOGGLES,
 	FILE_PERSISTENCE,
 	TranslocoHttpLoader
-} from '@application-platform/shared-ui';
+} from '@application-platform/shared-angular';
 import { STAR_MAP_WORKSPACE } from '@application-platform/starmap-data-access';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideFastSVG } from '@push-based/ngx-fast-svg';

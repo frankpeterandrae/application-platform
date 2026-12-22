@@ -5,7 +5,7 @@
 
 import { Component, effect, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
+import { BaseComponent, LOGGER_SOURCE, Scopes } from '@application-platform/shared-angular';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../../i18n/i18n';

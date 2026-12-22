@@ -8,8 +8,8 @@ import { OverlayRef } from '@angular/cdk/overlay';
 import { Component, computed, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Scopes } from '@application-platform/shared-angular';
 import { type Paint, type PaintColorGroup, paintColorGroups, type PaintId } from '@application-platform/shared-paint';
-import { Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,

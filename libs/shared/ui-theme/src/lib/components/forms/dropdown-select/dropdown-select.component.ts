@@ -4,7 +4,7 @@
  */
 
 import { Component, computed, ElementRef, HostListener, inject, input, model, output, signal, viewChild } from '@angular/core';
-import { Logger } from '@application-platform/shared-ui';
+import { Logger } from '@application-platform/shared-angular';
 
 import { IconDefinition } from '../../../enums';
 import { ButtonComponent } from '../../actions/button/button.component';

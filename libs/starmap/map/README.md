@@ -29,7 +29,7 @@ Import from `@application-platform/starmap-map`.
 ## Dependencies
 
 - [Data Access](../data-access) – active map and system selection.
-- [Shared UI](../../shared/shared-ui) – shared Angular utilities.
+- [Shared Angular](../../shared/angular) – shared Angular utilities.
 
 ## Features
 
