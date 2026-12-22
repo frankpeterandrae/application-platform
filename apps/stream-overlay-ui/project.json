@@ -4,7 +4,7 @@
 	"projectType": "application",
 	"prefix": "stream",
 	"sourceRoot": "apps/stream-overlay-ui/src",
-	"tags": ["platform:browser", "scope:stream", "type:ui-app", "release:app"],
+	"tags": ["platform:browser", "scope:stream-suite", "type:ui-app", "release:app"],
 	"implicitDependencies": ["shared-ui-theme"],
 	"metadata": {
 		"assets": [
@@ -82,17 +82,17 @@
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",
+			"readyWhen": {
+				"signal": true
+			},
+			"dependsOn": ["build"],
 			"options": {
 				"buildTarget": "stream-overlay-ui:build",
 				"port": 4220,
 				"staticFilePath": "dist/apps/stream-overlay-ui/browser",
 				"spa": true,
 				"host": "127.0.0.1"
-			},
-			"readyWhen": {
-				"signal": true
-			},
-			"dependsOn": ["build"]
+			}
 		},
 		"stylelint": {
 			"executor": "nx-stylelint:lint"

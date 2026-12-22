@@ -195,7 +195,7 @@ const meta: Meta<SidebarStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { SidebarComponent, type MenuItem } from '@application-platform/shared/ui-theme';
+import { SidebarComponent, type MenuItem } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Displays a flat vertical list of navigation links and action buttons.

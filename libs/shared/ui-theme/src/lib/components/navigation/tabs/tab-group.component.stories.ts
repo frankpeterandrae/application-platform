@@ -129,7 +129,7 @@ const meta: Meta<TabsStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { TabGroupComponent, TabComponent } from '@application-platform/shared/ui-theme';
+import { TabGroupComponent, TabComponent } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Manages projected tabs and their active state. Import both components.

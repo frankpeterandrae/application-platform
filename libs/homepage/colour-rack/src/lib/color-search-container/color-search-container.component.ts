@@ -7,7 +7,8 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
-import { PaintColorGroup } from '@application-platform/paint';
+import { PaintColorGroup } from '@application-platform/shared-paint';
+import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,
@@ -15,8 +16,7 @@ import {
 	InputComponent,
 	PaginationComponent,
 	SelectComponent
-} from '@application-platform/shared/ui-theme';
-import { LOGGER_SOURCE, Scopes } from '@application-platform/shared-ui';
+} from '@application-platform/shared-ui-theme';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
 

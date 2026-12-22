@@ -179,7 +179,7 @@ const meta: Meta<TopNavbarStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { TopNavbarComponent, LanguageToggleComponent, type MenuItem } from '@application-platform/shared/ui-theme';
+import { TopNavbarComponent, LanguageToggleComponent, type MenuItem } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Displays horizontal route navigation and dropdown menus with projected controls.

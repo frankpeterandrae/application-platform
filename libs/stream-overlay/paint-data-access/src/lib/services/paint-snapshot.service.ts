@@ -2,7 +2,7 @@
  * Copyright (c) 2026. Frank-Peter Andrä
  * All rights reserved.
  */
-import { type Db, DatabaseSnapshotExport } from '@application-platform/data-db';
+import { type Db, DatabaseSnapshotExport } from '@application-platform/shared-data-db';
 import { type OnApplicationShutdown, Logger } from '@nestjs/common';
 
 import { paintSnapshotConfig } from './paint-snapshot.config';

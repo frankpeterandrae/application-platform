@@ -3,7 +3,8 @@
  * All rights reserved.
  */
 
-import type { LocoManager, LocoState } from '@application-platform/domain';
+import type { LocoManager, LocoState } from '@application-platform/z21-suite-domain';
+import { LocoFunctionSwitchType, type Z21CommandService } from '@application-platform/z21-suite-integration';
 import {
 	Z21CommandName,
 	Z21ServerMessageName,
@@ -17,9 +18,8 @@ import {
 	type ServerToClient,
 	type TrackPowerSet,
 	type TurnoutSet
-} from '@application-platform/protocol';
-import { LocoFunctionSwitchType, type Z21CommandService } from '@application-platform/z21';
-import { TurnoutState, type Direction } from '@application-platform/z21-shared';
+} from '@application-platform/z21-suite-protocol';
+import { TurnoutState, type Direction } from '@application-platform/z21-suite-shared';
 import type { WebSocket as WsWebSocket } from 'ws';
 
 import type { CvProgrammingService } from '../services/cv-programming-service';

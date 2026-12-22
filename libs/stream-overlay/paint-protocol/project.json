@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/stream-overlay/paint-protocol/src",
 	"projectType": "library",
-	"tags": ["platform:agnostic", "scope:stream", "type:protocol"],
+	"tags": ["platform:agnostic", "scope:stream-suite", "type:protocol"],
 	"targets": {
 		"test": {
 			"options": {

@@ -6,21 +6,21 @@ translation mocks and reusable testing utilities.
 ## Development
 
 ```bash
-npx nx lint testing
-npx nx typecheck testing
+npx nx lint shared-testing
+npx nx typecheck shared-testing
 ```
 
 ## Public API
 
-Import from `@application-platform/testing`.
+Import from `@application-platform/shared-testing`.
 
 ### Test Setup
 
-| Export                       | Purpose                                         |
-| ---------------------------- | ----------------------------------------------- |
-| `sharedSetupTestingModule()` | Configure and compile an Angular testing module |
-| `setupTestingModule()`       | Convenience wrapper for shared test setup       |
-| `TestingModuleMetadata`      | Extended Angular testing configuration          |
+| Export                        | Purpose                                         |
+| ----------------------------- | ----------------------------------------------- |
+| `sharedSetupTestingModule()`  | Configure and compile an Angular testing module |
+| `setupTestingModule()`        | Convenience wrapper for shared test setup       |
+| `SharedTestingModuleMetadata` | Extended Angular testing configuration          |
 
 ### Mocking
 
@@ -36,13 +36,13 @@ Import from `@application-platform/testing`.
 
 ## Analog Test Environment
 
-The additional entry point `@application-platform/testing/analog`
+The additional entry point `@application-platform/shared-testing/analog`
 initializes the Angular browser testing environment.
 
 Import it from the project's test setup file.
 
 ```typescript
-import '@application-platform/testing/analog';
+import '@application-platform/shared-testing/analog';
 ```
 
 ## Test Configuration

@@ -14,22 +14,22 @@ shared components.
 
 ## Available themes
 
-| Application | Theme | Theme identifier |
-| --- | --- | --- |
-| Homepage | Slate & Teal | `homepage` |
-| Z21 | Carbon & Crimson | `z21` |
-| Stream-App | Carbon & Violet | `stream-overlay` |
-| Starmap | Graphite & Copper | `starmap` |
+| Application | Theme             | Theme identifier |
+| ----------- | ----------------- | ---------------- |
+| Homepage    | Slate & Teal      | `homepage`       |
+| Z21         | Carbon & Crimson  | `z21`            |
+| Stream-App  | Carbon & Violet   | `stream-overlay` |
+| Starmap     | Graphite & Copper | `starmap`        |
 
 ## Color schemes
 
 Each application theme supports three color scheme settings.
 
-| Setting | Description |
-| --- | --- |
-| System | Follows the operating system preference |
-| Light | Explicitly selects the light color scheme |
-| Dark | Explicitly selects the dark color scheme |
+| Setting | Description                               |
+| ------- | ----------------------------------------- |
+| System  | Follows the operating system preference   |
+| Light   | Explicitly selects the light color scheme |
+| Dark    | Explicitly selects the dark color scheme  |
 
 The application theme and color scheme can be selected
 independently.
@@ -49,9 +49,9 @@ than its actual value.
 
 ```css
 .example {
-    color: var(--fpa-text);
-    background-color: var(--fpa-raised);
-    border: 1px solid var(--fpa-border);
+	color: var(--fpa-text);
+	background-color: var(--fpa-raised);
+	border: 1px solid var(--fpa-border);
 }
 ```
 
@@ -60,14 +60,14 @@ and color scheme.
 
 ### Semantic colors
 
-| Token | Purpose |
-| --- | --- |
-| `--fpa-primary` | Primary actions and emphasis |
-| `--fpa-info` | Informational states |
-| `--fpa-success` | Successful operations |
-| `--fpa-warning` | Warning states |
-| `--fpa-danger` | Error and destructive states |
-| `--fpa-disabled` | Disabled states |
+| Token            | Purpose                      |
+| ---------------- | ---------------------------- |
+| `--fpa-primary`  | Primary actions and emphasis |
+| `--fpa-info`     | Informational states         |
+| `--fpa-success`  | Successful operations        |
+| `--fpa-warning`  | Warning states               |
+| `--fpa-danger`   | Error and destructive states |
+| `--fpa-disabled` | Disabled states              |
 
 Use the semantic token that matches the meaning of the
 component or its current state.
@@ -81,8 +81,8 @@ Avoid hardcoded colors in shared components:
 ```css
 /* Avoid */
 .example {
-    color: #ffffff;
-    background-color: #168a8a;
+	color: #ffffff;
+	background-color: #168a8a;
 }
 ```
 
@@ -91,8 +91,8 @@ Use semantic theme tokens instead:
 ```css
 /* Preferred */
 .example {
-    color: var(--fpa-on-accent);
-    background-color: var(--fpa-primary);
+	color: var(--fpa-on-accent);
+	background-color: var(--fpa-primary);
 }
 ```
 
@@ -104,11 +104,11 @@ Storybook applies explicit color scheme selections through
 the data-theme-mode attribute on the document root.
 
 ```html
-<html data-theme-mode="light">
+<html data-theme-mode="light"></html>
 ```
 
 ```html
-<html data-theme-mode="dark">
+<html data-theme-mode="dark"></html>
 ```
 
 When the System setting is selected, the explicit attribute
@@ -143,12 +143,12 @@ The application theme definitions are maintained in:
 
 `libs/shared/ui-theme/src/lib/theme/themes/`
 
-| Application | Stylesheet |
-| --- | --- |
-| Homepage | `homepage-theme.scss` |
-| Z21 | `z21-theme.scss` |
-| Stream-App | `stream-overlay.scss` |
-| Starmap | `starmap-theme.scss` |
+| Application | Stylesheet            |
+| ----------- | --------------------- |
+| Homepage    | `homepage-theme.scss` |
+| Z21         | `z21-theme.scss`      |
+| Stream-App  | `stream-overlay.scss` |
+| Starmap     | `starmap-theme.scss`  |
 
 These stylesheets are the source of truth for application
 theme definitions.

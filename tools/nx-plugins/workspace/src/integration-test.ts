@@ -5,15 +5,14 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const projects = ['shared-telemetry', 'z21-locomotive', 'control-ui'];
+const projects = ['shared-telemetry', 'z21-suite-locomotive', 'control-ui'];
 
 /** Exercises the installed Nx CLI against a disposable copy of the workspace conventions. */
 class GeneratorIntegrationTest {
-	private readonly root = mkdtempSync(join(tmpdir(), 'nx-generators-'));
+	private readonly root = this.createFixtureRoot();
 	private readonly env = {
 		...process.env,
 		NX_WORKSPACE_ROOT_PATH: this.root,
@@ -25,7 +24,7 @@ class GeneratorIntegrationTest {
 		NX_WORKSPACE_DATA_DIRECTORY: join(this.root, '.nx/workspace-data')
 	};
 
-	/** Keeps all generated projects and their Git metadata outside the source checkout. */
+	/** Isolates generated projects and their Git metadata in a disposable workspace. */
 	public run(): void {
 		try {
 			this.prepare();
@@ -101,7 +100,7 @@ class GeneratorIntegrationTest {
 	private generate(): void {
 		this.nx([
 			'g',
-			'@application-platform/workspace:typescript-library',
+			'@application-platform/workspace-nx-plugin:typescript-library',
 			'telemetry',
 			'--scope=shared',
 			'--type=domain',
@@ -109,14 +108,21 @@ class GeneratorIntegrationTest {
 		]);
 		this.nx([
 			'g',
-			'@application-platform/workspace:angular-library',
+			'@application-platform/workspace-nx-plugin:angular-library',
 			'locomotive',
-			'--scope=z21',
+			'--scope=z21-suite',
 			'--type=feature',
 			'--prefix=z21',
 			'--assets'
 		]);
-		this.nx(['g', '@application-platform/workspace:angular-application', 'control-ui', '--scope=z21', '--prefix=z21', '--port=4280']);
+		this.nx([
+			'g',
+			'@application-platform/workspace-nx-plugin:angular-application',
+			'control-ui',
+			'--scope=z21-suite',
+			'--prefix=z21',
+			'--port=4280'
+		]);
 	}
 
 	private verify(): void {
@@ -137,15 +143,22 @@ class GeneratorIntegrationTest {
 		assert.match(original, emptyRoutes);
 		writeFileSync(
 			routes,
-			"import { Z21Locomotive } from '@application-platform/z21-locomotive';\n" +
-				original.replace(emptyRoutes, "export const appRoutes: Routes = [{ path: '', component: Z21Locomotive }]")
+			"import { Z21SuiteLocomotive } from '@application-platform/z21-suite-locomotive';\n" +
+				original.replace(emptyRoutes, "export const appRoutes: Routes = [{ path: '', component: Z21SuiteLocomotive }]")
 		);
 		const probe = 'generator integration test';
 		writeFileSync(join(this.root, 'libs/z21-suite/locomotive/src/assets/probe.txt'), probe);
-		this.nx(['build', 'control-ui', '--configuration=production', '--skip-nx-cache']);
+		this.nx(['build', 'control-ui', '--configuration=production', '--skip-nx-cache', '--output-style=static']);
 		const browser = join(this.root, 'dist/apps/control-ui/browser');
-		assert.equal(readFileSync(join(browser, 'assets/z21-locomotive/probe.txt'), 'utf8'), probe);
+		assert.equal(readFileSync(join(browser, 'assets/z21-suite-locomotive/probe.txt'), 'utf8'), probe);
 		assert.equal(JSON.parse(readFileSync(join(browser, 'version.json'), 'utf8')).app, 'control-ui');
+	}
+
+	private createFixtureRoot(): string {
+		// Nx normalizes template paths without drive letters, so keep the fixture on the workspace drive.
+		const directory = resolve('tmp');
+		mkdirSync(directory, { recursive: true });
+		return mkdtempSync(join(directory, 'nx-generators-'));
 	}
 }
 

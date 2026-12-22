@@ -74,7 +74,7 @@ const meta: Meta<ButtonBarComponent> = {
 ## Import
 
 \`\`\`typescript
-import { ButtonBarComponent, ButtonColorDefinition, type ButtonConfigModel } from '@application-platform/shared/ui-theme';
+import { ButtonBarComponent, ButtonColorDefinition, type ButtonConfigModel } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add the component to the imports of your Angular component.

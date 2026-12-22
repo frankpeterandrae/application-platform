@@ -145,7 +145,7 @@ const meta: Meta<SelectStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { SelectComponent, type SelectOption, type SelectValue } from '@application-platform/shared/ui-theme';
+import { SelectComponent, type SelectOption, type SelectValue } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add the component to the imports of your Angular component.

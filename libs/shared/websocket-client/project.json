@@ -1,16 +1,16 @@
 {
-	"name": "websocket-client",
+	"name": "shared-websocket-client",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/shared/websocket-client/src",
 	"projectType": "library",
 	"tags": ["type:util", "scope:shared", "platform:agnostic"],
 	"targets": {
 		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
 				"command": "vitest --config libs/shared/websocket-client/vitest.config.mts"
-			},
-			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"]
+			}
 		},
 		"typecheck": {
 			"executor": "nx:noop",

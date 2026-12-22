@@ -70,6 +70,7 @@
 			"readyWhen": {
 				"signal": true
 			},
+			"dependsOn": ["version-metadata"],
 			"options": {
 				"host": "127.0.0.1",
 				"port": 4230
@@ -81,23 +82,22 @@
 				"development": {
 					"buildTarget": "starmap:build:development"
 				}
-			},
-			"dependsOn": ["version-metadata"]
+			}
 		},
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",
+			"readyWhen": {
+				"signal": true
+			},
+			"dependsOn": ["build"],
 			"options": {
 				"buildTarget": "starmap:build",
 				"port": 4230,
 				"staticFilePath": "dist/apps/starmap/browser",
 				"spa": true,
 				"host": "127.0.0.1"
-			},
-			"readyWhen": {
-				"signal": true
-			},
-			"dependsOn": ["build"]
+			}
 		},
 		"stylelint": {
 			"executor": "nx-stylelint:lint"
@@ -120,19 +120,19 @@
 		},
 		"desktop-dev": {
 			"executor": "nx:run-commands",
+			"dependsOn": ["version-metadata"],
 			"options": {
 				"cwd": "apps/starmap",
 				"command": "npm exec -- tauri dev --config ../../tmp/versioning/starmap/tauri.conf.json"
-			},
-			"dependsOn": ["version-metadata"]
+			}
 		},
 		"desktop-build": {
 			"executor": "nx:run-commands",
+			"dependsOn": ["version-metadata"],
 			"options": {
 				"cwd": "apps/starmap",
 				"command": "npm exec -- tauri build --config ../../tmp/versioning/starmap/tauri.conf.json"
-			},
-			"dependsOn": ["version-metadata"]
+			}
 		},
 		"version-metadata": {
 			"cache": false,

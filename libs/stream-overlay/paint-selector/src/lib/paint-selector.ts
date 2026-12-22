@@ -9,7 +9,7 @@ import {
 	type PaintColorGroupDefinition,
 	type PaintId,
 	paintColorGroups
-} from '@application-platform/paint';
+} from '@application-platform/shared-paint';
 
 import type { PaintSelectorAction } from './model/paint-selector-action';
 import type { PaintSelectorButton } from './model/paint-selector-button';

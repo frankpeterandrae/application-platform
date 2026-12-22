@@ -3,10 +3,10 @@
  * All rights reserved.
  */
 
-import { CommandStationInfo, LocoManager } from '@application-platform/domain';
 import { DeepMock } from '@application-platform/shared-node-test';
-import { Z21CommandService, Z21Udp } from '@application-platform/z21';
-import type { ServerConfig } from '@application-platform/z21-shared';
+import { CommandStationInfo, LocoManager } from '@application-platform/z21-suite-domain';
+import { Z21CommandService, Z21Udp } from '@application-platform/z21-suite-integration';
+import type { ServerConfig } from '@application-platform/z21-suite-shared';
 import { describe, expect, it } from 'vitest';
 
 import { Z21EventHandler } from '../handler/z21-event-handler';

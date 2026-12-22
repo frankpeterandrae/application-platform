@@ -5,7 +5,7 @@
 
 import path from 'node:path';
 
-import { Db, SqliteDatabase } from '@application-platform/data-db';
+import { Db, SqliteDatabase } from '@application-platform/shared-data-db';
 import { Injectable, OnApplicationShutdown } from '@nestjs/common';
 
 /**

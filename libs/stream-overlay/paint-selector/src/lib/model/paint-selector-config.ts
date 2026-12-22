@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { Paint, PaintBrandDefinition, PaintId } from '@application-platform/paint';
+import type { Paint, PaintBrandDefinition, PaintId } from '@application-platform/shared-paint';
 
 /**
  * Configuration used to initialize a PaintSelector instance.

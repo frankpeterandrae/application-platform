@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { type Direction } from '@application-platform/z21-shared';
+import { type Direction } from '@application-platform/z21-suite-shared';
 
 import type { CommandMessage } from '../../message-types';
 

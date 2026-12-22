@@ -5,7 +5,8 @@
 
 import { OverlayRef } from '@angular/cdk/overlay';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import type { Paint } from '@application-platform/paint';
+import type { Paint } from '@application-platform/shared-paint';
+import { Scopes } from '@application-platform/shared-ui';
 import {
 	DIALOG_DATA,
 	DialogComponent,
@@ -13,8 +14,7 @@ import {
 	DialogService,
 	DialogType,
 	NotificationService
-} from '@application-platform/shared/ui-theme';
-import { Scopes } from '@application-platform/shared-ui';
+} from '@application-platform/shared-ui-theme';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { EMPTY, of, Subject, throwError } from 'rxjs';

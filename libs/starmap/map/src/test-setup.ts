@@ -6,9 +6,9 @@
 // Ensure the Angular JIT compiler is loaded for tests that require runtime compilation fallback.
 import '@angular/compiler';
 import type { TestModuleMetadata } from '@angular/core/testing';
+import { setupTestingModule as sharedSetup } from '@application-platform/shared-testing';
+import '@application-platform/shared-testing/analog';
 import { Scopes } from '@application-platform/shared-ui';
-import { setupTestingModule as sharedSetup } from '@application-platform/testing';
-import '@application-platform/testing/analog';
 
 import de from './assets/i18n/de.json';
 import en from './assets/i18n/en.json';

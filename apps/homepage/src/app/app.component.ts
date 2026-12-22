@@ -6,6 +6,7 @@
 import { Component, computed, inject, type OnInit } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { Logger } from '@application-platform/shared-ui';
 import {
 	FooterComponent,
 	HeaderComponent,
@@ -13,8 +14,7 @@ import {
 	LanguageToggleComponent,
 	type MenuItem,
 	NotificationContainerComponent
-} from '@application-platform/shared/ui-theme';
-import { Logger } from '@application-platform/shared-ui';
+} from '@application-platform/shared-ui-theme';
 import { translateSignal } from '@jsverse/transloco';
 
 import { environment } from '../environments/environment';

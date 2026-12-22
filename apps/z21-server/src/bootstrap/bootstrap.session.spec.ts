@@ -5,10 +5,10 @@
 
 import type http from 'node:http';
 
-import type { CommandStationInfo, LocoManager } from '@application-platform/domain';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
-import { Z21BroadcastFlag, type Z21CommandService, type Z21Udp } from '@application-platform/z21';
-import type { Logger, ServerConfig } from '@application-platform/z21-shared';
+import type { CommandStationInfo, LocoManager } from '@application-platform/z21-suite-domain';
+import { Z21BroadcastFlag, type Z21CommandService, type Z21Udp } from '@application-platform/z21-suite-integration';
+import type { Logger, ServerConfig } from '@application-platform/z21-suite-shared';
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 import type { Z21EventHandler } from '../handler/z21-event-handler';

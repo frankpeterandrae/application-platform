@@ -6,7 +6,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { PaintNfcTag } from '@application-platform/paint';
+import type { PaintNfcTag } from '@application-platform/shared-paint';
 import { of, Subject, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

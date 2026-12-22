@@ -1,4 +1,3 @@
-
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 
 import * as NotificationStories from './notification.stories';
@@ -28,12 +27,11 @@ Import the `NotificationContainerComponent` into the application
 shell and render it once.
 
 ```typescript
-import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
+import { NotificationContainerComponent } from '@application-platform/shared-ui-theme';
 ```
 
 ```html
-<router-outlet />
-<theme-notification-container />
+<router-outlet /> <theme-notification-container />
 ```
 
 Do not instantiate additional containers in feature components.
@@ -47,7 +45,7 @@ Inject the service into a component or service.
 
 ```typescript
 import { inject } from '@angular/core';
-import { NotificationService } from '@application-platform/shared/ui-theme';
+import { NotificationService } from '@application-platform/shared-ui-theme';
 
 private readonly notificationService = inject(NotificationService);
 ```
@@ -69,11 +67,11 @@ this.notificationService.error('The operation failed.');
 ## Default duration
 
 | Variant | Default duration |
-| --- | --- |
-| Info | 4000 ms |
-| Success | 4000 ms |
-| Warning | 8000 ms |
-| Error | Persistent |
+| ------- | ---------------- |
+| Info    | 4000 ms          |
+| Success | 4000 ms          |
+| Warning | 8000 ms          |
+| Error   | Persistent       |
 
 Persistent notifications remain visible until manually dismissed
 or removed through the service.
@@ -82,8 +80,8 @@ Custom durations can override the default duration of any variant.
 
 ```typescript
 this.notificationService.success('Export completed.', {
-    title: 'Export',
-    durationMs: 6000
+	title: 'Export',
+	durationMs: 6000
 });
 ```
 
@@ -91,24 +89,24 @@ Use `null` to disable automatic dismissal.
 
 ```typescript
 this.notificationService.info('Export in progress …', {
-    durationMs: null
+	durationMs: null
 });
 ```
 
 ## Notification options
 
-| Option | Type | Default |
-| --- | --- | --- |
-| title | NotificationContent | None |
-| durationMs | number or null | Depends on tone |
-| position | NotificationPosition | top-right |
+| Option     | Type                 | Default         |
+| ---------- | -------------------- | --------------- |
+| title      | NotificationContent  | None            |
+| durationMs | number or null       | Depends on tone |
+| position   | NotificationPosition | top-right       |
 
 The `show()` method allows the variant to be selected dynamically.
 
 ```typescript
 this.notificationService.show('warning', 'Connection unstable.', {
-    title: 'Connection',
-    position: 'bottom-right'
+	title: 'Connection',
+	position: 'bottom-right'
 });
 ```
 
@@ -147,10 +145,7 @@ from the notification service and the DOM.
 Every notification method returns a unique notification ID.
 
 ```typescript
-const notificationId = this.notificationService.info(
-    'Export in progress …',
-    { durationMs: null }
-);
+const notificationId = this.notificationService.info('Export in progress …', { durationMs: null });
 
 this.notificationService.dismiss(notificationId);
 ```
@@ -189,7 +184,6 @@ If both hover and focus are active, the timer resumes only after
 both conditions have ended.
 
 <Canvas of={NotificationStories.PauseOnFocus} />
-
 
 ## Internationalization
 
@@ -230,8 +224,8 @@ manage translation and its lifecycle.
 
 ```typescript
 this.notificationService.success({
-    key: 'my-feature.msg.Saved',
-    scope: 'my-feature/i18n'
+	key: 'my-feature.msg.Saved',
+	scope: 'my-feature/i18n'
 });
 ```
 
@@ -239,11 +233,11 @@ Interpolation parameters can be supplied through `params`.
 
 ```typescript
 this.notificationService.success({
-    key: 'my-feature.msg.ItemSaved',
-    scope: 'my-feature/i18n',
-    params: {
-        name: 'Example'
-    }
+	key: 'my-feature.msg.ItemSaved',
+	scope: 'my-feature/i18n',
+	params: {
+		name: 'Example'
+	}
 });
 ```
 
@@ -251,17 +245,17 @@ Both the message and the optional title can be translated.
 
 ```typescript
 this.notificationService.success(
-    {
-        key: 'my-feature.msg.Saved',
-        scope: 'my-feature/i18n'
-    },
-    {
-        title: {
-            key: 'my-feature.lbl.Success',
-            scope: 'my-feature/i18n'
-        },
-        durationMs: null
-    }
+	{
+		key: 'my-feature.msg.Saved',
+		scope: 'my-feature/i18n'
+	},
+	{
+		title: {
+			key: 'my-feature.lbl.Success',
+			scope: 'my-feature/i18n'
+		},
+		durationMs: null
+	}
 );
 ```
 
@@ -313,7 +307,6 @@ notification is dismissed, expires or is cleared.
 
 For externally supplied signals, the caller remains responsible
 for the lifetime of those signals.
-
 
 ## Accessibility
 

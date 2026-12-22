@@ -29,8 +29,7 @@ export default [
 					prefix: 'theme',
 					style: 'kebab-case'
 				}
-			],
-
+			]
 		}
 	}
 ];

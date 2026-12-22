@@ -6,7 +6,7 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { By, Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { FooterComponent } from '@application-platform/shared/ui-theme';
+import { FooterComponent } from '@application-platform/shared-ui-theme';
 
 import { environment } from '../environments/environment';
 import { setupTestingModule } from '../test-setup';

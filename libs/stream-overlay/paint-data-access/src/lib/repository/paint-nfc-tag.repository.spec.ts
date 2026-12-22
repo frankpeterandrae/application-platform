@@ -7,8 +7,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { type Db, DatabaseSnapshotExport, DatabaseSnapshotImport } from '@application-platform/data-db';
-import type { PaintNfcTag } from '@application-platform/paint';
+import { type Db, DatabaseSnapshotExport, DatabaseSnapshotImport } from '@application-platform/shared-data-db';
+import type { PaintNfcTag } from '@application-platform/shared-paint';
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

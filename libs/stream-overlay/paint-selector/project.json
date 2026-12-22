@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/stream-overlay/paint-selector/src",
 	"projectType": "library",
-	"tags": ["platform:agnostic", "scope:stream", "type:util"],
+	"tags": ["platform:agnostic", "scope:stream-suite", "type:util"],
 	"targets": {
 		"test": {
 			"options": {

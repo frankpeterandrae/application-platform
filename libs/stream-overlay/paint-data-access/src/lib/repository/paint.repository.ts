@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import { type Db, SqliteDatabase } from '@application-platform/data-db';
-import type { HexColor, Paint, PaintColorGroup, PaintId } from '@application-platform/paint';
+import { type Db, SqliteDatabase } from '@application-platform/shared-data-db';
+import type { HexColor, Paint, PaintColorGroup, PaintId } from '@application-platform/shared-paint';
 
 import type { PaintSnapshotService } from '../services/paint-snapshot.service';
 

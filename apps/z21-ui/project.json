@@ -4,7 +4,7 @@
 	"projectType": "application",
 	"prefix": "z21",
 	"sourceRoot": "apps/z21-ui/src",
-	"tags": ["type:ui-app", "scope:z21", "platform:browser", "release:app"],
+	"tags": ["type:ui-app", "scope:z21-suite", "platform:browser", "release:app"],
 	"implicitDependencies": ["shared-ui-theme"],
 	"metadata": {
 		"assets": [
@@ -77,6 +77,7 @@
 			"readyWhen": {
 				"signal": true
 			},
+			"dependsOn": ["version-metadata"],
 			"options": {
 				"host": "127.0.0.1",
 				"port": 4210
@@ -88,23 +89,22 @@
 				"development": {
 					"buildTarget": "z21-ui:build:development"
 				}
-			},
-			"dependsOn": ["version-metadata"]
+			}
 		},
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",
+			"readyWhen": {
+				"signal": true
+			},
+			"dependsOn": ["build"],
 			"options": {
 				"buildTarget": "z21-ui:build",
 				"port": 4210,
 				"staticFilePath": "dist/apps/z21-ui/browser",
 				"spa": true,
 				"host": "127.0.0.1"
-			},
-			"readyWhen": {
-				"signal": true
-			},
-			"dependsOn": ["build"]
+			}
 		},
 		"stylelint": {
 			"executor": "nx-stylelint:lint"

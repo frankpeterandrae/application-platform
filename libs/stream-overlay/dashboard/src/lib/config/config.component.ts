@@ -9,8 +9,8 @@ import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { ButtonColorDefinition, ButtonComponent, InputComponent, NotificationService } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
+import { ButtonColorDefinition, ButtonComponent, InputComponent, NotificationService } from '@application-platform/shared-ui-theme';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 

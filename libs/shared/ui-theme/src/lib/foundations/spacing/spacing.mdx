@@ -16,16 +16,16 @@ responsive layouts.
 
 <Canvas of={SpacingStories.Scale} />
 
-| Suffix | Value | Pixels at 16px root size |
-| --- | --- | --- |
-| `0` | 0 | 0 |
-| `05` | 0.5rem | 8 |
-| `075` | 0.75rem | 12 |
-| `1` | 1rem | 16 |
-| `15` | 1.5rem | 24 |
-| `2` | 2rem | 32 |
-| `3` | 3rem | 48 |
-| `4` | 4rem | 64 |
+| Suffix | Value   | Pixels at 16px root size |
+| ------ | ------- | ------------------------ |
+| `0`    | 0       | 0                        |
+| `05`   | 0.5rem  | 8                        |
+| `075`  | 0.75rem | 12                       |
+| `1`    | 1rem    | 16                       |
+| `15`   | 1.5rem  | 24                       |
+| `2`    | 2rem    | 32                       |
+| `3`    | 3rem    | 48                       |
+| `4`    | 4rem    | 64                       |
 
 All spacing utilities use the same scale.
 
@@ -48,53 +48,39 @@ or filter by a specific direction.
 
 ### Available utilities
 
-| Pattern | CSS property |
-| --- | --- |
-| `fpa-m-N` | margin |
-| `fpa-mt-N` | margin-top |
-| `fpa-mb-N` | margin-bottom |
-| `fpa-ml-N` | margin-left |
-| `fpa-mr-N` | margin-right |
-| `fpa-mx-N` | margin-left and margin-right |
-| `fpa-my-N` | margin-top and margin-bottom |
-| `fpa-mbl-N` | margin-block |
+| Pattern     | CSS property                 |
+| ----------- | ---------------------------- |
+| `fpa-m-N`   | margin                       |
+| `fpa-mt-N`  | margin-top                   |
+| `fpa-mb-N`  | margin-bottom                |
+| `fpa-ml-N`  | margin-left                  |
+| `fpa-mr-N`  | margin-right                 |
+| `fpa-mx-N`  | margin-left and margin-right |
+| `fpa-my-N`  | margin-top and margin-bottom |
+| `fpa-mbl-N` | margin-block                 |
 
 Replace N with any supported spacing suffix.
 
 ### Individual sides
 
 ```html
-<div class="fpa-mt-1">
-    Top margin
-</div>
+<div class="fpa-mt-1">Top margin</div>
 
-<div class="fpa-mb-2">
-    Bottom margin
-</div>
+<div class="fpa-mb-2">Bottom margin</div>
 
-<div class="fpa-ml-05">
-    Left margin
-</div>
+<div class="fpa-ml-05">Left margin</div>
 
-<div class="fpa-mr-05">
-    Right margin
-</div>
+<div class="fpa-mr-05">Right margin</div>
 ```
 
 ### Combined directions
 
 ```html
-<div class="fpa-mx-1">
-    Horizontal margin
-</div>
+<div class="fpa-mx-1">Horizontal margin</div>
 
-<div class="fpa-my-2">
-    Vertical margin
-</div>
+<div class="fpa-my-2">Vertical margin</div>
 
-<div class="fpa-mbl-1">
-    Logical block margin
-</div>
+<div class="fpa-mbl-1">Logical block margin</div>
 ```
 
 Horizontal and vertical utilities use physical
@@ -117,46 +103,34 @@ inside the element.
 
 ### Available utilities
 
-| Pattern | CSS property |
-| --- | --- |
-| `fpa-p-N` | padding |
-| `fpa-pt-N` | padding-top |
-| `fpa-pb-N` | padding-bottom |
-| `fpa-pl-N` | padding-left |
-| `fpa-pr-N` | padding-right |
+| Pattern    | CSS property                   |
+| ---------- | ------------------------------ |
+| `fpa-p-N`  | padding                        |
+| `fpa-pt-N` | padding-top                    |
+| `fpa-pb-N` | padding-bottom                 |
+| `fpa-pl-N` | padding-left                   |
+| `fpa-pr-N` | padding-right                  |
 | `fpa-px-N` | padding-left and padding-right |
 | `fpa-py-N` | padding-top and padding-bottom |
 
 ### Individual sides
 
 ```html
-<div class="fpa-pt-1">
-    Top padding
-</div>
+<div class="fpa-pt-1">Top padding</div>
 
-<div class="fpa-pb-2">
-    Bottom padding
-</div>
+<div class="fpa-pb-2">Bottom padding</div>
 
-<div class="fpa-pl-05">
-    Left padding
-</div>
+<div class="fpa-pl-05">Left padding</div>
 
-<div class="fpa-pr-05">
-    Right padding
-</div>
+<div class="fpa-pr-05">Right padding</div>
 ```
 
 ### Combined directions
 
 ```html
-<div class="fpa-px-1">
-    Horizontal padding
-</div>
+<div class="fpa-px-1">Horizontal padding</div>
 
-<div class="fpa-py-2">
-    Vertical padding
-</div>
+<div class="fpa-py-2">Vertical padding</div>
 ```
 
 ## Gap
@@ -172,8 +146,8 @@ the outer edges of the container.
 
 ```html
 <div class="fpa-flex fpa-gap-1">
-    <div>First item</div>
-    <div>Second item</div>
+	<div>First item</div>
+	<div>Second item</div>
 </div>
 ```
 
@@ -181,8 +155,8 @@ the outer edges of the container.
 
 ```html
 <div class="fpa-grid-column-2 fpa-gap-1">
-    <div>First item</div>
-    <div>Second item</div>
+	<div>First item</div>
+	<div>Second item</div>
 </div>
 ```
 
@@ -197,15 +171,15 @@ breakpoint-specific variants.
 The breakpoint identifier is inserted between
 the utility prefix and spacing suffix.
 
-| Pattern | Example |
-| --- | --- |
-| Base | `fpa-p-1` |
-| sm | `fpa-p-sm-1` |
-| md | `fpa-p-md-1` |
-| lg | `fpa-p-lg-1` |
-| xl | `fpa-p-xl-1` |
-| xxl | `fpa-p-xxl-1` |
-| xxxl | `fpa-p-xxxl-1` |
+| Pattern | Example        |
+| ------- | -------------- |
+| Base    | `fpa-p-1`      |
+| sm      | `fpa-p-sm-1`   |
+| md      | `fpa-p-md-1`   |
+| lg      | `fpa-p-lg-1`   |
+| xl      | `fpa-p-xl-1`   |
+| xxl     | `fpa-p-xxl-1`  |
+| xxxl    | `fpa-p-xxxl-1` |
 
 <Canvas of={SpacingStories.Responsive} />
 
@@ -213,9 +187,7 @@ Resize the Storybook viewport to observe how
 the spacing changes at different breakpoints.
 
 ```html
-<div class="fpa-p-05 fpa-p-md-1 fpa-p-lg-2">
-    Responsive content
-</div>
+<div class="fpa-p-05 fpa-p-md-1 fpa-p-lg-2">Responsive content</div>
 ```
 
 This example applies:

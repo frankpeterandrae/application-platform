@@ -6,14 +6,14 @@ paints, paint brands, color groups, paint matches and NFC tags.
 ## Development
 
 ```bash
-npx nx test paint
-npx nx lint paint
-npx nx typecheck paint
+npx nx test shared-paint
+npx nx lint shared-paint
+npx nx typecheck shared-paint
 ```
 
 ## Public API
 
-Import from `@application-platform/paint`.
+Import from `@application-platform/shared-paint`.
 
 ### Models
 

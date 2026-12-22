@@ -6,16 +6,16 @@ Two Thin Coats paint collection in physical rack order.
 ## Development
 
 ```bash
-npx nx test colour-rack
-npx nx lint colour-rack
-npx nx typecheck colour-rack
+npx nx test homepage-colour-rack
+npx nx lint homepage-colour-rack
+npx nx typecheck homepage-colour-rack
 ```
 
 The feature is available at `/paint-rack` in the Homepage application.
 
 ## Public API
 
-Import from `@application-platform/colour-rack`.
+Import from `@application-platform/homepage-colour-rack`.
 
 | Component                       | Purpose                                            |
 | ------------------------------- | -------------------------------------------------- |
@@ -56,8 +56,8 @@ Comparison names are sorted by brand (GW, VGC, AP), followed by remaining names 
 ## Asset Generation
 
 ```bash
-npx nx run colour-rack:export-assets
-npx nx run colour-rack:verify-assets
+npx nx run homepage-colour-rack:export-assets
+npx nx run homepage-colour-rack:verify-assets
 ```
 
 The export generates `src/assets/colors.json`.
@@ -75,14 +75,3 @@ Translation scope: `colour-rack`.
 Maintain translations in `src/textmodules`.
 
 Generated translation assets are located in `src/assets/i18n`.
-
-## Aufgefallene Abweichungen
-
-Bei der Prüfung sind mir zwei Dinge aufgefallen, die unabhängig von der README-Überarbeitung betrachtet werden sollten:
-
-- Das `project.json` von `colour-rack` enthält noch den Tag `scope:demo`.
-- Die bisherige README behauptet, dass `verify-assets` in der CI ausgeführt wird. Im aktuellen wiederverwendbaren CI-Workflow ist dafür jedoch kein entsprechender Aufruf vorhanden.
-
-Letzteres sollten wir gegebenenfalls wieder in die CI aufnehmen, damit veraltete Farbkataloge nicht unbemerkt integriert werden.
-
-Ich habe beide Vorschläge anhand des aktuellen Branches erstellt, aber keine Dateien im Repository verändert und keine Tests ausgeführt.

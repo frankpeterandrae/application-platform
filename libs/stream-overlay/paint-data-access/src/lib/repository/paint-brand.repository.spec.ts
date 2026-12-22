@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { Db } from '@application-platform/data-db';
-import type { PaintBrandDefinition } from '@application-platform/paint';
+import type { Db } from '@application-platform/shared-data-db';
+import type { PaintBrandDefinition } from '@application-platform/shared-paint';
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { Paint } from '@application-platform/paint';
 import { PaintEvent } from '@application-platform/paint-protocol';
+import type { Paint } from '@application-platform/shared-paint';
 import { Subject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';

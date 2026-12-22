@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { SqliteDatabase } from '@application-platform/data-db';
 import { PaintBrandRepository, PaintSnapshotService } from '@application-platform/paint-data-access';
+import { SqliteDatabase } from '@application-platform/shared-data-db';
 import { Test } from '@nestjs/testing';
 
 import { AppModule } from '../app.module';

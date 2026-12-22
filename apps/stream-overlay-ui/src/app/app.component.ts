@@ -7,7 +7,7 @@ import { Component, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
-import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
+import { NotificationContainerComponent } from '@application-platform/shared-ui-theme';
 import { translateSignal } from '@jsverse/transloco';
 import { distinctUntilChanged, filter, map } from 'rxjs';
 

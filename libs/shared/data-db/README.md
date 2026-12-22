@@ -6,17 +6,17 @@ transactions, schema migrations and JSON snapshots.
 ## Development
 
 ```bash
-npx nx build data-db
-npx nx test data-db
-npx nx lint data-db
-npx nx typecheck data-db
+npx nx build shared-data-db
+npx nx test shared-data-db
+npx nx lint shared-data-db
+npx nx typecheck shared-data-db
 ```
 
-Build output: `dist/libs/shared/data-db/`.
+Build output: `dist/libs/shared/shared-data-db/`.
 
 ## Public API
 
-Import from `@application-platform/data-db`.
+Import from `@application-platform/shared-data-db`.
 
 ### Database
 

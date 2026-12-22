@@ -5,6 +5,7 @@
 
 import { Component, effect, inject, input, output } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,
@@ -12,8 +13,7 @@ import {
 	InputComponent,
 	SelectComponent,
 	SelectOption
-} from '@application-platform/shared/ui-theme';
-import { Scopes } from '@application-platform/shared-ui';
+} from '@application-platform/shared-ui-theme';
 import { Nebula, NebulaConnection, NebulaNode, NebulaType } from '@application-platform/starmap-domain';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 

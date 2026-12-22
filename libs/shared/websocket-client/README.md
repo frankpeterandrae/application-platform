@@ -9,14 +9,14 @@ implementations that satisfy the shared socket interface.
 ## Development
 
 ```bash
-npx nx test websocket-client
-npx nx lint websocket-client
-npx nx typecheck websocket-client
+npx nx test shared-websocket-client
+npx nx lint shared-websocket-client
+npx nx typecheck shared-websocket-client
 ```
 
 ## Public API
 
-Import from `@application-platform/websocket-client`.
+Import from `@application-platform/shared-websocket-client`.
 
 | Export            | Purpose                               |
 | ----------------- | ------------------------------------- |
@@ -27,7 +27,7 @@ Import from `@application-platform/websocket-client`.
 ## Usage
 
 ```typescript
-import { WebSocketClient } from '@application-platform/websocket-client';
+import { WebSocketClient } from '@application-platform/shared-websocket-client';
 
 const client = new WebSocketClient('ws://localhost:3000/ws', {
 	create: (url) => new WebSocket(url),

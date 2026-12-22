@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import type { PaintId } from '@application-platform/paint';
 import type { PaintRepository } from '@application-platform/paint-data-access';
 import { NfcLearningErrorCode } from '@application-platform/paint-protocol';
+import type { PaintId } from '@application-platform/shared-paint';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WebSocket } from 'ws';
 

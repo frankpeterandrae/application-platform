@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { Z21ServerMessageName, type LocoState, type SystemTrackPower } from '@application-platform/protocol';
+import { Z21ServerMessageName, type LocoState, type SystemTrackPower } from '@application-platform/z21-suite-protocol';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Z21UiStore } from './z21-ui-store.service';

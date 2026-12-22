@@ -4,6 +4,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
+import { Logger } from '@application-platform/shared-ui';
 import {
 	MessageValidator,
 	Z21CommandName,
@@ -15,8 +16,7 @@ import {
 	type CvWrite,
 	type ServerToClient,
 	type SessionReady
-} from '@application-platform/protocol';
-import { Logger } from '@application-platform/shared-ui';
+} from '@application-platform/z21-suite-protocol';
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../test-setup';

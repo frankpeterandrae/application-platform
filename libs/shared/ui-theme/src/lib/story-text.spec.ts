@@ -4,7 +4,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
-import '@application-platform/testing/analog';
+import '@application-platform/shared-testing/analog';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import { expectedText, storyText, StoryTextPipe } from './story-text';

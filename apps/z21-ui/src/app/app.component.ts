@@ -5,9 +5,9 @@
 
 import { KeyValuePipe, type KeyValue } from '@angular/common';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { Z21CommandName } from '@application-platform/protocol';
-import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
-import { TurnoutState } from '@application-platform/z21-shared';
+import { NotificationContainerComponent } from '@application-platform/shared-ui-theme';
+import { Z21CommandName } from '@application-platform/z21-suite-protocol';
+import { TurnoutState } from '@application-platform/z21-suite-shared';
 import { translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from './i18n/i18n';

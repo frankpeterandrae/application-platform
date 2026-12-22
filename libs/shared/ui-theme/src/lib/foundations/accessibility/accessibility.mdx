@@ -29,8 +29,8 @@ The shared theme provides a global focus-visible style.
 
 ```css
 :focus-visible {
-    outline: 2px solid var(--fpa-focus);
-    outline-offset: 2px;
+	outline: 2px solid var(--fpa-focus);
+	outline-offset: 2px;
 }
 ```
 
@@ -49,12 +49,12 @@ Interactive elements must support keyboard operation.
 
 <Canvas of={AccessibilityStories.KeyboardNavigation} />
 
-| Key | Expected behavior |
-| --- | --- |
-| Tab | Move to the next focusable element |
+| Key       | Expected behavior                      |
+| --------- | -------------------------------------- |
+| Tab       | Move to the next focusable element     |
 | Shift+Tab | Move to the previous focusable element |
-| Enter | Activate a focused button or link |
-| Space | Activate a focused button |
+| Enter     | Activate a focused button or link      |
+| Space     | Activate a focused button              |
 
 Composite components may require additional
 keyboard interactions according to their ARIA pattern.
@@ -65,9 +65,7 @@ Prefer native HTML elements over custom interactive
 elements whenever possible.
 
 ```html
-<button type="button">
-    Save
-</button>
+<button type="button">Save</button>
 ```
 
 Native buttons already provide keyboard interaction
@@ -87,11 +85,7 @@ Icon-only buttons require an explicit accessible name.
 
 ```html
 <button type="button" aria-label="Close">
-    <fast-svg
-        [name]="IconDefinition.CLOSE"
-        [size]="'24'"
-        aria-hidden="true"
-    />
+	<fast-svg [name]="IconDefinition.CLOSE" [size]="'24'" aria-hidden="true" />
 </button>
 ```
 
@@ -121,9 +115,7 @@ Prefer the native disabled attribute for native
 form controls.
 
 ```html
-<button type="button" disabled>
-    Save
-</button>
+<button type="button" disabled>Save</button>
 ```
 
 Native disabled controls are excluded from
@@ -136,12 +128,12 @@ state but does not automatically prevent interaction.
 
 WCAG Level AA requires a minimum contrast ratio of:
 
-| Content | Minimum contrast |
-| --- | --- |
-| Normal text | 4.5:1 |
-| Large text | 3:1 |
-| Relevant UI boundaries and states | 3:1 |
-| Meaningful graphical objects | 3:1 |
+| Content                           | Minimum contrast |
+| --------------------------------- | ---------------- |
+| Normal text                       | 4.5:1            |
+| Large text                        | 3:1              |
+| Relevant UI boundaries and states | 3:1              |
+| Meaningful graphical objects      | 3:1              |
 
 Verify contrast using the actual foreground and
 background colors.

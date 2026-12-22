@@ -3,10 +3,16 @@
  * All rights reserved.
  */
 
-import type { CommandStationInfo, LocoManager } from '@application-platform/domain';
-import { Z21ServerMessageName } from '@application-platform/protocol';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
-import type { SystemStateDecoder, Z21Codec, Z21Dataset, Z21DatasetEventMapper, Z21UdpDatagram } from '@application-platform/z21';
+import type { CommandStationInfo, LocoManager } from '@application-platform/z21-suite-domain';
+import type {
+	SystemStateDecoder,
+	Z21Codec,
+	Z21Dataset,
+	Z21DatasetEventMapper,
+	Z21UdpDatagram
+} from '@application-platform/z21-suite-integration';
+import { Z21ServerMessageName } from '@application-platform/z21-suite-protocol';
 import {
 	TurnoutState,
 	Z21EventName,
@@ -14,7 +20,7 @@ import {
 	type Logger,
 	type SystemStateEvent,
 	type Z21Event
-} from '@application-platform/z21-shared';
+} from '@application-platform/z21-suite-shared';
 import { beforeEach, describe, expect, it, vi, type MockedFunction } from 'vitest';
 
 import type { CommandStationInfoOrchestrator } from '../services/command-station-info-orchestrator';

@@ -4,7 +4,7 @@
  */
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { type Paint, PaintColorGroup } from '@application-platform/paint';
+import { type Paint, PaintColorGroup } from '@application-platform/shared-paint';
 
 import { setupTestingModule } from '../../../../test-setup';
 

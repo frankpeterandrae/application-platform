@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 import type { TestModuleMetadata } from '@angular/core/testing';
-import { setupTestingModule as sharedSetup } from '@application-platform/testing';
-import '@application-platform/testing/analog';
+import { setupTestingModule as sharedSetup } from '@application-platform/shared-testing';
+import '@application-platform/shared-testing/analog';
 
 /**
  * Sets up the shared Angular test environment for this library.

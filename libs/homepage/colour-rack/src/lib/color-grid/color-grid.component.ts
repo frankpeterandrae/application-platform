@@ -4,7 +4,7 @@
  */
 
 import { Component, inject, input } from '@angular/core';
-import { DialogService, DialogType, PaintSwatchComponent } from '@application-platform/shared/ui-theme';
+import { DialogService, DialogType, PaintSwatchComponent } from '@application-platform/shared-ui-theme';
 
 import { ColorDetailsComponent } from '../color-details/color-details.component';
 import type { RackColor } from '../models/color.model';

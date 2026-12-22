@@ -24,7 +24,7 @@ npx nx run ui-storybook:storybook
 
 ## Public API
 
-Import from `@application-platform/shared/ui-theme`.
+Import from `@application-platform/shared-ui-theme`.
 
 Component selector prefix: `theme-`.
 

@@ -3,10 +3,10 @@
  * All rights reserved.
  */
 
-import { Z21CommandName, Z21ServerMessageName, type ClientToServer } from '@application-platform/protocol';
 import type { WsServer } from '@application-platform/server-utils';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
-import type { Logger } from '@application-platform/z21-shared';
+import { Z21CommandName, Z21ServerMessageName, type ClientToServer } from '@application-platform/z21-suite-protocol';
+import type { Logger } from '@application-platform/z21-suite-shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WebSocket as WsWebSocket } from 'ws';
 

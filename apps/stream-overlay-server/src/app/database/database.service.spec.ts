@@ -3,12 +3,12 @@
  * All rights reserved.
  */
 
-import { SqliteDatabase } from '@application-platform/data-db';
+import { SqliteDatabase } from '@application-platform/shared-data-db';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DatabaseService } from './database.service';
 
-vi.mock('@application-platform/data-db', () => ({
+vi.mock('@application-platform/shared-data-db', () => ({
 	SqliteDatabase: { open: vi.fn() }
 }));
 

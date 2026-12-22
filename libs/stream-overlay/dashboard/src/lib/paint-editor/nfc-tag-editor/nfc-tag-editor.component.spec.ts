@@ -6,10 +6,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { NfcLearningError, NfcLearningTagDetection } from '@application-platform/paint-protocol';
-import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared/ui-theme';
+import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
 import { Scopes } from '@application-platform/shared-ui';
+import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared-ui-theme';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { of, Subject, throwError } from 'rxjs';
 import { assert, beforeEach, describe, expect, it, vi } from 'vitest';

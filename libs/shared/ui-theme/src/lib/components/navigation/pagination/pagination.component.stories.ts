@@ -64,7 +64,7 @@ const meta: Meta<PaginationStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { PaginationComponent } from '@application-platform/shared/ui-theme';
+import { PaginationComponent } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Navigates a paginated collection using zero-based page indexes.

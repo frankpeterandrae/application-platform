@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { HexColor, Paint } from '@application-platform/paint';
+import type { HexColor, Paint } from '@application-platform/shared-paint';
 
 /** A paint entry in the exported asset. Its array index defines its rack position. */
 export interface Color {

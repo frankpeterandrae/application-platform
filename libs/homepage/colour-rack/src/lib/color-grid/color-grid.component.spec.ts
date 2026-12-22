@@ -4,7 +4,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
-import { DialogService, DialogType } from '@application-platform/shared/ui-theme';
+import { DialogService, DialogType } from '@application-platform/shared-ui-theme';
 import { vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';

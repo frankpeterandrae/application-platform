@@ -13,8 +13,8 @@ import {
 	type LocoFunctionSet,
 	type TrackPowerSet,
 	type TurnoutSet
-} from '@application-platform/protocol';
-import { TurnoutState } from '@application-platform/z21-shared';
+} from '@application-platform/z21-suite-protocol';
+import { TurnoutState } from '@application-platform/z21-suite-shared';
 import { describe, expect, it } from 'vitest';
 
 import {

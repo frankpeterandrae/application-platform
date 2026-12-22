@@ -47,9 +47,8 @@ export class WorkspaceProject {
 			}
 		}
 
-		const folder = scope === 'z21' ? 'z21-suite' : scope === 'stream' ? 'stream-overlay' : scope;
 		const project = app ? name : `${scope}-${name}`;
-		const root = app ? `apps/${name}` : `libs/${folder}/${name}`;
+		const root = app ? `apps/${name}` : `libs/${scope}/${name}`;
 		const importPath = `@application-platform/${project}`;
 		const theme = `${themeDirectory}/${name}-theme.scss`;
 		const palette = `${themeDirectory}/palettes/_${name}.scss`;

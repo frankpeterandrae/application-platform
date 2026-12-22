@@ -6,9 +6,8 @@
 import http from 'node:http';
 import path from 'node:path';
 
-import { CommandStationInfo, LocoManager } from '@application-platform/domain';
-import type { ServerToClient } from '@application-platform/protocol';
 import { StaticFileServer, WsServer } from '@application-platform/server-utils';
+import { CommandStationInfo, LocoManager } from '@application-platform/z21-suite-domain';
 import {
 	LanXCommandResolver,
 	LanXDecoder,
@@ -22,8 +21,9 @@ import {
 	Z21CommandService,
 	Z21DatasetEventMapper,
 	Z21Udp
-} from '@application-platform/z21';
-import { ConsoleLogger, type Logger, type ServerConfig } from '@application-platform/z21-shared';
+} from '@application-platform/z21-suite-integration';
+import type { ServerToClient } from '@application-platform/z21-suite-protocol';
+import { ConsoleLogger, type Logger, type ServerConfig } from '@application-platform/z21-suite-shared';
 
 import { Z21EventHandler } from '../handler/z21-event-handler';
 import { ServerConfigLoader } from '../infra/config/server-config-loader';

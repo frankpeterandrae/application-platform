@@ -3,11 +3,11 @@
  * All rights reserved.
  */
 
-import type { LocoManager } from '@application-platform/domain';
-import { Z21CommandName, Z21ServerMessageName, type PomCvRead, type PomCvWrite } from '@application-platform/protocol';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
-import { LocoFunctionSwitchType, type Z21CommandService } from '@application-platform/z21';
-import { TurnoutState } from '@application-platform/z21-shared';
+import type { LocoManager } from '@application-platform/z21-suite-domain';
+import { LocoFunctionSwitchType, type Z21CommandService } from '@application-platform/z21-suite-integration';
+import { Z21CommandName, Z21ServerMessageName, type PomCvRead, type PomCvWrite } from '@application-platform/z21-suite-protocol';
+import { TurnoutState } from '@application-platform/z21-suite-shared';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockedFunction } from 'vitest';
 import type { WebSocket as WsWebSocket } from 'ws';
 

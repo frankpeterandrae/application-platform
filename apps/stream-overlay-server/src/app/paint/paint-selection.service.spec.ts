@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { Paint } from '@application-platform/paint';
 import type { PaintRecentSelectionRepository } from '@application-platform/paint-data-access';
+import type { Paint } from '@application-platform/shared-paint';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PaintSelectionService } from './paint-selection.service';

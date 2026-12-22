@@ -119,7 +119,7 @@ const meta: Meta<TextareaStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { TextareaComponent } from '@application-platform/shared/ui-theme';
+import { TextareaComponent } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add the component to the imports of your Angular component.

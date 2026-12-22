@@ -131,7 +131,7 @@ const meta: Meta<InputStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { InputComponent } from '@application-platform/shared/ui-theme';
+import { InputComponent } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add the component to the imports of your Angular component.

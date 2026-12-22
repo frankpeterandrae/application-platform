@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { PaintNfcTagRepository, PaintRepository } from '@application-platform/paint-data-access';
+import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
 import { Subject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

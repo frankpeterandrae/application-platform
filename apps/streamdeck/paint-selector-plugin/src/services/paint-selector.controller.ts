@@ -4,7 +4,7 @@
  */
 
 import { PAINT_SELECTOR_HOME_SLOT, PaintSelector } from '@application-platform/paint-selector';
-import type { ConnectionState } from '@application-platform/websocket-client';
+import type { ConnectionState } from '@application-platform/shared-websocket-client';
 import streamDeck, { type KeyAction } from '@elgato/streamdeck';
 
 import type { PaintSelectorSettings } from '../paint-selector-settings';

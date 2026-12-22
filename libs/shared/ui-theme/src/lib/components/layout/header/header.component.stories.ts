@@ -177,7 +177,7 @@ const meta: Meta<HeaderStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { HeaderComponent, LanguageToggleComponent, type MenuItem } from '@application-platform/shared/ui-theme';
+import { HeaderComponent, LanguageToggleComponent, type MenuItem } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Displays application navigation through TopNavbarComponent and supports projected controls.

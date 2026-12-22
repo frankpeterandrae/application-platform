@@ -136,7 +136,7 @@ const meta: Meta<RangeInputStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { RangeInputComponent, type RangeInputValue, type RangeValue } from '@application-platform/shared/ui-theme';
+import { RangeInputComponent, type RangeInputValue, type RangeValue } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add the component to the imports of your Angular component.

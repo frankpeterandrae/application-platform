@@ -3,13 +3,13 @@
  * All rights reserved.
  */
 
-import type { Paint, PaintBrandDefinition, PaintId } from '@application-platform/paint';
 import type {
 	PaintBrandRepository,
 	PaintRecentSelectionRepository,
 	PaintRepository,
 	PaintSnapshotService
 } from '@application-platform/paint-data-access';
+import type { Paint, PaintBrandDefinition, PaintId } from '@application-platform/shared-paint';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PaintNfcTagChangesService } from './paint-nfc-tag-changes.service';

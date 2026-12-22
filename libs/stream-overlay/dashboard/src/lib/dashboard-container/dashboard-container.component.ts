@@ -4,8 +4,8 @@
  */
 
 import { Component, inject } from '@angular/core';
-import { FooterComponent, MenuItem, SidebarComponent, StatusIndicatorComponent } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
+import { FooterComponent, MenuItem, SidebarComponent, StatusIndicatorComponent } from '@application-platform/shared-ui-theme';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 
 import { i18nTextModules } from '../i18n/i18n';

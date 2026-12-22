@@ -253,7 +253,7 @@ import {
 	type TreeItems,
 	type FolderItem,
 	type LeafItem
-} from '@application-platform/shared/ui-theme';
+} from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add TreeViewComponent to the imports of your

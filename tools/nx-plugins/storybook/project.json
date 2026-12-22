@@ -3,8 +3,8 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"projectType": "library",
 	"sourceRoot": "tools/nx-plugins/storybook/src",
-	"implicitDependencies": ["assets-nx-plugin"],
 	"tags": ["type:util", "platform:node"],
+	"implicitDependencies": ["assets-nx-plugin"],
 	"targets": {
 		"test": {
 			"executor": "nx:run-commands",

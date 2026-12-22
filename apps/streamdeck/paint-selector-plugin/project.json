@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "apps/streamdeck/paint-selector-plugin/src",
 	"projectType": "application",
-	"tags": ["platform:node", "scope:stream", "type:app", "release:app"],
+	"tags": ["platform:node", "scope:stream-suite", "type:app", "release:app"],
 	"targets": {
 		"build": {
 			"executor": "@nx/esbuild:esbuild",

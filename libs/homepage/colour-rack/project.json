@@ -1,10 +1,10 @@
 {
-	"name": "colour-rack",
+	"name": "homepage-colour-rack",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/homepage/colour-rack/src",
 	"prefix": "fpa",
 	"projectType": "library",
-	"tags": ["type:feature", "scope:homepage", "scope:demo", "platform:browser"],
+	"tags": ["type:feature", "scope:homepage", "platform:browser"],
 	"implicitDependencies": ["stream-overlay-paint-data-access"],
 	"metadata": {
 		"assets": [
@@ -31,11 +31,11 @@
 			}
 		},
 		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
 				"command": "vitest --config libs/homepage/colour-rack/vitest.config.mts"
-			},
-			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"]
+			}
 		},
 		"stylelint": {
 			"executor": "nx-stylelint:lint"

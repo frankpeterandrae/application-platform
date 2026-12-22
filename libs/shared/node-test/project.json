@@ -1,0 +1,19 @@
+{
+	"name": "shared-node-test",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "libs/shared/node-test/src",
+	"projectType": "library",
+	"tags": ["platform:node", "scope:shared", "type:testing"],
+	"targets": {
+		"typecheck": {
+			"executor": "nx:noop",
+			"dependsOn": ["typecheck-lib"]
+		},
+		"typecheck-lib": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.lib.json --noEmit"
+			}
+		}
+	}
+}
