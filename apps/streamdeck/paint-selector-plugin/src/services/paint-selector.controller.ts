@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import { PAINT_SELECTOR_HOME_SLOT, PaintSelector } from '@application-platform/paint-selector';
 import type { ConnectionState } from '@application-platform/shared-websocket-client';
+import { PAINT_SELECTOR_HOME_SLOT, PaintSelector } from '@application-platform/stream-suite-paint-selector';
 import streamDeck, { type KeyAction } from '@elgato/streamdeck';
 
 import type { PaintSelectorSettings } from '../paint-selector-settings';

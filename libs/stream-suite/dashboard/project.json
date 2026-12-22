@@ -1,0 +1,45 @@
+{
+	"name": "stream-suite-dashboard",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "libs/stream-suite/dashboard/src",
+	"prefix": "stream",
+	"projectType": "library",
+	"tags": ["platform:browser", "scope:stream-suite", "type:feature"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/src/assets",
+				"output": "assets/stream-dashboard"
+			}
+		]
+	},
+	"targets": {
+		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
+			"options": {
+				"cwd": ".",
+				"command": "vitest --config libs/stream-suite/dashboard/vitest.config.mts"
+			}
+		},
+		"stylelint": {
+			"executor": "nx-stylelint:lint"
+		},
+		"typecheck": {
+			"executor": "nx:noop",
+			"dependsOn": ["typecheck-lib", "typecheck-test"]
+		},
+		"typecheck-test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.spec.json --noEmit"
+			}
+		},
+		"typecheck-lib": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.lib.json --noEmit"
+			}
+		}
+	}
+}

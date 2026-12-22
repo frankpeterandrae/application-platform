@@ -61,12 +61,12 @@ The complete public API is available in
 
 ## Themes
 
-| Application    | Theme             |
-| -------------- | ----------------- |
-| Homepage       | Slate & Teal      |
-| Z21            | Carbon & Crimson  |
-| Stream Overlay | Carbon & Violet   |
-| Starmap        | Graphite & Copper |
+| Application  | Theme             |
+| ------------ | ----------------- |
+| Homepage     | Slate & Teal      |
+| Z21          | Carbon & Crimson  |
+| Stream Suite | Carbon & Violet   |
+| Starmap      | Graphite & Copper |
 
 All application themes support light and dark color schemes.
 

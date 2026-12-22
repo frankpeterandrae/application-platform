@@ -8,12 +8,12 @@ color palettes, CSS custom properties and Sass utilities.
 Each application loads its global Sass entry point from
 [`src/lib/theme/themes`](../src/lib/theme/themes).
 
-| Application    | Sass Entry            | Palette           |
-| -------------- | --------------------- | ----------------- |
-| Homepage       | `homepage-theme.scss` | Slate & Teal      |
-| Z21            | `z21-theme.scss`      | Carbon & Crimson  |
-| Stream Overlay | `stream-overlay.scss` | Carbon & Violet   |
-| Starmap        | `starmap-theme.scss`  | Graphite & Copper |
+| Application  | Sass Entry            | Palette           |
+| ------------ | --------------------- | ----------------- |
+| Homepage     | `homepage-theme.scss` | Slate & Teal      |
+| Z21          | `z21-theme.scss`      | Carbon & Crimson  |
+| Stream Suite | `stream-suite.scss`   | Carbon & Violet   |
+| Starmap      | `starmap-theme.scss`  | Graphite & Copper |
 
 Keep palette imports inside the application theme stylesheets.
 

@@ -43,7 +43,7 @@ by the Paint Data Access library:
 - `paint/two-thin-coats.json`
 - `paint_match.json`
 
-The snapshots are located in `libs/stream-overlay/paint-data-access/data`.
+The snapshots are located in `libs/stream-suite/paint-data-access/data`.
 
 The physical rack layout is maintained in `tools/rack-layout.json`.
 

@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { PaintSelectorButton } from '@application-platform/paint-selector';
+import type { PaintSelectorButton } from '@application-platform/stream-suite-paint-selector';
 
 import { PaintSelectorButtonRenderer } from './paint-selector-button.renderer';
 

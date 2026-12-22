@@ -4,20 +4,11 @@ An application opts in with the Nx project tag `release:app`. Stable Git tags us
 `<nx-project-name>@MAJOR.MINOR.PATCH`. Existing Homepage date markers have a
 different format and stay outside version selection.
 
-The initial tags already exist on `origin` at
-`64815bd2e8e00e71d60032f5be6e2438c2f96e0e`.
+New applications opt in by adding the `release:app` tag to their Nx project.
+The first successful release automatically creates an initial version of
+`0.0.0` if no stable application tags exist.
 
-| Nx project               | Initial version |
-| ------------------------ | --------------- |
-| homepage                 | 0.22.0          |
-| php-api                  | 0.1.2           |
-| starmap                  | 0.14.0          |
-| stream-overlay-ui        | 0.8.0           |
-| stream-overlay-server    | 0.5.1           |
-| z21-ui                   | 0.26.0          |
-| z21-server               | 0.36.2          |
-| paint-selector-plugin    | 0.4.0           |
-| streamdeck-yamaha-tsr700 | 0.2.0           |
+Subsequent releases follow the standard semantic versioning rules.
 
 ## Bump rules
 
@@ -66,8 +57,7 @@ build package and is outside the Homepage FTP payload.
 
 Use **Package Z21 from application tags** on main and select each component's
 tag. The downloaded Actions artifact contains both parts and their individual
-`version.json` files. This also supports the original bootstrap tags, which
-predate the build integration. Choose a compatible pair when combining
+`version.json` files. Choose a compatible pair when combining
 components from different commits. For a local package, run
 `npm run package:z21`. Yamaha can use its existing `package-plugin` and `pack-plugin`
 targets when a manual publication is added. The workflows do not publish to
@@ -125,50 +115,3 @@ Nx 24.1's independent `ReleaseClient` dry run with Conventional Commits,
 from its initial tag, but resolved Homepage from a legacy date marker.
 The release script handles strict stable tags, filtered production edges
 and the build-before-push transaction for all app types.
-
----
-
-# Initial application versions (issue #68)
-
-The bootstrap is read-only. It calculates candidate versions, not actual historical releases.
-Use a full clone (not shallow) and fetch main before running:
-
-    git fetch origin main --tags
-    npx tsx tools/versioning/bootstrap-versions.ts --ref origin/main
-    npx tsx tools/versioning/bootstrap-versions.ts --ref origin/main --json > bootstrap-report.json
-    npm exec -- nx run versioning:test
-
-The report records the exact reference SHA, first appearance, roots, bump counts, existing
-manifest versions and individual commit evidence. The base is 0.1.0 on first appearance.
-Each first-parent integration increases an existing app at most once. Tests/docs/CI/style
-are excluded; ambiguous product changes are reported. Runtime dependency changes can
-propagate through historical project configuration, TypeScript aliases, imports and style
-references. Deleted dependencies are considered using both before and after snapshots.
-
-This is a static reconstruction, NOT an execution of every historical Nx version.
-Review unmapped historical projects, unresolved scopes, global configuration/lockfile
-changes and unscoped multi-app commits. A calculated version is not a maturity guarantee.
-In the historical analysis the PHP API is identified by path. The Yamaha tag uses its
-actual Nx name, streamdeck-yamaha-tsr700. Four-part Stream Deck manifest versions are reported
-as-is; they do not automatically override SemVer.
-
-## Approval and initial tags
-
-1. Review the JSON evidence and select a version for each of the ten apps, including any
-   justified corrections. Keep the approved reference SHA and version table together.
-2. Ensure that reference is the agreed main commit, CI has passed, and the old
-   date-based tagging workflow cannot run concurrently with initialization.
-3. Fetch tags again and verify the proposed app tag names do not already exist. If an
-   exact approved tag already points to the approved SHA, treat it as already initialized;
-   if any existing tag differs or another stable SemVer tag exists for that app, stop and investigate.
-4. Create only the approved tags at that SHA, and push all missing tags atomically using
-   git push --atomic origin with the explicit refs/tags/... refspecs. Never force-push,
-   delete, or recreate existing tags. Verify remote tag refs afterward.
-5. Activate automatic versioning from #67 only after all initial tags are verified.
-
-There is deliberately no tag-writing mode in the analysis script. Historical intermediate
-versions are never materialized. No npm publication or GitHub release is triggered.
-
-## Historical refinements
-
-Historical `feature:` and `chor:` aliases are recognized only in bootstrap mode. Legacy `Add` messages are minor candidates flagged for review, except known maintenance-only subjects. Leading copyright-only changes and test-helper paths are excluded. The verified former roots `apps/frankpeterandrae.de` and `apps/stream-deck-paint-selector` are mapped to their current apps. Direct app changes and changes to reachable product-specific libraries use the classified bump. Product namespaces are libs/homepage (including historical libs/colour-rack), libs/demo, libs/starmap, libs/z21-suite and libs/stream-overlay. Only changed libraries reachable in the historical graph qualify, so UI/server do not automatically share bumps. Shared and other dependencies, including root runtime package upgrades, default to patch; indirect breaking changes are flagged for review. The report retains direct/indirect totals and adds impactKind, productLibraryChanges and sharedChanges. Leading HTML/SVG copyright-only edits are excluded as well. Mixed test-helper and runtime changes remain patch candidates; the historical Vitest configuration commit also changed runtime dependencies, and the Z21 comment/test audit changed production code, so neither is excluded by subject alone.

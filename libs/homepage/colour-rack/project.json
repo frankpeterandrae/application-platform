@@ -5,7 +5,7 @@
 	"prefix": "fpa",
 	"projectType": "library",
 	"tags": ["type:feature", "scope:homepage", "platform:browser"],
-	"implicitDependencies": ["stream-overlay-paint-data-access"],
+	"implicitDependencies": ["stream-suite-paint-data-access"],
 	"metadata": {
 		"assets": [
 			{

@@ -16,8 +16,8 @@ Stream Deck plugins and shared libraries.
 | [Homepage](apps/homepage)                               | Personal website and paint catalogue                 |
 | [PHP API](apps/php-api)                                 | PHP backend                                          |
 | [Starmap](apps/starmap)                                 | Star map editor for web and desktop                  |
-| [Stream Overlay UI](apps/stream-overlay-ui)             | Streaming dashboard and OBS overlays                 |
-| [Stream Overlay Server](apps/stream-overlay-server)     | Streaming backend, paint management and integrations |
+| [Stream Suite UI](apps/stream-suite/ui)                 | Streaming dashboard and OBS overlays                 |
+| [Stream Suite Server](apps/stream-suite/server)         | Streaming backend, paint management and integrations |
 | [Paint Selector](apps/streamdeck/paint-selector-plugin) | Stream Deck plugin for paint selection               |
 | [Yamaha TSR-700](apps/streamdeck/yamaha-tsr700)         | Stream Deck plugin for Yamaha AV receivers           |
 | [Z21 UI](apps/z21-ui)                                   | Model railway control interface                      |

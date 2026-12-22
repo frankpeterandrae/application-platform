@@ -1,13 +1,13 @@
 # Stream Deck – Paint Selector
 
 Stream Deck plugin for selecting paints and synchronizing the selected
-paint with the Stream Overlay Server.
+paint with the Stream Suite Server.
 
 ## Requirements
 
 - Windows 10 or later
 - Stream Deck 7.1 or later
-- Running [Stream Overlay Server](../../stream-overlay-server)
+- Running [Stream Suite Server](../../stream-suite/server)
 
 ## Development
 
@@ -38,7 +38,7 @@ Build and package output: `dist/apps/streamdeck/paint-selector-plugin/`.
 
 ## Configuration
 
-The plugin connects to the local Stream Overlay Server:
+The plugin connects to the local Stream Suite Server:
 
 - REST: `http://localhost:3000`
 - WebSocket: `ws://localhost:3000/ws`

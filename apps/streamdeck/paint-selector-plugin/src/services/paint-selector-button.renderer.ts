@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import { PAINT_SELECTOR_HOME_SLOT, PaintSelectorButton } from '@application-platform/paint-selector';
 import type { ConnectionState } from '@application-platform/shared-websocket-client';
+import { PAINT_SELECTOR_HOME_SLOT, PaintSelectorButton } from '@application-platform/stream-suite-paint-selector';
 
 export const CONNECT_SLOT = 13;
 const labels: Record<ConnectionState, string> = {

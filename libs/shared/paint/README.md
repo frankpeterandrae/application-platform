@@ -60,7 +60,7 @@ Invalid identifiers cause a `TypeError`.
 ## Related Libraries
 
 - [Colour Rack](../../homepage/colour-rack)
-- [Paint API](../../stream-overlay/paint-api)
-- [Paint Data Access](../../stream-overlay/paint-data-access)
-- [Paint Selector](../../stream-overlay/paint-selector)
+- [Paint API](../../stream-suite/paint-api)
+- [Paint Data Access](../../stream-suite/paint-data-access)
+- [Paint Selector](../../stream-suite/paint-selector)
 - [UI Theme](../ui-theme)

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
 import type { ProjectGraph } from '@nx/devkit';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -269,6 +274,11 @@ describe('versioned application builds', () => {
 		);
 		git('add', '.');
 		git('commit', '-m', 'feat: sample');
+
+		const release = (flag: string) => run(process.execPath, '--import', 'tsx', 'tools/versioning/release-apps.ts', flag);
+
+		expect(JSON.parse(release('--dry-run')).planned).toEqual([{ app: 'sample', tag: 'sample@0.0.0', bump: 'none' }]);
+
 		git('tag', 'sample@1.2.3');
 		const read = (file: string) => readFileSync(join(cwd, file), 'utf8');
 		const build = (runs: number) => {
@@ -279,7 +289,6 @@ describe('versioned application builds', () => {
 			expect(read('dist/sample/file.mdx')).toBe(read(manual));
 			return JSON.parse(read('dist/sample/version.json')).version;
 		};
-		const release = (flag: string) => run(process.execPath, '--import', 'tsx', 'tools/versioning/release-apps.ts', flag);
 		expect(build(1)).toBe('1.2.3');
 		git('config', 'status.showUntrackedFiles', 'no');
 		write('libs/leaf/new.mdx', 'docs');

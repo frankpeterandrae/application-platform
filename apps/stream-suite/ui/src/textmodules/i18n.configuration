@@ -1,0 +1,5 @@
+{
+	"defaultLanguage": "DE",
+	"outputPath": "apps/stream-suite/ui/public/assets/i18n",
+	"projectName": "stream-suite-ui"
+}

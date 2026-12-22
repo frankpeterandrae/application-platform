@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { SqliteDatabase } from '../../libs/shared/data-db/src';
 
-const db = SqliteDatabase.open(process.env['DB_PATH'] ?? path.join(process.cwd(), '..', 'databases', 'stream-overlay.db'));
+const db = SqliteDatabase.open(process.env['DB_PATH'] ?? path.join(process.cwd(), '..', 'databases', 'stream-suite.db'));
 
 try {
 	const insertBrand = db.prepare(`
