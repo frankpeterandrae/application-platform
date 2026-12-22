@@ -66,7 +66,7 @@ const meta: Meta<TooltipStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { TooltipDirective } from '@application-platform/shared/ui-theme';
+import { TooltipDirective } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Displays supplementary plain text when the host is hovered or receives focus.

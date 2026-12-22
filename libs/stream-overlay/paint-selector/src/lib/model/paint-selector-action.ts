@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { Paint } from '@application-platform/paint';
+import type { Paint } from '@application-platform/shared-paint';
 
 /**
  * Describes the result of pressing a paint selector button.

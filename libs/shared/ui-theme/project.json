@@ -22,11 +22,11 @@
 	},
 	"targets": {
 		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
 				"command": "vitest --config libs/shared/ui-theme/vitest.config.mts"
-			},
-			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"]
+			}
 		},
 		"watch-css": {
 			"executor": "nx:run-commands",

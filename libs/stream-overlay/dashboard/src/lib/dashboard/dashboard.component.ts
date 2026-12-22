@@ -5,8 +5,8 @@
 
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CardComponent } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
+import { CardComponent } from '@application-platform/shared-ui-theme';
 import { WebSocketService } from '@application-platform/stream-overlay-data-access';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 

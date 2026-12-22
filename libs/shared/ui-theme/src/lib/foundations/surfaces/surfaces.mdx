@@ -15,11 +15,11 @@ corners and elevation.
 The design system distinguishes three primary
 surface levels.
 
-| Token | Purpose |
-| --- | --- |
-| `--fpa-background` | Application background |
-| `--fpa-surface` | Standard component surface |
-| `--fpa-raised` | Elevated or emphasized surface |
+| Token              | Purpose                        |
+| ------------------ | ------------------------------ |
+| `--fpa-background` | Application background         |
+| `--fpa-surface`    | Standard component surface     |
+| `--fpa-raised`     | Elevated or emphasized surface |
 
 <Canvas of={SurfaceStories.SurfaceHierarchy} />
 
@@ -27,11 +27,9 @@ Surface utilities combine background and text colors.
 
 ```html
 <div class="fpa-surface fpa-p-1">
-    Standard content
+	Standard content
 
-    <div class="fpa-raised fpa-p-1">
-        Emphasized content
-    </div>
+	<div class="fpa-raised fpa-p-1">Emphasized content</div>
 </div>
 ```
 
@@ -44,9 +42,7 @@ color scheme by overriding semantic theme tokens.
 
 ```html
 <div class="fpa-dark-surface">
-    <div class="fpa-surface fpa-p-1">
-        Dark surface content
-    </div>
+	<div class="fpa-surface fpa-p-1">Dark surface content</div>
 </div>
 ```
 
@@ -62,12 +58,12 @@ The design system provides individual border utilities.
 
 <Canvas of={SurfaceStories.Borders} />
 
-| Utility | Property |
-| --- | --- |
-| `fpa-border-top` | border-top: 1px solid |
-| `fpa-border-right` | border-right: 1px solid |
+| Utility             | Property                 |
+| ------------------- | ------------------------ |
+| `fpa-border-top`    | border-top: 1px solid    |
+| `fpa-border-right`  | border-right: 1px solid  |
 | `fpa-border-bottom` | border-bottom: 1px solid |
-| `fpa-border-left` | border-left: 1px solid |
+| `fpa-border-left`   | border-left: 1px solid   |
 
 ## Themed borders
 
@@ -77,36 +73,34 @@ They do not define border width or style.
 
 <Canvas of={SurfaceStories.ThemedBorders} />
 
-| Utility suffix | CSS token |
-| --- | --- |
-| primary | `--fpa-primary` |
-| secondary | `--fpa-border` |
-| secondary-hover | `--fpa-border` |
-| tertiary | `--fpa-text` |
-| success | `--fpa-success` |
-| warning | `--fpa-warning` |
-| error | `--fpa-danger` |
-| active | `--fpa-focus` |
-| active-disabled | `--fpa-disabled-text` |
-| info | `--fpa-info` |
-| disabled | `--fpa-disabled-text` |
-| divider | `--fpa-border` |
-| buttonbar-border | `--fpa-border` |
+| Utility suffix   | CSS token             |
+| ---------------- | --------------------- |
+| primary          | `--fpa-primary`       |
+| secondary        | `--fpa-border`        |
+| secondary-hover  | `--fpa-border`        |
+| tertiary         | `--fpa-text`          |
+| success          | `--fpa-success`       |
+| warning          | `--fpa-warning`       |
+| error            | `--fpa-danger`        |
+| active           | `--fpa-focus`         |
+| active-disabled  | `--fpa-disabled-text` |
+| info             | `--fpa-info`          |
+| disabled         | `--fpa-disabled-text` |
+| divider          | `--fpa-border`        |
+| buttonbar-border | `--fpa-border`        |
 
 ```html
-<div class="fpa-border-bottom fpa-border-themed-divider">
-    Section
-</div>
+<div class="fpa-border-bottom fpa-border-themed-divider">Section</div>
 ```
 
 ## Border radius
 
 The design system defines two standard SCSS radius values.
 
-| SCSS variable | Value |
-| --- | --- |
+| SCSS variable          | Value   |
+| ---------------------- | ------- |
 | `$border-radius-small` | 0.25rem |
-| `$border-radius` | 0.5rem |
+| `$border-radius`       | 0.5rem  |
 
 <Canvas of={SurfaceStories.BorderRadius} />
 
@@ -124,9 +118,7 @@ multi-layer shadow.
 <Canvas of={SurfaceStories.Elevation} />
 
 ```html
-<div class="fpa-raised fpa-box-shadow fpa-p-1">
-    Elevated content
-</div>
+<div class="fpa-raised fpa-box-shadow fpa-p-1">Elevated content</div>
 ```
 
 The box-shadow utility also removes the border

@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { PaintNfcTagRepository, PaintRepository } from '@application-platform/paint-data-access';
 import type { NfcStatus } from '@application-platform/paint-protocol';
+import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { type Db, SqliteDatabase } from '@application-platform/data-db';
+import { type Db, SqliteDatabase } from '@application-platform/shared-data-db';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { PaintDatabase } from './paint-database';

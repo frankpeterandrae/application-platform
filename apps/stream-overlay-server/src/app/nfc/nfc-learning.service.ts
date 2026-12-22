@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import type { PaintId } from '@application-platform/paint';
 import { PaintRepository } from '@application-platform/paint-data-access';
 import { NfcLearningErrorCode, type NfcLearningState, type NfcLearningTagDetection } from '@application-platform/paint-protocol';
+import type { PaintId } from '@application-platform/shared-paint';
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Subject } from 'rxjs';
 import { WebSocket } from 'ws';

@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { ServerConfig } from '@application-platform/z21-shared';
+import type { ServerConfig } from '@application-platform/z21-suite-shared';
 
 type ConfigOverrides = Partial<Omit<ServerConfig, 'z21' | 'safety'>> & {
 	z21?: Partial<ServerConfig['z21']>;

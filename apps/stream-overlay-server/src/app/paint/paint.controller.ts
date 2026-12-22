@@ -3,13 +3,13 @@
  * All rights reserved.
  */
 
-import { Paint, PaintBrandDefinition, PaintId } from '@application-platform/paint';
 import {
 	PaintBrandRepository,
 	PaintRecentSelectionRepository,
 	PaintRepository,
 	PaintSnapshotService
 } from '@application-platform/paint-data-access';
+import { Paint, PaintBrandDefinition, PaintId } from '@application-platform/shared-paint';
 import { BadRequestException, Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Put, Query } from '@nestjs/common';
 
 import { PaintNfcTagChangesService } from './paint-nfc-tag-changes.service';

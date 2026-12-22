@@ -6,10 +6,10 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { PaintId } from '@application-platform/paint';
 import { PaintSelector, PaintSelectorSlot } from '@application-platform/paint-selector';
-import { IconDefinition, NotificationService, PaintSwatchComponent } from '@application-platform/shared/ui-theme';
+import { PaintId } from '@application-platform/shared-paint';
 import { Scopes } from '@application-platform/shared-ui';
+import { IconDefinition, NotificationService, PaintSwatchComponent } from '@application-platform/shared-ui-theme';
 import { NfcTagService, PaintService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';

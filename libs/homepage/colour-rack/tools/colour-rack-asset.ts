@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { HexColor } from '@application-platform/paint';
+import type { HexColor } from '@application-platform/shared-paint';
 
 import type { Color, ColorTypeCode } from '../src/lib/models/color.model';
 

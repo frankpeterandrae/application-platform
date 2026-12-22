@@ -78,7 +78,7 @@ const preview: SortedPreview = {
 			codePanel: true,
 			source: {
 				transform: (code: string) =>
-					code.replace(/from ['"]\.\/[\w-]+\.(?:component|directive)['"]/g, "from '@application-platform/shared/ui-theme'")
+					code.replace(/from ['"]\.\/[\w-]+\.(?:component|directive)['"]/g, "from '@application-platform/shared-ui-theme'")
 			}
 		},
 		controls: {

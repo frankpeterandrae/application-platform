@@ -27,7 +27,7 @@ const meta: Meta<FooterComponent> = {
 ## Import
 
 \`\`\`typescript
-import { FooterComponent, StatusIndicatorComponent } from '@application-platform/shared/ui-theme';
+import { FooterComponent, StatusIndicatorComponent } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Displays the copyright notice and optional translated build version label.

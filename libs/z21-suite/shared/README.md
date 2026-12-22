@@ -7,14 +7,14 @@ the Z21 Suite.
 ## Development
 
 ```bash
-npx nx test z21-shared
-npx nx lint z21-shared
-npx nx typecheck z21-shared
+npx nx test z21-suite-shared
+npx nx lint z21-suite-shared
+npx nx typecheck z21-suite-shared
 ```
 
 ## Public API
 
-Import from `@application-platform/z21-shared`.
+Import from `@application-platform/z21-suite-shared`.
 
 ### Domain Types
 

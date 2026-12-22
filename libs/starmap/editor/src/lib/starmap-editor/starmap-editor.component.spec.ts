@@ -5,8 +5,8 @@
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { FEATURE_TOGGLES } from '@application-platform/config';
-import { IconDefinition } from '@application-platform/shared/ui-theme';
 import { BrowserFilePersistenceService, BrowserFileService, FILE_PERSISTENCE } from '@application-platform/shared-ui';
+import { IconDefinition } from '@application-platform/shared-ui-theme';
 import { StarMapStore } from '@application-platform/starmap-data-access';
 import type { StarMap } from '@application-platform/starmap-domain';
 import { WebglRendererFactory } from '@application-platform/starmap-renderer-3d';

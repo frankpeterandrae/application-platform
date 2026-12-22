@@ -6,7 +6,7 @@
 import { Injectable, OnDestroy, signal } from '@angular/core';
 import { StreamEvent } from '@application-platform/interfaces';
 import { NfcEvent, PaintEvent } from '@application-platform/paint-protocol';
-import { WebSocketClient } from '@application-platform/websocket-client';
+import { WebSocketClient } from '@application-platform/shared-websocket-client';
 import { filter, map, Observable, Subject } from 'rxjs';
 
 import { WebSocketMessage } from '../model/websocket-message';

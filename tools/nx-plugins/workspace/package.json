@@ -1,5 +1,5 @@
 {
-	"name": "@application-platform/workspace",
+	"name": "@application-platform/workspace-nx-plugin",
 	"version": "0.0.0",
 	"private": true,
 	"generators": "./generators.json"

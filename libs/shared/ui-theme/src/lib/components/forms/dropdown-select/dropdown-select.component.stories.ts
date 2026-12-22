@@ -188,7 +188,7 @@ const meta: Meta<DropdownSelectStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { DropdownSelectComponent, IconDefinition, type DropdownOption } from '@application-platform/shared/ui-theme';
+import { DropdownSelectComponent, IconDefinition, type DropdownOption } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add the component to the imports of your Angular component.

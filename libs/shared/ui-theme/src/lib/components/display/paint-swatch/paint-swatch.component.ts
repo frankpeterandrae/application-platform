@@ -4,7 +4,7 @@
  */
 
 import { Component, computed, input } from '@angular/core';
-import { Paint, PaintColorGroup } from '@application-platform/paint';
+import { Paint, PaintColorGroup } from '@application-platform/shared-paint';
 import { BaseComponent } from '@application-platform/shared-ui';
 
 /**

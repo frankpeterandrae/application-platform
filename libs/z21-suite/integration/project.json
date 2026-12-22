@@ -1,0 +1,32 @@
+{
+	"name": "z21-suite-integration",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "libs/z21-suite/integration/src",
+	"projectType": "library",
+	"tags": ["type:integration", "scope:z21-suite", "platform:node"],
+	"targets": {
+		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
+			"options": {
+				"cwd": ".",
+				"command": "vitest --config libs/z21-suite/integration/vitest.config.mts"
+			}
+		},
+		"typecheck": {
+			"executor": "nx:noop",
+			"dependsOn": ["typecheck-lib", "typecheck-test"]
+		},
+		"typecheck-test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.spec.json --noEmit"
+			}
+		},
+		"typecheck-lib": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.lib.json --noEmit"
+			}
+		}
+	}
+}

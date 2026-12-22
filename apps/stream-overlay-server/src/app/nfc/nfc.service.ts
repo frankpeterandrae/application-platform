@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import { NfcUid } from '@application-platform/paint';
 import { NfcStatus } from '@application-platform/paint-protocol';
+import { NfcUid } from '@application-platform/shared-paint';
 import { Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 

@@ -5,11 +5,11 @@
 
 import type http from 'node:http';
 
-import type { CommandStationInfo, LocoManager } from '@application-platform/domain';
-import { Z21CommandName, Z21ServerMessageName, type LocoDrive } from '@application-platform/protocol';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
-import type { Z21CommandService, Z21Udp } from '@application-platform/z21';
-import type { Logger, ServerConfig } from '@application-platform/z21-shared';
+import type { CommandStationInfo, LocoManager } from '@application-platform/z21-suite-domain';
+import type { Z21CommandService, Z21Udp } from '@application-platform/z21-suite-integration';
+import { Z21CommandName, Z21ServerMessageName, type LocoDrive } from '@application-platform/z21-suite-protocol';
+import type { Logger, ServerConfig } from '@application-platform/z21-suite-shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WebSocket as WsWebSocket } from 'ws';
 

@@ -30,11 +30,9 @@ to the clipboard.
 Import the icon definition and SVG component.
 
 ```typescript
-import { IconDefinition } from
-    '@application-platform/shared/ui-theme';
+import { IconDefinition } from '@application-platform/shared-ui-theme';
 
-import { FastSvgComponent } from
-    '@push-based/ngx-fast-svg';
+import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 ```
 
 Expose the icon definition to the Angular template.
@@ -46,10 +44,7 @@ protected readonly IconDefinition = IconDefinition;
 Render the selected icon.
 
 ```html
-<fast-svg
-    [name]="IconDefinition.SEARCH"
-    [size]="'32'"
-/>
+<fast-svg [name]="IconDefinition.SEARCH" [size]="'32'" />
 ```
 
 ## Icon sizes
@@ -67,11 +62,7 @@ Use existing theme color utilities where supported
 by the SVG resource.
 
 ```html
-<fast-svg
-    class="fpa-accent-text"
-    [name]="IconDefinition.SEARCH"
-    [size]="'24'"
-/>
+<fast-svg class="fpa-accent-text" [name]="IconDefinition.SEARCH" [size]="'24'" />
 ```
 
 Multicolored icons may define their own fill
@@ -94,11 +85,7 @@ Decorative icons should be hidden from assistive
 technologies.
 
 ```html
-<fast-svg
-    [name]="IconDefinition.INFO"
-    [size]="'24'"
-    aria-hidden="true"
-/>
+<fast-svg [name]="IconDefinition.INFO" [size]="'24'" aria-hidden="true" />
 ```
 
 When an icon communicates information, provide

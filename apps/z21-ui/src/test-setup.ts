@@ -5,8 +5,8 @@
 
 import '@angular/compiler';
 import type { TestModuleMetadata } from '@angular/core/testing';
-import { sharedSetupTestingModule } from '@application-platform/testing';
-import '@application-platform/testing/analog';
+import { sharedSetupTestingModule } from '@application-platform/shared-testing';
+import '@application-platform/shared-testing/analog';
 
 import de from '../public/assets/i18n/de.json';
 import en from '../public/assets/i18n/en.json';

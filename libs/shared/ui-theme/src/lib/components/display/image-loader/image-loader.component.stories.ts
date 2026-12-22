@@ -70,7 +70,7 @@ sources and placeholder handling.
 \`\`\`typescript
 import {
 	ImageLoaderComponent
-} from '@application-platform/shared/ui-theme';
+} from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add ImageLoaderComponent to the imports of your

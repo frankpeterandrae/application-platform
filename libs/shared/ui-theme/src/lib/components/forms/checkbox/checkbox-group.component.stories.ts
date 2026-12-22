@@ -144,7 +144,7 @@ const meta: Meta<CheckboxGroupStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { CheckboxGroupComponent, type CheckboxConfig } from '@application-platform/shared/ui-theme';
+import { CheckboxGroupComponent, type CheckboxConfig } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add the component to the imports of your Angular component.

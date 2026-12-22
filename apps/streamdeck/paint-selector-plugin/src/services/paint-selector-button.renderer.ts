@@ -4,7 +4,7 @@
  */
 
 import { PAINT_SELECTOR_HOME_SLOT, PaintSelectorButton } from '@application-platform/paint-selector';
-import type { ConnectionState } from '@application-platform/websocket-client';
+import type { ConnectionState } from '@application-platform/shared-websocket-client';
 
 export const CONNECT_SLOT = 13;
 const labels: Record<ConnectionState, string> = {

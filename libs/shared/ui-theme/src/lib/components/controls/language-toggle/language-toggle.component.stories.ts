@@ -55,7 +55,7 @@ while the inactive language uses a monochrome flag.
 \`\`\`typescript
 import {
 	LanguageToggleComponent
-} from '@application-platform/shared/ui-theme';
+} from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Add LanguageToggleComponent to the imports of your

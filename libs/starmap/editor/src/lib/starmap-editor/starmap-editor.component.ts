@@ -6,6 +6,7 @@
 import { NgClass } from '@angular/common';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FeatureToggleService } from '@application-platform/config';
+import { FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonBarComponent,
 	ButtonColorDefinition,
@@ -15,8 +16,7 @@ import {
 	IconDefinition,
 	MenuItem,
 	SidebarComponent
-} from '@application-platform/shared/ui-theme';
-import { FILE_PERSISTENCE, Scopes } from '@application-platform/shared-ui';
+} from '@application-platform/shared-ui-theme';
 import { StarMapFileService, StarMapStore } from '@application-platform/starmap-data-access';
 import { Nebula, SpectralType, StarSystem } from '@application-platform/starmap-domain';
 import { StarmapComponent, StarMapFileName } from '@application-platform/starmap-map';

@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import type { CommandStationInfo } from '@application-platform/domain';
 import { DeepMock, type DeepMocked } from '@application-platform/shared-node-test';
-import type { Z21CommandService } from '@application-platform/z21';
+import type { CommandStationInfo } from '@application-platform/z21-suite-domain';
+import type { Z21CommandService } from '@application-platform/z21-suite-integration';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CommandStationInfoOrchestrator } from './command-station-info-orchestrator';

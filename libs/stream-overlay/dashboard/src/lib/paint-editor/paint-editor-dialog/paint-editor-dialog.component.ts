@@ -8,7 +8,8 @@ import { OverlayRef } from '@angular/cdk/overlay';
 import { Component, computed, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { type Paint, type PaintColorGroup, paintColorGroups, type PaintId } from '@application-platform/paint';
+import { type Paint, type PaintColorGroup, paintColorGroups, type PaintId } from '@application-platform/shared-paint';
+import { Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,
@@ -20,8 +21,7 @@ import {
 	InputComponent,
 	NotificationService,
 	SelectComponent
-} from '@application-platform/shared/ui-theme';
-import { Scopes } from '@application-platform/shared-ui';
+} from '@application-platform/shared-ui-theme';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { finalize, take } from 'rxjs';

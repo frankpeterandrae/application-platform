@@ -82,16 +82,16 @@ export default [
 						// Scope barriers (pro Thema)
 						// -------------------------
 						{
-							sourceTag: 'scope:z21',
-							onlyDependOnLibsWithTags: ['scope:z21', 'scope:shared']
+							sourceTag: 'scope:z21-suite',
+							onlyDependOnLibsWithTags: ['scope:z21-suite', 'scope:shared']
 						},
 						{
 							sourceTag: 'scope:homepage',
 							onlyDependOnLibsWithTags: ['scope:homepage', 'scope:shared']
 						},
 						{
-							sourceTag: 'scope:stream',
-							onlyDependOnLibsWithTags: ['scope:stream', 'scope:shared']
+							sourceTag: 'scope:stream-suite',
+							onlyDependOnLibsWithTags: ['scope:stream-suite', 'scope:shared']
 						},
 						{
 							sourceTag: 'scope:starmap',

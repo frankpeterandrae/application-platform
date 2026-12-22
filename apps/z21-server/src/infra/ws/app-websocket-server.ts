@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import { MessageValidator, Z21ServerMessageName, type ClientToServer, type ServerToClient } from '@application-platform/protocol';
 import type { ConnectHandler, WsServer } from '@application-platform/server-utils';
-import type { Logger } from '@application-platform/z21-shared';
+import { MessageValidator, Z21ServerMessageName, type ClientToServer, type ServerToClient } from '@application-platform/z21-suite-protocol';
+import type { Logger } from '@application-platform/z21-suite-shared';
 import type { WebSocket as WsWebSocket } from 'ws';
 
 /** Handles validated client protocol messages. */

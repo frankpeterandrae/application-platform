@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { HARDWARE_TYPE_BY_ID, TurnoutState } from '@application-platform/z21-shared';
+import { HARDWARE_TYPE_BY_ID, TurnoutState } from '@application-platform/z21-suite-shared';
 
 import { CLIENT_TO_SERVER_TYPES, Z21CommandName } from './command-name';
 import type { ClientToServer, ServerToClient } from './message-types';

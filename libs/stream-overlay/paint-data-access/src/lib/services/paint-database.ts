@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { type Db, DatabaseMigrations, DatabaseSnapshotImport } from '@application-platform/data-db';
+import { type Db, DatabaseMigrations, DatabaseSnapshotImport } from '@application-platform/shared-data-db';
 
 import { paintSnapshotConfig } from './paint-snapshot.config';
 

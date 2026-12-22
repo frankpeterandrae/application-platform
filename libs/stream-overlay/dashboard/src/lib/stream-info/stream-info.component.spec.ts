@@ -9,8 +9,8 @@ import { signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { StreamState } from '@application-platform/interfaces';
-import { NotificationService } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
+import { NotificationService } from '@application-platform/shared-ui-theme';
 import { StreamStateService } from '@application-platform/stream-overlay-data-access';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

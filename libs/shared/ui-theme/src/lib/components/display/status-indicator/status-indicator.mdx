@@ -15,9 +15,7 @@ and does not interpret connection states or color meanings.
 ## Import
 
 ```typescript
-import {
-    StatusIndicatorComponent
-} from '@application-platform/shared/ui-theme';
+import { StatusIndicatorComponent } from '@application-platform/shared-ui-theme';
 ```
 
 Add StatusIndicatorComponent to the imports of your
@@ -31,12 +29,12 @@ Angular component.
 
 ## API
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| active | boolean | false | Whether the LED is illuminated |
-| color | string | ThemeColorDefinition.SUCCESS | CSS color of the active LED |
-| label | string | '' | Visible, already translated status description |
-| ariaLabel | string | '' | Accessible status description |
+| Input     | Type    | Default                      | Description                                    |
+| --------- | ------- | ---------------------------- | ---------------------------------------------- |
+| active    | boolean | false                        | Whether the LED is illuminated                 |
+| color     | string  | ThemeColorDefinition.SUCCESS | CSS color of the active LED                    |
+| label     | string  | ''                           | Visible, already translated status description |
+| ariaLabel | string  | ''                           | Accessible status description                  |
 
 ## Reactive status
 
@@ -66,11 +64,7 @@ protected readonly connectionLabel = computed(() =>
 ```
 
 ```html
-<theme-status-indicator
-    [active]="connected()"
-    color="var(--fpa-success)"
-    [label]="connectionLabel()"
-/>
+<theme-status-indicator [active]="connected()" color="var(--fpa-success)" [label]="connectionLabel()" />
 ```
 
 The translation keys in this example must be provided
@@ -98,12 +92,12 @@ no glow effect.
 
 Use existing theme tokens wherever possible.
 
-| Token | Intended meaning |
-| --- | --- |
+| Token              | Intended meaning                |
+| ------------------ | ------------------------------- |
 | var(--fpa-success) | Successful or operational state |
-| var(--fpa-warning) | Attention required |
-| var(--fpa-danger) | Error or critical state |
-| var(--fpa-info) | Informational state |
+| var(--fpa-warning) | Attention required              |
+| var(--fpa-danger)  | Error or critical state         |
+| var(--fpa-info)    | Informational state             |
 
 ### Warning
 

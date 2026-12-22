@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import { type Db, SqliteDatabase } from '@application-platform/data-db';
-import type { PaintId } from '@application-platform/paint';
+import { type Db, SqliteDatabase } from '@application-platform/shared-data-db';
+import type { PaintId } from '@application-platform/shared-paint';
 
 /**
  * Persists and retrieves recently selected paints.

@@ -9,8 +9,8 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 
-import { MessageValidator, Z21ServerMessageName, type ServerToClient } from '@application-platform/protocol';
-import type { ServerConfig } from '@application-platform/z21-shared';
+import { MessageValidator, Z21ServerMessageName, type ServerToClient } from '@application-platform/z21-suite-protocol';
+import type { ServerConfig } from '@application-platform/z21-suite-shared';
 import WebSocket from 'ws';
 
 type MessageOf<T extends Z21ServerMessageName> = Extract<ServerToClient, { type: T }>;

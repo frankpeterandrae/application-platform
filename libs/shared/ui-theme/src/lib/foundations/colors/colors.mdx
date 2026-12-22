@@ -23,13 +23,13 @@ an element.
 
 <Canvas of={ColorStories.SemanticColors} />
 
-| Token | Purpose |
-| --- | --- |
+| Token           | Purpose                      |
+| --------------- | ---------------------------- |
 | `--fpa-primary` | Primary actions and emphasis |
-| `--fpa-info` | Informational states |
-| `--fpa-success` | Successful operations |
-| `--fpa-warning` | Warning states |
-| `--fpa-danger` | Error and destructive states |
+| `--fpa-info`    | Informational states         |
+| `--fpa-success` | Successful operations        |
+| `--fpa-warning` | Warning states               |
+| `--fpa-danger`  | Error and destructive states |
 
 ## Surface colors
 
@@ -38,12 +38,12 @@ application backgrounds and components.
 
 <Canvas of={ColorStories.SurfaceColors} />
 
-| Token | Purpose |
-| --- | --- |
-| `--fpa-background` | Application background |
-| `--fpa-surface` | Standard component surface |
-| `--fpa-raised` | Elevated or emphasized surface |
-| `--fpa-border` | Borders and visual separation |
+| Token              | Purpose                        |
+| ------------------ | ------------------------------ |
+| `--fpa-background` | Application background         |
+| `--fpa-surface`    | Standard component surface     |
+| `--fpa-raised`     | Elevated or emphasized surface |
+| `--fpa-border`     | Borders and visual separation  |
 
 ## Text colors
 
@@ -52,12 +52,12 @@ semantic purpose and surrounding background.
 
 <Canvas of={ColorStories.TextColors} />
 
-| Token | Purpose |
-| --- | --- |
-| `--fpa-text` | Standard text |
-| `--fpa-accent-text` | Accent-colored text |
-| `--fpa-on-accent` | Text on accent backgrounds |
-| `--fpa-disabled-text` | Disabled text |
+| Token                 | Purpose                    |
+| --------------------- | -------------------------- |
+| `--fpa-text`          | Standard text              |
+| `--fpa-accent-text`   | Accent-colored text        |
+| `--fpa-on-accent`     | Text on accent backgrounds |
+| `--fpa-disabled-text` | Disabled text              |
 
 ## Interaction states
 
@@ -86,13 +86,9 @@ color utility classes.
 <Canvas of={ColorStories.ColorUtilities} />
 
 ```html
-<div class="fpa-bg-primary fpa-on-accent">
-    Primary surface
-</div>
+<div class="fpa-bg-primary fpa-on-accent">Primary surface</div>
 
-<span class="fpa-color-success">
-    Success
-</span>
+<span class="fpa-color-success"> Success </span>
 ```
 
 Existing palette-oriented utility names remain available.
@@ -113,25 +109,17 @@ by nine percentage points.
 ### Background utilities
 
 ```html
-<div class="fpa-bg-main-band-t3">
-    Tint 3
-</div>
+<div class="fpa-bg-main-band-t3">Tint 3</div>
 
-<div class="fpa-bg-main-band-s3">
-    Shade 3
-</div>
+<div class="fpa-bg-main-band-s3">Shade 3</div>
 ```
 
 ### Foreground utilities
 
 ```html
-<span class="fpa-main-band-t3">
-    Tint 3
-</span>
+<span class="fpa-main-band-t3"> Tint 3 </span>
 
-<span class="fpa-main-band-s3">
-    Shade 3
-</span>
+<span class="fpa-main-band-s3"> Shade 3 </span>
 ```
 
 Tints and shades do not automatically guarantee
@@ -143,9 +131,7 @@ Semantic colors are also available through the
 ThemeColorDefinition enum.
 
 ```typescript
-import {
-    ThemeColorDefinition
-} from '@application-platform/shared/ui-theme';
+import { ThemeColorDefinition } from '@application-platform/shared-ui-theme';
 
 const color = ThemeColorDefinition.SUCCESS;
 ```

@@ -28,7 +28,7 @@ const meta: Meta<CardComponent> = {
 ## Import
 
 \`\`\`typescript
-import { CardComponent } from '@application-platform/shared/ui-theme';
+import { CardComponent } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Groups related content using the active theme's surface colors.

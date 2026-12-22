@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { Db } from '@application-platform/data-db';
-import { NfcUid, type PaintId, type PaintNfcTag } from '@application-platform/paint';
+import type { Db } from '@application-platform/shared-data-db';
+import { NfcUid, type PaintId, type PaintNfcTag } from '@application-platform/shared-paint';
 
 import type { PaintSnapshotService } from '../services/paint-snapshot.service';
 

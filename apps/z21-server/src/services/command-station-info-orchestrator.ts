@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { CommandStationInfo } from '@application-platform/domain';
-import type { Z21CommandService } from '@application-platform/z21';
+import type { CommandStationInfo } from '@application-platform/z21-suite-domain';
+import type { Z21CommandService } from '@application-platform/z21-suite-integration';
 
 type CommandStationInfoRequest = 'firmware' | 'xBusVersion' | 'hwinfo' | 'code';
 

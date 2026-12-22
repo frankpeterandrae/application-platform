@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/z21-suite/server-utils/src",
 	"projectType": "library",
-	"tags": ["type:server-utils", "scope:z21", "platform:node"],
+	"tags": ["type:server-utils", "scope:z21-suite", "platform:node"],
 	"targets": {
 		"test": {
 			"options": {

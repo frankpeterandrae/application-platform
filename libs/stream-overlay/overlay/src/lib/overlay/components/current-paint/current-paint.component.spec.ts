@@ -5,7 +5,7 @@
 
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { Paint } from '@application-platform/paint';
+import type { Paint } from '@application-platform/shared-paint';
 import { PaintService } from '@application-platform/stream-overlay-data-access';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

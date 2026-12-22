@@ -4,7 +4,7 @@
  */
 
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import { Z21CommandName, Z21ServerMessageName, type CvResult, type ServerToClient } from '@application-platform/protocol';
+import { Z21CommandName, Z21ServerMessageName, type CvResult, type ServerToClient } from '@application-platform/z21-suite-protocol';
 import { TranslocoService } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

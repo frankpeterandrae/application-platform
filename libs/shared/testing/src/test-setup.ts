@@ -20,20 +20,20 @@ import { ScopedTranslationServiceMock, TranslateSignalMock } from './lib/mocks/s
 /** @internal HashMap type for transloco compatibility */
 type HashMap<T = unknown> = Record<string, T>;
 
-export interface TestingModuleMetadata extends TestModuleMetadata {
+export interface SharedTestingModuleMetadata extends TestModuleMetadata {
 	/** Value mocks that also replace providers declared on components. */
 	providerOverrides?: readonly ValueProvider[];
 }
 
 /**
  * Sets up the Angular testing module with the provided metadata.
- * @param {TestingModuleMetadata} metadata - The metadata for the test module, including provider overrides.
+ * @param {SharedTestingModuleMetadata} metadata - The metadata for the test module, including provider overrides.
  * @param {HashMap<Translation>} langs - A hashmap of translations for different languages.
  * @param {Partial<TranslocoConfig>} config - Partial configuration for the Transloco module.
  * @returns {Promise<void>} A promise that resolves when the test module is compiled and resources resolved.
  */
 export async function sharedSetupTestingModule(
-	metadata: TestingModuleMetadata,
+	metadata: SharedTestingModuleMetadata,
 	langs?: HashMap<Translation>,
 	config: Partial<TranslocoConfig> = {}
 ): Promise<void> {
@@ -147,6 +147,10 @@ function translocoTestingModulFactory(
 }
 
 // Provide a runtime-friendly alias so wrappers can import `{ setupTestingModule }` from the shared testing package.
-export const setupTestingModule = (options: TestingModuleMetadata, langs?: HashMap<Translation>, config: Partial<TranslocoConfig> = {}) => {
+export const setupTestingModule = (
+	options: SharedTestingModuleMetadata,
+	langs?: HashMap<Translation>,
+	config: Partial<TranslocoConfig> = {}
+) => {
 	return sharedSetupTestingModule(options, langs, config);
 };

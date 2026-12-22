@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { PaintId } from '@application-platform/paint';
+import type { PaintId } from '@application-platform/shared-paint';
 
 /**
  * Requests activation of the learning mode or a change

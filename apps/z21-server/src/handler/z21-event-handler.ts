@@ -3,8 +3,7 @@
  * All rights reserved.
  */
 
-import { TrackStatusManager, type CommandStationInfo, type LocoManager } from '@application-platform/domain';
-import { Z21ServerMessageName, type ServerToClient } from '@application-platform/protocol';
+import { TrackStatusManager, type CommandStationInfo, type LocoManager } from '@application-platform/z21-suite-domain';
 import type {
 	SystemStateDecoder,
 	Z21Codec,
@@ -12,7 +11,8 @@ import type {
 	Z21DatasetEventMapper,
 	Z21UdpDatagram,
 	Z21UdpFrom
-} from '@application-platform/z21';
+} from '@application-platform/z21-suite-integration';
+import { Z21ServerMessageName, type ServerToClient } from '@application-platform/z21-suite-protocol';
 import {
 	Z21EventName,
 	type HardwareType,
@@ -25,7 +25,7 @@ import {
 	type Z21HwinfoEvent,
 	type Z21StoppedEvent,
 	type Z21VersionEvent
-} from '@application-platform/z21-shared';
+} from '@application-platform/z21-suite-shared';
 
 import type { CommandStationInfoOrchestrator } from '../services/command-station-info-orchestrator';
 import type { CvProgrammingService } from '../services/cv-programming-service';

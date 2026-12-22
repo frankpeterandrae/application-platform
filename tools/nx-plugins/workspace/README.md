@@ -3,22 +3,16 @@
 Run from the repository root. Omit options for prompts or add `--dry-run` to preview changes.
 
 ```bash
-npx nx g @application-platform/workspace:typescript-library telemetry --scope=shared --type=domain --platform=agnostic
-npx nx g @application-platform/workspace:angular-library locomotive --scope=z21 --type=feature --prefix=z21 --assets
-npx nx g @application-platform/workspace:angular-application control-ui --scope=z21 --prefix=z21 --port=4280
+npx nx g @application-platform/workspace-nx-plugin:typescript-library telemetry --scope=shared --type=domain --platform=agnostic
+npx nx g @application-platform/workspace-nx-plugin:angular-library locomotive --scope=z21-suite --type=feature --prefix=z21 --assets
+npx nx g @application-platform/workspace-nx-plugin:angular-application control-ui --scope=z21-suite --prefix=z21 --port=4280
 ```
 
 ## Libraries
 
 Use a short kebab-case name without the scope. The second example creates
-`libs/z21-suite/locomotive`, registers the project as `z21-locomotive` and
-exposes it through `@application-platform/z21-locomotive`.
-
-| Scope        | Library directory     |
-| ------------ | --------------------- |
-| `z21`        | `libs/z21-suite`      |
-| `stream`     | `libs/stream-overlay` |
-| Other scopes | `libs/<scope>`        |
+`libs/z21-suite/locomotive`, registers the project as `z21-suite-locomotive` and
+exposes it through `@application-platform/z21-suite-locomotive`.
 
 Choose `agnostic`, `browser` or `node` for TypeScript libraries.
 Angular libraries target the browser. Use `--help` for the supported library types.

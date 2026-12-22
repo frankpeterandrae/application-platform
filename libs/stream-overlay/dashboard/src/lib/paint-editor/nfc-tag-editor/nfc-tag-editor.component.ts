@@ -7,8 +7,9 @@ import type { OverlayRef } from '@angular/cdk/overlay';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, effect, inject, Injector, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import type { Paint, PaintNfcTag } from '@application-platform/paint';
 import type { NfcLearningTagDetection } from '@application-platform/paint-protocol';
+import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
+import { Scopes } from '@application-platform/shared-ui';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,
@@ -17,8 +18,7 @@ import {
 	DialogType,
 	IconDefinition,
 	NotificationService
-} from '@application-platform/shared/ui-theme';
-import { Scopes } from '@application-platform/shared-ui';
+} from '@application-platform/shared-ui-theme';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { catchError, EMPTY, finalize, type Observable, of, take, throwError } from 'rxjs';

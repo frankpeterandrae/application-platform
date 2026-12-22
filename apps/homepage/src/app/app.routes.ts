@@ -28,7 +28,7 @@ export const appRoutes: Routes = [
 	},
 	{
 		path: 'paint-rack',
-		loadComponent: () => import('@application-platform/colour-rack').then((m) => m.ColorSearchContainerComponent)
+		loadComponent: () => import('@application-platform/homepage-colour-rack').then((m) => m.ColorSearchContainerComponent)
 	},
 	{
 		path: 'impressum',

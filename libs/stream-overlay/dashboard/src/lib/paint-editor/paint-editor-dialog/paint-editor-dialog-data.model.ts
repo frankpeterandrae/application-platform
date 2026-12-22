@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { Paint, PaintBrandDefinition } from '@application-platform/paint';
+import type { Paint, PaintBrandDefinition } from '@application-platform/shared-paint';
 
 /**
  * Provides the data required by the paint editor dialog.

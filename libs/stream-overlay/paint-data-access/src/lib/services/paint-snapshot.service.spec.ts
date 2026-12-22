@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { Db } from '@application-platform/data-db';
+import type { Db } from '@application-platform/shared-data-db';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PaintSnapshotService } from './paint-snapshot.service';
@@ -11,7 +11,7 @@ const { exportDatabaseSnapshotMock } = vi.hoisted(() => ({
 	exportDatabaseSnapshotMock: vi.fn()
 }));
 
-vi.mock('@application-platform/data-db', () => ({
+vi.mock('@application-platform/shared-data-db', () => ({
 	DatabaseSnapshotExport: { run: exportDatabaseSnapshotMock }
 }));
 

@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { LocoInfoEventPayload } from '@application-platform/z21-shared';
+import type { LocoInfoEventPayload } from '@application-platform/z21-suite-shared';
 
 import { LocoManager } from './loco-manager';
 

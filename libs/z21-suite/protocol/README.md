@@ -6,14 +6,14 @@ communication between the Z21 UI and Z21 Server.
 ## Development
 
 ```bash
-npx nx test protocol
-npx nx lint protocol
-npx nx typecheck protocol
+npx nx test z21-suite-protocol
+npx nx lint z21-suite-protocol
+npx nx typecheck z21-suite-protocol
 ```
 
 ## Public API
 
-Import from `@application-platform/protocol`.
+Import from `@application-platform/z21-suite-protocol`.
 
 | Export                   | Purpose                                      |
 | ------------------------ | -------------------------------------------- |
@@ -44,7 +44,7 @@ Both objects are also exported as literal union types.
 ### Creating a client command
 
 ```typescript
-import { Z21CommandName, type LocoDrive } from '@application-platform/protocol';
+import { Z21CommandName, type LocoDrive } from '@application-platform/z21-suite-protocol';
 
 const command = {
 	type: Z21CommandName.LOCO_DRIVE,
@@ -61,7 +61,7 @@ const command = {
 ### Handling a server message
 
 ```typescript
-import { Z21ServerMessageName, type ServerToClient } from '@application-platform/protocol';
+import { Z21ServerMessageName, type ServerToClient } from '@application-platform/z21-suite-protocol';
 
 const isTrackPowerEnabled = (message: ServerToClient): boolean => {
 	return message.type === Z21ServerMessageName.TRACK_POWER && message.payload.powerOn;
@@ -148,7 +148,7 @@ Additional payload properties are permitted.
 ### Example
 
 ```typescript
-import { MessageValidator, Z21ServerMessageName } from '@application-platform/protocol';
+import { MessageValidator, Z21ServerMessageName } from '@application-platform/z21-suite-protocol';
 
 const message: unknown = {
 	type: Z21ServerMessageName.TRACK_POWER,

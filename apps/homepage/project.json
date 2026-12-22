@@ -86,6 +86,7 @@
 			"readyWhen": {
 				"signal": true
 			},
+			"dependsOn": ["version-metadata"],
 			"options": {
 				"host": "127.0.0.1",
 				"port": 4200
@@ -98,12 +99,12 @@
 					"buildTarget": "homepage:build:development",
 					"proxyConfig": "apps/homepage/proxy.conf.mjs"
 				}
-			},
-			"dependsOn": ["version-metadata"]
+			}
 		},
 		"build-production": {
 			"outputs": ["{workspaceRoot}/dist/production"],
 			"executor": "nx:run-commands",
+			"dependsOn": ["build"],
 			"options": {
 				"parallel": false,
 				"commands": [
@@ -138,22 +139,21 @@
 						"command": "npm run foss"
 					}
 				]
-			},
-			"dependsOn": ["build"]
+			}
 		},
 		"serve-static": {
 			"continuous": true,
 			"executor": "@nx/web:file-server",
+			"readyWhen": {
+				"signal": true
+			},
+			"dependsOn": ["build"],
 			"options": {
 				"buildTarget": "homepage:build",
 				"port": 4200,
 				"staticFilePath": "dist/apps/homepage/browser",
 				"spa": true
-			},
-			"readyWhen": {
-				"signal": true
-			},
-			"dependsOn": ["build"]
+			}
 		},
 		"stylelint": {
 			"executor": "nx-stylelint:lint"

@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { PowerPayload } from '@application-platform/z21-shared';
+import type { PowerPayload } from '@application-platform/z21-suite-shared';
 
 /**
  * Identifies the protocol source that produced a track status update.

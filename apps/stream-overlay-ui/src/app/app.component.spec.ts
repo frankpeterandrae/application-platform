@@ -7,7 +7,7 @@ import { provideLocationMocks } from '@angular/common/testing';
 import { Component } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { NotificationService } from '@application-platform/shared/ui-theme';
+import { NotificationService } from '@application-platform/shared-ui-theme';
 
 import { setupTestingModule } from '../test-setup';
 

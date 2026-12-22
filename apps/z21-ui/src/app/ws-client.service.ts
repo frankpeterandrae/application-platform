@@ -4,6 +4,7 @@
  */
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { Logger } from '@application-platform/shared-ui';
 import {
 	MessageValidator,
 	Z21CommandName,
@@ -13,8 +14,7 @@ import {
 	type CvResult,
 	type CvWrite,
 	type ServerToClient
-} from '@application-platform/protocol';
-import { Logger } from '@application-platform/shared-ui';
+} from '@application-platform/z21-suite-protocol';
 
 type CvRequest = CvRead | CvWrite;
 

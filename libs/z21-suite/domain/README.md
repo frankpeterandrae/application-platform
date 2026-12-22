@@ -6,14 +6,14 @@ for the Z21 command station and connected locomotives.
 ## Development
 
 ```bash
-npx nx test domain
-npx nx lint domain
-npx nx typecheck domain
+npx nx test z21-suite-domain
+npx nx lint z21-suite-domain
+npx nx typecheck z21-suite-domain
 ```
 
 ## Public API
 
-Import from `@application-platform/domain`.
+Import from `@application-platform/z21-suite-domain`.
 
 | Export               | Purpose                                |
 | -------------------- | -------------------------------------- |

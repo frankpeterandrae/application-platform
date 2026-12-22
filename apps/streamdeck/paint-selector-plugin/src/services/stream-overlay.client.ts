@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import type { Paint, PaintBrandDefinition, PaintId } from '@application-platform/paint';
 import { PaintEvent } from '@application-platform/paint-protocol';
-import { WebSocketClient, type ConnectionState } from '@application-platform/websocket-client';
+import type { Paint, PaintBrandDefinition, PaintId } from '@application-platform/shared-paint';
+import { WebSocketClient, type ConnectionState } from '@application-platform/shared-websocket-client';
 import { WebSocket } from 'ws';
 
 const STREAM_OVERLAY_URL = 'http://localhost:3000';

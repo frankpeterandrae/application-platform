@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { Paint, PaintBrandDefinition } from '@application-platform/paint';
+import type { Paint, PaintBrandDefinition } from '@application-platform/shared-paint';
 import type { KeyAction } from '@elgato/streamdeck';
 
 import type { PaintSelectorSettings } from '../paint-selector-settings';

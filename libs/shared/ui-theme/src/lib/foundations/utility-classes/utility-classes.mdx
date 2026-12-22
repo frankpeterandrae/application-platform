@@ -1,9 +1,4 @@
-import {
-    Meta,
-    Canvas,
-    Controls,
-    Source
-} from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
 
 import * as UtilityStories from './utility-classes.stories';
 
@@ -21,13 +16,13 @@ All shared utility classes use the `fpa-` prefix.
 The following foundations document their own utility
 classes in detail.
 
-| Foundation | Utilities |
-| --- | --- |
-| Colors | Background and foreground colors |
-| Typography | Font sizes, weights and text alignment |
-| Spacing | Margin, padding and gap |
-| Layout | Flexbox, grid, dimensions and overflow |
-| Surfaces | Borders, surface colors and shadows |
+| Foundation    | Utilities                                  |
+| ------------- | ------------------------------------------ |
+| Colors        | Background and foreground colors           |
+| Typography    | Font sizes, weights and text alignment     |
+| Spacing       | Margin, padding and gap                    |
+| Layout        | Flexbox, grid, dimensions and overflow     |
+| Surfaces      | Borders, surface colors and shadows        |
 | Accessibility | Focus indicators and interaction semantics |
 
 This page covers additional general-purpose utilities.
@@ -39,13 +34,13 @@ display.
 
 <Canvas of={UtilityStories.Display} />
 
-| Utility | CSS property |
-| --- | --- |
+| Utility     | CSS property   |
+| ----------- | -------------- |
 | `fpa-block` | display: block |
 
 <Source
-    language="html"
-    code={`<span class="fpa-block">
+	language="html"
+	code={`<span class="fpa-block">
     Block-level content
 </span>`}
 />
@@ -59,13 +54,13 @@ removing its allocated layout space.
 
 <Controls of={UtilityStories.Visibility} />
 
-| Utility | CSS property |
-| --- | --- |
+| Utility                 | CSS property                             |
+| ----------------------- | ---------------------------------------- |
 | `fpa-visibility-hidden` | visibility: hidden; pointer-events: none |
 
 <Source
-    language="html"
-    code={`<div [class.fpa-visibility-hidden]="hidden()">
+	language="html"
+	code={`<div [class.fpa-visibility-hidden]="hidden()">
     Content
 </div>`}
 />
@@ -86,11 +81,11 @@ CSS position values.
 
 <Canvas of={UtilityStories.Positioning} />
 
-| Utility | CSS property |
-| --- | --- |
+| Utility       | CSS property       |
+| ------------- | ------------------ |
 | `fpa-pos-rel` | position: relative |
 | `fpa-pos-abs` | position: absolute |
-| `fpa-pos-fix` | position: fixed |
+| `fpa-pos-fix` | position: fixed    |
 
 ### Relative positioning
 
@@ -106,8 +101,8 @@ Absolutely positioned elements are removed from
 the normal document flow.
 
 <Source
-    language="html"
-    code={`<div class="fpa-pos-rel">
+	language="html"
+	code={`<div class="fpa-pos-rel">
     <div
         class="fpa-pos-abs"
         style="top: 0; right: 0"
@@ -130,8 +125,8 @@ containing block to prevent the fixed element
 from overlapping unrelated documentation.
 
 <Source
-    language="html"
-    code={`<div
+	language="html"
+	code={`<div
     class="fpa-pos-fix"
     style="bottom: 1rem; right: 1rem"
 >
@@ -151,9 +146,9 @@ of the mouse pointer.
 
 Move the pointer over the examples.
 
-| Utility | CSS property |
-| --- | --- |
-| `fpa-cursor-pointer` | cursor: pointer |
+| Utility                  | CSS property        |
+| ------------------------ | ------------------- |
+| `fpa-cursor-pointer`     | cursor: pointer     |
 | `fpa-cursor-not-allowed` | cursor: not-allowed |
 
 <Source
@@ -187,15 +182,15 @@ and border of a button and applies a pointer cursor.
 
 <Canvas of={UtilityStories.Buttons} />
 
-| Property | Value |
-| --- | --- |
+| Property         | Value       |
+| ---------------- | ----------- |
 | background-color | transparent |
-| border | none |
-| cursor | pointer |
+| border           | none        |
+| cursor           | pointer     |
 
 <Source
-    language="html"
-    code={`<button
+	language="html"
+	code={`<button
     type="button"
     class="fpa-button-no-style"
     (click)="performAction()"
@@ -226,13 +221,13 @@ preserving its aspect ratio.
 
 <Controls of={UtilityStories.ResponsiveImage} />
 
-| Utility | CSS property |
-| --- | --- |
+| Utility               | CSS property                  |
+| --------------------- | ----------------------------- |
 | `fpa-responsiv-image` | max-width: 100%; height: auto |
 
 <Source
-    language="html"
-    code={`<img
+	language="html"
+	code={`<img
     class="fpa-responsiv-image"
     src="/assets/example.webp"
     alt="Description of the image"
@@ -260,16 +255,16 @@ and a color transition.
 
 <Canvas of={UtilityStories.Links} />
 
-| State | CSS value |
-| --- | --- |
-| Default | var(--fpa-accent-text) |
-| Hover | var(--fpa-text) |
-| Text decoration | none |
-| Transition | color 0.3s |
+| State           | CSS value              |
+| --------------- | ---------------------- |
+| Default         | var(--fpa-accent-text) |
+| Hover           | var(--fpa-text)        |
+| Text decoration | none                   |
+| Transition      | color 0.3s             |
 
 <Source
-    language="html"
-    code={`<a
+	language="html"
+	code={`<a
     class="fpa-link"
     href="/documentation"
 >
@@ -295,13 +290,13 @@ Use links for navigation and buttons for actions.
 The content utility combines a vertical flex layout
 with the application background and full height.
 
-| Property | Value |
-| --- | --- |
-| display | flex |
-| flex-direction | column |
-| min-height | 0 |
-| height | 100% |
-| background | var(--fpa-background) |
+| Property       | Value                 |
+| -------------- | --------------------- |
+| display        | flex                  |
+| flex-direction | column                |
+| min-height     | 0                     |
+| height         | 100%                  |
+| background     | var(--fpa-background) |
 
 <Source
     language="html"
@@ -313,6 +308,7 @@ with the application background and full height.
     </main>
 
     <footer>Footer</footer>
+
 </div>`}
 />
 
@@ -331,8 +327,8 @@ The border-box utility includes padding and
 borders in an element's specified width and height.
 
 <Source
-    language="html"
-    code={`<div class="fpa-border-box fpa-p-1">
+	language="html"
+	code={`<div class="fpa-border-box fpa-p-1">
     Content
 </div>`}
 />
@@ -347,14 +343,14 @@ has overridden it.
 
 The shared theme applies several global CSS rules.
 
-| Selector | Behavior |
-| --- | --- |
-| `*` | Resets margin and padding |
-| `*`, `*::before`, `*::after` | Applies border-box sizing |
-| `html`, `body` | Full height and shared font family |
-| `body` | Theme background, text and accent colors |
-| `ul` | Removes default list markers |
-| `cdk-virtual-scroll-viewport` | Full width and height |
+| Selector                      | Behavior                                 |
+| ----------------------------- | ---------------------------------------- |
+| `*`                           | Resets margin and padding                |
+| `*`, `*::before`, `*::after`  | Applies border-box sizing                |
+| `html`, `body`                | Full height and shared font family       |
+| `body`                        | Theme background, text and accent colors |
+| `ul`                          | Removes default list markers             |
+| `cdk-virtual-scroll-viewport` | Full width and height                    |
 
 These rules are applied automatically when
 the shared theme is loaded.

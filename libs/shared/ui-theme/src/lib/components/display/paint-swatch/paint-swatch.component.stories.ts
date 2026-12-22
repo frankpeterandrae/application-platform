@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { PaintColorGroup, type Paint } from '@application-platform/paint';
+import { PaintColorGroup, type Paint } from '@application-platform/shared-paint';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
 

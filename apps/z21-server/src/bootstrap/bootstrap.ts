@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import { type ServerToClient, Z21ServerMessageName } from '@application-platform/protocol';
-import { Z21BroadcastFlag } from '@application-platform/z21';
-import type { Broadcastflags } from '@application-platform/z21-shared';
+import { Z21BroadcastFlag } from '@application-platform/z21-suite-integration';
+import { type ServerToClient, Z21ServerMessageName } from '@application-platform/z21-suite-protocol';
+import type { Broadcastflags } from '@application-platform/z21-suite-shared';
 import { type WebSocket as WsWebSocket } from 'ws';
 
 import { ClientMessageHandler } from '../handler/client-message-handler';

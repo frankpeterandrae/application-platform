@@ -4,8 +4,8 @@
  */
 
 import { Injectable, signal } from '@angular/core';
-import { Z21ServerMessageName, type LocoState, type ServerToClient } from '@application-platform/protocol';
-import type { Direction } from '@application-platform/z21-shared';
+import { Z21ServerMessageName, type LocoState, type ServerToClient } from '@application-platform/z21-suite-protocol';
+import type { Direction } from '@application-platform/z21-suite-shared';
 
 /**
  * Stores and updates the state used by the Z21 UI.

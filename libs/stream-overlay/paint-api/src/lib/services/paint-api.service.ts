@@ -4,7 +4,7 @@
  */
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Paint, PaintBrandDefinition, PaintId } from '@application-platform/paint';
+import { Paint, PaintBrandDefinition, PaintId } from '@application-platform/shared-paint';
 import { Observable } from 'rxjs';
 
 /**

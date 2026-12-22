@@ -6,7 +6,7 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { NotificationContainerComponent } from '@application-platform/shared/ui-theme';
+import { NotificationContainerComponent } from '@application-platform/shared-ui-theme';
 import { STAR_MAP_WORKSPACE, StarMapFileService, StarMapStore } from '@application-platform/starmap-data-access';
 import { translateSignal } from '@jsverse/transloco';
 

@@ -6,7 +6,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NfcUid, type PaintId, type PaintNfcTag, type PaintNfcTagUpdate } from '@application-platform/paint';
+import { NfcUid, type PaintId, type PaintNfcTag, type PaintNfcTagUpdate } from '@application-platform/shared-paint';
 import { catchError, defer, EMPTY, finalize, type Observable, startWith, Subject, switchMap, tap } from 'rxjs';
 
 import { NfcTagApiService } from './nfc-tag-api.service';

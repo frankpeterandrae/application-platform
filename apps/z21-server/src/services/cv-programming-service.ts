@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { Z21CommandService } from '@application-platform/z21';
-import { type Z21Event, Z21EventName } from '@application-platform/z21-shared';
+import type { Z21CommandService } from '@application-platform/z21-suite-integration';
+import { type Z21Event, Z21EventName } from '@application-platform/z21-suite-shared';
 
 type CvResult = {
 	cvAddress: number;

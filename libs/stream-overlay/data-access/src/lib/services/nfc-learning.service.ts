@@ -5,7 +5,6 @@
 
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import type { PaintId } from '@application-platform/paint';
 import {
 	NfcEvent,
 	type NfcLearningError,
@@ -13,6 +12,7 @@ import {
 	type NfcLearningState,
 	type NfcLearningTagDetection
 } from '@application-platform/paint-protocol';
+import type { PaintId } from '@application-platform/shared-paint';
 import { filter } from 'rxjs';
 
 import { WebSocketService } from './websocket.service';

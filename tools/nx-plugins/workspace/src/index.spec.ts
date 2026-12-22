@@ -11,8 +11,8 @@ import { angularApplication, angularLibrary, typescriptLibrary } from './index.t
 
 describe('Workspace generators', () => {
 	let tree: Tree;
-	const library = { name: 'locomotive', scope: 'z21', type: 'feature', prefix: 'z21' };
-	const app = { name: 'control-ui', scope: 'z21', prefix: 'z21', port: 4280 };
+	const library = { name: 'locomotive', scope: 'z21-suite', type: 'feature', prefix: 'z21' };
+	const app = { name: 'control-ui', scope: 'z21-suite', prefix: 'z21', port: 4280 };
 	const themes = 'libs/shared/ui-theme/src/lib/theme/themes';
 
 	beforeEach(() => {
@@ -22,28 +22,30 @@ describe('Workspace generators', () => {
 	});
 
 	it('creates a platform-independent TypeScript library with the scoped public API', async () => {
-		await typescriptLibrary(tree, { scope: 'stream', name: 'messages', type: 'protocol', platform: 'agnostic' });
-		const root = 'libs/stream-overlay/messages';
+		await typescriptLibrary(tree, { scope: 'stream-suite', name: 'messages', type: 'protocol', platform: 'agnostic' });
+		const root = 'libs/stream-suite/messages';
 		const config = readJson(tree, root + '/project.json');
-		expect(config.name).toBe('stream-messages');
-		expect(config.tags).toEqual(['type:protocol', 'scope:stream', 'platform:agnostic']);
+		expect(config.name).toBe('stream-suite-messages');
+		expect(config.tags).toEqual(['type:protocol', 'scope:stream-suite', 'platform:agnostic']);
 		expect(config.targets.typecheck.dependsOn).toEqual(['typecheck-lib', 'typecheck-test']);
 		expect(config.targets.stylelint).toBeUndefined();
 		expect(readJson(tree, root + '/tsconfig.lib.json').compilerOptions.types).toEqual([]);
-		expect(readJson(tree, 'tsconfig.base.json').compilerOptions.paths['@application-platform/stream-messages'][0]).toMatch(
-			/libs\/stream-overlay\/messages\/src\/index.ts$/
+		expect(readJson(tree, 'tsconfig.base.json').compilerOptions.paths['@application-platform/stream-suite-messages'][0]).toMatch(
+			/libs\/stream-suite\/messages\/src\/index.ts$/
 		);
-		expect(tree.read(root + '/src/lib/stream-messages.ts', 'utf8')).toContain('export class StreamMessages');
+		expect(tree.read(root + '/src/lib/stream-suite-messages.ts', 'utf8')).toContain('export class StreamSuiteMessages');
 	});
 
 	it('adds Angular library assets only on request', async () => {
 		await angularLibrary(tree, { ...library, assets: true });
 		const root = 'libs/z21-suite/locomotive';
 		const config = readJson(tree, root + '/project.json');
-		expect(config.name).toBe('z21-locomotive');
-		expect(config.metadata.assets).toEqual([{ input: '{projectRoot}/src/assets', output: 'assets/z21-locomotive', glob: '**/*' }]);
+		expect(config.name).toBe('z21-suite-locomotive');
+		expect(config.metadata.assets).toEqual([
+			{ input: '{projectRoot}/src/assets', output: 'assets/z21-suite-locomotive', glob: '**/*' }
+		]);
 		expect(tree.exists(root + '/src/assets/.gitkeep')).toBe(true);
-		expect(tree.read(root + '/src/lib/z21-locomotive/z21-locomotive.ts', 'utf8')).toContain("selector: 'z21-locomotive'");
+		expect(tree.read(root + '/src/lib/z21-suite-locomotive/z21-suite-locomotive.ts', 'utf8')).toContain("selector: 'z21-locomotive'");
 		expect(config.targets.stylelint.executor).toBe('nx-stylelint:lint');
 	});
 
@@ -52,7 +54,7 @@ describe('Workspace generators', () => {
 		await angularLibrary(tree, { ...library, scope: 'shared', prefix: 'fpa' });
 		expect(readJson(tree, 'libs/shared/locomotive/project.json').metadata).toBeUndefined();
 		expect(Object.keys(readJson(tree, 'tsconfig.base.json').compilerOptions.paths)).toEqual(
-			expect.arrayContaining(['@application-platform/z21-locomotive', '@application-platform/shared-locomotive'])
+			expect.arrayContaining(['@application-platform/z21-suite-locomotive', '@application-platform/shared-locomotive'])
 		);
 	});
 
@@ -89,12 +91,14 @@ describe('Workspace generators', () => {
 	);
 
 	it('rejects duplicate project names in other folders', async () => {
-		addProjectConfiguration(tree, 'z21-locomotive', { root: 'libs/existing' });
+		addProjectConfiguration(tree, 'z21-suite-locomotive', { root: 'libs/existing' });
 		await expect(angularLibrary(tree, library)).rejects.toThrow('already exists');
 	});
 
 	it('preserves existing import aliases', async () => {
-		writeJson(tree, 'tsconfig.base.json', { compilerOptions: { paths: { '@application-platform/z21-locomotive': ['existing.ts'] } } });
+		writeJson(tree, 'tsconfig.base.json', {
+			compilerOptions: { paths: { '@application-platform/z21-suite-locomotive': ['existing.ts'] } }
+		});
 		await expect(angularLibrary(tree, library)).rejects.toThrow('already exists');
 	});
 

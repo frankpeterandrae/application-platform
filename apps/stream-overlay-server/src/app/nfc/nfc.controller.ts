@@ -3,9 +3,9 @@
  * All rights reserved.
  */
 
-import { NfcUid, PaintId, PaintNfcTag } from '@application-platform/paint';
 import { PaintNfcTagRepository, PaintRepository } from '@application-platform/paint-data-access';
 import { NfcStatus } from '@application-platform/paint-protocol';
+import { NfcUid, PaintId, PaintNfcTag } from '@application-platform/shared-paint';
 import {
 	BadRequestException,
 	Body,

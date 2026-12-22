@@ -7,8 +7,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
-import { NotificationService } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
+import { NotificationService } from '@application-platform/shared-ui-theme';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 

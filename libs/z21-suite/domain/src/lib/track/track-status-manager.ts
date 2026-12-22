@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import type { PowerPayload } from '@application-platform/z21-shared';
+import type { PowerPayload } from '@application-platform/z21-suite-shared';
 
 import type { TrackStatus, TrackStatusSource } from './track-types';
 

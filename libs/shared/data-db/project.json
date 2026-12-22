@@ -1,5 +1,5 @@
 {
-	"name": "data-db",
+	"name": "shared-data-db",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/shared/data-db/src",
 	"projectType": "library",
@@ -16,11 +16,11 @@
 			}
 		},
 		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
 				"command": "vitest --config libs/shared/data-db/vitest.config.mts"
-			},
-			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"]
+			}
 		},
 		"typecheck": {
 			"executor": "nx:noop",

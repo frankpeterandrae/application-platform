@@ -5,7 +5,7 @@
 
 import { OverlayRef } from '@angular/cdk/overlay';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { type DialogConfigModel, DIALOG_DATA, DialogType } from '@application-platform/shared/ui-theme';
+import { type DialogConfigModel, DIALOG_DATA, DialogType } from '@application-platform/shared-ui-theme';
 import { vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';

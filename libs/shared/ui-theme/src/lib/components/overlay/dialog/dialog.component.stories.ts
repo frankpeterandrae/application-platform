@@ -196,7 +196,7 @@ const meta: Meta<DialogStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { DialogComponent, DialogService, DialogType, type DialogConfigModel, DIALOG_DATA } from '@application-platform/shared/ui-theme';
+import { DialogComponent, DialogService, DialogType, type DialogConfigModel, DIALOG_DATA } from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Opens informational and confirmation dialogs through Angular CDK Overlay.

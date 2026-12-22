@@ -4,8 +4,8 @@
  */
 
 import { Component, input, output } from '@angular/core';
-import { ButtonColorDefinition, ButtonComponent, CardComponent, IconDefinition } from '@application-platform/shared/ui-theme';
 import { Scopes } from '@application-platform/shared-ui';
+import { ButtonColorDefinition, ButtonComponent, CardComponent, IconDefinition } from '@application-platform/shared-ui-theme';
 import { PLANET_TYPES, PlanetType, StarSystem } from '@application-platform/starmap-domain';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 

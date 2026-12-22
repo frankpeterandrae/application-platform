@@ -4,7 +4,7 @@
 	"sourceRoot": "libs/stream-overlay/dashboard/src",
 	"prefix": "stream",
 	"projectType": "library",
-	"tags": ["platform:browser", "scope:stream", "type:feature"],
+	"tags": ["platform:browser", "scope:stream-suite", "type:feature"],
 	"metadata": {
 		"assets": [
 			{

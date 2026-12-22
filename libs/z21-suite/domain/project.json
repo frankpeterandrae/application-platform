@@ -1,16 +1,16 @@
 {
-	"name": "domain",
+	"name": "z21-suite-domain",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/z21-suite/domain/src",
 	"projectType": "library",
-	"tags": ["type:domain", "scope:z21", "platform:agnostic"],
+	"tags": ["type:domain", "scope:z21-suite", "platform:agnostic"],
 	"targets": {
 		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
 				"command": "vitest --config libs/z21-suite/domain/vitest.config.mts"
-			},
-			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"]
+			}
 		},
 		"typecheck": {
 			"executor": "nx:noop",

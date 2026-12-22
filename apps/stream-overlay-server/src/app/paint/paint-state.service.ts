@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { Paint } from '@application-platform/paint';
+import { Paint } from '@application-platform/shared-paint';
 import { Injectable } from '@nestjs/common';
 
 /**

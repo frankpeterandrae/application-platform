@@ -3,7 +3,7 @@
 	"$schema": "../../node_modules/nx/schemas/project-schema.json",
 	"projectType": "application",
 	"sourceRoot": "apps/stream-overlay-ui-e2e/src",
-	"tags": ["type:e2e", "scope:z21", "platform:browser"],
+	"tags": ["type:e2e", "scope:stream-suite", "platform:browser"],
 	"implicitDependencies": ["stream-overlay-ui"],
 	"targets": {
 		"e2e": {

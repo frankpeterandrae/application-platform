@@ -6,9 +6,9 @@
 import { signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import type { Paint, PaintId } from '@application-platform/paint';
-import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared/ui-theme';
+import type { Paint, PaintId } from '@application-platform/shared-paint';
 import { Scopes } from '@application-platform/shared-ui';
+import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared-ui-theme';
 import { NfcTagService } from '@application-platform/stream-overlay-data-access';
 import { PaintApiService } from '@application-platform/stream-overlay-paint-api';
 import { of, Subject, throwError } from 'rxjs';

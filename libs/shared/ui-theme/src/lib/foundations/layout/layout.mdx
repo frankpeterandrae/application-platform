@@ -14,14 +14,14 @@ based on CSS Flexbox and CSS Grid.
 Responsive utilities follow a mobile-first approach.
 
 | Breakpoint | Minimum width | Pixels at 16px |
-| --- | --- | --- |
-| xs | 0 | 0 |
-| sm | 40rem | 640 |
-| md | 56.25rem | 900 |
-| lg | 78.125rem | 1250 |
-| xl | 100rem | 1600 |
-| xxl | 120rem | 1920 |
-| xxxl | 160rem | 2560 |
+| ---------- | ------------- | -------------- |
+| xs         | 0             | 0              |
+| sm         | 40rem         | 640            |
+| md         | 56.25rem      | 900            |
+| lg         | 78.125rem     | 1250           |
+| xl         | 100rem        | 1600           |
+| xxl        | 120rem        | 1920           |
+| xxxl       | 160rem        | 2560           |
 
 The xs breakpoint uses utility classes without
 a breakpoint suffix.
@@ -30,9 +30,7 @@ Breakpoint identifiers are inserted before
 the utility value.
 
 ```html
-<div class="fpa-width-100 fpa-width-md-50">
-    Responsive content
-</div>
+<div class="fpa-width-100 fpa-width-md-50">Responsive content</div>
 ```
 
 ## Flexbox
@@ -45,49 +43,49 @@ Use Flexbox for one-dimensional layouts.
 
 ### Direction
 
-| Utility | CSS value |
-| --- | --- |
-| `fpa-flex-row` | row |
-| `fpa-flex-column` | column |
-| `fpa-flex-row-reverse` | row-reverse |
+| Utility                   | CSS value      |
+| ------------------------- | -------------- |
+| `fpa-flex-row`            | row            |
+| `fpa-flex-column`         | column         |
+| `fpa-flex-row-reverse`    | row-reverse    |
 | `fpa-flex-column-reverse` | column-reverse |
 
 ### Justification
 
-| Utility | CSS value |
-| --- | --- |
-| `fpa-flex-justify-flex-start` | flex-start |
-| `fpa-flex-justify-flex-end` | flex-end |
-| `fpa-flex-justify-center` | center |
+| Utility                          | CSS value     |
+| -------------------------------- | ------------- |
+| `fpa-flex-justify-flex-start`    | flex-start    |
+| `fpa-flex-justify-flex-end`      | flex-end      |
+| `fpa-flex-justify-center`        | center        |
 | `fpa-flex-justify-space-between` | space-between |
-| `fpa-flex-justify-space-around` | space-around |
-| `fpa-flex-justify-space-evenly` | space-evenly |
+| `fpa-flex-justify-space-around`  | space-around  |
+| `fpa-flex-justify-space-evenly`  | space-evenly  |
 
 ### Alignment
 
-| Utility | CSS value |
-| --- | --- |
-| `fpa-flex-align-items-stretch` | stretch |
+| Utility                           | CSS value  |
+| --------------------------------- | ---------- |
+| `fpa-flex-align-items-stretch`    | stretch    |
 | `fpa-flex-align-items-flex-start` | flex-start |
-| `fpa-flex-align-items-center` | center |
-| `fpa-flex-align-items-fe` | flex-end |
-| `fpa-flex-align-items-baseline` | baseline |
+| `fpa-flex-align-items-center`     | center     |
+| `fpa-flex-align-items-fe`         | flex-end   |
+| `fpa-flex-align-items-baseline`   | baseline   |
 
 ### Flex sizing
 
 Flex sizing utilities support numeric values from
 zero to five.
 
-| Pattern | CSS property |
-| --- | --- |
-| `fpa-flex-N` | flex: N N auto |
-| `fpa-flex-grow-N` | flex-grow: N |
+| Pattern             | CSS property   |
+| ------------------- | -------------- |
+| `fpa-flex-N`        | flex: N N auto |
+| `fpa-flex-grow-N`   | flex-grow: N   |
 | `fpa-flex-shrink-N` | flex-shrink: N |
 
 ```html
 <div class="fpa-flex fpa-gap-1">
-    <div class="fpa-flex-1">First item</div>
-    <div class="fpa-flex-2">Second item</div>
+	<div class="fpa-flex-1">First item</div>
+	<div class="fpa-flex-2">Second item</div>
 </div>
 ```
 
@@ -102,12 +100,12 @@ columns or rows.
 
 <Controls of={LayoutStories.Grid} />
 
-| Pattern | Description |
-| --- | --- |
-| `fpa-grid-N` | N equal columns and one explicit row |
-| `fpa-grid-column-N` | N equal columns |
-| `fpa-grid-row-N` | N equal rows |
-| `fpa-grid-gutter` | 1rem gap |
+| Pattern             | Description                          |
+| ------------------- | ------------------------------------ |
+| `fpa-grid-N`        | N equal columns and one explicit row |
+| `fpa-grid-column-N` | N equal columns                      |
+| `fpa-grid-row-N`    | N equal rows                         |
+| `fpa-grid-gutter`   | 1rem gap                             |
 
 ## Grid spans
 
@@ -117,22 +115,18 @@ Grid items can span multiple columns.
 
 ```html
 <div class="fpa-grid-column-12 fpa-gap-1">
-    <div class="fpa-grid-col-end-8">
-        Main content
-    </div>
+	<div class="fpa-grid-col-end-8">Main content</div>
 
-    <div class="fpa-grid-col-end-4">
-        Secondary content
-    </div>
+	<div class="fpa-grid-col-end-4">Secondary content</div>
 </div>
 ```
 
-| Pattern | Description |
-| --- | --- |
-| `fpa-grid-col-start-N` | Start at grid line N |
-| `fpa-grid-col-end-N` | Span N columns |
-| `fpa-grid-col-start-auto` | Automatic start |
-| `fpa-grid-col-end-auto` | Automatic end |
+| Pattern                   | Description          |
+| ------------------------- | -------------------- |
+| `fpa-grid-col-start-N`    | Start at grid line N |
+| `fpa-grid-col-end-N`      | Span N columns       |
+| `fpa-grid-col-start-auto` | Automatic start      |
+| `fpa-grid-col-end-auto`   | Automatic end        |
 
 ## Responsive layouts
 
@@ -143,8 +137,8 @@ the examples adapt to the available viewport width.
 
 ```html
 <div class="fpa-flex fpa-flex-column fpa-flex-md-row">
-    <div>First item</div>
-    <div>Second item</div>
+	<div>First item</div>
+	<div>Second item</div>
 </div>
 ```
 
@@ -155,13 +149,13 @@ Responsive grid items can change their column span.
 
 ```html
 <div class="fpa-grid-column-12 fpa-gap-1">
-    <div
-        class="fpa-grid-col-end-12
+	<div
+		class="fpa-grid-col-end-12
                fpa-grid-col-end-sm-6
                fpa-grid-col-end-lg-4"
-    >
-        Responsive item
-    </div>
+	>
+		Responsive item
+	</div>
 </div>
 ```
 
@@ -169,18 +163,18 @@ Responsive grid items can change their column span.
 
 <Canvas of={LayoutStories.Dimensions} />
 
-| Utility | CSS property |
-| --- | --- |
-| `fpa-width-100` | width: 100% |
-| `fpa-width-50` | width: 50% |
-| `fpa-width-auto` | width: auto |
-| `fpa-width-0` | width: 0 |
-| `fpa-max-width-100` | max-width: 100% |
-| `fpa-max-width-50` | max-width: 50% |
-| `fpa-min-width-0` | min-width: 0 |
-| `fpa-height-100` | height: 100% |
-| `fpa-height-auto` | height: auto |
-| `fpa-height-0` | height: 0 |
+| Utility              | CSS property     |
+| -------------------- | ---------------- |
+| `fpa-width-100`      | width: 100%      |
+| `fpa-width-50`       | width: 50%       |
+| `fpa-width-auto`     | width: auto      |
+| `fpa-width-0`        | width: 0         |
+| `fpa-max-width-100`  | max-width: 100%  |
+| `fpa-max-width-50`   | max-width: 50%   |
+| `fpa-min-width-0`    | min-width: 0     |
+| `fpa-height-100`     | height: 100%     |
+| `fpa-height-auto`    | height: auto     |
+| `fpa-height-0`       | height: 0        |
 | `fpa-max-height-100` | max-height: 100% |
 | `fpa-min-height-100` | min-height: 100% |
 
@@ -188,23 +182,23 @@ Dimension utilities support responsive variants.
 
 ## Overflow
 
-| Utility | CSS property |
-| --- | --- |
-| `fpa-overflow-hidden` | overflow: hidden |
-| `fpa-overflow-auto` | overflow: auto |
+| Utility                 | CSS property       |
+| ----------------------- | ------------------ |
+| `fpa-overflow-hidden`   | overflow: hidden   |
+| `fpa-overflow-auto`     | overflow: auto     |
 | `fpa-overflow-x-hidden` | overflow-x: hidden |
-| `fpa-overflow-x-auto` | overflow-x: auto |
+| `fpa-overflow-x-auto`   | overflow-x: auto   |
 | `fpa-overflow-y-hidden` | overflow-y: hidden |
-| `fpa-overflow-y-auto` | overflow-y: auto |
+| `fpa-overflow-y-auto`   | overflow-y: auto   |
 
 ## Positioning
 
-| Utility | CSS property |
-| --- | --- |
-| `fpa-pos-rel` | position: relative |
-| `fpa-pos-abs` | position: absolute |
-| `fpa-pos-fix` | position: fixed |
-| `fpa-block` | display: block |
+| Utility                 | CSS property       |
+| ----------------------- | ------------------ |
+| `fpa-pos-rel`           | position: relative |
+| `fpa-pos-abs`           | position: absolute |
+| `fpa-pos-fix`           | position: fixed    |
+| `fpa-block`             | display: block     |
 | `fpa-visibility-hidden` | visibility: hidden |
 
 The theme applies border-box sizing globally.

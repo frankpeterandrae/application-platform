@@ -3,8 +3,8 @@
  * All rights reserved.
  */
 
-import type { Paint } from '@application-platform/paint';
 import { PaintRecentSelectionRepository } from '@application-platform/paint-data-access';
+import type { Paint } from '@application-platform/shared-paint';
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { Subject } from 'rxjs';
 

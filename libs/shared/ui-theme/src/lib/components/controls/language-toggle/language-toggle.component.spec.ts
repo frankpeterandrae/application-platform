@@ -5,7 +5,7 @@
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
-import type { ScopedTranslationServiceMock } from '@application-platform/testing';
+import type { ScopedTranslationServiceMock } from '@application-platform/shared-testing';
 
 import { setupTestingModule } from '../../../../test-setup';
 
