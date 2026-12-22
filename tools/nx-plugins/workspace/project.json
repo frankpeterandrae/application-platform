@@ -1,0 +1,38 @@
+{
+	"name": "workspace-nx-plugin",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "library",
+	"sourceRoot": "tools/nx-plugins/workspace/src",
+	"tags": ["type:util", "platform:node"],
+	"targets": {
+		"test": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"options": {
+				"command": "vitest run --config tools/nx-plugins/workspace/vitest.config.mts",
+				"forwardAllArgs": false
+			}
+		},
+		"typecheck": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": [
+				"default",
+				"{workspaceRoot}/tsconfig.tools.json",
+				"{workspaceRoot}/tsconfig.base.json",
+				"{workspaceRoot}/global.d.ts"
+			],
+			"options": {
+				"command": "tsc -p {projectRoot}/tsconfig.json --noEmit"
+			}
+		},
+		"integration-test": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "node --import tsx tools/nx-plugins/workspace/src/integration-test.ts",
+				"forwardAllArgs": false
+			}
+		}
+	}
+}

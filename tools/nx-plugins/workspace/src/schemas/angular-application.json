@@ -1,0 +1,39 @@
+{
+	"$schema": "https://json-schema.org/schema",
+	"title": "angular-application",
+	"description": "Create an Angular application with workspace conventions.",
+	"type": "object",
+	"properties": {
+		"name": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Application name",
+			"x-prompt": "Application name",
+			"$default": {
+				"$source": "argv",
+				"index": 0
+			}
+		},
+		"scope": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Project scope",
+			"x-prompt": "Project scope"
+		},
+		"prefix": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Angular selector prefix",
+			"x-prompt": "Angular selector prefix"
+		},
+		"port": {
+			"type": "number",
+			"minimum": 1,
+			"maximum": 65535,
+			"description": "Development server port",
+			"x-prompt": "Development server port"
+		}
+	},
+	"required": ["name", "scope", "prefix", "port"],
+	"additionalProperties": false
+}

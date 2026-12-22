@@ -1,0 +1,38 @@
+{
+	"$schema": "https://json-schema.org/schema",
+	"title": "typescript-library",
+	"description": "Create a TypeScript library with workspace conventions.",
+	"type": "object",
+	"properties": {
+		"name": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Library name without scope",
+			"x-prompt": "Library name without scope",
+			"$default": {
+				"$source": "argv",
+				"index": 0
+			}
+		},
+		"scope": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Project scope",
+			"x-prompt": "Project scope"
+		},
+		"type": {
+			"type": "string",
+			"enum": ["domain", "protocol", "util", "data-access", "integration", "shared", "server-utils", "testing"],
+			"description": "Library type",
+			"x-prompt": "Library type"
+		},
+		"platform": {
+			"type": "string",
+			"enum": ["agnostic", "node", "browser"],
+			"description": "Target platform",
+			"x-prompt": "Target platform"
+		}
+	},
+	"required": ["name", "scope", "type", "platform"],
+	"additionalProperties": false
+}

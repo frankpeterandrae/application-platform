@@ -1,0 +1,44 @@
+{
+	"$schema": "https://json-schema.org/schema",
+	"title": "angular-library",
+	"description": "Create an Angular library with workspace conventions.",
+	"type": "object",
+	"properties": {
+		"name": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Library name without scope",
+			"x-prompt": "Library name without scope",
+			"$default": {
+				"$source": "argv",
+				"index": 0
+			}
+		},
+		"scope": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Project scope",
+			"x-prompt": "Project scope"
+		},
+		"type": {
+			"type": "string",
+			"enum": ["feature", "ui", "data-access", "testing", "shared", "util"],
+			"description": "Library type",
+			"x-prompt": "Library type"
+		},
+		"prefix": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+			"description": "Angular selector prefix",
+			"x-prompt": "Angular selector prefix"
+		},
+		"assets": {
+			"type": "boolean",
+			"default": false,
+			"description": "Create an asset directory and declaration",
+			"x-prompt": "Include library assets?"
+		}
+	},
+	"required": ["name", "scope", "type", "prefix"],
+	"additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+	"generators": {
+		"typescript-library": {
+			"factory": "./src/index#typescriptLibrary",
+			"schema": "./src/schemas/typescript-library.json",
+			"description": "Create a TypeScript library with workspace conventions."
+		},
+		"angular-library": {
+			"factory": "./src/index#angularLibrary",
+			"schema": "./src/schemas/angular-library.json",
+			"description": "Create an Angular library with workspace conventions."
+		},
+		"angular-application": {
+			"factory": "./src/index#angularApplication",
+			"schema": "./src/schemas/angular-application.json",
+			"description": "Create an Angular application with workspace conventions."
+		}
+	}
+}

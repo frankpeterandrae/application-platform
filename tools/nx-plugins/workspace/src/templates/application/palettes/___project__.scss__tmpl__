@@ -1,0 +1,26 @@
+/*!
+ * Copyright (c) <%= year %>. Frank-Peter Andrä
+ * All rights reserved.
+ */
+@use '../../foundations/theme-tokens';
+
+@mixin tokens {
+	@include theme-tokens.theme(
+		(
+			background: #f3f7f8,
+			surface: #ffffff,
+			raised: #e4edf0,
+			primary: #00675b,
+			text: #21313c,
+			border: #667c88
+		),
+		(
+			background: #161d23,
+			surface: #202a32,
+			raised: #2c3943,
+			primary: #2cb5a0,
+			text: #e2eaf0,
+			border: #8298a7
+		)
+	);
+}

@@ -1,0 +1,4 @@
+/** Public entry point for <%= project %>. */
+export class <%= className %> {
+	public static readonly projectName = '<%= project %>';
+}

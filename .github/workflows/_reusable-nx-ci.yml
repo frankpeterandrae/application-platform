@@ -59,18 +59,21 @@ jobs:
 
       - name: Detect CI relevant changes
         id: ci-changes
-        if: ${{ inputs.mode != 'main' }}
         shell: bash
         run: |
           changed_files=$(git diff \
-            --name-only \
+            --name-only --no-renames \
             '${{ steps.affected-base.outputs.base }}' \
             '${{ inputs.head }}')
 
           echo "$changed_files"
 
-          if echo "$changed_files" | grep -Eq \
-            '^(apps/|libs/|tools/|scripts/|package\.json$|package-lock\.json$|\.npmrc$|\.nvmrc$|nx\.json$|tsconfig.*\.json$|eslint\.config\.mjs$|vitest.*\.ts$|global\.d\.ts$|\.stylelintrc\.json$)'; then
+          if grep -Fxq 'package.json' <<< "$changed_files"; then
+            echo "run_generators=true" >> "$GITHUB_OUTPUT"
+          fi
+
+          if grep -Eq \
+            '^(apps/|libs/|tools/|scripts/|package\.json$|package-lock\.json$|\.npmrc$|\.nvmrc$|nx\.json$|tsconfig.*\.json$|eslint\.config\.mjs$|vitest.*\.ts$|global\.d\.ts$|\.stylelintrc\.json$)' <<< "$changed_files"; then
             echo "run_ci=true" >> "$GITHUB_OUTPUT"
           else
             echo "run_ci=false" >> "$GITHUB_OUTPUT"
@@ -145,6 +148,10 @@ jobs:
           else
             npx nx affected --target=test --base='${{ steps.affected-base.outputs.base }}' --head='${{ inputs.head }}' --configuration=ci
           fi
+
+      - name: Test workspace generators
+        if: ${{ steps.ci-changes.outputs.run_generators == 'true' }}
+        run: npx nx run workspace-nx-plugin:integration-test
 
       - name: Merge coverage reports
         if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_tests == 'true' }}
