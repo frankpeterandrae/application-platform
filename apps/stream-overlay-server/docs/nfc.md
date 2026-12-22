@@ -214,7 +214,7 @@ NFC associations are stored in the SQLite database.
 
 For local development, the database is located at:
 
-`data/stream-overlay.db`
+`../databases/stream-overlay.db`
 
 The `paint_nfc_tag` table associates a normalized NFC UID with an existing paint ID.
 

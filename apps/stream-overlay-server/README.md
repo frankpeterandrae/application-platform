@@ -24,7 +24,7 @@ The server provides REST endpoints and WebSocket communication.
 ## Configuration
 
 - `PORT` – server port, defaults to `3000`.
-- `DB_PATH` – SQLite database path, defaults to `data/stream-overlay.db`.
+- `DB_PATH` – SQLite database path, defaults to `../databases/stream-overlay.db`.
 
 The database is prepared automatically before the server starts.
 

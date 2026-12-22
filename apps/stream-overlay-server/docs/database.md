@@ -3,8 +3,8 @@
 The server uses SQLite for paint data, paint matches, NFC associations
 and paint selection state.
 
-The database path is configured using `DB_PATH` and defaults to
-`data/stream-overlay.db`.
+Set `DB_PATH` to override the default path relative to the workspace root,
+`../databases/stream-overlay.db`.
 
 Snapshots are stored in
 [`libs/stream-overlay/paint-data-access/data`](../../../libs/stream-overlay/paint-data-access/data).

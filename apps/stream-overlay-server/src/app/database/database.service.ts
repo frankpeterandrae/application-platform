@@ -16,7 +16,7 @@ export class DatabaseService implements OnApplicationShutdown {
 	public readonly db: Db;
 
 	constructor() {
-		const dbPath = process.env['DB_PATH'] ?? path.join(process.cwd(), 'data', 'stream-overlay.db');
+		const dbPath = process.env['DB_PATH'] ?? path.join(process.cwd(), '..', 'databases', 'stream-overlay.db');
 
 		this.db = SqliteDatabase.open(dbPath);
 	}
