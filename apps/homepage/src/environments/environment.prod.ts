@@ -4,6 +4,5 @@
  */
 
 export const environment = {
-	production: true,
-	baseUrl: 'https://frankpeterandrae.de'
+	production: true
 };

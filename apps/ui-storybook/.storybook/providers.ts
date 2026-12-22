@@ -30,8 +30,7 @@ export const storybookProviders: ApplicationConfig['providers'] = [
 	{
 		provide: APP_ENVIRONMENT,
 		useValue: {
-			production: false,
-			baseUrl: ''
+			production: false
 		}
 	}
 ];

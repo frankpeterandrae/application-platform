@@ -10,7 +10,6 @@ import { InjectionToken } from '@angular/core';
  */
 export interface AppEnvironment {
 	production: boolean;
-	baseUrl: string;
 }
 
 /**
