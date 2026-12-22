@@ -3,5 +3,4 @@
  * All rights reserved.
  */
 
-export * from './lib/lan-x-test-helpers';
 export * from './lib/vi-mocks';
