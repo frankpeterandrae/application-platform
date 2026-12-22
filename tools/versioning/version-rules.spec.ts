@@ -73,12 +73,16 @@ describe('historical version rules', () => {
 		'libs/shared/testing/__tests__/fixture.ts',
 		'apps/z21-ui-e2e/src/login.spec.ts',
 		'docs/setup.md',
+		'apps/example/src/page.mdx',
+		'libs/shared/example.stories.ts',
 		'.github/workflows/main.yml',
 		'apps/homepage/tsconfig.spec.json',
 		'apps/homepage/vitest.config.mts'
 	])('excludes %s', (file) => expect(isProductPath(file)).toBe(false));
 
 	it.each([
+		'apps/example/public/docs/intro.mdx',
+		'libs/shared/src/assets/intro.mdx',
 		'apps/homepage/src/main.ts',
 		'apps/php-api/index.php',
 		'libs/shared/ui-theme/src/theme.scss',
