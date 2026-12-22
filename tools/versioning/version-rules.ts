@@ -74,7 +74,7 @@ export function isProductPath(file: string, assets: ReturnType<typeof ProductFil
 	return !(
 		/(^|\/)(?:docs?|tests?|__tests__|__mocks__|test-result|coverage|\.github|\.husky|node_modules|dist)(\/|$)/.test(path) ||
 		/(?:-e2e)(\/|$)/.test(path) ||
-		/(^|\/)(?:shared-node-test|testing|test-utils|test-helpers|\.sonarlint|\.idea|\.vscode)(\/|$)/.test(path) ||
+		/(^|\/)(?:node-test|testing|test-utils|test-helpers|\.sonarlint|\.idea|\.vscode)(\/|$)/.test(path) ||
 		/\.(?:spec|test|stories)\.[^.]+$/.test(name) ||
 		/^(?:test-setup|setup-tests|vitest\.config|jest\.config|playwright\.config|eslint\.config|\.eslintrc|\.stylelintrc|tsconfig\.spec|tsconfig\.test)/.test(
 			name

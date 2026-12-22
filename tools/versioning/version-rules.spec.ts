@@ -113,7 +113,7 @@ describe('bootstrap-specific rules', () => {
 		expect(withoutCopyright('/* Copyright 2024 */\nconst x = 1;')).not.toBe(withoutCopyright('/* Copyright 2026 */\nconst x = 2;'));
 	});
 	it('excludes test helper projects and IDE config', () => {
-		expect(isProductPath('libs/shared/shared-node-test/src/index.ts')).toBe(false);
+		expect(isProductPath('libs/shared/node-test/src/index.ts')).toBe(false);
 	});
 });
 

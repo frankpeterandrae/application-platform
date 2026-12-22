@@ -381,7 +381,6 @@ export default [
 
 			// Test infrastructure
 			'**/e2e-helpers.ts',
-			'**/lan-x-test-helpers.ts',
 			'**/vi-mocks.ts',
 			'**/test-utils.ts',
 

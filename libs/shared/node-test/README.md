@@ -23,19 +23,9 @@ Import from `@application-platform/shared-node-test`.
 | `clearAllMocks()`        | Clear registered mock calls    |
 | `resetMocksBeforeEach()` | Register automatic mock resets |
 
-### Z21 Protocol Testing
-
-| Export                            | Purpose                             |
-| --------------------------------- | ----------------------------------- |
-| `expectValidXor()`                | Verify an X-Bus checksum            |
-| `extractAddressBytes()`           | Extract address bytes from a buffer |
-| `calculateExpectedAddressBytes()` | Calculate expected address bytes    |
-| `expectAddressBytes()`            | Verify encoded address bytes        |
-
 ## Dependencies
 
-- Node.js – binary buffer operations.
-- Vitest – mocking and assertions.
+- Vitest – mocking and test lifecycle management.
 
 ## Usage
 
