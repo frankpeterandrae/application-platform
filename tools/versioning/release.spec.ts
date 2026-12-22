@@ -1,6 +1,6 @@
 import type { ProjectGraph } from '@nx/devkit';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -44,8 +44,8 @@ function repository(tagged = true) {
 	onTestFinished(() => rmSync(cwd, { recursive: true, force: true, maxRetries: 3 }));
 
 	// Git hooks can export paths pointing at the caller's repository.
-	const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
-	const run = (command: string, ...args: string[]) => execFileSync(command, args, { cwd, env, encoding: 'utf8' }).trim();
+	const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(GIT_|NX_|VITEST)/.test(name)));
+	const run = (command: string, ...args: string[]) => execFileSync(command, args, { cwd, env, encoding: 'utf8', stdio: 'pipe' }).trim();
 	const git = (...args: string[]) => run('git', ...args);
 	const write = (file: string, content: string) => {
 		mkdirSync(dirname(join(cwd, file)), { recursive: true });
@@ -69,20 +69,18 @@ function repository(tagged = true) {
 	const cli = (arg: string) => run(process.execPath, '--import', tsx, command, arg);
 	const identity = () => {
 		cli('sample');
-		const metadata = JSON.parse(readFileSync(join(cwd, 'tmp/versioning/sample/version.json'), 'utf8'));
-		const key = cli('--cache-key');
-		const [state] = JSON.parse(key);
+		const key = readFileSync(join(cwd, 'tmp/versioning/sample/version.json'), 'utf8');
+		const metadata = JSON.parse(key);
+		const dirty = metadata.version.split('.dirty.')[1];
 		const commit = git('rev-parse', 'HEAD');
 		expect(metadata).toMatchObject({ app: 'sample', commit });
-		expect(state.commit).toBe(commit);
-		expect(Boolean(state.dirty)).toBe(metadata.version.includes('.dirty.'));
-		if (state.dirty) {
-			expect(state.dirty).toMatch(/^[a-f0-9]{64}$/);
-			expect(metadata.version).toBe('0.14.0-dev+g' + commit + '.dirty.' + state.dirty);
+		if (dirty) {
+			expect(dirty).toMatch(/^[a-f0-9]{64}$/);
+			expect(metadata.version).toBe('0.14.0-dev+g' + commit + '.dirty.' + dirty);
 		}
 		return { metadata, key };
 	};
-	return { git, write, identity, remove: (file: string) => rmSync(join(cwd, file)) };
+	return { cwd, env, run, git, write, identity, remove: (file: string) => rmSync(join(cwd, file)) };
 }
 
 describe('local build identity', () => {
@@ -96,7 +94,7 @@ describe('local build identity', () => {
 				const { git, write, remove, identity } = repository();
 				const clean = identity();
 				expect(clean.metadata.version).toBe('0.14.0');
-				expect(JSON.parse(clean.key)[0]).toEqual({ commit: clean.metadata.commit });
+				expect(clean.metadata.commit).toBe(git('rev-parse', 'HEAD'));
 
 				switch (action) {
 					case 'edit':
@@ -165,7 +163,7 @@ describe('local build identity', () => {
 		const next = identity();
 		const sha = git('rev-parse', 'HEAD');
 		expect(next.metadata.version).toBe('0.14.0-dev+g' + sha);
-		expect(JSON.parse(next.key)[0]).toEqual({ commit: sha });
+		expect(next.metadata.commit).toBe(sha);
 		expect(next.key).not.toBe(clean.key);
 	}, 15_000);
 });
@@ -202,4 +200,107 @@ describe('release impact', () => {
 		expect(changeBump('fix(ui): compatibility\n\nBREAKING CHANGE: new contract', graph, dependencies)).toBe('major');
 		expect(changeBump('feat(shared): UI capability', graph, dependencies)).toBe('minor');
 	});
+});
+
+describe('versioned application builds', () => {
+	it('uses the emitted metadata for real Nx cache hits and release decisions', () => {
+		const { cwd, env, run, git, write, remove } = repository(false);
+		Object.assign(env, {
+			NX_DAEMON: 'false',
+			NX_ISOLATE_PLUGINS: 'false',
+			NX_NO_CLOUD: 'true',
+			NX_TUI: 'false',
+			NX_WORKSPACE_ROOT_PATH: cwd
+		});
+		write('.gitignore', 'node_modules/\ntmp/\ndist/\n.nx/\n');
+		symlinkSync(realpathSync('node_modules'), join(cwd, 'node_modules'), 'junction');
+		for (const file of ['tools/versioning', 'tools/nx-plugins/storybook/src/product-files.ts'])
+			cpSync(file, join(cwd, file), { recursive: true });
+		const { namedInputs, targetDefaults } = JSON.parse(readFileSync('nx.json', 'utf8'));
+		write('package.json', JSON.stringify({ name: 'fixture', private: true }));
+		write('nx.json', JSON.stringify({ namedInputs, targetDefaults: { 'version-metadata': targetDefaults['version-metadata'] } }));
+		write(
+			'apps/sample/project.json',
+			JSON.stringify({
+				name: 'sample',
+				projectType: 'application',
+				tags: ['release:app'],
+				implicitDependencies: ['middle'],
+				targets: {
+					'version-metadata': {
+						executor: 'nx:run-commands',
+						cache: false,
+						options: { command: 'node --import tsx tools/versioning/build-metadata.ts sample' }
+					},
+					build: {
+						executor: 'nx:run-commands',
+						cache: true,
+						dependsOn: ['version-metadata'],
+						inputs: ['production', '^production', 'versionedBuild'],
+						outputs: ['{workspaceRoot}/dist/sample'],
+						options: { command: 'node copy.cjs' }
+					}
+				}
+			})
+		);
+		write('apps/other/project.json', JSON.stringify({ name: 'other', projectType: 'application' }));
+		write('libs/middle/project.json', JSON.stringify({ name: 'middle', projectType: 'library', implicitDependencies: ['leaf'] }));
+		const declare = (output: string) =>
+			write(
+				'libs/leaf/project.json',
+				JSON.stringify({
+					name: 'leaf',
+					projectType: 'library',
+					metadata: { assets: [{ input: '{projectRoot}/manual', glob: '**/*.mdx', output }] }
+				})
+			);
+		declare('guide');
+		const manual = 'libs/leaf/manual/file.mdx';
+		write(manual, 'first');
+		write(
+			'copy.cjs',
+			`
+			const fs = require('node:fs');
+			fs.mkdirSync('dist/sample',{recursive:true});
+			fs.copyFileSync('tmp/versioning/sample/version.json','dist/sample/version.json');
+			fs.copyFileSync('${manual}','dist/sample/file.mdx');
+			fs.appendFileSync('tmp/count','x');
+		`
+		);
+		git('add', '.');
+		git('commit', '-m', 'feat: sample');
+		git('tag', 'sample@1.2.3');
+		const read = (file: string) => readFileSync(join(cwd, file), 'utf8');
+		const build = (runs: number) => {
+			rmSync(join(cwd, 'dist'), { recursive: true, force: true });
+			run(process.execPath, require.resolve('nx/bin/nx.js'), 'build', 'sample', '--output-style=static');
+			expect(read('tmp/count')).toHaveLength(runs);
+			expect(read('dist/sample/version.json')).toBe(read('tmp/versioning/sample/version.json'));
+			expect(read('dist/sample/file.mdx')).toBe(read(manual));
+			return JSON.parse(read('dist/sample/version.json')).version;
+		};
+		const release = (flag: string) => run(process.execPath, '--import', 'tsx', 'tools/versioning/release-apps.ts', flag);
+		expect(build(1)).toBe('1.2.3');
+		git('config', 'status.showUntrackedFiles', 'no');
+		write('libs/leaf/new.mdx', 'docs');
+		expect(() => release('--apply')).toThrow(/Tagging requires a clean checkout/);
+		write('libs/leaf/new.stories.ts', 'story');
+		write('apps/other/new.ts', 'unrelated');
+		git('tag', 'other@2.0.0');
+		expect(build(1)).toBe('1.2.3');
+		write(manual, 'second');
+		expect(build(2)).toContain('.dirty.');
+		write(manual, 'first');
+		expect(build(2)).toBe('1.2.3');
+		for (const path of ['libs/leaf/new.mdx', 'libs/leaf/new.stories.ts', 'apps/other/new.ts']) remove(path);
+		git('tag', 'sample@1.2.4');
+		expect(build(3)).toBe('1.2.4');
+		write(manual, 'third');
+		git('commit', '-am', 'fix: manual');
+		expect(JSON.parse(release('--dry-run')).planned).toEqual([{ app: 'sample', tag: 'sample@1.2.5', bump: 'patch' }]);
+		git('tag', 'sample@1.2.5');
+		declare('new-guide');
+		git('commit', '-am', 'fix: destination');
+		expect(JSON.parse(release('--dry-run')).planned).toEqual([{ app: 'sample', tag: 'sample@1.2.6', bump: 'patch' }]);
+	}, 60000);
 });

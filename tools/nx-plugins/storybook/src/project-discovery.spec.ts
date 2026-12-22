@@ -51,6 +51,27 @@ describe('StorybookProjectDiscovery', () => {
 			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, project)).toBe(true);
 		});
 
+		it('keeps published MDX out of discovery and mixed story patterns', () => {
+			const library = {
+				...project,
+				metadata: {
+					assets: [
+						{ input: '{projectRoot}/manual', glob: '**/*.mdx', output: 'guide', ignore: ['internal/**'] },
+						{ input: '{projectRoot}/examples', glob: '**/*', output: 'examples', consumers: ['storybook'] }
+					]
+				}
+			};
+			for (const file of ['public/a.mdx', 'src/assets/b.mdx', 'manual/c.mdx']) createFile('libs/example/' + file);
+			expect(StorybookProjectDiscovery.hasStories(workspaceRoot, library)).toBe(false);
+			createFile('libs/example/manual/internal/readme.mdx');
+			createFile('libs/example/examples/demo.mdx');
+			expect(StorybookProjectDiscovery.patterns(workspaceRoot, library, [library])).toEqual([
+				'**/*.stories.ts',
+				'examples/demo.mdx',
+				'manual/internal/readme.mdx'
+			]);
+		});
+
 		it('ignores regular TypeScript files', () => {
 			createFile('libs/example/src/button.component.ts');
 

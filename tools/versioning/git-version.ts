@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readlinkSync } from 'node:fs';
+import { BuildInputs } from './build-inputs';
 import { increment, type Bump, type Version } from './version-rules';
 
 export function git(...args: string[]): string {
@@ -29,26 +30,36 @@ export function appTags(app: string, ref?: string): string[] {
 		.filter((tag) => parseVersion(tag.slice(app.length + 1)));
 }
 
-export function sourceState() {
-	const commit = git('rev-parse', 'HEAD');
-	// Match the Storybook exclusions in the Nx production input for both metadata and its cache key.
-	const paths = ['--', '.', ':(exclude,glob)**/*.stories.ts', ':(exclude,glob)**/*.mdx'];
-	const status = git('status', '--porcelain=v1', '-z', '--untracked-files=all', ...paths);
-	const hash = createHash('sha256').update(status);
-	if (status) {
-		hash.update(git('diff', '--no-ext-diff', '--binary', 'HEAD', ...paths));
-		for (const file of git('ls-files', '-z', '--others', '--exclude-standard', ...paths)
-			.split('\0')
-			.filter(Boolean)) {
-			const content = lstatSync(file).isSymbolicLink() ? readlinkSync(file) : readFileSync(file);
-			hash.update(JSON.stringify(file)).update(createHash('sha256').update(content).digest());
-		}
-	}
-	return { commit, dirty: status ? hash.digest('hex') : undefined };
+/** Full checkout status for releases, independent of user-level status preferences. */
+export function workingTreeChanges(): string[] {
+	return git('status', '--porcelain=v1', '-z', '--no-renames', '--untracked-files=all', '--ignore-submodules=none')
+		.split('\0')
+		.filter(Boolean);
 }
 
-export function buildVersion(app: string) {
-	const { commit, dirty } = sourceState();
+export async function sourceState(app: string) {
+	const commit = git('rev-parse', 'HEAD');
+	const changes = workingTreeChanges();
+	if (!changes.length) return { commit };
+	const relevant = await BuildInputs.current(app);
+	const hash = createHash('sha256');
+	let dirty = false;
+	for (const entry of changes) {
+		const path = entry.slice(3);
+		if (!relevant(path)) continue;
+		dirty = true;
+		const stat = lstatSync(path, { throwIfNoEntry: false });
+		hash.update(JSON.stringify([entry, stat?.mode]));
+		if (stat?.isFile() || stat?.isSymbolicLink()) {
+			const content = stat.isSymbolicLink() ? readlinkSync(path) : readFileSync(path);
+			hash.update(createHash('sha256').update(content).digest());
+		}
+	}
+	return { commit, dirty: dirty ? hash.digest('hex') : undefined };
+}
+
+export async function buildVersion(app: string) {
+	const { commit, dirty } = await sourceState(app);
 	const tag = appTags(app, commit)[0];
 	const base = tag?.slice(app.length + 1) ?? '0.0.0';
 	const exact = !dirty && tag && git('rev-parse', tag + '^{commit}') === commit;

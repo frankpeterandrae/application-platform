@@ -3,6 +3,8 @@
  * All rights reserved.
  */
 
+import { ProductFiles } from '../nx-plugins/storybook/src/product-files';
+
 export type Bump = 'none' | 'patch' | 'minor' | 'major';
 export type Version = [number, number, number];
 
@@ -64,7 +66,9 @@ export function classify(message: string, historical = false): ChangeRule[] {
 	return [{ bump: 'patch', uncertain: true }];
 }
 
-export function isProductPath(file: string): boolean {
+export function isProductPath(file: string, assets: ReturnType<typeof ProductFiles.assets> = []): boolean {
+	if (ProductFiles.isPublishedMdx(file, assets)) return true;
+	if (ProductFiles.isStorybook(file)) return false;
 	const path = file.toLowerCase();
 	const name = path.split('/').pop() ?? '';
 	return !(

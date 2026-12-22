@@ -2,7 +2,7 @@ import { createProjectGraphAsync } from '@nx/devkit';
 import { readFileMapCache } from '@nx/devkit/internal';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
-import { appTags, git, nextVersion } from './git-version';
+import { appTags, git, nextVersion, workingTreeChanges } from './git-version';
 import { changeBump, changedProductPaths, graphDependencies, projectTouched } from './release-impact';
 import { highest, type Bump } from './version-rules';
 
@@ -22,7 +22,7 @@ async function main() {
 	const head = git('rev-parse', 'HEAD');
 	if (git('rev-parse', '--is-shallow-repository') === 'true') throw new Error('Full Git history is required');
 	if (apply) {
-		if (git('status', '--porcelain')) throw new Error('Tagging requires a clean checkout');
+		if (workingTreeChanges().length) throw new Error('Tagging requires a clean checkout');
 		git('fetch', '--tags', 'origin', 'refs/heads/main:refs/remotes/origin/main');
 		if (!isAncestor(head, 'refs/remotes/origin/main')) throw new Error('Expected a commit on main');
 	}
@@ -40,7 +40,7 @@ async function main() {
 	const changes = new Map<string, ReturnType<typeof changedProductPaths>>();
 	const changesBetween = (base: string, end: string) => {
 		const key = base + '..' + end;
-		if (!changes.has(key)) changes.set(key, changedProductPaths(base, end));
+		if (!changes.has(key)) changes.set(key, changedProductPaths(base, end, graph));
 		return changes.get(key)!;
 	};
 
@@ -109,7 +109,7 @@ async function main() {
 				[require.resolve('nx/bin/nx.js'), 'run-many', '-t', 'build', '-p', ...planned.map(({ app }) => app)],
 				{ stdio: 'inherit' }
 			);
-			if (git('status', '--porcelain')) throw new Error('Build changed the source checkout');
+			if (workingTreeChanges().length) throw new Error('Build changed the source checkout');
 			git('push', '--atomic', 'origin', ...localTags.map((tag) => 'refs/tags/' + tag));
 		} catch (error) {
 			for (const tag of localTags) git('tag', '-d', tag);

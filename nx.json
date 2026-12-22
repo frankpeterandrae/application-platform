@@ -74,6 +74,9 @@
 					"target": "watch-css"
 				}
 			]
+		},
+		"version-metadata": {
+			"outputs": ["{workspaceRoot}/tmp/versioning/{projectName}/version.json"]
 		}
 	},
 	"namedInputs": {
@@ -94,11 +97,13 @@
 		],
 		"sharedGlobals": [],
 		"versionedBuild": [
+			"{workspaceRoot}/tools/nx-plugins/storybook/src/product-files.ts",
+			"{workspaceRoot}/tools/versioning/build-inputs.ts",
 			"{workspaceRoot}/tools/versioning/build-metadata.ts",
 			"{workspaceRoot}/tools/versioning/git-version.ts",
 			"{workspaceRoot}/tools/versioning/version-rules.ts",
 			{
-				"runtime": "node --import tsx tools/versioning/build-metadata.ts --cache-key"
+				"dependentTasksOutputFiles": "**/version.json"
 			}
 		],
 		"storybook": [

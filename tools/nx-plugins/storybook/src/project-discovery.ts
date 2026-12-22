@@ -10,6 +10,7 @@ import type { AssetProject } from '@application-platform/assets-nx-plugin';
 import type { ProjectConfiguration } from '@nx/devkit';
 
 import { STORYBOOK_PROJECT_NAME, STORYBOOK_STORY_PATTERNS } from './models.ts';
+import { ProductFiles } from './product-files.ts';
 
 /**
  * Discovers Nx workspace projects containing Storybook stories.
@@ -49,12 +50,22 @@ export class StorybookProjectDiscovery {
 	public static hasStories(
 		workspaceRoot: string,
 		project: ProjectConfiguration,
-		projects: readonly ProjectConfiguration[] = []
+		projects: readonly ProjectConfiguration[] = [project]
 	): boolean {
+		return this.patterns(workspaceRoot, project, projects, true).length > 0;
+	}
+
+	/** Preserve recursive globs unless they would include published MDX. */
+	public static patterns(
+		workspaceRoot: string,
+		project: ProjectConfiguration,
+		projects: readonly ProjectConfiguration[],
+		skipNested = false
+	): string[] {
 		const projectRoot = resolve(workspaceRoot, project.root);
 
 		if (!existsSync(projectRoot)) {
-			return false;
+			return [];
 		}
 
 		const nested = projects
@@ -62,19 +73,24 @@ export class StorybookProjectDiscovery {
 			.filter((path) => path && path !== '..' && !path.startsWith('../'))
 			.map((path) => path + '/**');
 
-		return (
-			globSync([...STORYBOOK_STORY_PATTERNS], {
-				cwd: projectRoot,
-				exclude: [
-					...nested,
-					'**/node_modules/**',
-					'**/dist/**',
-					'**/storybook-static/**',
-					'**/.angular/**',
-					'**/.nx/**',
-					'**/coverage/**'
-				]
-			}).length > 0
-		);
+		const matches = globSync([...STORYBOOK_STORY_PATTERNS], {
+			cwd: projectRoot,
+			exclude: [
+				...(skipNested ? nested : []),
+				'**/node_modules/**',
+				'**/dist/**',
+				'**/storybook-static/**',
+				'**/.angular/**',
+				'**/.nx/**',
+				'**/coverage/**'
+			]
+		}).map((path) => path.replaceAll('\\', '/'));
+		const assets = projects.flatMap((configuration) => ProductFiles.assets(configuration));
+		const docs = matches.filter((path) => path.endsWith('.mdx'));
+		const stories = docs.filter((path) => !ProductFiles.isPublishedMdx(project.root + '/' + path, assets));
+		const [tsPattern, mdxPattern] = STORYBOOK_STORY_PATTERNS;
+		const typescript = matches.length > docs.length;
+		if (!typescript && !stories.length) return [];
+		return [tsPattern, ...(stories.length === docs.length ? [mdxPattern] : stories.sort())];
 	}
 }

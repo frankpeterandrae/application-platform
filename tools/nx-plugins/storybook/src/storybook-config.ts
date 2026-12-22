@@ -10,7 +10,7 @@ import { createProjectGraphAsync, workspaceRoot } from '@nx/devkit';
 import { tsImport } from 'tsx/esm/api';
 
 import { StorybookAssetMaterializer } from './assets/asset-materializer.ts';
-import { STORYBOOK_PROJECT_NAME, STORYBOOK_STORY_PATTERNS, type StorybookStaticDirectory } from './models.ts';
+import { STORYBOOK_PROJECT_NAME, type StorybookStaticDirectory } from './models.ts';
 import { StorybookProjectDiscovery } from './project-discovery.ts';
 
 type AssetsPlugin = typeof import('@application-platform/assets-nx-plugin');
@@ -50,7 +50,9 @@ export class StorybookConfigFactory {
 			const projectRoot = resolve(workspaceRoot, configuration.root);
 			const relativeRoot = relative(configDirectory, projectRoot).replaceAll('\\', '/');
 
-			return STORYBOOK_STORY_PATTERNS.map((pattern) => `${relativeRoot}/${pattern}`);
+			return StorybookProjectDiscovery.patterns(workspaceRoot, configuration, Object.values(projects)).map(
+				(pattern) => `${relativeRoot}/${pattern}`
+			);
 		});
 
 		const assets = AssetDiscovery.discoverAssets(workspaceRoot, relevantProjects, AssetConsumer.STORYBOOK);
