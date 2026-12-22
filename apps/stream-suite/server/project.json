@@ -1,0 +1,98 @@
+{
+	"name": "stream-server",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "apps/stream-suite/server/src",
+	"projectType": "application",
+	"tags": ["platform:nestJS", "scope:stream-suite", "type:server-app", "release:app"],
+	"targets": {
+		"build": {
+			"inputs": [
+				"production",
+				"^production",
+				{
+					"json": "{workspaceRoot}/tsconfig.json",
+					"fields": ["extends", "files", "include"]
+				},
+				"versionedBuild"
+			],
+			"outputs": ["{workspaceRoot}/dist/apps/stream-suite/server"],
+			"defaultConfiguration": "production",
+			"dependsOn": ["^build", "version-metadata"],
+			"configurations": {
+				"development": {},
+				"production": {}
+			}
+		},
+		"migrate-db": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "tsx --tsconfig tsconfig.base.json tools/database/db-migrate.ts --db ../databases/stream-suite.db --namespace paint --migrations libs/stream-suite/paint-data-access/src/lib/schema"
+			}
+		},
+		"prepare-db": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "tsx --tsconfig tsconfig.base.json tools/database/db-import.ts --db ../databases/stream-suite.db --data libs/stream-suite/paint-data-access/data --initialize --migrations libs/stream-suite/paint-data-access/src/lib/schema"
+			}
+		},
+		"import-db": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"dependsOn": ["migrate-db"],
+			"options": {
+				"command": "tsx --tsconfig tsconfig.base.json tools/database/db-import.ts --db ../databases/stream-suite.db --data libs/stream-suite/paint-data-access/data"
+			}
+		},
+		"serve": {
+			"continuous": true,
+			"executor": "@nx/js:node",
+			"defaultConfiguration": "development",
+			"dependsOn": ["typecheck", "prepare-db", "build"],
+			"options": {
+				"buildTarget": "stream-server:build",
+				"runBuildTargetDependencies": false
+			},
+			"configurations": {
+				"development": {
+					"buildTarget": "stream-server:build:development"
+				},
+				"production": {
+					"buildTarget": "stream-server:build:production"
+				}
+			}
+		},
+		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
+			"options": {
+				"cwd": ".",
+				"command": "vitest --config apps/stream-suite/server/vitest.config.mts"
+			}
+		},
+		"typecheck": {
+			"executor": "nx:noop",
+			"dependsOn": ["typecheck-app", "typecheck-test"]
+		},
+		"typecheck-test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.spec.json --noEmit"
+			}
+		},
+		"typecheck-app": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts stream-server",
+				"forwardAllArgs": false
+			}
+		}
+	}
+}

@@ -12,7 +12,7 @@ import { ColourRackAsset } from './colour-rack-asset';
 import layout from './rack-layout.json';
 
 class ColourRackExporter {
-	private static readonly source = 'libs/stream-overlay/paint-data-access/data';
+	private static readonly source = 'libs/stream-suite/paint-data-access/data';
 	private static readonly output = 'libs/homepage/colour-rack/src/assets/colors.json';
 
 	static async run(check: boolean): Promise<void> {

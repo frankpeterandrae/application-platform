@@ -33,14 +33,13 @@ export function increment([major, minor, patch]: Version, bump: Bump): Version {
 	}
 }
 
-export function classify(message: string, historical = false): ChangeRule[] {
+export function classify(message: string): ChangeRule[] {
 	const rules: ChangeRule[] = [];
 	for (const line of message.trim().split(/\r?\n/)) {
 		const match = /^(?:[-*]\s+)?([a-z]+)(?:\(([^)]+)\))?(!)?:\s+/i.exec(line.trim());
 		if (!match) continue;
 		const [, type, scope, breaking] = match;
-		const raw = type.toLowerCase();
-		const kind = historical && raw === 'feature' ? 'feat' : historical && raw === 'chor' ? 'chore' : raw;
+		const kind = type.toLowerCase();
 		const bump: Bump = breaking
 			? 'major'
 			: kind === 'feat'
@@ -55,14 +54,6 @@ export function classify(message: string, historical = false): ChangeRule[] {
 		rules.push({ bump: 'major', uncertain: rules.length > 1 });
 	}
 	if (rules.length) return rules;
-	if (historical) {
-		const subject = message.trim().split(/\r?\n/)[0];
-		if (/^(?:add|update|remove|fix)\s+(?:copyright|sonarlint|jsdoc linting)\b/i.test(subject) || /^unify test setup\b/i.test(subject)) {
-			return [{ bump: 'none', uncertain: true }];
-		}
-		if (/^add\s+(?:end-to-end|e2e|unit)\s+test/i.test(subject)) return [{ bump: 'patch', uncertain: true }];
-		if (/^(?:add|introduce|implement)\s+/i.test(subject)) return [{ bump: 'minor', uncertain: true }];
-	}
 	return [{ bump: 'patch', uncertain: true }];
 }
 
@@ -113,11 +104,6 @@ export function chooseBump(
 	};
 }
 
-/** Indirect dependency updates do not imply a new app feature or breaking API. */
-export function appBump(bump: Bump, direct: boolean): Bump {
-	return !direct && bump !== 'none' ? 'patch' : bump;
-}
-
 /** Conservative comparison of leading copyright/license blocks only. */
 export function withoutCopyright(source: string): string {
 	return source
@@ -125,28 +111,4 @@ export function withoutCopyright(source: string): string {
 			/\bcopyright\b/i.test(block) && !/@(?:ts-|vite|angular)|eslint/i.test(block) ? prefix : block
 		)
 		.trim();
-}
-
-export type ImpactKind = 'direct' | 'product-library' | 'shared';
-
-/** Only called for changed projects reachable in the historical dependency graph. */
-export function impactKind(app: string, appRoots: readonly string[], touchedRoots: Iterable<string>): ImpactKind {
-	const productRoots: Record<string, string[]> = {
-		homepage: ['libs/homepage', 'libs/colour-rack'],
-		starmap: ['libs/starmap'],
-		'z21-ui': ['libs/z21-suite'],
-		'z21-server': ['libs/z21-suite'],
-		'stream-overlay-ui': ['libs/stream-overlay'],
-		'stream-overlay-server': ['libs/stream-overlay']
-	};
-	const roots = [...touchedRoots];
-	if (roots.some((root) => appRoots.includes(root))) return 'direct';
-	if (roots.some((root) => (productRoots[app] ?? []).some((prefix) => root === prefix || root.startsWith(prefix + '/'))))
-		return 'product-library';
-	return 'shared';
-}
-
-export function highestImpact(a: ImpactKind, b: ImpactKind): ImpactKind {
-	const priority: Record<ImpactKind, number> = { shared: 0, 'product-library': 1, direct: 2 };
-	return priority[a] >= priority[b] ? a : b;
 }

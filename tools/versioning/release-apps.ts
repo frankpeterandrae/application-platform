@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
 import { createProjectGraphAsync } from '@nx/devkit';
 import { readFileMapCache } from '@nx/devkit/internal';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -44,10 +49,21 @@ async function main() {
 		return changes.get(key)!;
 	};
 
+	const initialVersions: Readonly<Record<string, string>> = {
+		'stream-ui': '0.20.0',
+		'stream-server': '0.9.0'
+	};
+
 	for (const app of apps) {
 		const latest = appTags(app, head)[0];
 		const all = appTags(app);
-		if (!latest && !all.length) throw new Error('Missing approved initial tag for ' + app);
+		if (!latest && !all.length) {
+			const tag = `${app}@${initialVersions[app] ?? '0.0.0'}`;
+			planned.push({ app, tag, bump: 'none' });
+
+			if (app === 'homepage') homepageTag = tag;
+			continue;
+		}
 		const newer = all.slice(0, latest ? all.indexOf(latest) : all.length).find((tag) => isAncestor(head, tag + '^{commit}'));
 		if (newer) {
 			console.log('Skipping superseded checkout for ' + app + ' (' + newer + ')');

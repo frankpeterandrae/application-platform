@@ -28,4 +28,4 @@ used to retrieve, update and synchronize stream information.
 ## Related Libraries
 
 - [Shared Angular](../angular)
-- [Stream Data Access](../../stream-overlay/data-access)
+- [Stream Data Access](../../stream-suite/data-access)

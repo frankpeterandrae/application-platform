@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { SqliteDatabase } from '../../libs/shared/data-db/src';
 
-import { PaintDatabase } from '../../libs/stream-overlay/paint-data-access/src';
+import { PaintDatabase } from '../../libs/stream-suite/paint-data-access/src';
 
 const args = process.argv.slice(2);
 

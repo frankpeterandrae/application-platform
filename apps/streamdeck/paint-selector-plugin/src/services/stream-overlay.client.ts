@@ -3,16 +3,16 @@
  * All rights reserved.
  */
 
-import { PaintEvent } from '@application-platform/paint-protocol';
 import type { Paint, PaintBrandDefinition, PaintId } from '@application-platform/shared-paint';
 import { WebSocketClient, type ConnectionState } from '@application-platform/shared-websocket-client';
+import { PaintEvent } from '@application-platform/stream-suite-paint-protocol';
 import { WebSocket } from 'ws';
 
 const STREAM_OVERLAY_URL = 'http://localhost:3000';
 const STREAM_OVERLAY_WS_URL = 'ws://localhost:3000/ws';
 
 /**
- * Loads paint-selector data from the stream-overlay server.
+ * Loads paint-selector data from the Stream Suite Server.
  */
 export class StreamOverlayClient {
 	private requests = new AbortController();
@@ -74,7 +74,7 @@ export class StreamOverlayClient {
 	}
 
 	/**
-	 * Sends a paint selection event to the stream overlay server.
+	 * Sends a paint selection event to the Stream Suite Server.
 	 * @param paint The selected paint to send.
 	 */
 	public selectPaint(paint: Paint): void {
@@ -82,7 +82,7 @@ export class StreamOverlayClient {
 	}
 
 	/**
-	 * Clears the paint selection on the stream overlay server.
+	 * Clears the paint selection on the Stream Suite Server.
 	 */
 	public clearPaint(): void {
 		this.send(PaintEvent.Clear, undefined);

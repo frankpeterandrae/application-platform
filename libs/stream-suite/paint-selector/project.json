@@ -1,0 +1,35 @@
+{
+	"name": "stream-suite-paint-selector",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "libs/stream-suite/paint-selector/src",
+	"projectType": "library",
+	"tags": ["platform:agnostic", "scope:stream-suite", "type:util"],
+	"targets": {
+		"test": {
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
+			"options": {
+				"cwd": ".",
+				"command": "vitest --config libs/stream-suite/paint-selector/vitest.config.mts"
+			}
+		},
+		"stylelint": {
+			"executor": "nx-stylelint:lint"
+		},
+		"typecheck": {
+			"executor": "nx:noop",
+			"dependsOn": ["typecheck-lib", "typecheck-test"]
+		},
+		"typecheck-test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.spec.json --noEmit"
+			}
+		},
+		"typecheck-lib": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.lib.json --noEmit"
+			}
+		}
+	}
+}

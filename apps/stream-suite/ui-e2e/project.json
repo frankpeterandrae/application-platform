@@ -1,0 +1,23 @@
+{
+	"name": "stream-ui-e2e",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "application",
+	"sourceRoot": "apps/stream-suite/ui-e2e/src",
+	"tags": ["type:e2e", "scope:stream-suite", "platform:browser"],
+	"implicitDependencies": ["stream-ui"],
+	"targets": {
+		"e2e": {
+			"outputs": ["{workspaceRoot}/test-result/apps/stream-suite/ui-e2e"]
+		},
+		"typecheck": {
+			"executor": "nx:noop",
+			"dependsOn": ["typecheck-e2e"]
+		},
+		"typecheck-e2e": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.json --noEmit"
+			}
+		}
+	}
+}

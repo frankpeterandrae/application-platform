@@ -1,0 +1,125 @@
+{
+	"name": "stream-ui",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "application",
+	"prefix": "stream",
+	"sourceRoot": "apps/stream-suite/ui/src",
+	"tags": ["platform:browser", "scope:stream-suite", "type:ui-app", "release:app"],
+	"implicitDependencies": ["shared-ui-theme"],
+	"metadata": {
+		"assets": [
+			{
+				"glob": "**/*",
+				"input": "{projectRoot}/public",
+				"output": "/"
+			},
+			{
+				"glob": "version.json",
+				"input": "tmp/versioning/stream-ui",
+				"output": "/",
+				"consumers": ["application"]
+			}
+		]
+	},
+	"targets": {
+		"build": {
+			"executor": "@application-platform/assets-nx-plugin:application",
+			"outputs": ["{options.outputPath}"],
+			"defaultConfiguration": "production",
+			"options": {
+				"outputPath": "dist/apps/stream-suite/ui",
+				"browser": "apps/stream-suite/ui/src/main.ts",
+				"tsConfig": "apps/stream-suite/ui/tsconfig.app.json",
+				"inlineStyleLanguage": "scss",
+				"stylePreprocessorOptions": {
+					"includePaths": ["libs/shared/ui-theme/sass"]
+				},
+				"styles": ["apps/stream-suite/ui/src/styles.scss", "libs/shared/ui-theme/src/lib/theme/themes/stream-suite.scss"]
+			},
+			"configurations": {
+				"production": {
+					"budgets": [
+						{
+							"type": "initial",
+							"maximumWarning": "2mb",
+							"maximumError": "5mb"
+						},
+						{
+							"type": "anyComponentStyle",
+							"maximumError": "6kb"
+						}
+					]
+				},
+				"development": {
+					"optimization": false,
+					"extractLicenses": false,
+					"sourceMap": true
+				}
+			}
+		},
+		"serve": {
+			"executor": "@application-platform/assets-nx-plugin:dev-server",
+			"defaultConfiguration": "development",
+			"continuous": true,
+			"dependsOn": ["stream-server:serve", "version-metadata"],
+			"readyWhen": {
+				"signal": true
+			},
+			"options": {
+				"host": "127.0.0.1",
+				"port": 4220,
+				"proxyConfig": "apps/stream-suite/ui/proxy.conf.mjs"
+			},
+			"configurations": {
+				"production": {
+					"buildTarget": "stream-ui:build:production"
+				},
+				"development": {
+					"buildTarget": "stream-ui:build:development"
+				}
+			}
+		},
+		"serve-static": {
+			"continuous": true,
+			"executor": "@nx/web:file-server",
+			"readyWhen": {
+				"signal": true
+			},
+			"dependsOn": ["build"],
+			"options": {
+				"buildTarget": "stream-ui:build",
+				"port": 4220,
+				"staticFilePath": "dist/apps/stream-suite/ui/browser",
+				"spa": true,
+				"host": "127.0.0.1"
+			}
+		},
+		"stylelint": {
+			"executor": "nx-stylelint:lint"
+		},
+		"typecheck": {
+			"executor": "nx:noop",
+			"dependsOn": ["typecheck-app", "typecheck-test"]
+		},
+		"typecheck-test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.spec.json --noEmit"
+			}
+		},
+		"typecheck-app": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "npx tsc -p {projectRoot}/tsconfig.app.json --noEmit"
+			}
+		},
+		"version-metadata": {
+			"cache": false,
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "tsx tools/versioning/build-metadata.ts stream-ui",
+				"forwardAllArgs": false
+			}
+		}
+	}
+}

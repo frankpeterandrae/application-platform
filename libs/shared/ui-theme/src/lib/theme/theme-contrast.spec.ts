@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026. Frank-Peter André
+ * Copyright (c) 2026-2026. Frank-Peter Andrä
  * All rights reserved.
  */
 
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { compile } from 'sass';
 
-const themes = ['homepage-theme', 'z21-theme', 'stream-overlay', 'starmap-theme'];
+const themes = ['homepage-theme', 'z21-theme', 'stream-suite', 'starmap-theme'];
 const accentTokens = ['primary', 'info', 'success', 'warning', 'danger'];
 
 function rgb(value: string): number[] {

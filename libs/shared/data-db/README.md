@@ -75,4 +75,4 @@ migration files and snapshot configuration.
 
 ## Related Libraries
 
-- [Paint Data Access](../../stream-overlay/paint-data-access)
+- [Paint Data Access](../../stream-suite/paint-data-access)

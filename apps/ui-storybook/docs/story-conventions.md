@@ -22,12 +22,12 @@ Avoid connections to production services.
 
 ## Themes
 
-| Application    | Theme             |
-| -------------- | ----------------- |
-| Homepage       | Slate & Teal      |
-| Z21            | Carbon & Crimson  |
-| Stream Overlay | Carbon & Violet   |
-| Starmap        | Graphite & Copper |
+| Application  | Theme             |
+| ------------ | ----------------- |
+| Homepage     | Slate & Teal      |
+| Z21          | Carbon & Crimson  |
+| Stream Suite | Carbon & Violet   |
+| Starmap      | Graphite & Copper |
 
 Stories should support all application themes and color schemes
 (System, Light and Dark), unless explicitly documented otherwise.
