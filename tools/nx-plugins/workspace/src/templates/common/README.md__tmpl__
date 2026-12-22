@@ -1,0 +1,17 @@
+# <%= project %>
+
+<% if (!app) { %>
+Import from `<%= importPath %>`.
+<% } %>
+## Development
+
+```bash
+npx nx lint <%= project %>
+npx nx typecheck <%= project %>
+npx nx test <%= project %>
+<% if (app) { %>npx nx build <%= project %>
+npx nx serve <%= project %>
+<% } %>```
+<% if (assets) { %>
+Place public files in `src/assets`. Consumers receive them under `assets/<%= project %>`.
+<% } %>

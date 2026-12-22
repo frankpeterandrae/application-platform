@@ -1,0 +1,17 @@
+import { TestBed } from '@angular/core/testing';
+<% if (app) { %>import { provideRouter } from '@angular/router';
+<% } %>import { describe, expect, it } from 'vitest';
+
+import { <%= className %> } from '<%= app ? "./app/app" : "./index" %>';
+
+describe('<%= className %>', () => {
+	it('renders the component', () => {
+		TestBed.configureTestingModule({
+			imports: [<%= className %>],
+			<% if (app) { %>providers: [provideRouter([])]<% } %>
+		});
+		const fixture = TestBed.createComponent(<%= className %>);
+		fixture.detectChanges();
+		expect(fixture.componentInstance).toBeInstanceOf(<%= className %>);
+	});
+});

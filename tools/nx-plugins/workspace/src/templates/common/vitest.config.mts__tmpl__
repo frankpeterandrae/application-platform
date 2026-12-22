@@ -1,0 +1,17 @@
+<% if (angular) { %>import { resolve } from 'node:path';
+
+import angular from '@analogjs/vite-plugin-angular';
+<% } %>import { mergeConfig } from 'vitest/config';
+
+import { unitProject } from '<%= offset %>vitest.project';
+
+export default mergeConfig(unitProject(import.meta.dirname), {
+	<% if (angular) { %>
+	plugins: [angular({ tsconfig: resolve(import.meta.dirname, 'tsconfig.spec.json') })],
+	css: { preprocessorOptions: { scss: { loadPaths: [resolve(import.meta.dirname, '<%= offset %>libs/shared/ui-theme/sass')] } } },
+	<% } %>
+	test: {
+		environment: '<%= platform === "browser" ? "jsdom" : "node" %>',
+		<% if (angular) { %>setupFiles: ['./src/test-setup.ts', resolve(import.meta.dirname, '<%= offset %>vitest.setup.ts')]<% } %>
+	}
+});

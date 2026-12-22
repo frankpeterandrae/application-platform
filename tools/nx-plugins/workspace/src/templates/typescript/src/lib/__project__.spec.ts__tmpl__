@@ -1,0 +1,9 @@
+import { describe, expect, it } from 'vitest';
+
+import { <%= className %> } from '../index';
+
+describe('<%= className %>', () => {
+	it('exposes the project name', () => {
+		expect(<%= className %>.projectName).toBe('<%= project %>');
+	});
+});
