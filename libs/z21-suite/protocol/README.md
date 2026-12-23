@@ -72,7 +72,7 @@ TypeScript narrows the payload type based on the message
 discriminator.
 
 Internal Z21 events are defined separately through `Z21EventName`
-in `@application-platform/z21-shared`.
+in `@application-platform/z21-suite-shared`.
 
 Commands and corresponding replies include a `requestId`
 for request correlation. The initial `SESSION_READY` message
@@ -206,4 +206,4 @@ a protocol compatibility review.
 
 - [Z21 UI](../../../apps/z21-ui)
 - [Z21 Server](../../../apps/z21-server)
-- [Z21 Hardware Integration](../z21)
+- [Z21 Hardware Integration](../integration)

@@ -13,7 +13,7 @@ npx nx typecheck stream-suite-paint-data-access
 
 ## Public API
 
-Import from `@application-platform/paint-data-access`.
+Import from `@application-platform/stream-suite-paint-data-access`.
 
 ### Repositories
 

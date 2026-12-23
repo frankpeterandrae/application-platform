@@ -26,8 +26,7 @@ Import from `@application-platform/starmap-editor`.
 - [Data Access](../data-access) – state management and serialization.
 - [Map](../map) – 2D visualization.
 - [3D Renderer](../renderer-3d) – 3D visualization.
-- [Config](../../shared/config) – feature toggles.
-- [Shared Angular](../../shared/angular) – file persistence and utilities.
+- [Shared Angular](../../shared/angular) – feature toggles, file persistence and utilities.
 - [UI Theme](../../shared/ui-theme) – shared UI components.
 
 ## Features

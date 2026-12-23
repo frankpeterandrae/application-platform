@@ -41,7 +41,6 @@
 			"@application-platform/z21-suite-protocol": ["libs/z21-suite/protocol/src/index.ts"],
 			"@application-platform/z21-suite-shared": ["libs/z21-suite/shared/src/index.ts"],
 			"@application-platform/assets-nx-plugin": ["./tools/nx-plugins/assets/src/index.ts"],
-			"@application-platform/storybook-nx-plugin": ["./tools/nx-plugins/storybook/src/index.ts"],
 			"@application-platform/workspace-nx-plugin": ["./tools/nx-plugins/workspace/src/index.ts"],
 			"@application-platform/shared-angular": ["libs/shared/angular/src/index.ts"],
 			"@application-platform/stream-suite-paint-data-access": ["./libs/stream-suite/paint-data-access/src/index.ts"],
