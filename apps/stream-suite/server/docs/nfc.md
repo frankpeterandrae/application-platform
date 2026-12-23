@@ -67,7 +67,7 @@ The repository provides a standalone NFC probe for testing the reader independen
 Run the following command from the workspace root:
 
 ```bash
-npx tsx tools/nfc-probe.ts
+npx tsx tools/scripts/nfc/nfc-probe.ts
 ```
 
 The probe displays detected readers, scanned tag UIDs, tag removal events, reader disconnections and errors.

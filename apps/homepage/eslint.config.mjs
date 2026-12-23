@@ -9,6 +9,7 @@ import baseConfig from '../../eslint.config.mjs';
 
 export default [
 	...baseConfig,
+	{ ignores: ['tools/**'] },
 	...nx.configs['flat/angular'],
 	...nx.configs['flat/angular-template'],
 	{

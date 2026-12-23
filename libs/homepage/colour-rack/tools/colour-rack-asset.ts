@@ -41,12 +41,12 @@ export class ColourRackAsset {
 				}),
 				type: type as ColorTypeCode,
 				mainColor: this.required(paint['main_color'], 'main_color', id, hexColor) as HexColor,
-				...(paint['secondary_color'] != null
+				...(paint['secondary_color'] !== null
 					? { secondaryColor: this.required(paint['secondary_color'], 'secondary_color', id, hexColor) as HexColor }
 					: {}),
-				...(paint['range'] != null ? { wave: this.required(paint['range'], 'range', id) } : {}),
+				...(paint['range'] !== null ? { wave: this.required(paint['range'], 'range', id) } : {}),
 				sku,
-				...(paint['barcode'] != null ? { barcode: this.required(paint['barcode'], 'barcode', id, /^\d+$/) } : {})
+				...(paint['barcode'] !== null ? { barcode: this.required(paint['barcode'], 'barcode', id, /^\d+$/) } : {})
 			};
 		});
 	}

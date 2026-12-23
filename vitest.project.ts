@@ -24,10 +24,10 @@ export function unitProject(root: string, extraTests: string[] = [], extraSource
 				reporter: ['html', 'text', 'lcov'],
 				include: ['src/**/*.ts', ...extraSources],
 				exclude: [
-					'src/**/*.spec.ts',
-					'src/**/*.test.ts',
+					'**/*.spec.ts',
+					'**/*.test.ts',
 					'src/**/*.stories.ts',
-					'src/test-setup.ts',
+					'**/test-setup.ts',
 					'src/index.ts',
 					'src/**/*.model.ts',
 					'src/main.ts'

@@ -8,8 +8,10 @@
 		"test": {
 			"executor": "nx:run-commands",
 			"cache": true,
+			"inputs": ["default", "^production", "{workspaceRoot}/vitest.project.ts", "{workspaceRoot}/tsconfig.base.json"],
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
-				"command": "vitest run --config tools/nx-plugins/assets/vitest.config.mts",
+				"command": "vitest run --coverage --config {projectRoot}/vitest.config.mts",
 				"forwardAllArgs": false
 			}
 		},
@@ -18,9 +20,11 @@
 			"cache": true,
 			"inputs": [
 				"default",
+				"^production",
 				"{workspaceRoot}/tsconfig.tools.json",
 				"{workspaceRoot}/tsconfig.base.json",
-				"{workspaceRoot}/global.d.ts"
+				"{workspaceRoot}/global.d.ts",
+				"{workspaceRoot}/vitest.project.ts"
 			],
 			"options": {
 				"command": "tsc -p {projectRoot}/tsconfig.json --noEmit"

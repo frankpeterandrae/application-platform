@@ -102,6 +102,14 @@
 			}
 		},
 		"build-production": {
+			"inputs": [
+				"default",
+				"^production",
+				"{workspaceRoot}/tools/scripts/homepage/**/*",
+				"{workspaceRoot}/tools/scripts/quality/combine-licenses.ts",
+				"{workspaceRoot}/licenses/font-licenses.json",
+				"{workspaceRoot}/licenseFormat.json"
+			],
 			"outputs": ["{workspaceRoot}/dist/production"],
 			"executor": "nx:run-commands",
 			"dependsOn": ["build"],
@@ -118,10 +126,10 @@
 						"command": "shx cp -r dist/apps/homepage/browser/. dist/production/"
 					},
 					{
-						"command": "node ./scripts/generate-htaccess.js"
+						"command": "tsx ./tools/scripts/homepage/generate-htaccess.ts"
 					},
 					{
-						"command": "node ./scripts/generate-sitemap.js"
+						"command": "tsx ./tools/scripts/homepage/generate-sitemap.ts"
 					},
 					{
 						"command": "npm run foss"

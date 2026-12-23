@@ -1,13 +1,3 @@
-/*
- * Copyright (c) 2026. Frank-Peter Andrä
- * All rights reserved.
- */
+import { unitProject } from '../../../vitest.project';
 
-import { defineConfig } from 'vitest/config';
-
-export default defineConfig({
-	test: {
-		environment: 'node',
-		include: ['tools/nx-plugins/workspace/src/**/*.spec.ts']
-	}
-});
+export default unitProject(import.meta.dirname);

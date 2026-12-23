@@ -76,7 +76,7 @@ jobs:
           node -e 'if (require("./tmp/versioning/z21-server/version.json").version !== process.env.TAG.split("@")[1]) process.exit(1)'
           cp tmp/versioning/z21-server/version.json dist/apps/z21-server/version.json
       - name: Assemble Z21 package
-        run: node automation/tools/package-z21.mjs ui server
+        run: node automation/tools/scripts/packaging/package-z21.ts ui server
       - uses: actions/upload-artifact@v4
         with:
           name: Z21-${{ inputs.ui_tag }}-${{ inputs.server_tag }}
