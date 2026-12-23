@@ -82,3 +82,7 @@ Maintain translations in the `.tm` files under each project's
 `src/textmodules` directory using the IntelliJ Textmodules plugin (0.2.0).
 
 Generate and commit the updated translation catalogs and `i18n.ts` files.
+
+## Workspace scripts
+
+See [tools/scripts](tools/scripts/README.md) for Nx targets, arguments and coverage reports.

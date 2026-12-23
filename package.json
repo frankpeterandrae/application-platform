@@ -11,22 +11,22 @@
 		"format": "prettier --config .prettierrc --log-level warn \"**/*.{ts,mts,js,json,scss,html,mjs,sql}\" --ignore-path .gitignore",
 		"format:check": "npm run format -- --check",
 		"format:fix": "npm run format -- --write",
-		"foss": "license-checker --json --production --customPath licenseFormat.json --out tmp/foss-licenses.json && node ./scripts/combine-licenses.js",
+		"foss": "license-checker --json --production --customPath licenseFormat.json --out tmp/foss-licenses.json && tsx ./tools/scripts/quality/combine-licenses.ts",
 		"lint": "nx run-many -t lint",
 		"lint:fix": "nx run-many -t lint --fix",
 		"lint:staged": "nx affected -t lint --fix --files",
 		"nx": "nx",
 		"prepare": "husky",
-		"package:z21": "node tools/package-z21.mjs",
+		"package:z21": "node tools/scripts/packaging/package-z21.ts",
 		"serve": "nx run-many -t serve --projects=homepage --parallel=2",
 		"start": "nx run homepage:serve",
 		"test": "nx run-many -t test",
 		"test:no-cache": "nx run-many -t test --skip-nx-cache --watch=false",
 		"typecheck": "nx run-many -t typecheck",
 		"ncu": "npx npm-check-updates -i --format group",
-		"sonar:pr-findings": "tsx tools/sonar/get-pr-findings.ts",
-		"coverage:report": "tsx tools/coverage/report.ts",
-		"coverage:pr": "tsx tools/coverage/pr.ts"
+		"sonar:pr-findings": "tsx tools/scripts/sonar/get-pr-findings.ts",
+		"coverage:report": "tsx tools/scripts/coverage/report.ts",
+		"coverage:pr": "tsx tools/scripts/coverage/pr.ts"
 	},
 	"private": true,
 	"dependencies": {
@@ -148,8 +148,7 @@
 		],
 		"*.{js,jsx,ts}": [
 			"organize-imports-cli",
-			"node scripts/sort-exports.js",
-			"node scripts/build-translation-files.js",
+			"tsx tools/scripts/quality/sort-exports.ts",
 			"npm run lint:staged --silent",
 			"prettier --config .prettierrc --write"
 		],

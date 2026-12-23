@@ -6,7 +6,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { isDeepStrictEqual } from 'node:util';
+import { format, isDeepStrictEqual } from 'node:util';
 
 import { ColourRackAsset } from './colour-rack-asset';
 import layout from './rack-layout.json';
@@ -15,7 +15,10 @@ class ColourRackExporter {
 	private static readonly source = 'libs/stream-suite/paint-data-access/data';
 	private static readonly output = 'libs/homepage/colour-rack/src/assets/colors.json';
 
-	static async run(check: boolean): Promise<void> {
+	/**
+	 * Builds the colour rack asset and either checks the existing file or replaces it.
+	 */
+	public static async run(check: boolean): Promise<void> {
 		const [paints, matches] = await Promise.all([
 			this.readJson(join(this.source, 'paint/two-thin-coats.json')),
 			this.readJson(join(this.source, 'paint_match.json'))
@@ -49,6 +52,6 @@ class ColourRackExporter {
 }
 
 void ColourRackExporter.run(process.argv.includes('--check')).catch((error: unknown) => {
-	console.error(error);
+	process.stderr.write(format(error) + '\n');
 	process.exitCode = 1;
 });

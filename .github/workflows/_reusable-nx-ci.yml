@@ -73,7 +73,7 @@ jobs:
           fi
 
           if grep -Eq \
-            '^(apps/|libs/|tools/|scripts/|package\.json$|package-lock\.json$|\.npmrc$|\.nvmrc$|nx\.json$|tsconfig.*\.json$|eslint\.config\.mjs$|vitest.*\.ts$|global\.d\.ts$|\.stylelintrc\.json$)' <<< "$changed_files"; then
+            '^(apps/|libs/|tools/|package\.json$|package-lock\.json$|\.npmrc$|\.nvmrc$|nx\.json$|tsconfig.*\.json$|eslint\.config\.mjs$|vitest.*\.ts$|global\.d\.ts$|\.stylelintrc\.json$)' <<< "$changed_files"; then
             echo "run_ci=true" >> "$GITHUB_OUTPUT"
           else
             echo "run_ci=false" >> "$GITHUB_OUTPUT"
@@ -125,35 +125,20 @@ jobs:
             npx nx affected --target=typecheck --base='${{ steps.affected-base.outputs.base }}' --head='${{ inputs.head }}'
           fi
 
-      - name: Detect affected test projects
+      - name: Detect test projects
         id: affected-tests
-        if: ${{ inputs.mode != 'main' && steps.ci-changes.outputs.run_ci == 'true' }}
+        if: ${{ inputs.mode == 'main' || steps.ci-changes.outputs.run_ci == 'true' }}
         shell: bash
         run: |
-          projects=$(npx nx show projects --affected --with-target=test \
-            --base='${{ steps.affected-base.outputs.base }}' \
-            --head='${{ inputs.head }}')
-
-          echo "$projects"
-
-          has_tests=false
-          has_coverage=false
-
-          while IFS= read -r project; do
-            [[ -z "$project" ]] && continue
-            has_tests=true
-
-            case "$project" in
-              versioning|assets-nx-plugin|storybook-nx-plugin|workspace-nx-plugin) ;;
-              *) has_coverage=true ;;
-            esac
-          done <<< "$projects"
-
-          echo "has_tests=$has_tests" >> "$GITHUB_OUTPUT"
-          echo "has_coverage=$has_coverage" >> "$GITHUB_OUTPUT"
+          args=()
+          if [[ '${{ inputs.mode }}' != main ]]; then
+            args=(--affected --base='${{ steps.affected-base.outputs.base }}' --head='${{ inputs.head }}')
+          fi
+          projects=$(npx nx show projects --with-target=test --json "${args[@]}" | jq -c .)
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
 
       - name: Test (with coverage)
-        if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_tests == 'true' }}
+        if: ${{ steps.affected-tests.outputs.projects && steps.affected-tests.outputs.projects != '[]' }}
         run: |
           if [ "${{ inputs.mode }}" = "main" ]; then
             npx nx run-many --target=test --all --configuration=ci
@@ -166,7 +151,9 @@ jobs:
         run: npx nx run workspace-nx-plugin:integration-test
 
       - name: Merge coverage reports
-        if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_coverage == 'true' }}
+        if: ${{ steps.affected-tests.outputs.projects && steps.affected-tests.outputs.projects != '[]' }}
+        env:
+          COVERAGE_PROJECTS: ${{ steps.affected-tests.outputs.projects }}
         run: npm run coverage:report
 
       - name: Detect affected Storybook projects

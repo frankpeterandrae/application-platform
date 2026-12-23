@@ -1,0 +1,99 @@
+{
+	"name": "scripts",
+	"projectType": "library",
+	"targets": {
+		"generate-htaccess": {
+			"command": "tsx tools/scripts/homepage/generate-htaccess.ts",
+			"cache": false
+		},
+		"generate-sitemap": {
+			"command": "tsx tools/scripts/homepage/generate-sitemap.ts",
+			"cache": false
+		},
+		"sort-exports": {
+			"command": "tsx tools/scripts/quality/sort-exports.ts",
+			"cache": false
+		},
+		"combine-licenses": {
+			"command": "tsx tools/scripts/quality/combine-licenses.ts",
+			"cache": false
+		},
+		"watch-css": {
+			"command": "tsx tools/scripts/theme/watch-css.ts",
+			"cache": false
+		},
+		"package-streamdeck-translations": {
+			"command": "tsx tools/scripts/packaging/package-streamdeck-translations.ts",
+			"cache": false
+		},
+		"package-z21": {
+			"command": "node tools/scripts/packaging/package-z21.ts",
+			"cache": false
+		},
+		"nfc-probe": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/nfc/nfc-probe.ts",
+			"cache": false
+		},
+		"coverage-pr": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/coverage/pr.ts",
+			"cache": false
+		},
+		"coverage-report": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/coverage/report.ts",
+			"cache": false
+		},
+		"db-import": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/database/db-import.ts",
+			"cache": false
+		},
+		"db-migrate": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/database/db-migrate.ts",
+			"cache": false
+		},
+		"seed-db": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/database/seed-db.ts",
+			"cache": false
+		},
+		"get-pr-findings": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/sonar/get-pr-findings.ts",
+			"cache": false
+		},
+		"migrate-dat": {
+			"command": "tsx --tsconfig tsconfig.base.json tools/scripts/starmap/migrate-dat.ts",
+			"cache": false
+		},
+		"typecheck": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": [
+				"default",
+				"^production",
+				"{workspaceRoot}/tsconfig.tools.json",
+				"{workspaceRoot}/tsconfig.base.json",
+				"{workspaceRoot}/global.d.ts",
+				"{workspaceRoot}/vitest.project.ts"
+			],
+			"options": {
+				"command": "tsc -p {projectRoot}/tsconfig.json --noEmit"
+			}
+		},
+		"test": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": [
+				"default",
+				"^production",
+				"{workspaceRoot}/sonar-project.properties",
+				"{workspaceRoot}/libs/stream-suite/paint-data-access/src/lib/schema/**/*",
+				"{workspaceRoot}/vitest.project.ts",
+				"{workspaceRoot}/tsconfig.base.json"
+			],
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
+			"options": {
+				"command": "vitest run --coverage --config {projectRoot}/vitest.config.mts",
+				"forwardAllArgs": false
+			}
+		}
+	},
+	"tags": ["type:tool"]
+}

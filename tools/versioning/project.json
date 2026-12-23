@@ -1,15 +1,39 @@
-﻿{
+{
 	"name": "versioning",
 	"projectType": "library",
 	"targets": {
 		"test": {
 			"executor": "nx:run-commands",
 			"cache": true,
-			"inputs": ["default", "{workspaceRoot}/nx.json", "{workspaceRoot}/tools/nx-plugins/storybook/src/product-files.ts"],
+			"inputs": [
+				"default",
+				"^production",
+				"{workspaceRoot}/vitest.project.ts",
+				"{workspaceRoot}/tsconfig.base.json",
+				"{workspaceRoot}/nx.json",
+				"{workspaceRoot}/tools/nx-plugins/storybook/src/product-files.ts"
+			],
+			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
-				"command": "vitest run --config tools/versioning/vitest.config.mts",
+				"command": "vitest run --coverage --config {projectRoot}/vitest.config.mts",
 				"forwardAllArgs": false
 			}
+		},
+		"typecheck": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": [
+				"default",
+				"^production",
+				"{workspaceRoot}/tsconfig.tools.json",
+				"{workspaceRoot}/tsconfig.base.json",
+				"{workspaceRoot}/global.d.ts",
+				"{workspaceRoot}/vitest.project.ts"
+			],
+			"options": {
+				"command": "tsc -p {projectRoot}/tsconfig.json --noEmit"
+			}
 		}
-	}
+	},
+	"tags": ["type:util", "platform:node"]
 }

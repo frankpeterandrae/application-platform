@@ -33,7 +33,7 @@
 			"continuous": true,
 			"cache": false,
 			"options": {
-				"command": "node scripts/watch-css.js",
+				"command": "tsx tools/scripts/theme/watch-css.ts",
 				"cwd": "."
 			}
 		},

@@ -45,4 +45,4 @@ domain model and storage implementation.
 Both variants support manual JSON import and export.
 
 Legacy `.dat` files can be converted using the
-[migration script](../../tools/starmap/migrate-dat.ts).
+[migration script](../../tools/scripts/starmap/migrate-dat.ts).

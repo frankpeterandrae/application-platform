@@ -30,7 +30,7 @@ export default [
 			'**/dist',
 			'**/out-tsc',
 			'**/release',
-			'**/tools/**',
+			'apps/**/tools/**',
 			'**/vitest.config.*.timestamp*',
 			'*.log',
 			'**/.tmp/**',
@@ -40,7 +40,6 @@ export default [
 			'vite*.workspace.*',
 			'global.d.ts',
 			'**/global.d.ts',
-			'scripts/**',
 			'**/src-tauri/target/**',
 			'**/storybook-static/**'
 		]
@@ -59,9 +58,10 @@ export default [
 					enforceBuildableLibDependency: false,
 
 					// ESLint configuration files may be imported
-					allow: [String.raw`^.*/eslint\\.config\\.[cm]?[jt]s$`],
+					allow: ['^\\.\\./nx-plugins/storybook/src/product-files$', String.raw`^.*/eslint\\.config\\.[cm]?[jt]s$`],
 
 					depConstraints: [
+						{ sourceTag: 'type:tool', onlyDependOnLibsWithTags: ['type:domain', 'type:data-access'] },
 						// -------------------------
 						// Platform barriers
 						// -------------------------
@@ -468,3 +468,8 @@ export default [
 	// Prettier last
 	prettier
 ];
+// CLI entry points use stdout and private helpers without public API documentation.
+export const cliConfig = {
+	files: ['**/*.ts'],
+	rules: { 'no-console': 'off', 'jsdoc/require-jsdoc': 'off', '@typescript-eslint/explicit-function-return-type': 'off' }
+};
