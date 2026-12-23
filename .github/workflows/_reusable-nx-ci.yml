@@ -133,12 +133,24 @@ jobs:
           projects=$(npx nx show projects --affected --with-target=test \
             --base='${{ steps.affected-base.outputs.base }}' \
             --head='${{ inputs.head }}')
+
           echo "$projects"
-          if [ -n "$projects" ]; then
-            echo "has_tests=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_tests=false" >> "$GITHUB_OUTPUT"
-          fi
+
+          has_tests=false
+          has_coverage=false
+
+          while IFS= read -r project; do
+            [[ -z "$project" ]] && continue
+            has_tests=true
+
+            case "$project" in
+              versioning|assets-nx-plugin|storybook-nx-plugin|workspace-nx-plugin) ;;
+              *) has_coverage=true ;;
+            esac
+          done <<< "$projects"
+
+          echo "has_tests=$has_tests" >> "$GITHUB_OUTPUT"
+          echo "has_coverage=$has_coverage" >> "$GITHUB_OUTPUT"
 
       - name: Test (with coverage)
         if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_tests == 'true' }}
@@ -154,7 +166,7 @@ jobs:
         run: npx nx run workspace-nx-plugin:integration-test
 
       - name: Merge coverage reports
-        if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_tests == 'true' }}
+        if: ${{ inputs.mode == 'main' || steps.affected-tests.outputs.has_coverage == 'true' }}
         run: npm run coverage:report
 
       - name: Detect affected Storybook projects
