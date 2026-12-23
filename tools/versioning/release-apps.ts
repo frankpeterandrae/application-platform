@@ -49,16 +49,11 @@ async function main() {
 		return changes.get(key)!;
 	};
 
-	const initialVersions: Readonly<Record<string, string>> = {
-		'stream-ui': '0.20.0',
-		'stream-server': '0.9.0'
-	};
-
 	for (const app of apps) {
 		const latest = appTags(app, head)[0];
 		const all = appTags(app);
 		if (!latest && !all.length) {
-			const tag = `${app}@${initialVersions[app] ?? '0.0.0'}`;
+			const tag = `${app}@0.0.0`;
 			planned.push({ app, tag, bump: 'none' });
 
 			if (app === 'homepage') homepageTag = tag;
