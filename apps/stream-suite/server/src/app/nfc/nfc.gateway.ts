@@ -9,7 +9,7 @@ import {
 	type NfcLearningErrorCode,
 	type NfcStatus,
 	type NfcTagDetection
-} from '@application-platform/stream-suite-paint-protocol';
+} from '@application-platform/stream-suite-protocol';
 import { Logger, OnModuleDestroy } from '@nestjs/common';
 import {
 	ConnectedSocket,

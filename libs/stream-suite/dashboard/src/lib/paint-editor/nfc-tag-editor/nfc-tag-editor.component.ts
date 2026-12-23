@@ -19,7 +19,7 @@ import {
 	NotificationService
 } from '@application-platform/shared-ui-theme';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-suite-data-access';
-import type { NfcLearningTagDetection } from '@application-platform/stream-suite-paint-protocol';
+import type { NfcLearningTagDetection } from '@application-platform/stream-suite-protocol';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { catchError, EMPTY, finalize, type Observable, of, take, throwError } from 'rxjs';
 

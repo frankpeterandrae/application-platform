@@ -12,7 +12,7 @@ import {
 	type NfcLearningRequest,
 	type NfcLearningState,
 	type NfcLearningTagDetection
-} from '@application-platform/stream-suite-paint-protocol';
+} from '@application-platform/stream-suite-protocol';
 import { filter } from 'rxjs';
 
 import { WebSocketService } from './websocket.service';

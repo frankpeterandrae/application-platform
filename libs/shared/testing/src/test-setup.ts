@@ -11,11 +11,10 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import type { ModuleWithProviders, ValueProvider } from '@angular/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed, TestModuleMetadata } from '@angular/core/testing';
-import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
 import type { Translation, TranslocoConfig } from '@jsverse/transloco';
 import { translateSignal, TranslocoTestingModule } from '@jsverse/transloco';
 
-import { ScopedTranslationServiceMock, TranslateSignalMock } from './lib/mocks/scoped-translation.service.mock';
+import { TranslateSignalMock } from './lib/mocks/scoped-translation.service.mock';
 
 /** @internal HashMap type for transloco compatibility */
 type HashMap<T = unknown> = Record<string, T>;
@@ -87,7 +86,6 @@ export async function sharedSetupTestingModule(
 
 	providers = [
 		{ provide: translateSignal, useValue: TranslateSignalMock },
-		{ provide: ScopedTranslationServiceInterface, useClass: ScopedTranslationServiceMock },
 		provideHttpClient(withXhr()),
 		provideHttpClientTesting(),
 		{ provide: PlatformLocation, useValue: platformLocationStub },

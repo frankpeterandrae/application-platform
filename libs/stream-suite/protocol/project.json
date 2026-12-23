@@ -1,7 +1,7 @@
 {
-	"name": "stream-suite-paint-protocol",
+	"name": "stream-suite-protocol",
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
-	"sourceRoot": "libs/stream-suite/paint-protocol/src",
+	"sourceRoot": "libs/stream-suite/protocol/src",
 	"projectType": "library",
 	"tags": ["platform:agnostic", "scope:stream-suite", "type:protocol"],
 	"targets": {
@@ -9,7 +9,7 @@
 			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
-				"command": "vitest --config libs/stream-suite/paint-protocol/vitest.config.mts"
+				"command": "vitest --config libs/stream-suite/protocol/vitest.config.mts"
 			}
 		},
 		"typecheck": {

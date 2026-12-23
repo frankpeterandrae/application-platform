@@ -4,8 +4,7 @@
  */
 
 import { Component, computed, inject } from '@angular/core';
-import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
-import { Scopes } from '@application-platform/shared-angular';
+import { ScopedTranslationService, Scopes } from '@application-platform/shared-angular';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 
@@ -22,7 +21,7 @@ import { i18nTextModules } from '../../../i18n/i18n';
 	templateUrl: './language-toggle.component.html'
 })
 export class LanguageToggleComponent {
-	private readonly translationService = inject(ScopedTranslationServiceInterface);
+	private readonly translationService = inject(ScopedTranslationService);
 
 	protected readonly IconDefinition = IconDefinition;
 

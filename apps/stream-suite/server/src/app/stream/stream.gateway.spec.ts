@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { type StreamState, StreamEvent } from '@application-platform/interfaces';
+import { type StreamState, StreamEvent } from '@application-platform/stream-suite-protocol';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';
 

@@ -5,7 +5,7 @@
 
 import { inject, Injectable, signal } from '@angular/core';
 import { Paint } from '@application-platform/shared-paint';
-import { PaintEvent } from '@application-platform/stream-suite-paint-protocol';
+import { PaintEvent } from '@application-platform/stream-suite-protocol';
 
 import { WebSocketService } from './websocket.service';
 

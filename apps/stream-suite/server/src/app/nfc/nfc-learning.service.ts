@@ -5,11 +5,7 @@
 
 import type { PaintId } from '@application-platform/shared-paint';
 import { PaintRepository } from '@application-platform/stream-suite-paint-data-access';
-import {
-	NfcLearningErrorCode,
-	type NfcLearningState,
-	type NfcLearningTagDetection
-} from '@application-platform/stream-suite-paint-protocol';
+import { NfcLearningErrorCode, type NfcLearningState, type NfcLearningTagDetection } from '@application-platform/stream-suite-protocol';
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Subject } from 'rxjs';
 import { WebSocket } from 'ws';

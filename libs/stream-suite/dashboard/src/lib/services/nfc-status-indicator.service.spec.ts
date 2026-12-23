@@ -7,7 +7,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Scopes } from '@application-platform/shared-angular';
 import { NfcService } from '@application-platform/stream-suite-data-access';
-import type { NfcReaderState } from '@application-platform/stream-suite-paint-protocol';
+import type { NfcReaderState } from '@application-platform/stream-suite-protocol';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';

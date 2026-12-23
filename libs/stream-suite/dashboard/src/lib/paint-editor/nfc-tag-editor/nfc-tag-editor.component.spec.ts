@@ -10,7 +10,7 @@ import { Scopes } from '@application-platform/shared-angular';
 import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
 import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared-ui-theme';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-suite-data-access';
-import type { NfcLearningError, NfcLearningTagDetection } from '@application-platform/stream-suite-paint-protocol';
+import type { NfcLearningError, NfcLearningTagDetection } from '@application-platform/stream-suite-protocol';
 import { of, Subject, throwError } from 'rxjs';
 import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 

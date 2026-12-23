@@ -9,7 +9,7 @@ import type {
 	PaintRecentSelectionRepository,
 	PaintRepository
 } from '@application-platform/stream-suite-paint-data-access';
-import { PaintEvent } from '@application-platform/stream-suite-paint-protocol';
+import { PaintEvent } from '@application-platform/stream-suite-protocol';
 import { Subject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';

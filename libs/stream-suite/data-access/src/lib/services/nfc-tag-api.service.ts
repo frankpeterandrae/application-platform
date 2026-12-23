@@ -6,7 +6,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import type { PaintId, PaintNfcTag, PaintNfcTagUpdate } from '@application-platform/shared-paint';
-import type { NfcStatus } from '@application-platform/stream-suite-paint-protocol';
+import type { NfcStatus } from '@application-platform/stream-suite-protocol';
 import type { Observable } from 'rxjs';
 
 /**

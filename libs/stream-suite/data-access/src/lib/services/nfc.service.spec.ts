@@ -5,7 +5,7 @@
 
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NfcEvent, type NfcStatus, type NfcTagDetection } from '@application-platform/stream-suite-paint-protocol';
+import { NfcEvent, type NfcStatus, type NfcTagDetection } from '@application-platform/stream-suite-protocol';
 import { EMPTY, Subject } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

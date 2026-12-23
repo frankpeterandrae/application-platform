@@ -5,7 +5,7 @@
 
 import { NfcUid, PaintId, PaintNfcTag } from '@application-platform/shared-paint';
 import { PaintNfcTagRepository, PaintRepository } from '@application-platform/stream-suite-paint-data-access';
-import { NfcStatus } from '@application-platform/stream-suite-paint-protocol';
+import { NfcStatus } from '@application-platform/stream-suite-protocol';
 import {
 	BadRequestException,
 	Body,

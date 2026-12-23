@@ -5,7 +5,7 @@
 
 import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
 import type { PaintNfcTagRepository, PaintRepository } from '@application-platform/stream-suite-paint-data-access';
-import type { NfcStatus } from '@application-platform/stream-suite-paint-protocol';
+import type { NfcStatus } from '@application-platform/stream-suite-protocol';
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

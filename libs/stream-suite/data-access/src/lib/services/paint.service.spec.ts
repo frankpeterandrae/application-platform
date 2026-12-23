@@ -5,7 +5,7 @@
 
 import { TestBed } from '@angular/core/testing';
 import type { Paint } from '@application-platform/shared-paint';
-import { PaintEvent } from '@application-platform/stream-suite-paint-protocol';
+import { PaintEvent } from '@application-platform/stream-suite-protocol';
 import { Subject } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

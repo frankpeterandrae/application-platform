@@ -23,7 +23,6 @@
 		"paths": {
 			"@application-platform/homepage-colour-rack": ["libs/homepage/colour-rack/src/index.ts"],
 			"@application-platform/homepage-feature": ["libs/homepage/feature/src/index.ts"],
-			"@application-platform/interfaces": ["libs/shared/interfaces/src/index.ts"],
 			"@application-platform/server-utils": ["libs/z21-suite/server-utils/src/index.ts"],
 			"@application-platform/shared-data-db": ["libs/shared/data-db/src/index.ts"],
 			"@application-platform/shared-node-test": ["libs/shared/node-test/src/index.ts"],
@@ -46,12 +45,12 @@
 			"@application-platform/workspace-nx-plugin": ["./tools/nx-plugins/workspace/src/index.ts"],
 			"@application-platform/shared-angular": ["libs/shared/angular/src/index.ts"],
 			"@application-platform/stream-suite-paint-data-access": ["./libs/stream-suite/paint-data-access/src/index.ts"],
-			"@application-platform/stream-suite-paint-protocol": ["./libs/stream-suite/paint-protocol/src/index.ts"],
 			"@application-platform/stream-suite-paint-selector": ["./libs/stream-suite/paint-selector/src/index.ts"],
 			"@application-platform/stream-suite-paint-api": ["./libs/stream-suite/paint-api/src/index.ts"],
 			"@application-platform/stream-suite-data-access": ["./libs/stream-suite/data-access/src/index.ts"],
 			"@application-platform/stream-suite-dashboard": ["./libs/stream-suite/dashboard/src/index.ts"],
-			"@application-platform/stream-suite-overlay": ["./libs/stream-suite/overlay/src/index.ts"]
+			"@application-platform/stream-suite-overlay": ["./libs/stream-suite/overlay/src/index.ts"],
+			"@application-platform/stream-suite-protocol": ["./libs/stream-suite/protocol/src/index.ts"]
 		},
 		"noImplicitOverride": true,
 		"noPropertyAccessFromIndexSignature": true,

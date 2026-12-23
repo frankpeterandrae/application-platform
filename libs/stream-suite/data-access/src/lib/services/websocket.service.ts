@@ -4,9 +4,8 @@
  */
 
 import { Injectable, OnDestroy, signal } from '@angular/core';
-import { StreamEvent } from '@application-platform/interfaces';
 import { WebSocketClient } from '@application-platform/shared-websocket-client';
-import { NfcEvent, PaintEvent } from '@application-platform/stream-suite-paint-protocol';
+import { NfcEvent, PaintEvent, StreamEvent } from '@application-platform/stream-suite-protocol';
 import { filter, map, Observable, Subject } from 'rxjs';
 
 import { WebSocketMessage } from '../model/websocket-message';

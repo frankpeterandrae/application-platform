@@ -4,7 +4,7 @@
  */
 
 import { Component, inject } from '@angular/core';
-import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
+import { ScopedTranslationService } from '@application-platform/shared-angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
@@ -30,7 +30,7 @@ import { LanguageToggleComponent } from './language-toggle.component';
 class LanguageToggleStoryHostComponent {
 	/** @ignore */
 	protected readonly text = storyText('common');
-	private readonly translationService = inject(ScopedTranslationServiceInterface);
+	private readonly translationService = inject(ScopedTranslationService);
 
 	protected readonly language = this.translationService.currentLang;
 }
@@ -66,7 +66,6 @@ Angular component.
 The application must provide:
 
 - Transloco with German and English translations.
-- An implementation of ScopedTranslationServiceInterface.
 - The shared theme translation scope.
 - The shared SVG assets.
 

@@ -29,8 +29,7 @@ Import from `@application-platform/stream-suite-data-access`.
 ## Dependencies
 
 - [Paint](../../shared/paint) – shared paint models.
-- [Paint Protocol](../paint-protocol) – paint and NFC events.
-- [Interfaces](../../shared/interfaces) – stream events and state models.
+- [Stream Suite Protocol](../protocol) – paint and NFC events.
 - [WebSocket Client](../../shared/websocket-client) – connection management.
 
 ## WebSocket Communication
