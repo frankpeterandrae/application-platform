@@ -63,4 +63,4 @@ following libraries:
 
 - [Domain](../domain)
 - [Protocol](../protocol)
-- [Z21 Hardware Integration](../z21)
+- [Z21 Hardware Integration](../integration)

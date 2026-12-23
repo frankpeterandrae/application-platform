@@ -18,7 +18,7 @@ npx nx e2e z21-server-e2e
 
 - [Domain](../../libs/z21-suite/domain) – domain models and application state.
 - [Protocol](../../libs/z21-suite/protocol) – client-server communication protocol.
-- [Z21](../../libs/z21-suite/z21) – Z21 protocol and UDP communication.
+- [Z21](../../libs/z21-suite/integration) – Z21 protocol and UDP communication.
 - [Server Utils](../../libs/z21-suite/server-utils) – HTTP and WebSocket infrastructure.
 - [Shared](../../libs/z21-suite/shared) – shared configuration and types.
 
