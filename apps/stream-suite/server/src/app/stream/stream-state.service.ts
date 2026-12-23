@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { StreamState } from '@application-platform/interfaces';
+import { StreamState } from '@application-platform/stream-suite-protocol';
 import { Injectable } from '@nestjs/common';
 
 /**

@@ -30,7 +30,6 @@ Import from `@application-platform/shared-testing`.
 | `Mocked`                        | Mocked object type              |
 | `MockFn`                        | Generic mock function type      |
 | `MockedLanguageToggleComponent` | Language toggle component mock  |
-| `MockScopedTranslationService`  | Translation service mock        |
 | `ScopedTranslationServiceMock`  | Scoped translation service mock |
 | `TranslateSignalMock`           | Translation signal mock         |
 
@@ -59,7 +58,6 @@ The default test language is English.
 
 ## Dependencies
 
-- [Interfaces](../interfaces) – shared translation contracts.
 - Angular testing utilities.
 - Transloco testing utilities.
 
@@ -68,4 +66,4 @@ The default test language is English.
 Use this library exclusively in test code.
 
 Node.js testing utilities are available in
-[Shared Node Test](../shared-node-test).
+[Shared Node Test](../node-test).

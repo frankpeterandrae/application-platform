@@ -4,7 +4,7 @@
  */
 
 import { NfcUid } from '@application-platform/shared-paint';
-import { NfcStatus } from '@application-platform/stream-suite-paint-protocol';
+import { NfcStatus } from '@application-platform/stream-suite-protocol';
 import { Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 

@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { PaintEvent } from '@application-platform/stream-suite-paint-protocol';
+import { PaintEvent } from '@application-platform/stream-suite-protocol';
 
 import { StreamOverlayClient } from './stream-overlay.client';
 

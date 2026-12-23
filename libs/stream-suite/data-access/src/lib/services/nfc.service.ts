@@ -5,7 +5,7 @@
 
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NfcEvent, type NfcStatus, type NfcTagDetection } from '@application-platform/stream-suite-paint-protocol';
+import { NfcEvent, type NfcStatus, type NfcTagDetection } from '@application-platform/stream-suite-protocol';
 
 import { WebSocketService } from './websocket.service';
 

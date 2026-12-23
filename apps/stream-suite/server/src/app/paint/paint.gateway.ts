@@ -4,7 +4,7 @@
  */
 
 import type { Paint } from '@application-platform/shared-paint';
-import { PaintEvent } from '@application-platform/stream-suite-paint-protocol';
+import { PaintEvent } from '@application-platform/stream-suite-protocol';
 import { Logger, OnModuleDestroy } from '@nestjs/common';
 import {
 	ConnectedSocket,

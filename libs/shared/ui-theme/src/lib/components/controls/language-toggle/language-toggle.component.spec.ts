@@ -4,8 +4,8 @@
  */
 
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
-import type { ScopedTranslationServiceMock } from '@application-platform/shared-testing';
+import { ScopedTranslationService } from '@application-platform/shared-angular';
+import { ScopedTranslationServiceMock } from '@application-platform/shared-testing';
 
 import { setupTestingModule } from '../../../../test-setup';
 
@@ -17,25 +17,30 @@ describe('LanguageToggleComponent', () => {
 	let mockTranslationService: ScopedTranslationServiceMock;
 
 	beforeEach(async () => {
+		mockTranslationService = new ScopedTranslationServiceMock();
+
 		await setupTestingModule({
-			imports: [LanguageToggleComponent]
+			imports: [LanguageToggleComponent],
+			providers: [
+				{
+					provide: ScopedTranslationService,
+					useValue: mockTranslationService
+				}
+			]
 		});
 
 		fixture = TestBed.createComponent(LanguageToggleComponent);
 		component = fixture.componentInstance;
-		mockTranslationService = TestBed.inject(ScopedTranslationServiceInterface) as unknown as ScopedTranslationServiceMock;
 
 		fixture.detectChanges();
 	});
 
 	it('should toggle the language when the button is clicked', () => {
-		const toggleSpy = vi.spyOn(mockTranslationService, 'toggleLanguage');
-
 		const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
 
 		button.click();
 
-		expect(toggleSpy).toHaveBeenCalledOnce();
+		expect(mockTranslationService.toggleLanguage).toHaveBeenCalledOnce();
 	});
 
 	it('should announce the target language for the icon-only button', () => {

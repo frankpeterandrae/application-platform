@@ -67,7 +67,6 @@ German is the default language.
 
 ## Dependencies
 
-- [Interfaces](../interfaces) – shared translation contracts.
 - Transloco – internationalization.
 
 ## Translation Assets

@@ -7,7 +7,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import type { PaintNfcTag, PaintNfcTagUpdate } from '@application-platform/shared-paint';
-import type { NfcStatus } from '@application-platform/stream-suite-paint-protocol';
+import type { NfcStatus } from '@application-platform/stream-suite-protocol';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';

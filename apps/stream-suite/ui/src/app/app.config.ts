@@ -6,13 +6,7 @@
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { type ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
-import {
-	APP_ENVIRONMENT,
-	createTranslocoConfig,
-	ScopedTranslationService,
-	TranslocoHttpLoader
-} from '@application-platform/shared-angular';
+import { APP_ENVIRONMENT, createTranslocoConfig, TranslocoHttpLoader } from '@application-platform/shared-angular';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideFastSVG } from '@push-based/ngx-fast-svg';
 
@@ -65,10 +59,6 @@ export const appConfig: ApplicationConfig = {
 			config: createTranslocoConfig(environment.production),
 			loader: TranslocoHttpLoader
 		}),
-		{
-			provide: ScopedTranslationServiceInterface,
-			useClass: ScopedTranslationService
-		},
 		{
 			provide: APP_ENVIRONMENT,
 			useValue: environment

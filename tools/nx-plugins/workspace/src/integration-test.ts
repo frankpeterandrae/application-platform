@@ -54,7 +54,6 @@ class GeneratorIntegrationTest {
 			'tools/nx-plugins/assets',
 			'tools/nx-plugins/storybook',
 			'tools/versioning',
-			'libs/shared/interfaces',
 			'libs/shared/testing',
 			'libs/shared/ui-theme'
 		]) {

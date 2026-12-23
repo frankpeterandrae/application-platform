@@ -4,7 +4,7 @@
  */
 
 import type { PaintRepository } from '@application-platform/stream-suite-paint-data-access';
-import { NfcEvent, type NfcStatus } from '@application-platform/stream-suite-paint-protocol';
+import { NfcEvent, type NfcStatus } from '@application-platform/stream-suite-protocol';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';

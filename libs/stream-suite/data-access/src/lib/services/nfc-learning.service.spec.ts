@@ -11,7 +11,7 @@ import {
 	type NfcLearningError,
 	type NfcLearningState,
 	type NfcLearningTagDetection
-} from '@application-platform/stream-suite-paint-protocol';
+} from '@application-platform/stream-suite-protocol';
 import { EMPTY, Subject } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

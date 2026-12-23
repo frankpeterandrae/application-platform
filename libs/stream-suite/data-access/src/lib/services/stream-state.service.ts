@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 import { inject, Injectable } from '@angular/core';
-import { StreamEvent, StreamState } from '@application-platform/interfaces';
+import { StreamEvent, StreamState } from '@application-platform/stream-suite-protocol';
 import { patchState, signalState } from '@ngrx/signals';
 
 import { WebSocketService } from './websocket.service';

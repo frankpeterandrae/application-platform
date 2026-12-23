@@ -5,7 +5,7 @@
 
 import type { PaintId } from '@application-platform/shared-paint';
 import type { PaintRepository } from '@application-platform/stream-suite-paint-data-access';
-import { NfcLearningErrorCode } from '@application-platform/stream-suite-paint-protocol';
+import { NfcLearningErrorCode } from '@application-platform/stream-suite-protocol';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WebSocket } from 'ws';
 

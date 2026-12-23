@@ -5,14 +5,13 @@
 
 import { inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import type { ScopedTranslationServiceInterface } from '@application-platform/interfaces';
 import { TranslocoService } from '@jsverse/transloco';
 
 /**
  * Manages the active application language and exposes it as a signal.
  */
 @Injectable({ providedIn: 'root' })
-export class ScopedTranslationService implements ScopedTranslationServiceInterface {
+export class ScopedTranslationService {
 	private readonly translocoService = inject(TranslocoService);
 
 	public readonly currentLang = toSignal(this.translocoService.langChanges$, {

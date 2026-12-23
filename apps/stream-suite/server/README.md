@@ -16,7 +16,7 @@ The server uses port `3000` by default.
 ## Architecture
 
 - [Paint Data Access](../../../libs/stream-suite/paint-data-access) – paint persistence and database schema.
-- [Paint Protocol](../../../libs/stream-suite/paint-protocol) – shared messages and data structures.
+- [Stream Suite Protocol](../../../libs/stream-suite/protocol) – shared messages and data structures.
 - [Stream Suite UI](../ui) – dashboard and OBS overlays.
 
 The server provides REST endpoints and WebSocket communication.

@@ -2,7 +2,7 @@
  * Copyright (c) 2026. Frank-Peter Andrä
  * All rights reserved.
  */
-import { StreamEvent, StreamState } from '@application-platform/interfaces';
+import { StreamEvent, StreamState } from '@application-platform/stream-suite-protocol';
 import { Logger } from '@nestjs/common';
 import { ConnectedSocket, MessageBody, OnGatewayDisconnect, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { WebSocket, WebSocketServer as WsServer } from 'ws';
