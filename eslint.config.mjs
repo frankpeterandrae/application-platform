@@ -61,7 +61,10 @@ export default [
 					allow: ['^\\.\\./nx-plugins/storybook/src/product-files$', String.raw`^.*/eslint\\.config\\.[cm]?[jt]s$`],
 
 					depConstraints: [
-						{ sourceTag: 'type:tool', onlyDependOnLibsWithTags: ['type:domain', 'type:data-access'] },
+						{
+							sourceTag: 'type:tool',
+							onlyDependOnLibsWithTags: ['type:domain', 'type:data-access']
+						},
 						// -------------------------
 						// Platform barriers
 						// -------------------------
@@ -76,6 +79,10 @@ export default [
 						{
 							sourceTag: 'platform:nestJS',
 							onlyDependOnLibsWithTags: ['platform:nestJS', 'platform:agnostic']
+						},
+						{
+							sourceTag: 'platform:agnostic',
+							onlyDependOnLibsWithTags: ['platform:agnostic']
 						},
 
 						// -------------------------

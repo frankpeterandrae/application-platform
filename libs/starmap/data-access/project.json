@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/starmap/data-access/src",
 	"projectType": "library",
-	"tags": ["type:data-access", "scope:starmap", "platform:agnostic"],
+	"tags": ["type:data-access", "scope:starmap", "platform:browser"],
 	"targets": {
 		"test": {
 			"options": {
