@@ -3,6 +3,7 @@
 	"version": "0.0.0",
 	"license": "MIT",
 	"scripts": {
+		"ai:review": "tsx tools/scripts/ai/review.ts",
 		"build": "nx run-many -t build",
 		"clean": "nx reset && rimraf dist test-result tmp .angular",
 		"countlines": "cloc . --exclude-dir=.angular,.husky,.idea,.nx,.vscode,dist,node_modules,tmp,test-result --exclude-list-file=package-lock.json",

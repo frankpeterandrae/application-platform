@@ -2,6 +2,10 @@
 	"name": "scripts",
 	"projectType": "library",
 	"targets": {
+		"ai-review": {
+			"command": "tsx tools/scripts/ai/review.ts",
+			"cache": false
+		},
 		"generate-htaccess": {
 			"command": "tsx tools/scripts/homepage/generate-htaccess.ts",
 			"cache": false
