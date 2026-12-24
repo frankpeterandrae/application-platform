@@ -11,6 +11,168 @@ import jsdoc from 'eslint-plugin-jsdoc';
 import unusedImports from 'eslint-plugin-unused-imports';
 import tseslint from 'typescript-eslint';
 
+const platformConstraints = [{
+	sourceTag: 'platform:browser',
+	onlyDependOnLibsWithTags: ['platform:browser', 'platform:agnostic']
+	},
+	{
+		sourceTag: 'platform:node',
+		onlyDependOnLibsWithTags: ['platform:node', 'platform:agnostic']
+	},
+	{
+		sourceTag: 'platform:nestJS',
+		onlyDependOnLibsWithTags: ['platform:nestJS', 'platform:agnostic']
+	},
+	{
+		sourceTag: 'platform:agnostic',
+		onlyDependOnLibsWithTags: ['platform:agnostic']
+	},
+];
+const scopeConstraints = [{
+	sourceTag: 'scope:z21-suite',
+	onlyDependOnLibsWithTags: ['scope:z21-suite', 'scope:shared']
+},
+	{
+		sourceTag: 'scope:homepage',
+		onlyDependOnLibsWithTags: ['scope:homepage', 'scope:shared']
+	},
+	{
+		sourceTag: 'scope:stream-suite',
+		onlyDependOnLibsWithTags: ['scope:stream-suite', 'scope:shared']
+	},
+	{
+		sourceTag: 'scope:starmap',
+		onlyDependOnLibsWithTags: ['scope:starmap', 'scope:shared']
+	},
+	{
+		sourceTag: 'scope:shared',
+		onlyDependOnLibsWithTags: ['scope:shared']
+	},];
+const typeConstraints = [{
+	sourceTag: 'type:app',
+	onlyDependOnLibsWithTags: [
+		'type:data-access',
+		'type:domain',
+		'type:feature',
+		'type:integration',
+		'type:protocol',
+		'type:shared',
+		'type:ui',
+		'type:util'
+	]
+},
+	{
+		sourceTag: 'type:ui-app',
+		onlyDependOnLibsWithTags: [
+			'type:data-access',
+			'type:domain',
+			'type:feature',
+			'type:integration',
+			'type:protocol',
+			'type:shared',
+			'type:ui',
+			'type:util'
+		]
+	},
+	{
+		sourceTag: 'type:feature',
+		onlyDependOnLibsWithTags: [
+			'type:data-access',
+			'type:domain',
+			'type:feature',
+			'type:protocol',
+			'type:shared',
+			'type:ui',
+			'type:util'
+		]
+	},
+	{
+		sourceTag: 'type:ui',
+		onlyDependOnLibsWithTags: ['type:ui', 'type:domain', 'type:protocol', 'type:shared', 'type:util']
+	},
+	{
+		sourceTag: 'type:data-access',
+		onlyDependOnLibsWithTags: ['type:data-access', 'type:domain', 'type:protocol', 'type:shared', 'type:util']
+	},
+
+	// server side
+	{
+		sourceTag: 'type:server-app',
+		onlyDependOnLibsWithTags: [
+			'type:server-app',
+			'type:server-utils',
+			'type:integration',
+			'type:data-access',
+			'type:domain',
+			'type:protocol',
+			'type:shared',
+			'type:util'
+		]
+	},
+	{
+		sourceTag: 'type:server-utils',
+		onlyDependOnLibsWithTags: [
+			'type:server-utils',
+			'type:integration',
+			'type:domain',
+			'type:protocol',
+			'type:shared',
+			'type:util'
+		]
+	},
+	{
+		sourceTag: 'type:integration',
+		onlyDependOnLibsWithTags: ['type:integration', 'type:domain', 'type:protocol', 'type:shared', 'type:util']
+	},
+
+	// keep core clean
+	{
+		sourceTag: 'type:domain',
+		onlyDependOnLibsWithTags: ['type:domain', 'type:shared', 'type:util']
+	},
+	{
+		sourceTag: 'type:protocol',
+		onlyDependOnLibsWithTags: ['type:protocol', 'type:shared', 'type:util']
+	},
+	{
+		sourceTag: 'type:shared',
+		onlyDependOnLibsWithTags: ['type:shared', 'type:util']
+	},
+	{
+		sourceTag: 'type:util',
+		onlyDependOnLibsWithTags: ['type:util']
+	},
+
+	// tests
+	{
+		sourceTag: 'type:testing',
+		onlyDependOnLibsWithTags: ['type:testing', 'type:util', 'type:shared', 'type:domain', 'type:protocol']
+	},
+	{
+		sourceTag: 'type:e2e',
+		onlyDependOnLibsWithTags: [
+			'type:e2e',
+			'type:ui-app',
+			'type:server-app',
+			'type:ui',
+			'type:protocol',
+			'type:shared',
+			'type:util'
+		]
+	},
+	{
+		sourceTag: 'type:tool',
+		onlyDependOnLibsWithTags: ['type:tool', 'type:util', 'type:data-access', 'type:domain']
+	}];
+const testTypeConstraints = [
+	...typeConstraints.map((constraint) => {
+		return {
+			sourceTag: constraint.sourceTag,
+			onlyDependOnLibsWithTags: [...constraint.onlyDependOnLibsWithTags, 'type:testing']
+		};
+	})
+];
+
 export default [
 	...nx.configs['flat/base'],
 	...nx.configs['flat/typescript'],
@@ -61,182 +223,20 @@ export default [
 					allow: ['^\\.\\./nx-plugins/storybook/src/product-files$', String.raw`^.*/eslint\\.config\\.[cm]?[jt]s$`],
 
 					depConstraints: [
-						{
-							sourceTag: 'type:tool',
-							onlyDependOnLibsWithTags: ['type:domain', 'type:data-access']
-						},
 						// -------------------------
 						// Platform barriers
 						// -------------------------
-						{
-							sourceTag: 'platform:browser',
-							onlyDependOnLibsWithTags: ['platform:browser', 'platform:agnostic']
-						},
-						{
-							sourceTag: 'platform:node',
-							onlyDependOnLibsWithTags: ['platform:node', 'platform:agnostic']
-						},
-						{
-							sourceTag: 'platform:nestJS',
-							onlyDependOnLibsWithTags: ['platform:nestJS', 'platform:agnostic']
-						},
-						{
-							sourceTag: 'platform:agnostic',
-							onlyDependOnLibsWithTags: ['platform:agnostic']
-						},
+						...platformConstraints,
 
 						// -------------------------
 						// Scope barriers (pro Thema)
 						// -------------------------
-						{
-							sourceTag: 'scope:z21-suite',
-							onlyDependOnLibsWithTags: ['scope:z21-suite', 'scope:shared']
-						},
-						{
-							sourceTag: 'scope:homepage',
-							onlyDependOnLibsWithTags: ['scope:homepage', 'scope:shared']
-						},
-						{
-							sourceTag: 'scope:stream-suite',
-							onlyDependOnLibsWithTags: ['scope:stream-suite', 'scope:shared']
-						},
-						{
-							sourceTag: 'scope:starmap',
-							onlyDependOnLibsWithTags: ['scope:starmap', 'scope:shared']
-						},
-						{
-							sourceTag: 'scope:shared',
-							onlyDependOnLibsWithTags: ['scope:shared']
-						},
+						...scopeConstraints,
 
 						// -------------------------
 						// Type / Layering
 						// -------------------------
-						{
-							sourceTag: 'type:ui-app',
-							onlyDependOnLibsWithTags: [
-								'type:data-access',
-								'type:domain',
-								'type:feature',
-								'type:integration',
-								'type:protocol',
-								'type:shared',
-								'type:testing',
-								'type:ui',
-								'type:util'
-							]
-						},
-						{
-							sourceTag: 'type:feature',
-							onlyDependOnLibsWithTags: [
-								'type:data-access',
-								'type:domain',
-								'type:feature',
-								'type:protocol',
-								'type:shared',
-								'type:testing',
-								'type:ui',
-								'type:util'
-							]
-						},
-						{
-							sourceTag: 'type:ui',
-							onlyDependOnLibsWithTags: [
-								'type:ui',
-								'type:domain',
-								'type:protocol',
-								'type:shared',
-								'type:util',
-								'type:testing'
-							]
-						},
-						{
-							sourceTag: 'type:data-access',
-							onlyDependOnLibsWithTags: [
-								'type:data-access',
-								'type:domain',
-								'type:protocol',
-								'type:shared',
-								'type:util',
-								'type:testing'
-							]
-						},
-
-						// server side
-						{
-							sourceTag: 'type:server-app',
-							onlyDependOnLibsWithTags: [
-								'type:server-app',
-								'type:server-utils',
-								'type:integration',
-								'type:data-access',
-								'type:domain',
-								'type:protocol',
-								'type:shared',
-								'type:util',
-								'type:testing'
-							]
-						},
-						{
-							sourceTag: 'type:server-utils',
-							onlyDependOnLibsWithTags: [
-								'type:server-utils',
-								'type:integration',
-								'type:domain',
-								'type:protocol',
-								'type:shared',
-								'type:util',
-								'type:testing'
-							]
-						},
-						{
-							sourceTag: 'type:integration',
-							onlyDependOnLibsWithTags: [
-								'type:integration',
-								'type:domain',
-								'type:protocol',
-								'type:shared',
-								'type:util',
-								'type:testing'
-							]
-						},
-
-						// keep core clean
-						{
-							sourceTag: 'type:domain',
-							onlyDependOnLibsWithTags: ['type:domain', 'type:shared', 'type:util', 'type:testing']
-						},
-						{
-							sourceTag: 'type:protocol',
-							onlyDependOnLibsWithTags: ['type:protocol', 'type:shared', 'type:util', 'type:testing']
-						},
-						{
-							sourceTag: 'type:shared',
-							onlyDependOnLibsWithTags: ['type:shared', 'type:util', 'type:testing']
-						},
-						{
-							sourceTag: 'type:util',
-							onlyDependOnLibsWithTags: ['type:util', 'type:testing']
-						},
-
-						// tests
-						{
-							sourceTag: 'type:testing',
-							onlyDependOnLibsWithTags: ['type:testing', 'type:util', 'type:shared', 'type:domain', 'type:protocol']
-						},
-						{
-							sourceTag: 'type:e2e',
-							onlyDependOnLibsWithTags: [
-								'type:e2e',
-								'type:ui-app',
-								'type:server-app',
-								'type:ui',
-								'type:protocol',
-								'type:shared',
-								'type:testing',
-								'type:util'
-							]
-						}
+						...typeConstraints
 					]
 				}
 			]
@@ -453,13 +453,34 @@ export default [
 
 	// tests: less rigorous
 	{
-		files: ['**/*.spec.ts', '**/*test*.ts', '**/*e2e*.ts'],
+		files: ['**/*.spec.ts', '**/*.test.ts', '**/*.e2e.ts', '**/*.e2e-spec.ts', '**/test-setup.ts', '**/e2e-helpers.ts'],
 		rules: {
 			'@typescript-eslint/no-explicit-any': 'off',
 			'jsdoc/require-jsdoc': 'off',
 			'no-console': 'off',
 			'@typescript-eslint/no-unnecessary-condition': 'off',
-			'@typescript-eslint/explicit-function-return-type': 'off'
+			'@typescript-eslint/explicit-function-return-type': 'off',
+			'@nx/enforce-module-boundaries': [
+				'error',
+				{
+					depConstraints: [
+						// -------------------------
+						// Platform barriers
+						// -------------------------
+						...platformConstraints,
+
+						// -------------------------
+						// Scope barriers (pro Thema)
+						// -------------------------
+						...scopeConstraints,
+
+						// -------------------------
+						// Type / Layering
+						// -------------------------
+						...testTypeConstraints
+					]
+				}
+			]
 		}
 	},
 
