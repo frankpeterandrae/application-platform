@@ -1,11 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readlinkSync } from 'node:fs';
+
 import { BuildInputs } from './build-inputs';
+import { gitExecutable } from './git-executable';
 import { increment, type Bump, type Version } from './version-rules';
 
 export function git(...args: string[]): string {
-	return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 }).trimEnd();
+	return execFileSync(gitExecutable, args, { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 }).trimEnd();
 }
 
 const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;

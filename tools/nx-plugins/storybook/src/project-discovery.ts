@@ -91,6 +91,6 @@ export class StorybookProjectDiscovery {
 		const [tsPattern, mdxPattern] = STORYBOOK_STORY_PATTERNS;
 		const typescript = matches.length > docs.length;
 		if (!typescript && !stories.length) return [];
-		return [tsPattern, ...(stories.length === docs.length ? [mdxPattern] : stories.sort())];
+		return [tsPattern, ...(stories.length === docs.length ? [mdxPattern] : stories.sort((a, b) => a.localeCompare(b)))];
 	}
 }

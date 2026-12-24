@@ -4,7 +4,8 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { chooseBump, classify, closure, highest, increment, isProductPath } from './version-rules';
+
+import { chooseBump, classify, closure, highest, increment, isProductPath, withoutCopyright } from './version-rules';
 
 describe('version rules', () => {
 	it('increments independent SemVer components', () => {
@@ -55,6 +56,21 @@ describe('version rules', () => {
 			['b', new Set(['a'])]
 		]);
 		expect([...closure(['app'], graph)].sort()).toEqual(['a', 'app', 'b']);
+	});
+
+	it('handles unknown and breaking rule combinations', () => {
+		expect(highest([])).toBe('none');
+		expect(classify('custom(scope): update')).toEqual([{ bump: 'patch', scope: 'scope', uncertain: true }]);
+		expect(classify('feat(ui): add\n\nBREAKING CHANGE: replace API')).toEqual([{ bump: 'major', uncertain: false, scope: 'ui' }]);
+		expect(chooseBump([{ bump: 'minor', uncertain: false, scope: 'other' }], new Set(['ui']), new Set(['ui', 'other']))).toEqual({
+			bump: 'patch',
+			uncertain: true
+		});
+	});
+
+	it('compares source without copyright blocks', () => {
+		expect(withoutCopyright('/* Copyright 2026 */\nconst value = 1;')).toBe('const value = 1;');
+		expect(withoutCopyright('/* @ts-expect-error reason */\nconst value = 1;')).toContain('@ts-expect-error');
 	});
 
 	it.each([

@@ -8,6 +8,7 @@ import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { angularApplication, angularLibrary, typescriptLibrary } from './index.ts';
+import { WorkspaceProject } from './project.ts';
 
 describe('Workspace generators', () => {
 	let tree: Tree;
@@ -109,5 +110,23 @@ describe('Workspace generators', () => {
 	it('rejects an occupied serve port', async () => {
 		addProjectConfiguration(tree, 'existing', { root: 'apps/existing', targets: { serve: { options: { port: 4280 } } } });
 		await expect(angularApplication(tree, app)).rejects.toThrow('Port 4280');
+	});
+
+	it('rejects overlapping project roots and out-of-range ports', async () => {
+		await expect(angularApplication(tree, { ...app, port: 65536 })).rejects.toThrow('Expected an integer port between 1 and 65535.');
+
+		addProjectConfiguration(tree, 'parent', { root: 'apps' });
+		await expect(angularApplication(tree, app)).rejects.toThrow('Project root overlaps with parent');
+	});
+
+	it('returns the resolved project identity with optional Angular assets disabled', () => {
+		const project = WorkspaceProject.resolve(tree, { scope: 'stream-suite', name: 'messages', type: 'protocol', platform: 'node' });
+		expect(project).toMatchObject({
+			app: false,
+			angular: false,
+			project: 'stream-suite-messages',
+			platform: 'node',
+			assets: false
+		});
 	});
 });

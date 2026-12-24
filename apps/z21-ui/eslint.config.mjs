@@ -29,8 +29,7 @@ export default [
 					prefix: 'z21',
 					style: 'kebab-case'
 				}
-			],
-
+			]
 		}
 	}
 ];

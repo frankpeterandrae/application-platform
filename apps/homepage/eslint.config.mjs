@@ -30,8 +30,7 @@ export default [
 					prefix: 'fpa',
 					style: 'kebab-case'
 				}
-			],
-
+			]
 		}
 	}
 ];

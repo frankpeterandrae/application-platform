@@ -1,6 +1,8 @@
 import type { ProjectGraph } from '@nx/devkit';
 import { fileDataDepTarget, type FileMapCache } from '@nx/devkit/internal';
+
 import { ProductFiles } from '../nx-plugins/storybook/src/product-files';
+
 import { git } from './git-version';
 import { chooseBump, classify, closure, isProductPath, withoutCopyright, type Bump } from './version-rules';
 

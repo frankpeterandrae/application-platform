@@ -1,8 +1,10 @@
 ﻿import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { buildVersion } from './git-version';
 
-async function main(): Promise<void> {
+export async function buildMetadata(): Promise<void> {
 	const [app] = process.argv.slice(2);
 	if (!app || !/^[a-z0-9][a-z0-9-]*$/.test(app)) throw new Error('Expected an Nx application name');
 	const output = join('tmp', 'versioning', app);
@@ -18,4 +20,6 @@ async function main(): Promise<void> {
 	}
 }
 
-void main();
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+	void buildMetadata();
+}

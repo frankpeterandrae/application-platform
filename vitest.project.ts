@@ -26,6 +26,7 @@ export function unitProject(root: string, extraTests: string[] = [], extraSource
 				exclude: [
 					'**/*.spec.ts',
 					'**/*.test.ts',
+					'**/integration-test.ts',
 					'src/**/*.stories.ts',
 					'**/test-setup.ts',
 					'src/index.ts',

@@ -10,14 +10,17 @@ import { posix, resolve } from 'node:path';
 import type { ProjectGraph } from '@nx/devkit';
 
 import { ProductFiles } from '../nx-plugins/storybook/src/product-files';
+
 import { closure } from './version-rules';
+
+type NxGraphApi = Pick<typeof import('@nx/devkit'), 'readCachedProjectGraph' | 'createProjectGraphAsync'>;
 
 /** Scope local changes to the same dependency closure used by the Angular asset executor. */
 export class BuildInputs {
 	/** The packaging workflow executes the script from a separate automation checkout. */
-	public static async current(app: string): Promise<(path: string) => boolean> {
+	public static async current(app: string, graphApi?: NxGraphApi): Promise<(path: string) => boolean> {
 		if (!existsSync('nx.json')) return (path) => !ProductFiles.isStorybook(path);
-		const nx: typeof import('@nx/devkit') = createRequire(resolve('package.json'))('@nx/devkit');
+		const nx: NxGraphApi = graphApi ?? createRequire(resolve('package.json'))('@nx/devkit');
 		const graph = process.env['NX_TASK_TARGET_PROJECT'] === app ? nx.readCachedProjectGraph() : await nx.createProjectGraphAsync();
 		const production = JSON.parse(readFileSync('nx.json', 'utf8')).namedInputs?.production ?? [];
 		return this.forProject(graph, app, production);
