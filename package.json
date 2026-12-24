@@ -24,6 +24,7 @@
 		"test:no-cache": "nx run-many -t test --skip-nx-cache --watch=false",
 		"typecheck": "nx run-many -t typecheck",
 		"ncu": "npx npm-check-updates -i --format group",
+		"sonar:main-findings": "tsx tools/scripts/sonar/get-pr-findings.ts main",
 		"sonar:pr-findings": "tsx tools/scripts/sonar/get-pr-findings.ts",
 		"coverage:report": "tsx tools/scripts/coverage/report.ts",
 		"coverage:pr": "tsx tools/scripts/coverage/pr.ts"

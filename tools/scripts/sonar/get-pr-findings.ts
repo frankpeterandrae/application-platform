@@ -31,13 +31,14 @@ interface SonarIssueResponse {
 }
 
 export async function downloadFindings(): Promise<void> {
-	const pullRequest = process.argv[2];
+	const target = process.argv[2];
 
-	if (!pullRequest) {
-		throw new Error('Missing pull request number. Usage: npm run sonar:pr-findings -- <pr-number>');
+	if (!target) {
+		throw new Error('Missing pull request number. Usage: npm run sonar:pr-findings -- <pr-number> or npm run sonar:main-findings');
 	}
 
-	if (!/^[1-9]\d*$/.test(pullRequest)) {
+	const isMainBranch = target === 'main';
+	if (!isMainBranch && !/^[1-9]\d*$/.test(target)) {
 		throw new Error('Invalid pull request number.');
 	}
 
@@ -50,9 +51,13 @@ export async function downloadFindings(): Promise<void> {
 		const url = new URL('/api/issues/search', SONAR_URL);
 
 		url.searchParams.set('componentKeys', PROJECT_KEY);
-		url.searchParams.set('pullRequest', pullRequest);
 		url.searchParams.set('issueStatuses', 'OPEN,CONFIRMED');
-		url.searchParams.set('inNewCodePeriod', 'true');
+		if (isMainBranch) {
+			url.searchParams.set('branch', 'main');
+		} else {
+			url.searchParams.set('pullRequest', target);
+			url.searchParams.set('inNewCodePeriod', 'true');
+		}
 		url.searchParams.set('ps', String(pageSize));
 		url.searchParams.set('p', String(page));
 
@@ -84,7 +89,8 @@ export async function downloadFindings(): Promise<void> {
 	}));
 
 	const outputDirectory = resolve(process.cwd(), 'tmp/sonar');
-	const outputFile = resolve(outputDirectory, `sonar-pr-${pullRequest}.json`);
+	const label = isMainBranch ? 'main' : `PR #${target}`;
+	const outputFile = resolve(outputDirectory, isMainBranch ? 'sonar-main.json' : `sonar-pr-${target}.json`);
 
 	await mkdir(outputDirectory, {
 		recursive: true
@@ -93,9 +99,9 @@ export async function downloadFindings(): Promise<void> {
 	await writeFile(outputFile, JSON.stringify(findings, null, 2), 'utf8');
 
 	if (findings.length === 0) {
-		console.log(`No open Sonar findings for PR #${pullRequest}.`);
+		console.log(`No open Sonar findings for ${label}.`);
 	} else {
-		console.log(`Downloaded ${findings.length} Sonar finding(s) for PR #${pullRequest}.`);
+		console.log(`Downloaded ${findings.length} Sonar finding(s) for ${label}.`);
 	}
 
 	console.log(`Written to ${outputFile}`);

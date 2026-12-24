@@ -32,3 +32,25 @@ it('deduplicates normalized UIDs per reader until the matching card is removed',
 	expect(log.mock.calls.filter(([line]) => line === 'Card detected: A0FF (tag)')).toHaveLength(3);
 	expect(log).toHaveBeenCalledWith('Reader one disconnected.');
 });
+
+it('clears active cards on empty removals and reports reader and device errors', ({ onTestFinished }) => {
+	const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+	const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+	onTestFinished(() => {
+		vi.restoreAllMocks();
+	});
+	const nfc = new EventEmitter();
+	probe(nfc);
+	const reader = Object.assign(new EventEmitter(), { reader: { name: 'test-reader' } });
+	nfc.emit('reader', reader);
+	reader.emit('card', { uid: 'c0:ffee', type: 'tag' });
+	reader.emit('card.off', { type: 'tag' });
+	reader.emit('card', { uid: 'c0ffee', type: 'tag' });
+	reader.emit('error', new Error('reader disconnected'));
+	reader.emit('end');
+	nfc.emit('error', new Error('device unavailable'));
+
+	expect(log.mock.calls.filter(([message]) => message === 'Card detected: C0FFEE (tag)')).toHaveLength(2);
+	expect(error).toHaveBeenCalledWith('Error occurred on reader test-reader:', expect.any(Error));
+	expect(error).toHaveBeenCalledWith('NFC error:', expect.any(Error));
+});

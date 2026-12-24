@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+const gitExecutable = process.platform === 'win32' ? String.raw`C:\Program Files\Git\cmd\git.exe` : '/usr/bin/git';
 const projects = ['shared-telemetry', 'z21-suite-locomotive', 'control-ui'];
 
 /** Exercises the installed Nx CLI against a disposable copy of the workspace conventions. */
@@ -66,7 +67,7 @@ class GeneratorIntegrationTest {
 			if (key.startsWith('GIT_') || key.startsWith('NX_TASK_')) Reflect.deleteProperty(this.env, key);
 		}
 		const git = (args: string[]): void => {
-			execFileSync('git', args, { cwd: this.root, env: this.env, stdio: 'inherit' });
+			execFileSync(gitExecutable, args, { cwd: this.root, env: this.env, stdio: 'inherit' });
 		};
 		git(['init', '--quiet']);
 		git([

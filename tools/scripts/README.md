@@ -18,7 +18,7 @@ Use `npm exec -- nx show project scripts` for the exact commands.
 | `seed-db`                               | Inserts sample paints. Set `DB_PATH` to a migrated scratch database. Defaults to `../databases/stream-suite.db`. For all database commands `DB_PATH` overrides `--db`.                   |
 | `nfc-probe`                             | Requires a connected reader and native PC/SC support. See [NFC setup](../../apps/stream-suite/server/docs/nfc.md).                                                                       |
 | `migrate-dat`                           | `input.dat [output.json] [map-name]` converts a legacy StarMap. Use exact case within the working directory. Links and junctions are rejected.                                           |
-| `get-pr-findings`                       | Pass a PR number to download findings to `tmp/sonar` or run `npm run sonar:pr-findings -- NUMBER`.                                                                                       |
+| `get-pr-findings`                       | Run `npm run sonar:pr-findings -- NUMBER` for new PR findings or `npm run sonar:main-findings` for all open and confirmed issues on `main`. Reports go to `tmp/sonar`.                   |
 | `coverage-pr`                           | Optional base ref (default `origin/main`). Clears `test-result`, runs affected tests and writes PR coverage under `tmp/coverage`.                                                        |
 | `coverage-report`                       | Merges existing LCOV files into `tmp/coverage/lcov.info` and writes `coverage-report.json`. CI supplies `COVERAGE_PROJECTS` as a JSON list of Nx names. Every listed report is required. |
 

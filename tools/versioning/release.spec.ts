@@ -3,15 +3,19 @@
  * All rights reserved.
  */
 
-import type { ProjectGraph } from '@nx/devkit';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import type { ProjectGraph } from '@nx/devkit';
+import type { FileMapCache } from '@nx/devkit/internal';
 import { describe, expect, it, onTestFinished } from 'vitest';
-import { nextVersion, parseVersion } from './git-version';
-import { changeBump, graphDependencies, projectTouched } from './release-impact';
+
+import { appTags, buildVersion, nextVersion, parseVersion, sourceState, workingTreeChanges } from './git-version';
+import { planApplication, supersedingTag } from './release-apps';
+import { changeBump, changedProductPaths, graphDependencies, projectTouched } from './release-impact';
 
 describe('application tags', () => {
 	it('accepts canonical stable SemVer and ignores legacy date markers', () => {
@@ -205,6 +209,212 @@ describe('release impact', () => {
 		expect(changeBump('fix(ui): compatibility\n\nBREAKING CHANGE: new contract', graph, dependencies)).toBe('major');
 		expect(changeBump('feat(shared): UI capability', graph, dependencies)).toBe('minor');
 	});
+
+	it('tracks package, project configuration, and copyright-only changes', () => {
+		const { cwd, git, write } = repository();
+		const originalCwd = process.cwd();
+		try {
+			process.chdir(cwd);
+			write('package.json', JSON.stringify({ dependencies: { before: '1' }, optionalDependencies: { optional: '1' } }));
+			git('add', 'package.json');
+			git('commit', '-m', 'chore: add package manifest');
+			const base = git('rev-parse', 'HEAD');
+			write(
+				'apps/sample/project.json',
+				JSON.stringify({
+					targets: { build: { options: { command: 'build' } }, test: { options: { command: 'test' } } },
+					metadata: { assets: [{ input: 'manual', glob: '**/*.mdx', output: 'guide', consumers: ['application'] }] }
+				})
+			);
+			git('add', '.');
+			git('commit', '-m', 'chore: configure product');
+			const configured = git('rev-parse', 'HEAD');
+
+			write('package.json', JSON.stringify({ dependencies: { added: '1' }, peerDependencies: { peer: '2' } }));
+			git('add', 'package.json');
+			git('commit', '-m', 'chore: change package dependencies');
+			const packageChanged = git('rev-parse', 'HEAD');
+			expect(changedProductPaths(configured, packageChanged)).toEqual(
+				expect.arrayContaining(['package.json', 'npm:before', 'npm:added', 'npm:optional', 'npm:peer'])
+			);
+
+			write(
+				'apps/sample/project.json',
+				JSON.stringify({
+					targets: { build: { options: { command: 'build' } }, test: { options: { command: 'test --changed' } } },
+					metadata: { assets: [{ input: 'manual', glob: '**/*.mdx', output: 'guide', consumers: ['application'] }] }
+				})
+			);
+			git('add', '.');
+			git('commit', '-m', 'test: update test command');
+			const testConfig = git('rev-parse', 'HEAD');
+			expect(changedProductPaths(packageChanged, testConfig)).not.toContain('apps/sample/project.json');
+
+			write(
+				'apps/sample/project.json',
+				JSON.stringify({
+					targets: { build: { options: { command: 'build:production' } }, test: { options: { command: 'test --changed' } } },
+					metadata: { assets: [{ input: 'manual', glob: '**/*.mdx', output: 'guide', consumers: ['application'] }] }
+				})
+			);
+			git('add', '.');
+			git('commit', '-m', 'feat: change build command');
+			expect(changedProductPaths(testConfig, 'HEAD')).toContain('apps/sample/project.json');
+
+			write(source, '/* Copyright 2026 */\noriginal');
+			git('add', source);
+			git('commit', '-m', 'chore: update copyright');
+			expect(changedProductPaths('HEAD^', 'HEAD')).not.toContain(source);
+			expect(changedProductPaths(base, 'HEAD')).not.toContain(source);
+		} finally {
+			process.chdir(originalCwd);
+		}
+	}, 15_000);
+
+	it('follows imported, implicit, and asset dependencies while matching build scripts', () => {
+		const assetGraph: ProjectGraph = {
+			nodes: {
+				app: {
+					name: 'app',
+					type: 'app',
+					data: {
+						root: 'apps/app',
+						metadata: { assets: [{ input: 'libs/assets/public', glob: '**/*', output: 'assets' }] },
+						targets: { build: { options: { commands: [{ command: 'node ./tools/build-assets.ts' }] } } }
+					}
+				},
+				assets: { name: 'assets', type: 'lib', data: { root: 'libs/assets' } },
+				helper: { name: 'helper', type: 'lib', data: { root: 'libs/helper' } },
+				testHelper: { name: 'testHelper', type: 'lib', data: { root: 'libs/test-helper' } }
+			},
+			dependencies: {
+				app: [{ source: 'app', target: 'testHelper', type: 'implicit' }],
+				assets: [],
+				helper: [],
+				testHelper: []
+			}
+		};
+		const assetFiles: FileMapCache['fileMap']['projectFileMap'] = {
+			app: [{ file: 'apps/app/src/main.ts', hash: '', deps: ['helper'] }],
+			assets: [],
+			helper: [],
+			testHelper: []
+		};
+		const closure = graphDependencies(assetGraph, assetFiles, 'app');
+
+		expect(closure).toEqual(new Set(['app', 'assets', 'helper', 'testHelper']));
+		expect(projectTouched(assetGraph, new Set([...closure, 'npm:helper']), 'npm:helper')).toBe(true);
+		expect(projectTouched(assetGraph, closure, 'libs/assets/public/image.svg')).toBe(true);
+		expect(projectTouched(assetGraph, closure, 'tools/build-assets.ts')).toBe(true);
+		expect(projectTouched(assetGraph, closure, 'tools/unrelated.ts')).toBe(false);
+		expect(projectTouched(assetGraph, closure, 'docs/readme.md')).toBe(false);
+	});
+});
+
+describe('release planning and git identity', () => {
+	const graph: ProjectGraph = {
+		nodes: { sample: { name: 'sample', type: 'app', data: { root: 'apps/sample' } } },
+		dependencies: { sample: [] }
+	};
+
+	it('plans an initial tag and a feature bump from relevant commits', () => {
+		const initial = repository(false);
+		const originalCwd = process.cwd();
+		try {
+			process.chdir(initial.cwd);
+			const head = initial.git('rev-parse', 'HEAD');
+			expect(planApplication('sample', head, graph, {}, changedProductPaths)).toEqual({
+				planned: { app: 'sample', tag: 'sample@0.0.0', bump: 'none' }
+			});
+		} finally {
+			process.chdir(originalCwd);
+		}
+
+		const fixture = repository();
+		try {
+			process.chdir(fixture.cwd);
+			const base = fixture.git('rev-parse', 'HEAD');
+			fixture.write(source, 'feature');
+			fixture.git('commit', '-am', 'feat: add capability');
+			const head = fixture.git('rev-parse', 'HEAD');
+			expect(planApplication('sample', head, graph, {}, changedProductPaths)).toEqual({
+				planned: { app: 'sample', tag: 'sample@0.15.0', bump: 'minor' }
+			});
+			expect(supersedingTag([], 'sample@0.14.0', base)).toBeUndefined();
+		} finally {
+			process.chdir(originalCwd);
+		}
+	}, 15_000);
+
+	it('ignores non-product changes and skips a checkout superseded by a newer tag', () => {
+		const { cwd, git, write } = repository();
+		const originalCwd = process.cwd();
+		try {
+			process.chdir(cwd);
+			const head = git('rev-parse', 'HEAD');
+			write(story, 'changed');
+			git('commit', '-am', 'docs: story update');
+			const changedHead = git('rev-parse', 'HEAD');
+			expect(planApplication('sample', changedHead, graph, {}, changedProductPaths)).toEqual({});
+
+			git('switch', '-c', 'future');
+			write(source, 'future');
+			git('commit', '-am', 'fix: future change');
+			git('tag', 'sample@0.15.0');
+			git('switch', 'main');
+			expect(supersedingTag(['sample@0.15.0', 'sample@0.14.0'], 'sample@0.14.0', changedHead)).toBe('sample@0.15.0');
+			expect(planApplication('sample', changedHead, graph, {}, changedProductPaths)).toEqual({});
+			expect(head).not.toBe(changedHead);
+		} finally {
+			process.chdir(originalCwd);
+		}
+	}, 15_000);
+
+	it('uses product changes in a merged feature branch', () => {
+		const { cwd, git, write } = repository();
+		const originalCwd = process.cwd();
+		try {
+			process.chdir(cwd);
+			git('switch', '-c', 'feature');
+			write(source, 'feature branch');
+			git('commit', '-am', 'feat: add branch capability');
+			git('switch', 'main');
+			git('merge', '--no-ff', 'feature', '-m', 'Merge feature');
+			const head = git('rev-parse', 'HEAD');
+
+			expect(planApplication('sample', head, graph, {}, changedProductPaths)).toEqual({
+				planned: { app: 'sample', tag: 'sample@0.15.0', bump: 'minor' }
+			});
+		} finally {
+			process.chdir(originalCwd);
+		}
+	}, 15_000);
+
+	it('hashes relevant working-tree content and excludes documentation-only edits', async () => {
+		const { cwd, git, write } = repository();
+		const originalCwd = process.cwd();
+		try {
+			process.chdir(cwd);
+			const clean = await sourceState('sample');
+			expect(clean).toEqual({ commit: git('rev-parse', 'HEAD') });
+			expect(appTags('sample')).toEqual(['sample@0.14.0']);
+			git('tag', 'sample@legacy');
+			expect(appTags('sample')).toEqual(['sample@0.14.0']);
+
+			write(story, 'story edit');
+			expect(await sourceState('sample')).toEqual(clean);
+			write(source, 'source edit');
+			const dirty = await sourceState('sample');
+			expect(dirty.dirty).toMatch(/^[a-f0-9]{64}$/);
+			expect(await sourceState('sample')).toEqual(dirty);
+			expect((await buildVersion('sample')).version).toContain('.dirty.');
+			expect(workingTreeChanges()).not.toHaveLength(0);
+			write(source, 'different source edit');
+			expect((await sourceState('sample')).dirty).not.toBe(dirty.dirty);
+		} finally {
+			process.chdir(originalCwd);
+		}
+	}, 15_000);
 });
 
 describe('versioned application builds', () => {
