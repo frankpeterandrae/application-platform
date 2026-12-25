@@ -18,7 +18,6 @@ export default defineConfig({
 		setupFiles: [resolve(import.meta.dirname, 'src/test-setup.ts'), resolve(process.cwd(), 'vitest.setup.ts')],
 		reporters: [['html', { outputDir: resolve(process.cwd(), 'test-result/apps/z21-server-e2e') }], 'default', 'verbose'],
 		include: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
-		passWithNoTests: true,
 		// increase test timeout for slower CI/host environments
 		testTimeout: 20000,
 		// disable worker threads to make startup deterministic in CI
