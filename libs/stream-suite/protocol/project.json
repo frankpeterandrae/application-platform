@@ -9,6 +9,7 @@
 			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
 			"options": {
 				"cwd": ".",
+				"passWithNoTests": true,
 				"command": "vitest --config libs/stream-suite/protocol/vitest.config.mts"
 			}
 		},

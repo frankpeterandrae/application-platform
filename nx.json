@@ -62,7 +62,6 @@
 				},
 				"options": {
 					"coverage": true,
-					"passWithNoTests": true,
 					"watch": false
 				}
 			}
