@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "apps/stream-suite/server/src",
 	"projectType": "application",
-	"tags": ["platform:nestJS", "scope:stream-suite", "type:server-app", "release:app"],
+	"tags": ["platform:nestjs", "scope:stream-suite", "type:server-app", "release:app"],
 	"targets": {
 		"build": {
 			"inputs": [
