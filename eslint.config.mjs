@@ -10,6 +10,7 @@ import importX from 'eslint-plugin-import-x';
 import jsdoc from 'eslint-plugin-jsdoc';
 import unusedImports from 'eslint-plugin-unused-imports';
 import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
 
 const platformConstraints = [{
 	sourceTag: 'platform:browser',
@@ -20,18 +21,19 @@ const platformConstraints = [{
 		onlyDependOnLibsWithTags: ['platform:node', 'platform:agnostic']
 	},
 	{
-		sourceTag: 'platform:nestJS',
-		onlyDependOnLibsWithTags: ['platform:nestJS', 'platform:agnostic']
+		sourceTag: 'platform:nestjs',
+		onlyDependOnLibsWithTags: ['platform:nestjs', 'platform:agnostic']
 	},
 	{
 		sourceTag: 'platform:agnostic',
 		onlyDependOnLibsWithTags: ['platform:agnostic']
 	},
 ];
-const scopeConstraints = [{
-	sourceTag: 'scope:z21-suite',
-	onlyDependOnLibsWithTags: ['scope:z21-suite', 'scope:shared']
-},
+const scopeConstraints = [
+	{
+		sourceTag: 'scope:z21-suite',
+		onlyDependOnLibsWithTags: ['scope:z21-suite', 'scope:shared']
+	},
 	{
 		sourceTag: 'scope:homepage',
 		onlyDependOnLibsWithTags: ['scope:homepage', 'scope:shared']
@@ -45,9 +47,21 @@ const scopeConstraints = [{
 		onlyDependOnLibsWithTags: ['scope:starmap', 'scope:shared']
 	},
 	{
+		sourceTag: 'scope:yamaha',
+		onlyDependOnLibsWithTags: ['scope:yamaha', 'scope:shared']
+	},
+	{
 		sourceTag: 'scope:shared',
 		onlyDependOnLibsWithTags: ['scope:shared']
-	},];
+	},
+	{
+		sourceTag: 'scope:storybook',
+		onlyDependOnLibsWithTags: [
+			'scope:storybook',
+			'scope:shared'
+		]
+	}
+];
 const typeConstraints = [{
 	sourceTag: 'type:app',
 	onlyDependOnLibsWithTags: [
@@ -220,7 +234,7 @@ export default [
 					enforceBuildableLibDependency: false,
 
 					// ESLint configuration files may be imported
-					allow: ['^\\.\\./nx-plugins/storybook/src/product-files$', String.raw`^.*/eslint\\.config\\.[cm]?[jt]s$`],
+					allow: [String.raw`^\.\./nx-plugins/storybook/src/product-files$`, String.raw`^.*/eslint\\.config\\.[cm]?[jt]s$`],
 
 					depConstraints: [
 						// -------------------------
@@ -288,7 +302,7 @@ export default [
 			'@typescript-eslint/no-non-null-assertion': 'warn',
 
 			// keep it readable and avoid Nx pain
-			'import-x/no-cycle': ['error', { maxDepth: 1 }],
+			'import-x/no-cycle': ['error'],
 			'import-x/order': [
 				'warn',
 				{
@@ -349,7 +363,7 @@ export default [
 	// -----------------------------
 	// Type-aware rules
 	//
-	...tseslint.config({
+	...defineConfig({
 		files: ['**/app/**/*.ts', '**/lib/**/*.ts'],
 		languageOptions: {
 			parserOptions: {

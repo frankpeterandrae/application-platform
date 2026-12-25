@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/shared/data-db/src",
 	"projectType": "library",
-	"tags": ["platform:nestJS", "scope:shared", "type:data-access"],
+	"tags": ["platform:nestjs", "scope:shared", "type:data-access"],
 	"targets": {
 		"build": {
 			"executor": "@nx/js:tsc",

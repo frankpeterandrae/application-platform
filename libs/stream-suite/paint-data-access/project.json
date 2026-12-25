@@ -3,7 +3,7 @@
 	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
 	"sourceRoot": "libs/stream-suite/paint-data-access/src",
 	"projectType": "library",
-	"tags": ["platform:nestJS", "scope:stream-suite", "type:data-access"],
+	"tags": ["platform:nestjs", "scope:stream-suite", "type:data-access"],
 	"targets": {
 		"test": {
 			"outputs": ["{workspaceRoot}/test-result/{projectRoot}"],
