@@ -59,12 +59,19 @@ describe('ColorSearchContainerComponent', () => {
 		});
 	});
 
-	it('renders the exported layout and preserves positions when sorting or filtering', async () => {
-		request.mockReturnValue(of(asset as Color[]));
+	it('orders paints by rack position and preserves positions when sorting or filtering', async () => {
+		const [first, second, third, unplaced] = createPaints(4);
+		const paint = { ...third, sku: 'abc123', row: 4, column: 1 };
+		request.mockReturnValue(of([unplaced, paint, { ...first, row: 1, column: 2 }, { ...second, row: 1, column: 1 }]));
 		render();
 
-		expect(tiles()[0].textContent).toContain(asset[0].name);
-		expect(tiles()[0].textContent).toContain('1 - 1');
+		expect(tiles().map((tile) => tile.querySelector('strong')?.textContent)).toEqual([
+			second.name,
+			first.name,
+			paint.name,
+			unplaced.name
+		]);
+		expect(tiles()[0].textContent).toContain('1  -  1');
 
 		await fixture.whenStable();
 		const [sort] = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('theme-select [role=combobox]');
@@ -75,15 +82,13 @@ describe('ColorSearchContainerComponent', () => {
 		nameOrder.click();
 		fixture.detectChanges();
 
-		const firstByName = [...asset].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))[0];
-		expect(tiles()[0].textContent).toContain(firstByName.name);
+		expect(tiles()[0].textContent).toContain(first.name);
 
-		const paint = asset[12];
 		search(`  ${paint.sku.toUpperCase()}  `);
-		expect(tiles().map((tile) => tile.textContent)).toEqual([expect.stringContaining('2 - 1')]);
+		expect(tiles().map((tile) => tile.textContent)).toEqual([expect.stringContaining('4  -  1')]);
 
 		search('');
-		expect(tiles()[0].textContent).toContain(firstByName.name);
+		expect(tiles()[0].textContent).toContain(first.name);
 		expect(request).toHaveBeenCalledOnce();
 	});
 

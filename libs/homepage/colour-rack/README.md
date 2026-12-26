@@ -45,11 +45,12 @@ by the Paint Data Access library:
 
 The snapshots are located in `libs/stream-suite/paint-data-access/data`.
 
-The physical rack layout is maintained in `tools/rack-layout.json`.
+Physical rack positions are defined by the `row` and `column`
+properties of each paint in the snapshot.
 
-The SKU order defines the physical rack positions, with twelve slots per row.
-
-Only paints included in the layout appear in the generated catalogue.
+All paints are included in the generated catalogue.
+Paints without a rack position are displayed after positioned paints
+when sorting by rack position.
 
 Comparison names are sorted by brand (GW, VGC, AP), followed by remaining names in alphabetical order.
 
@@ -62,7 +63,7 @@ npx nx run homepage-colour-rack:verify-assets
 
 The export generates `src/assets/colors.json`.
 
-Commit the generated asset together with changes to its source data or rack layout.
+Commit the generated asset together with changes to its source data.
 
 The verification target checks whether the generated asset matches the current source data without modifying any files.
 

@@ -20,6 +20,8 @@ interface PaintRow {
 	secondary_color: HexColor | null;
 	matches: string;
 	barcode: string | null;
+	column: number | null;
+	row: number | null;
 }
 
 /**
@@ -58,7 +60,9 @@ export class PaintRepository {
           main_color,
           secondary_color,
           (SELECT json_group_array(name ORDER BY name) FROM paint_match WHERE paint_id = paint.id) AS matches,
-          barcode
+          barcode,
+          column,
+          row
         FROM paint
         ORDER BY name
       `
@@ -96,7 +100,9 @@ export class PaintRepository {
           main_color,
           secondary_color,
           (SELECT json_group_array(name ORDER BY name) FROM paint_match WHERE paint_id = paint.id) AS matches,
-          barcode
+          barcode,
+          column,
+		  row
         FROM paint
         WHERE id = ?
       `
@@ -134,7 +140,9 @@ export class PaintRepository {
           main_color,
           secondary_color,
           (SELECT json_group_array(name ORDER BY name) FROM paint_match WHERE paint_id = paint.id) AS matches,
-          barcode
+          barcode,
+		  column,
+		  row
         FROM paint
         WHERE brand_id = ?
         ORDER BY name
@@ -168,6 +176,12 @@ export class PaintRepository {
 			}),
 			...(row.barcode !== null && {
 				barcode: row.barcode
+			}),
+			...(row.column !== null && {
+				column: row.column
+			}),
+			...(row.row !== null && {
+				row: row.row
 			})
 		};
 	}
@@ -191,9 +205,11 @@ export class PaintRepository {
 					category,
 					main_color,
 					secondary_color,
-					barcode
+					barcode,
+					column,
+					row
 				)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 			`
 				)
 				.run(
@@ -205,7 +221,9 @@ export class PaintRepository {
 					paint.category ?? null,
 					paint.mainColor,
 					paint.secondaryColor ?? null,
-					paint.barcode ?? null
+					paint.barcode ?? null,
+					paint.column ?? null,
+					paint.row ?? null
 				);
 
 			this.replaceColorGroups(paint.id, paint.colorGroups);
@@ -234,7 +252,9 @@ export class PaintRepository {
 					category = ?,
 					main_color = ?,
 					secondary_color = ?,
-					barcode = ?
+					barcode = ?,
+					column = ?,
+					row = ?
 				WHERE id = ?
 			`
 				)
@@ -245,6 +265,8 @@ export class PaintRepository {
 					paint.mainColor,
 					paint.secondaryColor ?? null,
 					paint.barcode ?? null,
+					paint.column ?? null,
+					paint.row ?? null,
 					paint.id
 				);
 

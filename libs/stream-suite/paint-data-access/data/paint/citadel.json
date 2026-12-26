@@ -8,7 +8,9 @@
 		"category": "Base",
 		"main_color": "#F3B734",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-02",
@@ -19,7 +21,9 @@
 		"category": "Base",
 		"main_color": "#AF300E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-03",
@@ -30,7 +34,9 @@
 		"category": "Base",
 		"main_color": "#8E020F",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-04",
@@ -41,7 +47,9 @@
 		"category": "Base",
 		"main_color": "#5F0005",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-05",
@@ -52,7 +60,9 @@
 		"category": "Base",
 		"main_color": "#3B2B50",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-06",
@@ -63,7 +73,9 @@
 		"category": "Base",
 		"main_color": "#655F81",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-07",
@@ -74,7 +86,9 @@
 		"category": "Base",
 		"main_color": "#09144E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-08",
@@ -85,7 +99,9 @@
 		"category": "Base",
 		"main_color": "#203C7B",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-09",
@@ -96,7 +112,9 @@
 		"category": "Base",
 		"main_color": "#426698",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-10",
@@ -107,7 +125,9 @@
 		"category": "Base",
 		"main_color": "#1A465D",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-11",
@@ -118,7 +138,9 @@
 		"category": "Base",
 		"main_color": "#112E32",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-12",
@@ -129,7 +151,9 @@
 		"category": "Base",
 		"main_color": "#0F3C18",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-13",
@@ -140,7 +164,9 @@
 		"category": "Base",
 		"main_color": "#163B36",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-14",
@@ -151,7 +177,9 @@
 		"category": "Base",
 		"main_color": "#2B4717",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-15",
@@ -162,7 +190,9 @@
 		"category": "Base",
 		"main_color": "#55622D",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-16",
@@ -173,7 +203,9 @@
 		"category": "Base",
 		"main_color": "#958E59",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-17",
@@ -184,7 +216,9 @@
 		"category": "Base",
 		"main_color": "#574E2F",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-18",
@@ -195,7 +229,9 @@
 		"category": "Base",
 		"main_color": "#7D4B44",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-19",
@@ -206,7 +242,9 @@
 		"category": "Base",
 		"main_color": "#A06649",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-20",
@@ -217,7 +255,9 @@
 		"category": "Base",
 		"main_color": "#440D08",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-21",
@@ -228,7 +268,9 @@
 		"category": "Base",
 		"main_color": "#674716",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-22",
@@ -239,7 +281,9 @@
 		"category": "Base",
 		"main_color": "#432F30",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-23",
@@ -250,7 +294,9 @@
 		"category": "Base",
 		"main_color": "#2B2A25",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-24",
@@ -261,7 +307,9 @@
 		"category": "Base",
 		"main_color": "#3A4749",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-25",
@@ -272,7 +320,9 @@
 		"category": "Base",
 		"main_color": "#000000",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-26",
@@ -283,7 +333,9 @@
 		"category": "Base",
 		"main_color": "#8FA3A4",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-27",
@@ -294,7 +346,9 @@
 		"category": "Base",
 		"main_color": "#9B998D",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-28",
@@ -305,7 +359,9 @@
 		"category": "Base",
 		"main_color": "#898989",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-29",
@@ -316,7 +372,9 @@
 		"category": "Base",
 		"main_color": "#A8732F",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-30",
@@ -327,7 +385,9 @@
 		"category": "Base",
 		"main_color": "#945238",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-31",
@@ -338,7 +398,9 @@
 		"category": "Base",
 		"main_color": "#7C6754",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-32",
@@ -349,7 +411,9 @@
 		"category": "Base",
 		"main_color": "#445B70",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-33",
@@ -360,7 +424,9 @@
 		"category": "Base",
 		"main_color": "#720845",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-35",
@@ -371,7 +437,9 @@
 		"category": "Base",
 		"main_color": "#9D8547",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-36",
@@ -382,7 +450,9 @@
 		"category": "Base",
 		"main_color": "#1D506E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-37",
@@ -393,7 +463,9 @@
 		"category": "Base",
 		"main_color": "#6E7750",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-38",
@@ -404,7 +476,9 @@
 		"category": "Base",
 		"main_color": "#97A385",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-39",
@@ -415,7 +489,9 @@
 		"category": "Base",
 		"main_color": "#410053",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-40",
@@ -426,7 +502,9 @@
 		"category": "Base",
 		"main_color": "#3F4539",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-41",
@@ -437,7 +515,9 @@
 		"category": "Base",
 		"main_color": "#612E3D",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-42",
@@ -448,7 +528,9 @@
 		"category": "Base",
 		"main_color": "#0E2B5C",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-43",
@@ -459,7 +541,9 @@
 		"category": "Base",
 		"main_color": "#1A2A28",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-44",
@@ -470,7 +554,9 @@
 		"category": "Base",
 		"main_color": "#171314",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-45",
@@ -481,7 +567,9 @@
 		"category": "Base",
 		"main_color": "#2C2C2C",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-46",
@@ -492,7 +580,9 @@
 		"category": "Base",
 		"main_color": "#91999C",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-47",
@@ -503,7 +593,9 @@
 		"category": "Base",
 		"main_color": "#91979B",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-48",
@@ -514,7 +606,9 @@
 		"category": "Base",
 		"main_color": "#47484A",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-49",
@@ -525,7 +619,9 @@
 		"category": "Base",
 		"main_color": "#430F23",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-50",
@@ -536,7 +632,9 @@
 		"category": "Base",
 		"main_color": "#432925",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-51",
@@ -547,7 +645,9 @@
 		"category": "Base",
 		"main_color": "#BDA976",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-52",
@@ -558,7 +658,9 @@
 		"category": "Base",
 		"main_color": "#FFFFFF",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-53",
@@ -569,7 +671,9 @@
 		"category": "Base",
 		"main_color": "#D9D0B3",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-54",
@@ -580,7 +684,9 @@
 		"category": "Base",
 		"main_color": "#A1A5A7",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-55",
@@ -591,7 +697,9 @@
 		"category": "Base",
 		"main_color": "#7F7369",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-56",
@@ -602,7 +710,9 @@
 		"category": "Base",
 		"main_color": "#92C37A",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-57",
@@ -613,7 +723,9 @@
 		"category": "Base",
 		"main_color": "#9C8131",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:21-58",
@@ -624,7 +736,9 @@
 		"category": "Base",
 		"main_color": "#502E2A",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-01",
@@ -635,7 +749,9 @@
 		"category": "Layer",
 		"main_color": "#F9D830",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-02",
@@ -646,7 +762,9 @@
 		"category": "Layer",
 		"main_color": "#FCF334",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-03",
@@ -657,7 +775,9 @@
 		"category": "Layer",
 		"main_color": "#E5692C",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-04",
@@ -668,7 +788,9 @@
 		"category": "Layer",
 		"main_color": "#EB8653",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-05",
@@ -679,7 +801,9 @@
 		"category": "Layer",
 		"main_color": "#B40619",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-06",
@@ -690,7 +814,9 @@
 		"category": "Layer",
 		"main_color": "#DB2724",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-07",
@@ -701,7 +827,9 @@
 		"category": "Layer",
 		"main_color": "#7F000A",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-08",
@@ -712,7 +840,9 @@
 		"category": "Layer",
 		"main_color": "#A04A43",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-09",
@@ -723,7 +853,9 @@
 		"category": "Layer",
 		"main_color": "#451259",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-10",
@@ -734,7 +866,9 @@
 		"category": "Layer",
 		"main_color": "#7359A3",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-11",
@@ -745,7 +879,9 @@
 		"category": "Layer",
 		"main_color": "#66656D",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-12",
@@ -756,7 +892,9 @@
 		"category": "Layer",
 		"main_color": "#8B8892",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-13",
@@ -767,7 +905,9 @@
 		"category": "Layer",
 		"main_color": "#374F83",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-14",
@@ -778,7 +918,9 @@
 		"category": "Layer",
 		"main_color": "#5679AD",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-15",
@@ -789,7 +931,9 @@
 		"category": "Layer",
 		"main_color": "#354794",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-16",
@@ -800,7 +944,9 @@
 		"category": "Layer",
 		"main_color": "#32497D",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-17",
@@ -811,7 +957,9 @@
 		"category": "Layer",
 		"main_color": "#4879BF",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-18",
@@ -822,7 +970,9 @@
 		"category": "Layer",
 		"main_color": "#4A9CCA",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-19",
@@ -833,7 +983,9 @@
 		"category": "Layer",
 		"main_color": "#276270",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-20",
@@ -844,7 +996,9 @@
 		"category": "Layer",
 		"main_color": "#419488",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-21",
@@ -855,7 +1009,9 @@
 		"category": "Layer",
 		"main_color": "#308A63",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-22",
@@ -866,7 +1022,9 @@
 		"category": "Layer",
 		"main_color": "#5D7F26",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-23",
@@ -877,7 +1035,9 @@
 		"category": "Layer",
 		"main_color": "#29702E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-24",
@@ -888,7 +1048,9 @@
 		"category": "Layer",
 		"main_color": "#53B04B",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-25",
@@ -899,7 +1061,9 @@
 		"category": "Layer",
 		"main_color": "#407D59",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-26",
@@ -910,7 +1074,9 @@
 		"category": "Layer",
 		"main_color": "#608F6C",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-27",
@@ -921,7 +1087,9 @@
 		"category": "Layer",
 		"main_color": "#4C6C29",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-28",
@@ -932,7 +1100,9 @@
 		"category": "Layer",
 		"main_color": "#5D7F26",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-29",
@@ -943,7 +1113,9 @@
 		"category": "Layer",
 		"main_color": "#5D7F26",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-30",
@@ -954,7 +1126,9 @@
 		"category": "Layer",
 		"main_color": "#6D8C3E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-31",
@@ -965,7 +1139,9 @@
 		"category": "Layer",
 		"main_color": "#98A64F",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-32",
@@ -976,7 +1152,9 @@
 		"category": "Layer",
 		"main_color": "#AAA075",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-33",
@@ -987,7 +1165,9 @@
 		"category": "Layer",
 		"main_color": "#BAC09C",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-34",
@@ -998,7 +1178,9 @@
 		"category": "Layer",
 		"main_color": "#9A731A",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-35",
@@ -1009,7 +1191,9 @@
 		"category": "Layer",
 		"main_color": "#B2945E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-36",
@@ -1020,7 +1204,9 @@
 		"category": "Layer",
 		"main_color": "#BC7655",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-37",
@@ -1031,7 +1217,9 @@
 		"category": "Layer",
 		"main_color": "#CCA472",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-38",
@@ -1042,7 +1230,9 @@
 		"category": "Layer",
 		"main_color": "#C88756",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-39",
@@ -1053,7 +1243,9 @@
 		"category": "Layer",
 		"main_color": "#CBA463",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-40",
@@ -1064,7 +1256,9 @@
 		"category": "Layer",
 		"main_color": "#844711",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-41",
@@ -1075,7 +1269,9 @@
 		"category": "Layer",
 		"main_color": "#A76252",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-42",
@@ -1086,7 +1282,9 @@
 		"category": "Layer",
 		"main_color": "#B56A20",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-43",
@@ -1097,7 +1295,9 @@
 		"category": "Layer",
 		"main_color": "#835313",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-44",
@@ -1108,7 +1308,9 @@
 		"category": "Layer",
 		"main_color": "#C29530",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-45",
@@ -1119,7 +1321,9 @@
 		"category": "Layer",
 		"main_color": "#520006",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-46",
@@ -1130,7 +1334,9 @@
 		"category": "Layer",
 		"main_color": "#7F3033",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-47",
@@ -1141,7 +1347,9 @@
 		"category": "Layer",
 		"main_color": "#5D463F",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-48",
@@ -1152,7 +1360,9 @@
 		"category": "Layer",
 		"main_color": "#8D7C6A",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-49",
@@ -1163,7 +1373,9 @@
 		"category": "Layer",
 		"main_color": "#6A6F68",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-50",
@@ -1174,7 +1386,9 @@
 		"category": "Layer",
 		"main_color": "#989C95",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-51",
@@ -1185,7 +1399,9 @@
 		"category": "Layer",
 		"main_color": "#484C4E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-52",
@@ -1196,7 +1412,9 @@
 		"category": "Layer",
 		"main_color": "#394D4C",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-53",
@@ -1207,7 +1425,9 @@
 		"category": "Layer",
 		"main_color": "#436A71",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-54",
@@ -1218,7 +1438,9 @@
 		"category": "Layer",
 		"main_color": "#44413C",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-55",
@@ -1229,7 +1451,9 @@
 		"category": "Layer",
 		"main_color": "#697068",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-56",
@@ -1240,7 +1464,9 @@
 		"category": "Layer",
 		"main_color": "#C8DDD6",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-57",
@@ -1251,7 +1477,9 @@
 		"category": "Layer",
 		"main_color": "#FFFFFF",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-58",
@@ -1262,7 +1490,9 @@
 		"category": "Layer",
 		"main_color": "#CACDBC",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-59",
@@ -1273,7 +1503,9 @@
 		"category": "Layer",
 		"main_color": "#606464",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-60",
@@ -1284,7 +1516,9 @@
 		"category": "Layer",
 		"main_color": "#9CA2A6",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-61",
@@ -1295,7 +1529,9 @@
 		"category": "Layer",
 		"main_color": "#984210",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-62",
@@ -1306,7 +1542,9 @@
 		"category": "Layer",
 		"main_color": "#D88B32",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-63",
@@ -1317,7 +1555,9 @@
 		"category": "Layer",
 		"main_color": "#7A4D2E",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-64",
@@ -1328,7 +1568,9 @@
 		"category": "Layer",
 		"main_color": "#866350",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-65",
@@ -1339,7 +1581,9 @@
 		"category": "Layer",
 		"main_color": "#67270F",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-67",
@@ -1350,7 +1594,9 @@
 		"category": "Layer",
 		"main_color": "#566F85",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-68",
@@ -1361,7 +1607,9 @@
 		"category": "Layer",
 		"main_color": "#7594B1",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-69",
@@ -1372,7 +1620,9 @@
 		"category": "Layer",
 		"main_color": "#8F2657",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-70",
@@ -1383,7 +1633,9 @@
 		"category": "Layer",
 		"main_color": "#AE3D72",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-71",
@@ -1394,7 +1646,9 @@
 		"category": "Layer",
 		"main_color": "#AC8642",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-72",
@@ -1405,7 +1659,9 @@
 		"category": "Layer",
 		"main_color": "#EAC486",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-73",
@@ -1416,7 +1672,9 @@
 		"category": "Layer",
 		"main_color": "#DAA353",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-74",
@@ -1427,7 +1685,9 @@
 		"category": "Layer",
 		"main_color": "#995128",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-75",
@@ -1438,7 +1698,9 @@
 		"category": "Layer",
 		"main_color": "#B6BBBD",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-76",
@@ -1449,7 +1711,9 @@
 		"category": "Layer",
 		"main_color": "#297188",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-77",
@@ -1460,7 +1724,9 @@
 		"category": "Layer",
 		"main_color": "#AAB7A1",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-78",
@@ -1471,7 +1737,9 @@
 		"category": "Layer",
 		"main_color": "#89C1A6",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-79",
@@ -1482,7 +1750,9 @@
 		"category": "Layer",
 		"main_color": "#6ABEC9",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-80",
@@ -1493,7 +1763,9 @@
 		"category": "Layer",
 		"main_color": "#FDF566",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-81",
@@ -1504,7 +1776,9 @@
 		"category": "Layer",
 		"main_color": "#ECA9C8",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-82",
@@ -1515,7 +1789,9 @@
 		"category": "Layer",
 		"main_color": "#B498CA",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-83",
@@ -1526,7 +1802,9 @@
 		"category": "Layer",
 		"main_color": "#BBBA81",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-84",
@@ -1537,7 +1815,9 @@
 		"category": "Layer",
 		"main_color": "#A3B5CC",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-85",
@@ -1548,7 +1828,9 @@
 		"category": "Layer",
 		"main_color": "#EC9984",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-86",
@@ -1559,7 +1841,9 @@
 		"category": "Layer",
 		"main_color": "#8668AC",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-87",
@@ -1570,7 +1854,9 @@
 		"category": "Layer",
 		"main_color": "#1B545D",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-88",
@@ -1581,7 +1867,9 @@
 		"category": "Layer",
 		"main_color": "#F9E232",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-89",
@@ -1592,7 +1880,9 @@
 		"category": "Layer",
 		"main_color": "#976F4F",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-90",
@@ -1603,7 +1893,9 @@
 		"category": "Layer",
 		"main_color": "#2C3E33",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-91",
@@ -1614,7 +1906,9 @@
 		"category": "Layer",
 		"main_color": "#5B0007",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-92",
@@ -1625,7 +1919,9 @@
 		"category": "Layer",
 		"main_color": "#674748",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-93",
@@ -1636,7 +1932,9 @@
 		"category": "Layer",
 		"main_color": "#946463",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:22-94",
@@ -1647,7 +1945,9 @@
 		"category": "Layer",
 		"main_color": "#837675",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-01",
@@ -1658,7 +1958,9 @@
 		"category": "Dry",
 		"main_color": "#FFF559",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-03",
@@ -1669,7 +1971,9 @@
 		"category": "Dry",
 		"main_color": "#B598C9",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-04",
@@ -1680,7 +1984,9 @@
 		"category": "Dry",
 		"main_color": "#FFFFFF",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-05",
@@ -1691,7 +1997,9 @@
 		"category": "Dry",
 		"main_color": "#9DB5CE",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-06",
@@ -1702,7 +2010,9 @@
 		"category": "Dry",
 		"main_color": "#54BDCA",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-08",
@@ -1713,7 +2023,9 @@
 		"category": "Dry",
 		"main_color": "#BCBB7E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-09",
@@ -1724,7 +2036,9 @@
 		"category": "Dry",
 		"main_color": "#E8BF7F",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-10",
@@ -1735,7 +2049,9 @@
 		"category": "Dry",
 		"main_color": "#C8C483",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-11",
@@ -1746,7 +2062,9 @@
 		"category": "Dry",
 		"main_color": "#C8B79E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-12",
@@ -1757,7 +2075,9 @@
 		"category": "Dry",
 		"main_color": "#DBDCC6",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-13",
@@ -1768,7 +2088,9 @@
 		"category": "Dry",
 		"main_color": "#9F9F9F",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-14",
@@ -1779,7 +2101,9 @@
 		"category": "Dry",
 		"main_color": "#B18B49",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-16",
@@ -1790,7 +2114,9 @@
 		"category": "Dry",
 		"main_color": "#F16C23",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-17",
@@ -1801,7 +2127,9 @@
 		"category": "Dry",
 		"main_color": "#A9311F",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-18",
@@ -1812,7 +2140,9 @@
 		"category": "Dry",
 		"main_color": "#4C78AF",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-20",
@@ -1823,7 +2153,9 @@
 		"category": "Dry",
 		"main_color": "#1F8ABF",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-21",
@@ -1834,7 +2166,9 @@
 		"category": "Dry",
 		"main_color": "#5A7FA3",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-22",
@@ -1845,7 +2179,9 @@
 		"category": "Dry",
 		"main_color": "#D2D0CF",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-24",
@@ -1856,7 +2192,9 @@
 		"category": "Dry",
 		"main_color": "#368C35",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-25",
@@ -1867,7 +2205,9 @@
 		"category": "Dry",
 		"main_color": "#7E975E",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-26",
@@ -1878,7 +2218,9 @@
 		"category": "Dry",
 		"main_color": "#8F502A",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-28",
@@ -1889,7 +2231,9 @@
 		"category": "Dry",
 		"main_color": "#4F483B",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:23-30",
@@ -1900,7 +2244,9 @@
 		"category": "Dry",
 		"main_color": "#D6AC57",
 		"secondary_color": "#F7EFEC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-13",
@@ -1911,7 +2257,9 @@
 		"category": "Shade",
 		"main_color": "#821C59",
 		"secondary_color": "#F8F1F5",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-14",
@@ -1922,7 +2270,9 @@
 		"category": "Shade",
 		"main_color": "#363541",
 		"secondary_color": "#F5F4F6",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-15",
@@ -1933,7 +2283,9 @@
 		"category": "Shade",
 		"main_color": "#3B3D2A",
 		"secondary_color": "#F6F6F4",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-16",
@@ -1944,7 +2296,9 @@
 		"category": "Shade",
 		"main_color": "#5B2B6A",
 		"secondary_color": "#F8F7F8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-17",
@@ -1955,7 +2309,9 @@
 		"category": "Shade",
 		"main_color": "#154A78",
 		"secondary_color": "#F6F7F9",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-18",
@@ -1966,7 +2322,9 @@
 		"category": "Shade",
 		"main_color": "#B48C26",
 		"secondary_color": "#F9F6F1",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-19",
@@ -1977,7 +2335,9 @@
 		"category": "Shade",
 		"main_color": "#127245",
 		"secondary_color": "#ECF2F0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-20",
@@ -1988,7 +2348,9 @@
 		"category": "Shade",
 		"main_color": "#884E25",
 		"secondary_color": "#F9F8F7",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-21",
@@ -1999,7 +2361,9 @@
 		"category": "Shade",
 		"main_color": "#415F24",
 		"secondary_color": "#F7F7F6",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-22",
@@ -2010,7 +2374,9 @@
 		"category": "Shade",
 		"main_color": "#105E59",
 		"secondary_color": "#EFF5F5",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-23",
@@ -2021,7 +2387,9 @@
 		"category": "Shade",
 		"main_color": "#975529",
 		"secondary_color": "#FBF7F2",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-24",
@@ -2032,7 +2400,9 @@
 		"category": "Shade",
 		"main_color": "#872B1F",
 		"secondary_color": "#FCF8F8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-29",
@@ -2043,7 +2413,9 @@
 		"category": "Shade",
 		"main_color": "#598E6B",
 		"secondary_color": "#F6FAF7",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-30",
@@ -2054,7 +2426,9 @@
 		"category": "Shade",
 		"main_color": "#447477",
 		"secondary_color": "#F4F8F9",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-31",
@@ -2065,7 +2439,9 @@
 		"category": "Shade",
 		"main_color": "#56425D",
 		"secondary_color": "#F8F6F9",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-32",
@@ -2076,7 +2452,9 @@
 		"category": "Shade",
 		"main_color": "#837C10",
 		"secondary_color": "#F9FAF6",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-33",
@@ -2087,7 +2465,9 @@
 		"category": "Shade",
 		"main_color": "#166A97",
 		"secondary_color": "#F3F8F9",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-34",
@@ -2098,7 +2478,9 @@
 		"category": "Shade",
 		"main_color": "#901C3E",
 		"secondary_color": "#F9F7F8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:24-35",
@@ -2109,7 +2491,9 @@
 		"category": "Shade",
 		"main_color": "#827581",
 		"secondary_color": "#F9F9F9",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-02",
@@ -2120,7 +2504,9 @@
 		"category": "Technical",
 		"main_color": "#F0F0F0",
 		"secondary_color": "#F0F0F0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-03",
@@ -2131,7 +2517,9 @@
 		"category": "Technical",
 		"main_color": "#F0F0F0",
 		"secondary_color": "#F0F0F0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-05",
@@ -2142,7 +2530,9 @@
 		"category": "Technical",
 		"main_color": "#450005",
 		"secondary_color": "#600004",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-06",
@@ -2153,7 +2543,9 @@
 		"category": "Technical",
 		"main_color": "#72B49B",
 		"secondary_color": "#70B29B",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-09",
@@ -2164,7 +2556,9 @@
 		"category": "Technical",
 		"main_color": "#9A8A26",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-10",
@@ -2175,7 +2569,9 @@
 		"category": "Technical",
 		"main_color": "#373B24",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-12",
@@ -2186,7 +2582,9 @@
 		"category": "Technical",
 		"main_color": "#570B00",
 		"secondary_color": "#7C1001",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-13",
@@ -2197,7 +2595,9 @@
 		"category": "Technical",
 		"main_color": "#010F34",
 		"secondary_color": "#01144A",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-14",
@@ -2208,7 +2608,9 @@
 		"category": "Technical",
 		"main_color": "#002816",
 		"secondary_color": "#01381F",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-19",
@@ -2219,7 +2621,9 @@
 		"category": "Contrast",
 		"main_color": "#48787E",
 		"secondary_color": "#98ADB0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-20",
@@ -2230,7 +2634,9 @@
 		"category": "Contrast",
 		"main_color": "#26944D",
 		"secondary_color": "#99C5A9",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-21",
@@ -2241,7 +2647,9 @@
 		"category": "Technical",
 		"main_color": "#4A4849",
 		"secondary_color": "#424041",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-22",
@@ -2252,7 +2660,9 @@
 		"category": "Technical",
 		"main_color": "#B09E82",
 		"secondary_color": "#9E8D72",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-23",
@@ -2263,7 +2673,9 @@
 		"category": "Technical",
 		"main_color": "#918166",
 		"secondary_color": "#82735D",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-24",
@@ -2274,7 +2686,9 @@
 		"category": "Technical",
 		"main_color": "#C66F5F",
 		"secondary_color": "#B06255",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-25",
@@ -2285,7 +2699,9 @@
 		"category": "Technical",
 		"main_color": "#C6705F",
 		"secondary_color": "#B16156",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-26",
@@ -2296,7 +2712,9 @@
 		"category": "Technical",
 		"main_color": "#6C4915",
 		"secondary_color": "#613F12",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-28",
@@ -2307,7 +2725,9 @@
 		"category": "Technical",
 		"main_color": "#E4D274",
 		"secondary_color": "#CBBD69",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-30",
@@ -2318,7 +2738,9 @@
 		"category": "Technical",
 		"main_color": "#9D9D9D",
 		"secondary_color": "#8C8C8C",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-32",
@@ -2329,7 +2751,9 @@
 		"category": "Technical",
 		"main_color": "#FFFFFF",
 		"secondary_color": "#E3E3E3",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-33",
@@ -2340,7 +2764,9 @@
 		"category": "Technical",
 		"main_color": "#F0F0F0",
 		"secondary_color": "#F0F0F0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-34",
@@ -2351,7 +2777,9 @@
 		"category": "Technical",
 		"main_color": "#F0F0F0",
 		"secondary_color": "#F0F0F0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:27-35",
@@ -2362,7 +2790,9 @@
 		"category": "Technical",
 		"main_color": "#59AE3C",
 		"secondary_color": "#FCF334",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-10",
@@ -2373,7 +2803,9 @@
 		"category": "Contrast",
 		"main_color": "#FFC73E",
 		"secondary_color": "#FBE5B2",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-11",
@@ -2384,7 +2816,9 @@
 		"category": "Contrast",
 		"main_color": "#F26E42",
 		"secondary_color": "#F8B49F",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-12",
@@ -2395,7 +2829,9 @@
 		"category": "Contrast",
 		"main_color": "#980300",
 		"secondary_color": "#CD7E7D",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-13",
@@ -2406,7 +2842,9 @@
 		"category": "Contrast",
 		"main_color": "#971917",
 		"secondary_color": "#C98B87",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-14",
@@ -2417,7 +2855,9 @@
 		"category": "Contrast",
 		"main_color": "#910145",
 		"secondary_color": "#B7688B",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-15",
@@ -2428,7 +2868,9 @@
 		"category": "Contrast",
 		"main_color": "#533C72",
 		"secondary_color": "#9486A8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-16",
@@ -2439,7 +2881,9 @@
 		"category": "Contrast",
 		"main_color": "#BA9DBB",
 		"secondary_color": "#D2C3D3",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-17",
@@ -2450,7 +2894,9 @@
 		"category": "Contrast",
 		"main_color": "#003469",
 		"secondary_color": "#8498AB",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-18",
@@ -2461,7 +2907,9 @@
 		"category": "Contrast",
 		"main_color": "#245489",
 		"secondary_color": "#7797B8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-19",
@@ -2472,7 +2920,9 @@
 		"category": "Contrast",
 		"main_color": "#0185A3",
 		"secondary_color": "#7FC4D2",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-20",
@@ -2483,7 +2933,9 @@
 		"category": "Contrast",
 		"main_color": "#00594A",
 		"secondary_color": "#7DAAA3",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-21",
@@ -2494,7 +2946,9 @@
 		"category": "Contrast",
 		"main_color": "#DB9815",
 		"secondary_color": "#EBBE70",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-22",
@@ -2505,7 +2959,9 @@
 		"category": "Contrast",
 		"main_color": "#C0CBA0",
 		"secondary_color": "#DDE0CC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-23",
@@ -2516,7 +2972,9 @@
 		"category": "Contrast",
 		"main_color": "#038062",
 		"secondary_color": "#80C1B3",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-24",
@@ -2527,7 +2985,9 @@
 		"category": "Contrast",
 		"main_color": "#929A51",
 		"secondary_color": "#BAC09C",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-25",
@@ -2538,7 +2998,9 @@
 		"category": "Contrast",
 		"main_color": "#D1B76E",
 		"secondary_color": "#E6DEC0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-26",
@@ -2549,7 +3011,9 @@
 		"category": "Contrast",
 		"main_color": "#EBDDB9",
 		"secondary_color": "#F2EEDC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-27",
@@ -2560,7 +3024,9 @@
 		"category": "Contrast",
 		"main_color": "#B46920",
 		"secondary_color": "#D1A576",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-28",
@@ -2571,7 +3037,9 @@
 		"category": "Contrast",
 		"main_color": "#933A08",
 		"secondary_color": "#C49F8E",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-29",
@@ -2582,7 +3050,9 @@
 		"category": "Contrast",
 		"main_color": "#6F4A4B",
 		"secondary_color": "#B5A4A3",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-30",
@@ -2593,7 +3063,9 @@
 		"category": "Contrast",
 		"main_color": "#644E4C",
 		"secondary_color": "#ADA7A5",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-31",
@@ -2604,7 +3076,9 @@
 		"category": "Contrast",
 		"main_color": "#896648",
 		"secondary_color": "#FBFAF7",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-32",
@@ -2615,7 +3089,9 @@
 		"category": "Contrast",
 		"main_color": "#D09A8E",
 		"secondary_color": "#E6D0CC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-33",
@@ -2626,7 +3102,9 @@
 		"category": "Contrast",
 		"main_color": "#D89382",
 		"secondary_color": "#E9CDC5",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-34",
@@ -2637,7 +3115,9 @@
 		"category": "Contrast",
 		"main_color": "#F0F9FE",
 		"secondary_color": "#F9FCFF",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-35",
@@ -2648,7 +3128,9 @@
 		"category": "Contrast",
 		"main_color": "#9DC5D9",
 		"secondary_color": "#CDE1EC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-36",
@@ -2659,7 +3141,9 @@
 		"category": "Contrast",
 		"main_color": "#7399B1",
 		"secondary_color": "#ADBFCC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-37",
@@ -2670,7 +3154,9 @@
 		"category": "Contrast",
 		"main_color": "#909495",
 		"secondary_color": "#D0D0D0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-38",
@@ -2681,7 +3167,9 @@
 		"category": "Contrast",
 		"main_color": "#919597",
 		"secondary_color": "#CBCBCB",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-39",
@@ -2692,7 +3180,9 @@
 		"category": "Contrast",
 		"main_color": "#0283CB",
 		"secondary_color": "#63B2E3",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-40",
@@ -2703,7 +3193,9 @@
 		"category": "Contrast",
 		"main_color": "#01A25E",
 		"secondary_color": "#66C69D",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-41",
@@ -2714,7 +3206,9 @@
 		"category": "Contrast",
 		"main_color": "#017B88",
 		"secondary_color": "#81BDC5",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-42",
@@ -2725,7 +3219,9 @@
 		"category": "Contrast",
 		"main_color": "#D1D7B2",
 		"secondary_color": null,
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-43",
@@ -2736,7 +3232,9 @@
 		"category": "Contrast",
 		"main_color": "#0493AC",
 		"secondary_color": "#63C3C6",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-44",
@@ -2747,7 +3245,9 @@
 		"category": "Contrast",
 		"main_color": "#7E5F29",
 		"secondary_color": "#BBAE98",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-45",
@@ -2758,7 +3258,9 @@
 		"category": "Contrast",
 		"main_color": "#2E2C2D",
 		"secondary_color": "#939393",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-46",
@@ -2769,7 +3271,9 @@
 		"category": "Contrast",
 		"main_color": "#7F7673",
 		"secondary_color": "#B2AEAB",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-47",
@@ -2780,7 +3284,9 @@
 		"category": "Contrast",
 		"main_color": "#78934D",
 		"secondary_color": "#ADBB98",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-48",
@@ -2791,7 +3297,9 @@
 		"category": "Contrast",
 		"main_color": "#207B6B",
 		"secondary_color": "#96B9B2",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-49",
@@ -2802,7 +3310,9 @@
 		"category": "Contrast",
 		"main_color": "#789670",
 		"secondary_color": "#BEC8B9",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-50",
@@ -2813,7 +3323,9 @@
 		"category": "Contrast",
 		"main_color": "#198E54",
 		"secondary_color": "#8BC6A8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-51",
@@ -2824,7 +3336,9 @@
 		"category": "Contrast",
 		"main_color": "#279353",
 		"secondary_color": "#7ABF9A",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-52",
@@ -2835,7 +3349,9 @@
 		"category": "Contrast",
 		"main_color": "#C2A24F",
 		"secondary_color": "#DED1B0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-53",
@@ -2846,7 +3362,9 @@
 		"category": "Contrast",
 		"main_color": "#C4B219",
 		"secondary_color": "#E1D79E",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-54",
@@ -2857,7 +3375,9 @@
 		"category": "Contrast",
 		"main_color": "#C09522",
 		"secondary_color": "#DEC88D",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-55",
@@ -2868,7 +3388,9 @@
 		"category": "Contrast",
 		"main_color": "#17828F",
 		"secondary_color": "#8BC0C8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-56",
@@ -2879,7 +3401,9 @@
 		"category": "Contrast",
 		"main_color": "#6F9AA5",
 		"secondary_color": "#B9CCD0",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-57",
@@ -2890,7 +3414,9 @@
 		"category": "Contrast",
 		"main_color": "#244A5C",
 		"secondary_color": "#92A6AE",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-58",
@@ -2901,7 +3427,9 @@
 		"category": "Contrast",
 		"main_color": "#5898B9",
 		"secondary_color": "#9AC0D5",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-59",
@@ -2912,7 +3440,9 @@
 		"category": "Contrast",
 		"main_color": "#1975A4",
 		"secondary_color": "#88B9CE",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-60",
@@ -2923,7 +3453,9 @@
 		"category": "Contrast",
 		"main_color": "#2D5887",
 		"secondary_color": "#97ADC4",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-61",
@@ -2934,7 +3466,9 @@
 		"category": "Contrast",
 		"main_color": "#19617E",
 		"secondary_color": "#709EB2",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-62",
@@ -2945,7 +3479,9 @@
 		"category": "Contrast",
 		"main_color": "#1F1F5C",
 		"secondary_color": "#8D8DAC",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-63",
@@ -2956,7 +3492,9 @@
 		"category": "Contrast",
 		"main_color": "#4E2A77",
 		"secondary_color": "#A297B3",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-64",
@@ -2967,7 +3505,9 @@
 		"category": "Contrast",
 		"main_color": "#781C59",
 		"secondary_color": "#AB739A",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-65",
@@ -2978,7 +3518,9 @@
 		"category": "Contrast",
 		"main_color": "#B1A3AF",
 		"secondary_color": "#D8D2D8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-66",
@@ -2989,7 +3531,9 @@
 		"category": "Contrast",
 		"main_color": "#B6187A",
 		"secondary_color": "#D08FB8",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-67",
@@ -3000,7 +3544,9 @@
 		"category": "Contrast",
 		"main_color": "#AE2E39",
 		"secondary_color": "#CE9DA2",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	},
 	{
 		"id": "citadel:29-68",
@@ -3011,6 +3557,8 @@
 		"category": "Contrast",
 		"main_color": "#D94D28",
 		"secondary_color": "#E39076",
-		"barcode": null
+		"barcode": null,
+		"column": null,
+		"row": null
 	}
 ]

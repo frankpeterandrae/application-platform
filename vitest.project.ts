@@ -15,6 +15,7 @@ export function unitProject(root: string, extraTests: string[] = [], extraSource
 		cacheDir: resolve(import.meta.dirname, 'node_modules/.vite', project),
 		resolve: { tsconfigPaths: true },
 		test: {
+			name: project.replaceAll('\\', '/'),
 			globals: true,
 			reporters: ['default', ['html', { outputDir }]],
 			include: ['src/**/*.spec.ts', 'src/**/*.test.ts', ...extraTests],

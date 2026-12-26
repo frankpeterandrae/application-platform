@@ -5,7 +5,7 @@
 
 import type { HexColor, Paint } from '@application-platform/shared-paint';
 
-/** A paint entry in the exported asset. Its array index defines its rack position. */
+/** A paint entry in the exported asset. Unplaced paints have null coordinates. */
 export interface Color {
 	readonly name: string;
 	readonly alternativeNames: readonly string[];
@@ -15,11 +15,11 @@ export interface Color {
 	readonly wave?: string;
 	readonly sku: string;
 	readonly barcode?: string;
+	readonly row?: number | null;
+	readonly column?: number | null;
 }
 
 export interface RackColor extends Color {
-	readonly row: number;
-	readonly column: number;
 	readonly searchTerms: readonly string[];
 	readonly paint: Paint<'two-thin-coats'>;
 }

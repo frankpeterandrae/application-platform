@@ -129,6 +129,7 @@
 				"Cancel": "Abbrechen",
 				"Category": "Kategorie",
 				"ColorGroups": "Farbgruppen",
+				"Column": "Spalte",
 				"Delete": "Löschen",
 				"DeleteTitle": "Farbe löschen",
 				"MainColor": "Hauptfarbe",
@@ -136,6 +137,7 @@
 				"MatchColorHint": "Eine Alternativfarbe pro Zeile, z. B. Word Bearers Red (GW).",
 				"Name": "Name",
 				"Range": "Sortiment",
+				"Row": "Reihe",
 				"Save": "Speichern",
 				"SecondaryColor": "Sekundärfarbe",
 				"Sku": "SKU"

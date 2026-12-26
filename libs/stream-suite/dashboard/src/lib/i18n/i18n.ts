@@ -129,6 +129,7 @@ export const i18nTextModules = {
 				Cancel: 'stream-suite-dashboard.PaintEditorDialog.lbl.Cancel',
 				Category: 'stream-suite-dashboard.PaintEditorDialog.lbl.Category',
 				ColorGroups: 'stream-suite-dashboard.PaintEditorDialog.lbl.ColorGroups',
+				Column: 'stream-suite-dashboard.PaintEditorDialog.lbl.Column',
 				Delete: 'stream-suite-dashboard.PaintEditorDialog.lbl.Delete',
 				DeleteTitle: 'stream-suite-dashboard.PaintEditorDialog.lbl.DeleteTitle',
 				MainColor: 'stream-suite-dashboard.PaintEditorDialog.lbl.MainColor',
@@ -136,6 +137,7 @@ export const i18nTextModules = {
 				MatchColorHint: 'stream-suite-dashboard.PaintEditorDialog.lbl.MatchColorHint',
 				Name: 'stream-suite-dashboard.PaintEditorDialog.lbl.Name',
 				Range: 'stream-suite-dashboard.PaintEditorDialog.lbl.Range',
+				Row: 'stream-suite-dashboard.PaintEditorDialog.lbl.Row',
 				Save: 'stream-suite-dashboard.PaintEditorDialog.lbl.Save',
 				SecondaryColor: 'stream-suite-dashboard.PaintEditorDialog.lbl.SecondaryColor',
 				Sku: 'stream-suite-dashboard.PaintEditorDialog.lbl.Sku'

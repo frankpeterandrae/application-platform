@@ -39,6 +39,10 @@ export interface PaintDefinition {
 	readonly barcode?: string;
 
 	readonly colorGroups: readonly PaintColorGroup[];
+
+	readonly row?: number;
+
+	readonly column?: number;
 }
 
 /**

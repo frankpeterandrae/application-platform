@@ -129,6 +129,7 @@
 				"Cancel": "Cancel",
 				"Category": "Category",
 				"ColorGroups": "Color groups",
+				"Column": "Column",
 				"Delete": "Delete",
 				"DeleteTitle": "Delete paint",
 				"MainColor": "Main color",
@@ -136,6 +137,7 @@
 				"MatchColorHint": "Enter one matching paint per line, e.g. Word Bearers Red (GW).",
 				"Name": "Name",
 				"Range": "Range",
+				"Row": "Row",
 				"Save": "Save",
 				"SecondaryColor": "Secondary color",
 				"Sku": "SKU"
