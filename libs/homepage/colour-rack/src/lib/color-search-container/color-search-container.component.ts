@@ -28,7 +28,6 @@ import { ColorService } from '../services/color.service';
 type RackState = { status: 'loading' | 'error' } | { status: 'ready'; colors: readonly RackColor[] };
 
 const pageSize = 48;
-const rackColumns = 12;
 
 /** Coordinates asset loading, search, sorting and pagination. */
 @Component({
@@ -88,7 +87,9 @@ export class ColorSearchContainerComponent {
 			startWith(undefined),
 			switchMap(() =>
 				this.colorService.getColors().pipe(
-					map((colors): RackState => ({ status: 'ready', colors: colors.map((color, index) => this.toRackColor(color, index)) })),
+					map((colors): RackState => {
+						return { status: 'ready', colors: colors.map((color) => this.toRackColor(color)) };
+					}),
 					catchError(() => of<RackState>({ status: 'error' })),
 					startWith<RackState>({ status: 'loading' })
 				)
@@ -103,7 +104,29 @@ export class ColorSearchContainerComponent {
 
 		return this.sort() === 'name'
 			? state.colors.slice().sort((left, right) => this.nameCollator.compare(left.name, right.name))
-			: state.colors;
+			: state.colors.slice().sort((left, right) => {
+					const leftRow = left.row;
+					const leftColumn = left.column;
+					const rightRow = right.row;
+					const rightColumn = right.column;
+
+					const leftPlaced = !!leftRow && !!leftColumn;
+					const rightPlaced = !!rightRow && !!rightColumn;
+
+					if (!leftPlaced && !rightPlaced) {
+						return 0;
+					}
+
+					if (!leftPlaced) {
+						return 1;
+					}
+
+					if (!rightPlaced) {
+						return -1;
+					}
+
+					return leftRow - rightRow || leftColumn - rightColumn;
+				});
 	});
 
 	protected readonly matches = computed(() => {
@@ -144,11 +167,11 @@ export class ColorSearchContainerComponent {
 		this.reload.next();
 	}
 
-	private toRackColor(color: Color, index: number): RackColor {
+	private toRackColor(color: Color): RackColor {
 		return {
 			...color,
-			row: Math.floor(index / rackColumns) + 1,
-			column: (index % rackColumns) + 1,
+			row: color.row,
+			column: color.column,
 			searchTerms: [color.name, ...color.alternativeNames, color.sku, color.barcode ?? ''].map((term) => term.toLowerCase()),
 			paint: {
 				id: `two-thin-coats:${color.sku}`,

@@ -8,8 +8,7 @@ import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { format, isDeepStrictEqual } from 'node:util';
 
-import { ColourRackAsset } from './colour-rack-asset';
-import layout from './rack-layout.json';
+import { ColourRackAsset, ColourRackSnapshot } from './colour-rack-asset';
 
 class ColourRackExporter {
 	private static readonly source = 'libs/stream-suite/paint-data-access/data';
@@ -23,7 +22,7 @@ class ColourRackExporter {
 			this.readJson(join(this.source, 'paint/two-thin-coats.json')),
 			this.readJson(join(this.source, 'paint_match.json'))
 		]);
-		const colors = ColourRackAsset.build(paints, matches, layout);
+		const colors = ColourRackAsset.build(ColourRackSnapshot.paints(paints), ColourRackSnapshot.matches(matches));
 
 		if (check) {
 			// Ignore formatting changes while checking paint data and rack order.

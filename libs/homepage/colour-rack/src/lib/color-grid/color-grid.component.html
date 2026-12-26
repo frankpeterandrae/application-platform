@@ -14,7 +14,13 @@
 				<theme-paint-swatch class="swatch" [paint]="color.paint" />
 				<span class="swatch-label fpa-flex fpa-flex-column fpa-max-width-100 fpa-light-text">
 					<strong>{{ color.name }}</strong>
-					<span>{{ color.row }} - {{ color.column }}</span>
+					<span
+						>{{ color.row }}
+						@if (color.row) {
+							-
+						}
+						{{ color.column }}</span
+					>
 				</span>
 			</button>
 		</li>

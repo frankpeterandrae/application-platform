@@ -60,6 +60,10 @@
 				formControlName="secondaryColor"
 			/>
 
+			<theme-input [label]="gridRowLabel()" [type]="'number'" formControlName="gridRow" />
+
+			<theme-input [label]="gridColumnLabel()" [type]="'number'" formControlName="gridColumn" />
+
 			<div class="fpa-grid-col-end-12 fpa-flex fpa-flex-column fpa-gap-05">
 				<label for="paint_match_color">
 					{{ matchColorLabel() }}

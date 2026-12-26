@@ -58,7 +58,7 @@ export class PaintEditorDialogComponent {
 
 	protected readonly config = inject<DialogConfigModel<PaintEditorDialogData>>(DIALOG_DATA);
 
-	protected readonly data = this.config.componentData!;
+	protected readonly data = this.config.componentData as PaintEditorDialogData;
 
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 
@@ -87,6 +87,10 @@ export class PaintEditorDialogComponent {
 	protected readonly cancelLabel = translateSignal(labels.Cancel);
 
 	protected readonly deleteLabel = translateSignal(labels.Delete);
+
+	protected readonly gridRowLabel = translateSignal(labels.Row);
+
+	protected readonly gridColumnLabel = translateSignal(labels.Column);
 
 	private readonly deleteTitleLabel = translateSignal(labels.DeleteTitle);
 
@@ -119,7 +123,9 @@ export class PaintEditorDialogComponent {
 		secondaryColor: ['', Validators.pattern(/^$|^#[0-9a-fA-F]{6}$/)],
 		matchColor: [''],
 		barcode: [''],
-		colorGroups: this.formBuilder.nonNullable.control<PaintColorGroup[]>([], Validators.required)
+		colorGroups: this.formBuilder.nonNullable.control<PaintColorGroup[]>([], Validators.required),
+		gridRow: this.formBuilder.control<number | null>(null, Validators.min(1)),
+		gridColumn: this.formBuilder.control<number | null>(null, Validators.min(1))
 	});
 
 	constructor() {
@@ -265,7 +271,9 @@ export class PaintEditorDialogComponent {
 			secondaryColor: paint.secondaryColor ?? '',
 			matchColor: paint.matchColor?.join('\n') ?? '',
 			barcode: paint.barcode ?? '',
-			colorGroups: [...paint.colorGroups]
+			colorGroups: [...paint.colorGroups],
+			gridColumn: paint.column,
+			gridRow: paint.row
 		});
 
 		this.paintForm.controls.brand.disable();
@@ -301,7 +309,13 @@ export class PaintEditorDialogComponent {
 			...(value.barcode && {
 				barcode: value.barcode
 			}),
-			colorGroups: value.colorGroups
+			colorGroups: value.colorGroups,
+			...(value.gridRow && {
+				row: value.gridRow
+			}),
+			...(value.gridColumn && {
+				column: value.gridColumn
+			})
 		};
 	}
 }

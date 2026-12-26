@@ -21,6 +21,7 @@ const schemaDir = 'libs/stream-suite/paint-data-access/src/lib/schema';
 const legacyMatchMigration = readFileSync(join(schemaDir, '004_paint_match.sql'), 'utf8');
 const matchNameMigration = readFileSync(join(schemaDir, '005_paint_match_names.sql'), 'utf8');
 const nfcTagMigration = readFileSync(join(schemaDir, '006_paint_nfc_tag.sql'), 'utf8');
+const paintRackPositionMigration = readFileSync(join(schemaDir, '007_paint_rack_position.sql'), 'utf8');
 
 describe('PaintRepository', () => {
 	let db: Db;
@@ -39,7 +40,9 @@ describe('PaintRepository', () => {
 		colorGroups: [PaintColorGroup.Red],
 		mainColor: '#991115',
 		secondaryColor: '#550000',
-		barcode: '5011921027964'
+		barcode: '5011921027964',
+		column: 1,
+		row: 1
 	};
 
 	beforeEach(() => {
@@ -51,6 +54,7 @@ describe('PaintRepository', () => {
 		db.exec(legacyMatchMigration);
 		db.exec(matchNameMigration);
 		db.exec(nfcTagMigration);
+		db.exec(paintRackPositionMigration);
 
 		paintSnapshotService = {
 			markDirty
@@ -120,7 +124,9 @@ describe('PaintRepository', () => {
 				sku: '21-04',
 				name: 'Test Paint',
 				colorGroups: [],
-				mainColor: '#123456'
+				mainColor: '#123456',
+				column: 1,
+				row: 1
 			};
 
 			repository.insert(minimalPaint);
@@ -326,6 +332,7 @@ describe('PaintRepository', () => {
 				.run('two-thin-coats:10001', 'citadel:22-73');
 
 			legacyDb.exec(matchNameMigration);
+			legacyDb.exec(paintRackPositionMigration);
 
 			const legacyRepository = new PaintRepository(legacyDb, paintSnapshotService);
 			expect(legacyRepository.findById('two-thin-coats:10001')?.matchColor).toEqual(['Word Bearers Red (citadel)']);
