@@ -4,6 +4,7 @@
  */
 
 @use '../../../theme/base/prefix';
+@use '../form-field-underline' as underline;
 
 .#{prefix.$prefix}select-group {
 	position: relative;
@@ -34,6 +35,8 @@
 	}
 
 	&.#{prefix.$prefix}select-group-dynamic {
+		@include underline.form-field-underline(':is(:focus-within, .#{prefix.$prefix}select-group-open)');
+
 		.#{prefix.$prefix}select-label {
 			position: absolute;
 			z-index: 1;
@@ -67,46 +70,9 @@
 	appearance: none;
 	border: none;
 	border-radius: 0.375rem;
-	transition: 0.2s ease;
 	background-color: transparent;
 	text-align: left;
 	color: var(--fpa-text);
-}
-
-.#{prefix.$prefix}select-group-dynamic {
-	.#{prefix.$prefix}select {
-		position: relative;
-
-		&::before,
-		&::after {
-			content: '';
-			position: absolute;
-			right: 0;
-			bottom: 0;
-			left: 0;
-			pointer-events: none;
-		}
-
-		&::before {
-			height: 1px;
-			background-color: var(--fpa-border);
-		}
-
-		&::after {
-			height: 2px;
-			background-color: var(--fpa-focus);
-			transform: scaleX(0);
-			transform-origin: center;
-			transition: transform 0.2s ease;
-		}
-	}
-
-	&.#{prefix.$prefix}select-group-open,
-	&:focus-within {
-		.#{prefix.$prefix}select::after {
-			transform: scaleX(1);
-		}
-	}
 }
 
 .#{prefix.$prefix}select-value {
@@ -189,4 +155,16 @@
 	min-width: 1rem;
 	font-weight: 700;
 	color: var(--fpa-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.#{prefix.$prefix}select-group.#{prefix.$prefix}select-group-dynamic {
+		.#{prefix.$prefix}select-label {
+			transition: none;
+		}
+	}
+
+	.#{prefix.$prefix}select-icon {
+		transition: none;
+	}
 }

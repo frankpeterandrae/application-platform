@@ -36,4 +36,8 @@
 		[disabled]="disabled() || formDisabled()"
 	>
 	</textarea>
+
+	@if (isDynamic()) {
+		<span class="fpa-form-field-underline" aria-hidden="true"></span>
+	}
 </div>
