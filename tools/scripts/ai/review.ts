@@ -56,7 +56,7 @@ const source = /\.(?:[cm]?[jt]sx?|html|s?css|mdx?|php|rs|sql|ya?ml|json)$/i;
 const safeName = /^[\p{L}\p{M}\d _.@/()+-]+$/u;
 
 function allowed(path: string): boolean {
-	return safeName.test(path) && !sensitivePath(path) && !sensitiveText(path) && !path.includes('..');
+	return safeName.test(path) && !sensitivePath(path) && !path.split('/').some(sensitiveText) && !path.includes('..');
 }
 
 function block(value: string): string {
@@ -200,6 +200,13 @@ async function runChecks(files: string[], projects: string[], options: Set<strin
 	progress(done + ' Prüfungen abgeschlossen, davon ' + failed + ' fehlgeschlagen oder nicht verfügbar.');
 }
 
+function sensitiveDiff(value: string, path: string): boolean {
+	// Only the header repeats the validated path. Scan every hunk verbatim.
+	const firstHunk = value.search(/^@@ /m);
+	const end = firstHunk < 0 ? value.length : firstHunk;
+	return sensitiveText(value.slice(0, end).replaceAll(path, ' ') + value.slice(end));
+}
+
 function content(path: string, diff: string[] | undefined): string {
 	if (!source.test(path) || /(?:lock\.json|\.min\.|\.generated\.)/i.test(path)) return '[metadata only]';
 	try {
@@ -215,7 +222,7 @@ function content(path: string, diff: string[] | undefined): string {
 			value = readFileSync(path, 'utf8');
 		}
 		if (Buffer.byteLength(value) > maxFile || /[\0\uFFFD]/.test(value)) return '[large or binary content omitted]';
-		if (sensitiveText(value)) return '[potentially sensitive content omitted]';
+		if (diff ? sensitiveDiff(value, path) : sensitiveText(value)) return '[potentially sensitive content omitted]';
 		return value ? block(value) : '[empty]';
 	} catch {
 		return '[unreadable or over limit]';
