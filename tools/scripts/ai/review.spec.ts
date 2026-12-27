@@ -66,6 +66,31 @@ describe('local review report', () => {
 		expect(report).toContain('-old');
 	});
 
+	it('shows staged and unstaged diffs under long paths', async () => {
+		const dir = 'libs/shared/ui-theme/src/lib/components/forms/input';
+		const path = dir + '/input.component.scss';
+		mkdirSync(join(cwd, dir), { recursive: true });
+		put(path, 'input { color: red; }\n');
+		git('add', path);
+		put(path, 'input { color: blue; }\n');
+		const report = await run();
+		expect(report).toContain('Staged  ' + path);
+		expect(report).toContain('+input { color: red; }');
+		expect(report).toContain('+input { color: blue; }');
+	});
+
+	it('filters long individual segments and opaque values in header-like hunk lines', async () => {
+		const segment = 'x'.repeat(48);
+		const opaque = 'abcd/'.repeat(10);
+		put(segment + '.ts', 'hidden file');
+		put('sample.ts', '++ b/' + opaque + '\n');
+		git('add', '.');
+		const report = await run();
+		expect(report).not.toContain(segment);
+		expect(report).not.toContain(opaque);
+		expect(report).toContain('[potentially sensitive content omitted]');
+	});
+
 	it('requires explicit consent for new text and excludes sensitive data', async () => {
 		put('new file.ts', 'visible sample');
 		put('.env.local', 'excluded value');
