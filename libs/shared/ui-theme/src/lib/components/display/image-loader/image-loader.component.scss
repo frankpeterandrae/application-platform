@@ -3,29 +3,32 @@
  * All rights reserved.
  */
 
-.image-container {
-	position: relative;
-	width: 100%;
-	min-height: 6rem;
-	height: auto;
-	overflow: hidden;
+img,
+.image-status {
+	grid-area: 1 / 1;
 }
 
 img {
-	width: 100%;
-	height: auto;
-	display: block;
-	transition: opacity 0.3s ease-in-out;
 	opacity: 0;
+	transition: opacity 0.3s ease-in-out;
 }
 
 img.loaded {
 	opacity: 1;
 }
 
-.fpa-spinner {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+.image-placeholder {
+	min-height: 6rem;
+	color: var(--fpa-text);
+	overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	img {
+		transition: none;
+	}
+
+	.fpa-spinner {
+		animation: none;
+	}
 }

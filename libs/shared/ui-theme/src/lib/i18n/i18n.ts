@@ -12,6 +12,12 @@ export const i18nTextModules = {
 				Version: 'shared-ui-theme.Footer.lbl.Version'
 			}
 		},
+		ImageLoader: {
+			lbl: {
+				LoadError: 'shared-ui-theme.ImageLoader.lbl.LoadError',
+				Loading: 'shared-ui-theme.ImageLoader.lbl.Loading'
+			}
+		},
 		LanguageToggle: {
 			lbl: {
 				SwitchToEnglish: 'shared-ui-theme.LanguageToggle.lbl.SwitchToEnglish',

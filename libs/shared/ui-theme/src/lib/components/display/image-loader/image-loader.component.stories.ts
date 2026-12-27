@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { Component, input } from '@angular/core';
+import { Component, input, linkedSignal } from '@angular/core';
 import { translateSignal } from '@jsverse/transloco';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, waitFor } from 'storybook/test';
@@ -24,7 +24,7 @@ const missingImage = 'assets/storybook/images/missing.jpg';
 	selector: 'theme-image-loader-story-host',
 	imports: [ImageLoaderComponent],
 	template: `
-		<div [style.max-width]="maxWidth()" style="width: 100%;">
+		<div [style.max-width]="maxWidth()" class="fpa-width-100">
 			@if (outsideViewport()) {
 				<div style="min-height: 150vh;">
 					<p class="fpa-paragraph">
@@ -33,7 +33,13 @@ const missingImage = 'assets/storybook/images/missing.jpg';
 				</div>
 			}
 
-			<theme-image-loader [src]="src()" [alt]="text(alt())" />
+			@if (replacementSrc(); as replacement) {
+				<button type="button" class="fpa-mb-1" (click)="currentSrc.set(currentSrc() === replacement ? src() : replacement)">
+					{{ replaceLabel() }}
+				</button>
+			}
+
+			<theme-image-loader [src]="currentSrc()" [alt]="text(alt())" />
 		</div>
 	`
 })
@@ -45,6 +51,14 @@ class ImageLoaderStoryHostComponent {
 	public readonly maxWidth = input('48rem');
 
 	public readonly outsideViewport = input(false);
+
+	public readonly replacementSrc = input('');
+
+	/** @ignore */
+	protected readonly currentSrc = linkedSignal(() => this.src());
+
+	/** @ignore */
+	protected readonly replaceLabel = translateSignal('storybook.imageLoader.replaceSource');
 
 	/** @ignore */
 	protected readonly text = storyText('imageLoader');
@@ -78,36 +92,29 @@ Angular component.
 
 ## Lazy loading
 
-The component uses IntersectionObserver to load
-the image when it approaches the viewport.
+The component uses IntersectionObserver with a
+50px root margin.
 
-A placeholder is displayed before the image is
-loaded and when loading fails.
+The image element is created only when a non-empty
+source enters the loading range. Both src and srcset
+are deferred until then.
 
-## Responsive image sources
+## Loading states
 
-Responsive image URLs are derived automatically
-from the original image path.
-
-For the following source:
-
-\`\`\`text
-/assets/images/example.jpg
-\`\`\`
-
-Provide the corresponding image files:
-
-| File | Width |
+| State | Behavior |
 | --- | --- |
-| example.jpg | Original |
-| example-480w.jpg | 480px |
-| example-768w.jpg | 768px |
-| example-1200w.jpg | 1200px |
+| Idle | Neutral placeholder without an image request |
+| Loading | Spinner and localized loading message for informative images |
+| Loaded | Responsive image |
+| Error | Error placeholder with localized feedback for informative images |
 
-The browser selects an appropriate image source
-based on the configured sizes and device pixel ratio.
+An empty source returns the component to its idle state.
 
-The component does not generate or resize image files.
+After a loading error, leaving and re-entering the
+viewport does not retry the failed image.
+
+Changing the source starts a new loading lifecycle
+once the component is within the loading range.
 
 ## Configured image sizes
 
@@ -131,22 +138,26 @@ The component does not generate or resize image files.
 - Use the component for images that benefit from lazy loading.
 - Use application-local image assets with predictable file names.
 
-## Current limitations
+## Source URLs
+
+Relative source paths are resolved against the
+document base URL.
+
+Absolute HTTP and HTTPS URLs preserve their origin,
+query parameters and URL fragments when responsive
+variants are generated.
+
+Sources without a file extension and data URLs use
+only the original source.
 
 Responsive image widths and sizes are currently fixed.
 
-Responsive variant URLs are derived from the source
-pathname and do not preserve an external origin,
-query parameters or URL fragments.
-
-The component does not currently observe source changes
-to restart the image loading lifecycle.
-
 ## Storybook controls
 
-The maxWidth and outsideViewport controls belong
-to the demonstration host and are not inputs of
-ImageLoaderComponent.
+Only src and alt are ImageLoaderComponent inputs.
+
+The maxWidth, outsideViewport and replacementSrc
+properties belong to the demonstration host.
 			`
 			},
 			source: {
@@ -198,6 +209,11 @@ ImageLoaderComponent.
 			table: {
 				category: 'Storybook Host'
 			}
+		},
+		replacementSrc: {
+			table: {
+				disable: true
+			}
 		}
 	}
 };
@@ -227,7 +243,8 @@ export const Playground: Story = {
 
 export const ResponsiveImage: Story = {
 	args: {
-		alt: 'Responsive demonstration image'
+		alt: 'Responsive demonstration image',
+		src: `${exampleImage}?variant=responsive`
 	},
 	parameters: {
 		docs: {
@@ -251,7 +268,10 @@ export const ResponsiveImage: Story = {
 				await expect(image.complete).toBe(true);
 				await expect(image.naturalWidth).toBeGreaterThan(0);
 
-				await expect(image.currentSrc).toMatch(/example-(480|768|1200)w\.jpg$/);
+				const selected = new URL(image.currentSrc);
+
+				await expect(selected.pathname).toMatch(/\/example-(480|768|1200)w\.jpg$/);
+				await expect(selected.searchParams.get('variant')).toBe('responsive');
 			});
 		});
 	}
@@ -271,6 +291,32 @@ export const LazyLoading: Story = {
 					'IntersectionObserver.'
 			}
 		}
+	},
+	play: async ({ canvas, canvasElement, globals, step }) => {
+		const local = expectedText(globals);
+		const loader = canvasElement.querySelector('theme-image-loader');
+
+		if (!loader) {
+			throw new Error('Image loader not found.');
+		}
+
+		await step('Verify that no source is attached outside the loading range', async () => {
+			await expect(loader.getBoundingClientRect().top).toBeGreaterThan(window.innerHeight + 50);
+			await expect(loader.querySelector('img')).toBeNull();
+		});
+
+		await step('Scroll into view and wait for the real image', async () => {
+			loader.scrollIntoView({
+				block: 'center',
+				behavior: 'instant'
+			});
+
+			const image = await canvas.findByRole<HTMLImageElement>('img', {
+				name: local('Lazily loaded demonstration image', 'Verzögert geladenes Beispielbild')
+			});
+
+			await expect(image.naturalWidth).toBeGreaterThan(0);
+		});
 	}
 };
 
@@ -285,6 +331,21 @@ export const MissingImage: Story = {
 				story: 'Demonstrates placeholder handling when the ' + 'requested image cannot be loaded.'
 			}
 		}
+	},
+	play: async ({ canvas, canvasElement, globals }) => {
+		const local = expectedText(globals);
+		const status = canvas.getByRole('status');
+
+		await waitFor(async () => {
+			await expect(status).toHaveTextContent(local('The image could not be loaded.', 'Das Bild konnte nicht geladen werden.'));
+		});
+
+		await expect(status).toHaveTextContent(local('Unavailable demonstration image', 'Nicht verfügbares Beispielbild'));
+
+		await expect(status).toBeVisible();
+		await expect(status.scrollHeight).toBeLessThanOrEqual(status.clientHeight);
+		await expect(canvasElement.querySelector('theme-image-loader > img')).toBeNull();
+		await expect(canvasElement.querySelector('.fpa-spinner')).toBeNull();
 	}
 };
 
@@ -299,6 +360,51 @@ export const EmptySource: Story = {
 				story: 'Demonstrates the behavior when no image ' + 'source is provided.'
 			}
 		}
+	},
+	play: async ({ canvas, canvasElement }) => {
+		const status = canvas.getByRole('status');
+
+		await expect(status.textContent.trim()).toBe('');
+		await expect(status.getBoundingClientRect().height).toBeGreaterThan(0);
+		await expect(canvasElement.querySelector('img, .fpa-spinner')).toBeNull();
+	}
+};
+
+export const SourceChange: Story = {
+	args: {
+		src: missingImage,
+		replacementSrc: exampleImage
+	},
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'Demonstrates recovery after an image loading error. ' +
+					'Use the button to switch between an unavailable ' +
+					'and a valid image source.'
+			}
+		}
+	},
+	play: async ({ canvas, canvasElement, globals, userEvent }) => {
+		const local = expectedText(globals);
+		const status = canvas.getByRole('status');
+
+		await canvas.findByText(local('The image could not be loaded.', 'Das Bild konnte nicht geladen werden.'));
+
+		await userEvent.click(
+			canvas.getByRole('button', {
+				name: local('Change source', 'Quelle wechseln')
+			})
+		);
+
+		const image = await canvas.findByRole<HTMLImageElement>('img', {
+			name: local('Example demonstration image', 'Beispielbild zur Demonstration')
+		});
+
+		await expect(image.naturalWidth).toBeGreaterThan(0);
+		await expect(canvas.getByRole('status')).toBe(status);
+		await expect(status.textContent.trim()).toBe('');
+		await expect(canvasElement.querySelector('.fpa-spinner')).toBeNull();
 	}
 };
 
@@ -322,6 +428,18 @@ export const DecorativeImage: Story = {
 />`
 			}
 		}
+	},
+	play: async ({ canvas, canvasElement }) => {
+		await waitFor(async () => {
+			const image = canvasElement.querySelector('img');
+
+			await expect(image?.naturalWidth).toBeGreaterThan(0);
+			await expect(image).not.toHaveAttribute('aria-hidden');
+			await expect(image).toHaveAttribute('alt', '');
+		});
+
+		await expect(canvas.queryByRole('img')).toBeNull();
+		await expect(canvas.queryByRole('status')).toBeNull();
 	}
 };
 
@@ -335,5 +453,13 @@ export const NarrowLayout: Story = {
 				story: 'Demonstrates image scaling inside a narrow ' + 'container while preserving the aspect ratio.'
 			}
 		}
+	},
+	play: async ({ canvas }) => {
+		const image = await canvas.findByRole<HTMLImageElement>('img');
+		const loader = image.closest('theme-image-loader');
+
+		await expect(image.clientWidth).toBeGreaterThan(0);
+		await expect(image.clientWidth).toBe(loader?.clientWidth);
+		await expect(loader?.scrollWidth).toBe(loader?.clientWidth);
 	}
 };
