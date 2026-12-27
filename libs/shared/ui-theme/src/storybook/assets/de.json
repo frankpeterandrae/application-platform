@@ -169,7 +169,8 @@
 		"lazyAlt": "Verzögert geladenes Beispielbild",
 		"missingAlt": "Nicht verfügbares Beispielbild",
 		"scrollInstruction": "Nach unten scrollen, um das Bild zu laden.",
-		"emptyAlt": "Bild ohne Bildquelle"
+		"emptyAlt": "Bild ohne Bildquelle",
+		"replaceSource": "Quelle wechseln"
 	},
 	"paintSwatch": {
 		"solidColor": "Einzelfarbe",

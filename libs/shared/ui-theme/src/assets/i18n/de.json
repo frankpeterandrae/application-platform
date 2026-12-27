@@ -12,6 +12,12 @@
 				"Version": "Version: {{version}}"
 			}
 		},
+		"ImageLoader": {
+			"lbl": {
+				"LoadError": "Das Bild konnte nicht geladen werden.",
+				"Loading": "Bild wird geladen…"
+			}
+		},
 		"LanguageToggle": {
 			"lbl": {
 				"SwitchToEnglish": "Zu Englisch wechseln",

@@ -1,20 +1,41 @@
 <!--
-  ~ Copyright (c) 2024-2026. Frank-Peter Andrä
+  ~ Copyright (c) 2026. Frank-Peter Andrä
   ~ All rights reserved.
   -->
 
-<div class="image-container">
-	<img
-		[src]="imageSrc()"
-		[attr.srcset]="imageSrcSet()"
-		[attr.sizes]="imageSizes"
-		(load)="onLoad()"
-		(error)="onError()"
-		[alt]="alt()"
-		[class.loaded]="isLoaded()"
-	/>
+<div class="image-status fpa-min-width-0" [attr.role]="isDecorative() ? null : 'status'" aria-atomic="true">
+	@if (state() !== ImageState.Loaded) {
+		<div
+			class="image-placeholder fpa-flex fpa-flex-column fpa-flex-justify-center fpa-flex-align-items-center fpa-gap-05 fpa-p-1 fpa-text-center fpa-bg-default fpa-height-100 fpa-min-width-0"
+		>
+			@if (state() === ImageState.Loading) {
+				<div class="fpa-spinner fpa-m-0" aria-hidden="true"></div>
 
-	@if (!isLoaded()) {
-		<div class="fpa-spinner"></div>
+				@if (!isDecorative()) {
+					<span>{{ loadingLabel() }}</span>
+				}
+			} @else if (state() === ImageState.Error) {
+				<fast-svg [name]="errorIcon" size="32" aria-hidden="true" />
+
+				@if (!isDecorative()) {
+					<span>{{ errorLabel() }}</span>
+					<span>{{ alt() }}</span>
+				}
+			}
+		</div>
 	}
 </div>
+
+@for (source of activeSources(); track source) {
+	<img
+		class="fpa-block fpa-width-100 fpa-height-auto fpa-min-width-0"
+		[attr.sizes]="imageSizes"
+		[attr.srcset]="imageSrcSet()"
+		[src]="source"
+		[alt]="isDecorative() ? '' : alt()"
+		[attr.aria-hidden]="state() === ImageState.Loading ? 'true' : null"
+		[class.loaded]="state() === ImageState.Loaded"
+		(load)="onLoad()"
+		(error)="onError()"
+	/>
+}

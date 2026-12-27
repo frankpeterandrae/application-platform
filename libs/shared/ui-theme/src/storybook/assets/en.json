@@ -169,7 +169,8 @@
 		"lazyAlt": "Lazily loaded demonstration image",
 		"missingAlt": "Unavailable demonstration image",
 		"scrollInstruction": "Scroll down to load the image.",
-		"emptyAlt": "Image without a source"
+		"emptyAlt": "Image without a source",
+		"replaceSource": "Change source"
 	},
 	"paintSwatch": {
 		"solidColor": "Solid color",
