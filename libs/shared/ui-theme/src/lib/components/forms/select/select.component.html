@@ -48,6 +48,10 @@
 			<fast-svg [class.fpa-accent-text]="open()" [name]="IconDefinition.CARET_DOWN" [size]="'16'"></fast-svg>
 		</span>
 	</button>
+
+	@if (isDynamic()) {
+		<span class="fpa-form-field-underline" aria-hidden="true"></span>
+	}
 </div>
 
 <ng-template
