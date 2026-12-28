@@ -3,14 +3,12 @@
  * All rights reserved.
  */
 
-@use '../../theme/base/prefix';
-
 @mixin form-field-underline($active-selector: ':focus-within') {
 	> :is(input, textarea, button[aria-haspopup='listbox']):focus-visible {
 		box-shadow: none;
 	}
 
-	> .#{prefix.$prefix}form-field-underline {
+	> .fpa-form-field-underline {
 		position: absolute;
 		right: 0;
 		bottom: 0;
@@ -34,12 +32,12 @@
 		}
 	}
 
-	&#{$active-selector} > .#{prefix.$prefix}form-field-underline::after {
+	&#{$active-selector} > .fpa-form-field-underline::after {
 		transform: scaleX(1);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		> .#{prefix.$prefix}form-field-underline::after {
+		> .fpa-form-field-underline::after {
 			transition: none;
 		}
 	}

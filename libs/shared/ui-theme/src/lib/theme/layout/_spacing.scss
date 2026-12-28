@@ -3,13 +3,12 @@
  * All rights reserved.
  */
 @use 'sass:meta';
-@use '../base/prefix';
 @use '../base/variables';
 
 @mixin margin($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}m#{$breakpoint-prefix}-#{$name},
-		%#{prefix.$prefix}m#{$breakpoint-prefix}-#{$name} {
+		.fpa-m#{$breakpoint-prefix}-#{$name},
+		%fpa-m#{$breakpoint-prefix}-#{$name} {
 			margin: $margin;
 		}
 	}
@@ -17,7 +16,7 @@
 
 @mixin margin-top($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}mt#{$breakpoint-prefix}-#{$name} {
+		.fpa-mt#{$breakpoint-prefix}-#{$name} {
 			margin-top: $margin;
 		}
 	}
@@ -25,8 +24,8 @@
 
 @mixin margin-bottom($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}mb#{$breakpoint-prefix}-#{$name},
-		%#{prefix.$prefix}mb#{$breakpoint-prefix}-#{$name} {
+		.fpa-mb#{$breakpoint-prefix}-#{$name},
+		%fpa-mb#{$breakpoint-prefix}-#{$name} {
 			margin-bottom: $margin;
 		}
 	}
@@ -34,7 +33,7 @@
 
 @mixin margin-left($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}ml#{$breakpoint-prefix}-#{$name} {
+		.fpa-ml#{$breakpoint-prefix}-#{$name} {
 			margin-left: $margin;
 		}
 	}
@@ -42,7 +41,7 @@
 
 @mixin margin-right($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}mr#{$breakpoint-prefix}-#{$name} {
+		.fpa-mr#{$breakpoint-prefix}-#{$name} {
 			margin-right: $margin;
 		}
 	}
@@ -50,7 +49,7 @@
 
 @mixin margin-block($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}mbl#{$breakpoint-prefix}-#{$name} {
+		.fpa-mbl#{$breakpoint-prefix}-#{$name} {
 			margin-block: $margin;
 		}
 	}
@@ -58,7 +57,7 @@
 
 @mixin margin-x($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}mx#{$breakpoint-prefix}-#{$name} {
+		.fpa-mx#{$breakpoint-prefix}-#{$name} {
 			margin-right: $margin;
 			margin-left: $margin;
 		}
@@ -67,7 +66,7 @@
 
 @mixin margin-y($breakpoint-prefix, $map) {
 	@each $name, $margin in $map {
-		.#{prefix.$prefix}my#{$breakpoint-prefix}-#{$name} {
+		.fpa-my#{$breakpoint-prefix}-#{$name} {
 			margin-top: $margin;
 			margin-bottom: $margin;
 		}
@@ -76,7 +75,7 @@
 
 @mixin padding($breakpoint-prefix, $map) {
 	@each $name, $padding in $map {
-		.#{prefix.$prefix}p#{$breakpoint-prefix}-#{$name} {
+		.fpa-p#{$breakpoint-prefix}-#{$name} {
 			padding: $padding;
 		}
 	}
@@ -84,7 +83,7 @@
 
 @mixin padding-top($breakpoint-prefix, $map) {
 	@each $name, $padding in $map {
-		.#{prefix.$prefix}pt#{$breakpoint-prefix}-#{$name} {
+		.fpa-pt#{$breakpoint-prefix}-#{$name} {
 			padding-top: $padding;
 		}
 	}
@@ -92,7 +91,7 @@
 
 @mixin padding-bottom($breakpoint-prefix, $map) {
 	@each $name, $padding in $map {
-		.#{prefix.$prefix}pb#{$breakpoint-prefix}-#{$name} {
+		.fpa-pb#{$breakpoint-prefix}-#{$name} {
 			padding-bottom: $padding;
 		}
 	}
@@ -100,7 +99,7 @@
 
 @mixin padding-left($breakpoint-prefix, $map) {
 	@each $name, $padding in $map {
-		.#{prefix.$prefix}pl#{$breakpoint-prefix}-#{$name} {
+		.fpa-pl#{$breakpoint-prefix}-#{$name} {
 			padding-left: $padding;
 		}
 	}
@@ -108,7 +107,7 @@
 
 @mixin padding-right($breakpoint-prefix, $map) {
 	@each $name, $padding in $map {
-		.#{prefix.$prefix}pr#{$breakpoint-prefix}-#{$name} {
+		.fpa-pr#{$breakpoint-prefix}-#{$name} {
 			padding-right: $padding;
 		}
 	}
@@ -116,7 +115,7 @@
 
 @mixin padding-x($breakpoint-prefix, $map) {
 	@each $name, $padding in $map {
-		.#{prefix.$prefix}px#{$breakpoint-prefix}-#{$name} {
+		.fpa-px#{$breakpoint-prefix}-#{$name} {
 			padding-right: $padding;
 			padding-left: $padding;
 		}
@@ -125,7 +124,7 @@
 
 @mixin padding-y($breakpoint-prefix, $map) {
 	@each $name, $padding in $map {
-		.#{prefix.$prefix}py#{$breakpoint-prefix}-#{$name} {
+		.fpa-py#{$breakpoint-prefix}-#{$name} {
 			padding-top: $padding;
 			padding-bottom: $padding;
 		}
@@ -134,7 +133,7 @@
 
 @mixin gap($breakpoint-prefix, $map) {
 	@each $name, $gap in $map {
-		.#{prefix.$prefix}gap#{$breakpoint-prefix}-#{$name} {
+		.fpa-gap#{$breakpoint-prefix}-#{$name} {
 			gap: $gap;
 		}
 	}

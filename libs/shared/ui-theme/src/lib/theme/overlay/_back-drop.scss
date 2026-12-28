@@ -1,11 +1,9 @@
 /*!
- * Copyright (c) 2024. Frank-Peter Andrä
+ * Copyright (c) 2024-2026. Frank-Peter Andrä
  * All rights reserved.
  */
 
-@use '../base/prefix';
-
-.#{prefix.$prefix}back-drop {
+.fpa-back-drop {
 	inset: 0;
 	background-color: color-mix(in srgb, var(--fpa-dark-surface) 50%, transparent);
 	z-index: -1;

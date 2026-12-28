@@ -3,25 +3,23 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
-
-.#{prefix.$prefix}floating-label {
+.fpa-floating-label {
 	position: absolute;
 	top: 0.6125rem;
 	left: 0;
 	transition: all 0.2s ease;
 
-	&.#{prefix.$prefix}is-filled {
+	&.fpa-is-filled {
 		top: -1rem;
 		font-size: 0.6875rem;
 	}
 
-	&.#{prefix.$prefix}is-focused {
+	&.fpa-is-focused {
 		color: var(--fpa-accent-text);
 	}
 }
 
-.#{prefix.$prefix}floating-label-float-above {
+.fpa-floating-label-float-above {
 	cursor: auto;
 	transform: translateY(-106%) scale(0.75);
 }

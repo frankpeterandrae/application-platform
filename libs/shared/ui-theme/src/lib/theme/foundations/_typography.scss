@@ -3,14 +3,12 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
-
 .h1,
 h1 {
 	font-size: 3rem;
 	line-height: 1.25;
 
-	@extend %#{prefix.$prefix}font-weight-bold;
+	@extend %fpa-font-weight-bold;
 	@extend %letter-spacing-005;
 }
 
@@ -19,7 +17,7 @@ h2 {
 	font-size: 2.25rem;
 	line-height: 1.3;
 
-	@extend %#{prefix.$prefix}font-weight-bold;
+	@extend %fpa-font-weight-bold;
 	@extend %letter-spacing-005;
 }
 
@@ -28,7 +26,7 @@ h3 {
 	font-size: 1.875rem;
 	line-height: 1.375;
 
-	@extend %#{prefix.$prefix}font-weight-bold;
+	@extend %fpa-font-weight-bold;
 	@extend %letter-spacing-005;
 }
 
@@ -37,7 +35,7 @@ h4 {
 	font-size: 1.5rem;
 	line-height: 1.375;
 
-	@extend %#{prefix.$prefix}font-weight-bold;
+	@extend %fpa-font-weight-bold;
 	@extend %letter-spacing-005;
 }
 
@@ -46,7 +44,7 @@ h5 {
 	font-size: 1.25rem;
 	line-height: 1.375;
 
-	@extend %#{prefix.$prefix}font-weight-bold;
+	@extend %fpa-font-weight-bold;
 }
 
 .h6,
@@ -54,86 +52,86 @@ h6 {
 	font-size: 1rem;
 	line-height: 1.625;
 
-	@extend %#{prefix.$prefix}font-weight-bold;
+	@extend %fpa-font-weight-bold;
 }
 
-.#{prefix.$prefix}lead {
+.fpa-lead {
 	font-size: 1.25rem;
 	line-height: 1.625;
 
-	@extend %#{prefix.$prefix}font-weight-normal;
+	@extend %fpa-font-weight-normal;
 }
 
-.#{prefix.$prefix}paragraph,
+.fpa-paragraph,
 p {
 	font-size: 1rem;
 	line-height: 1.625;
 
-	@extend %#{prefix.$prefix}font-weight-normal;
+	@extend %fpa-font-weight-normal;
 }
 
-.#{prefix.$prefix}small {
+.fpa-small {
 	font-size: 0.875rem;
 	line-height: 1.5;
 
-	@extend %#{prefix.$prefix}font-weight-normal;
+	@extend %fpa-font-weight-normal;
 }
 
-.#{prefix.$prefix}tiny,
-%#{prefix.$prefix}tiny {
+.fpa-tiny,
+%fpa-tiny {
 	font-size: 0.75rem;
 	line-height: 1.25;
 
-	@extend %#{prefix.$prefix}font-weight-normal;
+	@extend %fpa-font-weight-normal;
 }
 
-.#{prefix.$prefix}font-weight-thin,
-%#{prefix.$prefix}font-weight-thin {
+.fpa-font-weight-thin,
+%fpa-font-weight-thin {
 	font-weight: 100;
 }
 
-.#{prefix.$prefix}font-weight-extra-light,
-%#{prefix.$prefix}font-weight-extra-light {
+.fpa-font-weight-extra-light,
+%fpa-font-weight-extra-light {
 	font-weight: 200;
 }
 
-.#{prefix.$prefix}font-weight-light,
-%#{prefix.$prefix}font-weight-light {
+.fpa-font-weight-light,
+%fpa-font-weight-light {
 	font-weight: 300;
 }
 
-.#{prefix.$prefix}font-weight-normal,
-%#{prefix.$prefix}font-weight-normal {
+.fpa-font-weight-normal,
+%fpa-font-weight-normal {
 	font-weight: 400;
 }
 
-.#{prefix.$prefix}font-weight-medium,
-%#{prefix.$prefix}font-weight-medium {
+.fpa-font-weight-medium,
+%fpa-font-weight-medium {
 	font-weight: 500;
 }
 
-.#{prefix.$prefix}font-weight-semi-bold,
-%#{prefix.$prefix}font-weight-semi-bold {
+.fpa-font-weight-semi-bold,
+%fpa-font-weight-semi-bold {
 	font-weight: 600;
 }
 
-.#{prefix.$prefix}font-weight-bold,
-%#{prefix.$prefix}font-weight-bold {
+.fpa-font-weight-bold,
+%fpa-font-weight-bold {
 	font-weight: 700;
 }
 
-.#{prefix.$prefix}font-weight-extra-bold,
-%#{prefix.$prefix}font-weight-extra-bold {
+.fpa-font-weight-extra-bold,
+%fpa-font-weight-extra-bold {
 	font-weight: 800;
 }
 
-.#{prefix.$prefix}font-weight-black,
-%#{prefix.$prefix}font-weight-black {
+.fpa-font-weight-black,
+%fpa-font-weight-black {
 	font-weight: 900;
 }
 
-.#{prefix.$prefix}font-weight-extra-black,
-%#{prefix.$prefix}font-weight-extra-black {
+.fpa-font-weight-extra-black,
+%fpa-font-weight-extra-black {
 	font-weight: 950;
 }
 
@@ -141,38 +139,38 @@ p {
 	letter-spacing: -0.05rem;
 }
 
-.#{prefix.$prefix}text-uppercase {
+.fpa-text-uppercase {
 	text-transform: uppercase;
 }
 
-.#{prefix.$prefix}text-lowercase {
+.fpa-text-lowercase {
 	text-transform: lowercase;
 }
 
-.#{prefix.$prefix}text-capitalize {
+.fpa-text-capitalize {
 	text-transform: capitalize;
 }
 
-.#{prefix.$prefix}italic {
+.fpa-italic {
 	font-style: italic;
 }
 
-.#{prefix.$prefix}text-start {
+.fpa-text-start {
 	text-align: start;
 }
 
-.#{prefix.$prefix}text-center {
+.fpa-text-center {
 	text-align: center;
 }
 
-.#{prefix.$prefix}text-end {
+.fpa-text-end {
 	text-align: end;
 }
 
-.#{prefix.$prefix}text-left {
+.fpa-text-left {
 	text-align: left;
 }
 
-.#{prefix.$prefix}text-right {
+.fpa-text-right {
 	text-align: right;
 }

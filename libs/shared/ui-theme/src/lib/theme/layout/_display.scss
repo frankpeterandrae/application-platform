@@ -2,25 +2,24 @@
  * Copyright (c) 2024-2026. Frank-Peter Andrä
  * All rights reserved.
  */
-@use '../base/prefix';
 
-.#{prefix.$prefix}block {
+.fpa-block {
 	display: block;
 }
 
-.#{prefix.$prefix}pos-rel {
+.fpa-pos-rel {
 	position: relative;
 }
 
-.#{prefix.$prefix}pos-abs {
+.fpa-pos-abs {
 	position: absolute;
 }
 
-.#{prefix.$prefix}pos-fix {
+.fpa-pos-fix {
 	position: fixed;
 }
 
-.#{prefix.$prefix}with-max {
+.fpa-with-max {
 	width: 100%;
 }
 
@@ -30,7 +29,7 @@
 	box-sizing: border-box;
 }
 
-.#{prefix.$prefix}visibility-hidden {
+.fpa-visibility-hidden {
 	visibility: hidden;
 	pointer-events: none;
 }

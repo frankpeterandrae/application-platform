@@ -3,7 +3,6 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
 @use '../base/variables';
 
 html,
@@ -22,97 +21,97 @@ body {
 	}
 
 	@media (min-width: #{$min-width}) {
-		.#{prefix.$prefix}width#{$breakpoint-prefix}-100 {
+		.fpa-width#{$breakpoint-prefix}-100 {
 			width: 100%;
 		}
 
-		.#{prefix.$prefix}width#{$breakpoint-prefix}-50 {
+		.fpa-width#{$breakpoint-prefix}-50 {
 			width: 50%;
 		}
 
-		.#{prefix.$prefix}width#{$breakpoint-prefix}-auto {
+		.fpa-width#{$breakpoint-prefix}-auto {
 			width: auto;
 		}
 
-		.#{prefix.$prefix}width#{$breakpoint-prefix}-0 {
+		.fpa-width#{$breakpoint-prefix}-0 {
 			width: 0;
 		}
 
-		.#{prefix.$prefix}max-width#{$breakpoint-prefix}-100 {
+		.fpa-max-width#{$breakpoint-prefix}-100 {
 			max-width: 100%;
 		}
 
-		.#{prefix.$prefix}max-width#{$breakpoint-prefix}-50 {
+		.fpa-max-width#{$breakpoint-prefix}-50 {
 			max-width: 50%;
 		}
 
-		.#{prefix.$prefix}min-width#{$breakpoint-prefix}-100 {
+		.fpa-min-width#{$breakpoint-prefix}-100 {
 			min-width: 100%;
 		}
 
-		.#{prefix.$prefix}min-width#{$breakpoint-prefix}-50 {
+		.fpa-min-width#{$breakpoint-prefix}-50 {
 			min-width: 50%;
 		}
 
-		.#{prefix.$prefix}min-width#{$breakpoint-prefix}-0 {
+		.fpa-min-width#{$breakpoint-prefix}-0 {
 			min-width: 0;
 		}
 
-		.#{prefix.$prefix}height#{$breakpoint-prefix}-100,
-		%#{prefix.$prefix}height#{$breakpoint-prefix}-100 {
+		.fpa-height#{$breakpoint-prefix}-100,
+		%fpa-height#{$breakpoint-prefix}-100 {
 			height: 100%;
 		}
 
-		.#{prefix.$prefix}height#{$breakpoint-prefix}-auto {
+		.fpa-height#{$breakpoint-prefix}-auto {
 			height: auto;
 		}
 
-		.#{prefix.$prefix}height#{$breakpoint-prefix}-0 {
+		.fpa-height#{$breakpoint-prefix}-0 {
 			height: 0;
 		}
 
-		.#{prefix.$prefix}max-height#{$breakpoint-prefix}-100 {
+		.fpa-max-height#{$breakpoint-prefix}-100 {
 			max-height: 100%;
 		}
 
-		.#{prefix.$prefix}min-height#{$breakpoint-prefix}-100 {
+		.fpa-min-height#{$breakpoint-prefix}-100 {
 			min-height: 100%;
 		}
 
-		.#{prefix.$prefix}overflow#{$breakpoint-prefix}-hidden {
+		.fpa-overflow#{$breakpoint-prefix}-hidden {
 			overflow: hidden;
 		}
 
-		.#{prefix.$prefix}overflow#{$breakpoint-prefix}-auto {
+		.fpa-overflow#{$breakpoint-prefix}-auto {
 			overflow: auto;
 		}
 
-		.#{prefix.$prefix}overflow#{$breakpoint-prefix}-x-hidden {
+		.fpa-overflow#{$breakpoint-prefix}-x-hidden {
 			overflow-x: hidden;
 		}
 
-		.#{prefix.$prefix}overflow#{$breakpoint-prefix}-x-auto {
+		.fpa-overflow#{$breakpoint-prefix}-x-auto {
 			overflow-x: auto;
 		}
 
-		.#{prefix.$prefix}overflow#{$breakpoint-prefix}-y-hidden {
+		.fpa-overflow#{$breakpoint-prefix}-y-hidden {
 			overflow-y: hidden;
 		}
 
-		.#{prefix.$prefix}overflow#{$breakpoint-prefix}-y-auto {
+		.fpa-overflow#{$breakpoint-prefix}-y-auto {
 			overflow-y: auto;
 		}
 
 		@for $size from 0 through 5 {
-			.#{prefix.$prefix}height-100#{$breakpoint-prefix}-p-#{$size},
-			%#{prefix.$prefix}height-100#{$breakpoint-prefix}-p-#{$size} {
+			.fpa-height-100#{$breakpoint-prefix}-p-#{$size},
+			%fpa-height-100#{$breakpoint-prefix}-p-#{$size} {
 				height: calc(100% - (2 * #{$size}rem));
 			}
 		}
 	}
 }
 
-.#{prefix.$prefix}border-box {
+.fpa-border-box {
 	box-sizing: border-box;
 }
 

@@ -2,11 +2,10 @@
  * Copyright (c) 2024-2026. Frank-Peter Andrä
  * All rights reserved.
  */
-@use '../base/prefix';
 @use '../base/variables';
 @use '../foundations/typography';
 
-.#{prefix.$prefix}tooltip {
+.fpa-tooltip {
 	position: absolute;
 	background-color: var(--fpa-raised);
 	color: var(--fpa-text);
@@ -17,5 +16,5 @@
 	z-index: 1000;
 	pointer-events: none; /* Ensure the tooltip does not interfere with pointer events */
 
-	@extend %#{prefix.$prefix}tiny;
+	@extend %fpa-tiny;
 }
