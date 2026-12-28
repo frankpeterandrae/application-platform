@@ -3,11 +3,10 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
 @use '../base/variables';
 
-.#{prefix.$prefix}flex,
-%#{prefix.$prefix}flex {
+.fpa-flex,
+%fpa-flex {
 	display: flex;
 	min-height: 0;
 }
@@ -22,209 +21,209 @@
 	}
 
 	@media (min-width: #{$min-width}) {
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-column,
-		%#{prefix.$prefix}flex#{$breakpoint-prefix}-column {
+		.fpa-flex#{$breakpoint-prefix}-column,
+		%fpa-flex#{$breakpoint-prefix}-column {
 			flex-direction: column;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-column-reverse {
+		.fpa-flex#{$breakpoint-prefix}-column-reverse {
 			flex-direction: column-reverse;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-row {
+		.fpa-flex#{$breakpoint-prefix}-row {
 			flex-direction: row;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-row-reverse {
+		.fpa-flex#{$breakpoint-prefix}-row-reverse {
 			flex-direction: row-reverse;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-wrap {
+		.fpa-flex#{$breakpoint-prefix}-wrap {
 			flex-wrap: wrap;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-wrap-reverse {
+		.fpa-flex#{$breakpoint-prefix}-wrap-reverse {
 			flex-wrap: wrap-reverse;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-flex-start {
+		.fpa-flex#{$breakpoint-prefix}-justify-flex-start {
 			justify-content: flex-start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-flex-end {
+		.fpa-flex#{$breakpoint-prefix}-justify-flex-end {
 			justify-content: flex-end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-center {
+		.fpa-flex#{$breakpoint-prefix}-justify-center {
 			justify-content: center;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-space-between {
+		.fpa-flex#{$breakpoint-prefix}-justify-space-between {
 			justify-content: space-between;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-space-around {
+		.fpa-flex#{$breakpoint-prefix}-justify-space-around {
 			justify-content: space-around;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-space-evenly {
+		.fpa-flex#{$breakpoint-prefix}-justify-space-evenly {
 			justify-content: space-evenly;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-star {
+		.fpa-flex#{$breakpoint-prefix}-justify-star {
 			justify-content: start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-end {
+		.fpa-flex#{$breakpoint-prefix}-justify-end {
 			justify-content: end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-left {
+		.fpa-flex#{$breakpoint-prefix}-justify-left {
 			justify-content: left;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-justify-right {
+		.fpa-flex#{$breakpoint-prefix}-justify-right {
 			justify-content: right;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-stretch {
+		.fpa-flex#{$breakpoint-prefix}-align-items-stretch {
 			align-items: stretch;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-flex-start {
+		.fpa-flex#{$breakpoint-prefix}-align-items-flex-start {
 			align-items: flex-start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-fe {
+		.fpa-flex#{$breakpoint-prefix}-align-items-fe {
 			align-items: flex-end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-center {
+		.fpa-flex#{$breakpoint-prefix}-align-items-center {
 			align-items: center;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-items-baseline {
 			align-items: baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-flex-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-items-flex-baseline {
 			align-items: first baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-last-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-items-last-baseline {
 			align-items: last baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-star {
+		.fpa-flex#{$breakpoint-prefix}-align-items-star {
 			align-items: start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-end {
+		.fpa-flex#{$breakpoint-prefix}-align-items-end {
 			align-items: end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-self-start {
+		.fpa-flex#{$breakpoint-prefix}-align-items-self-start {
 			align-items: self-start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-items-space-evenly {
+		.fpa-flex#{$breakpoint-prefix}-align-items-space-evenly {
 			align-items: self-end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-flex-start {
+		.fpa-flex#{$breakpoint-prefix}-align-content-flex-start {
 			align-content: flex-start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-flex-end {
+		.fpa-flex#{$breakpoint-prefix}-align-content-flex-end {
 			align-content: flex-end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-center {
+		.fpa-flex#{$breakpoint-prefix}-align-content-center {
 			align-content: center;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-space-between {
+		.fpa-flex#{$breakpoint-prefix}-align-content-space-between {
 			align-content: space-between;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-space-around {
+		.fpa-flex#{$breakpoint-prefix}-align-content-space-around {
 			align-content: space-around;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-space-evenly {
+		.fpa-flex#{$breakpoint-prefix}-align-content-space-evenly {
 			align-content: space-evenly;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-stretch {
+		.fpa-flex#{$breakpoint-prefix}-align-content-stretch {
 			align-content: stretch;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-star {
+		.fpa-flex#{$breakpoint-prefix}-align-content-star {
 			align-content: start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-end {
+		.fpa-flex#{$breakpoint-prefix}-align-content-end {
 			align-content: end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-content-baseline {
 			align-content: baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-first-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-content-first-baseline {
 			align-content: first baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-content-last-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-content-last-baseline {
 			align-content: last baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-flex-start {
+		.fpa-flex#{$breakpoint-prefix}-align-self-flex-start {
 			align-self: flex-start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-flex-end {
+		.fpa-flex#{$breakpoint-prefix}-align-self-flex-end {
 			align-self: flex-end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-center {
+		.fpa-flex#{$breakpoint-prefix}-align-self-center {
 			align-self: center;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-stretch {
+		.fpa-flex#{$breakpoint-prefix}-align-self-stretch {
 			align-self: stretch;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-star {
+		.fpa-flex#{$breakpoint-prefix}-align-self-star {
 			align-self: start;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-end {
+		.fpa-flex#{$breakpoint-prefix}-align-self-end {
 			align-self: end;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-self-baseline {
 			align-self: baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-first-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-self-first-baseline {
 			align-self: first baseline;
 		}
 
-		.#{prefix.$prefix}flex#{$breakpoint-prefix}-align-self-last-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-self-last-baseline {
 			align-self: last baseline;
 		}
 
 		@for $i from 0 through 5 {
-			.#{prefix.$prefix}flex-shrink-#{ $i } {
+			.fpa-flex-shrink-#{ $i } {
 				flex-shrink: $i;
 			}
 
-			.#{prefix.$prefix}flex-#{ $i } {
+			.fpa-flex-#{ $i } {
 				flex: $i $i auto;
 			}
 
-			.#{prefix.$prefix}flex-grow-#{ $i } {
+			.fpa-flex-grow-#{ $i } {
 				flex-grow: $i;
 			}
 		}

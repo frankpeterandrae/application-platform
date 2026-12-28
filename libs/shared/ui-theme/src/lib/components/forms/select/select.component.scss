@@ -3,10 +3,9 @@
  * All rights reserved.
  */
 
-@use '../../../theme/base/prefix';
 @use '../form-field-underline' as underline;
 
-.#{prefix.$prefix}select-group {
+.fpa-select-group {
 	position: relative;
 	isolation: isolate;
 	display: flex;
@@ -21,23 +20,23 @@
 		border-bottom-left-radius: 0;
 	}
 
-	> .#{prefix.$prefix}select {
+	> .fpa-select {
 		position: relative;
 		flex: 1 1 auto;
 		width: 1%;
 		min-width: 0;
 	}
 
-	.#{prefix.$prefix}select-label {
+	.fpa-select-label {
 		position: static;
 		flex: 0 0 100%;
 		margin: 0 0 0.25rem;
 	}
 
-	&.#{prefix.$prefix}select-group-dynamic {
-		@include underline.form-field-underline(':is(:focus-within, .#{prefix.$prefix}select-group-open)');
+	&.fpa-select-group-dynamic {
+		@include underline.form-field-underline(':is(:focus-within, .fpa-select-group-open)');
 
-		.#{prefix.$prefix}select-label {
+		.fpa-select-label {
 			position: absolute;
 			z-index: 1;
 			top: 0.6125rem;
@@ -46,19 +45,19 @@
 		}
 	}
 
-	&:not(.#{prefix.$prefix}select-group-dynamic) {
-		> .#{prefix.$prefix}select {
+	&:not(.fpa-select-group-dynamic) {
+		> .fpa-select {
 			margin-left: 0;
 			border-radius: 0.375rem;
 		}
 	}
 
-	&.#{prefix.$prefix}select-group-disabled {
+	&.fpa-select-group-disabled {
 		opacity: 0.6;
 	}
 }
 
-.#{prefix.$prefix}select {
+.fpa-select {
 	display: flex;
 	align-items: flex-end;
 	justify-content: space-between;
@@ -75,7 +74,7 @@
 	color: var(--fpa-text);
 }
 
-.#{prefix.$prefix}select-value {
+.fpa-select-value {
 	display: block;
 	min-width: 0;
 	overflow: hidden;
@@ -86,7 +85,7 @@
 	padding-right: 1.5rem;
 }
 
-.#{prefix.$prefix}select-icon {
+.fpa-select-icon {
 	position: absolute;
 	right: 0;
 	display: flex;
@@ -100,7 +99,7 @@
 	}
 }
 
-.#{prefix.$prefix}select-panel {
+.fpa-select-panel {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -115,7 +114,7 @@
 	padding: 0.25rem 0;
 }
 
-.#{prefix.$prefix}select-option {
+.fpa-select-option {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -132,7 +131,7 @@
 
 	&:hover,
 	&:focus,
-	&.#{prefix.$prefix}select-option-active {
+	&.fpa-select-option-active {
 		background-color: var(--fpa-hover);
 		outline: 2px solid var(--fpa-focus);
 		outline-offset: -2px;
@@ -147,7 +146,7 @@
 	}
 }
 
-.#{prefix.$prefix}select-option-check {
+.fpa-select-option-check {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -158,13 +157,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.#{prefix.$prefix}select-group.#{prefix.$prefix}select-group-dynamic {
-		.#{prefix.$prefix}select-label {
+	.fpa-select-group.fpa-select-group-dynamic {
+		.fpa-select-label {
 			transition: none;
 		}
 	}
 
-	.#{prefix.$prefix}select-icon {
+	.fpa-select-icon {
 		transition: none;
 	}
 }

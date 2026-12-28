@@ -3,17 +3,16 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
-.#{prefix.$prefix}button-no-style {
+.fpa-button-no-style {
 	background-color: transparent;
 	border: none;
 	cursor: pointer;
 }
 
-.#{prefix.$prefix}cursor-pointer {
+.fpa-cursor-pointer {
 	cursor: pointer;
 }
 
-.#{prefix.$prefix}cursor-not-allowed {
+.fpa-cursor-not-allowed {
 	cursor: not-allowed;
 }

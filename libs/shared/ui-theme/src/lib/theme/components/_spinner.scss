@@ -2,9 +2,8 @@
  * Copyright (c) 2024-2026. Frank-Peter Andrä
  * All rights reserved.
  */
-@use '../base/prefix';
 
-.#{prefix.$prefix}spinner {
+.fpa-spinner {
 	border: 8px solid var(--fpa-border);
 	border-top: 8px solid var(--fpa-primary);
 	border-radius: 50%;

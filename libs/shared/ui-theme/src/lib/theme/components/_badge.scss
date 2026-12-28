@@ -3,11 +3,10 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
 @use '../base/variables';
 @use '../base/utility';
 
-.#{prefix.$prefix}badge {
+.fpa-badge {
 	font-size: utility.calc-unit(12px);
 	font-family: variables.$font-family;
 	font-weight: 400;

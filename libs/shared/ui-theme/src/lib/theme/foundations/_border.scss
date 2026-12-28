@@ -3,11 +3,10 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
 @use '../base/variables';
 @use '../base/utility';
 
-.#{prefix.$prefix}box-shadow {
+.fpa-box-shadow {
 	box-shadow:
 		0 10px 20px -12px rgb(0 0 0 / 42%),
 		0 3px 20px 0 rgb(0 0 0 / 12%),
@@ -16,18 +15,18 @@
 	border-radius: variables.$border-radius-small;
 }
 
-.#{prefix.$prefix}border-bottom {
+.fpa-border-bottom {
 	border-bottom: 1px solid;
 }
 
-.#{prefix.$prefix}border-top {
+.fpa-border-top {
 	border-top: 1px solid;
 }
 
-.#{prefix.$prefix}border-left {
+.fpa-border-left {
 	border-left: 1px solid;
 }
 
-.#{prefix.$prefix}border-right {
+.fpa-border-right {
 	border-right: 1px solid;
 }

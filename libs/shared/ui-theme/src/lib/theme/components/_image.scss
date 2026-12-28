@@ -3,9 +3,7 @@
  * All rights reserved.
  */
 
-@use '../base/prefix';
-
-.#{prefix.$prefix}responsiv-image {
+.fpa-responsiv-image {
 	height: auto;
 	max-width: 100%;
 }

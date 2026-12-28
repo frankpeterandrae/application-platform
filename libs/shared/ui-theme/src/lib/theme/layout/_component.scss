@@ -2,7 +2,6 @@
  * Copyright (c) 2024-2026. Frank-Peter Andrä
  * All rights reserved.
  */
-@use '../base/prefix';
 @use './flex';
 @use './dimension';
 @use './spacing';
@@ -10,7 +9,7 @@
 .fpa-content {
 	background: var(--fpa-background);
 
-	@extend %#{prefix.$prefix}flex;
-	@extend %#{prefix.$prefix}flex-column;
-	@extend %#{prefix.$prefix}height-100;
+	@extend %fpa-flex;
+	@extend %fpa-flex-column;
+	@extend %fpa-height-100;
 }
