@@ -3,56 +3,149 @@
   ~ All rights reserved.
   -->
 
-<div class="fpa-flex fpa-flex-row fpa-flex-justify-space-between fpa-surface fpa-box-shadow">
-	<nav class="fpa-flex fpa-flex-row fpa-surface fpa-p-1 navbar">
-		@for (navigationItem of menuItems(); track navigationItem.id) {
-			<ng-container [ngTemplateOutlet]="navList" [ngTemplateOutletContext]="{ navigationItem }"></ng-container>
+<div class="navigation-container fpa-surface fpa-box-shadow">
+	<nav
+		themeOverflow
+		#layout="themeOverflow"
+		class="navbar fpa-p-1"
+		[attr.aria-label]="navigationLabel()"
+		[overflowItems]="navigationItems()"
+		[overflowGap]="8"
+		(focusin)="onNavigationFocusIn($event)"
+		(focusout)="onNavigationFocusOut($event)"
+	>
+		<div class="fpa-overflow-measurements" aria-hidden="true" inert>
+			@for (item of navigationItems(); track item.id) {
+				<span
+					themeOverflowMeasure
+					class="navigation-measurement"
+					[class.navigation-group-measurement]="item.children?.length"
+					[overflowPlacement]="isMobile() ? 'overflow' : (item.placement ?? 'auto')"
+				>
+					<ng-container [ngTemplateOutlet]="itemContent" [ngTemplateOutletContext]="{ item }"></ng-container>
+				</span>
+			}
+
+			<span themeOverflowMeasure class="navigation-trigger-measurement" overflowPlacement="trigger">
+				<span class="navigation-icon"></span>
+			</span>
+		</div>
+
+		@for (item of layout.visible(); track item.id) {
+			@if (item.children?.length) {
+				<ng-container
+					[ngTemplateOutlet]="navigationMenu"
+					[ngTemplateOutletContext]="{
+						label: item.displayLabel(),
+						items: item.children,
+						active: item.active(),
+						triggerItem: item
+					}"
+				></ng-container>
+			} @else if (item.route) {
+				<a
+					#navigationEntry
+					class="navigation-link fpa-text fpa-link"
+					[routerLink]="item.route"
+					[class.link-active]="item.active()"
+					[attr.aria-current]="item.active() ? 'page' : null"
+				>
+					<ng-container [ngTemplateOutlet]="itemContent" [ngTemplateOutletContext]="{ item }"></ng-container>
+				</a>
+			}
+		}
+
+		@if (layout.overflow().length) {
+			<ng-container
+				[ngTemplateOutlet]="navigationMenu"
+				[ngTemplateOutletContext]="{
+					label: navigationLabel(),
+					items: layout.overflow(),
+					active: hasActiveItem(layout.overflow()),
+					triggerItem: null
+				}"
+			></ng-container>
 		}
 	</nav>
-	<ng-content></ng-content>
+
+	<div class="navigation-actions">
+		<ng-content></ng-content>
+	</div>
 </div>
 
-<ng-template #navList let-navigationItem="navigationItem">
-	<ul>
-		<ng-container [ngTemplateOutlet]="navItem" [ngTemplateOutletContext]="{ navigationItem }"></ng-container>
-	</ul>
+<ng-template #itemContent let-item="item">
+	<span class="navigation-content">
+		@if (item.icon) {
+			<fast-svg class="navigation-icon" [name]="item.icon" size="20" aria-hidden="true" />
+		}
+
+		<span>{{ item.displayLabel() }}</span>
+	</span>
 </ng-template>
 
-<ng-template #navItem let-navigationItem="navigationItem">
-	<li>
-		@if (navigationItem.children?.length) {
-			<div class="nav-dropdown">
-				<button
-					type="button"
-					class="nav-dropdown fpa-button-no-style fpa-p-1 fpa-text fpa-link"
-					[class.link-active]="router.url.includes(navigationItem.route)"
-					(click)="toggleNavigation(navigationItem.route)"
-					aria-haspopup="menu"
-					[attr.aria-expanded]="showDropdown[navigationItem.route] ? 'true' : 'false'"
-				>
-					<span>{{ navigationItem.label | themeUnwrapSignal }}</span>
-				</button>
-				<div class="dropdown-content fpa-raised" [ngClass]="{ 'nav-show-dropdown': showDropdown[navigationItem.route] }">
-					@for (navigationItemChild of navigationItem.children ?? []; track navigationItemChild.id) {
-						<ng-container
-							[ngTemplateOutlet]="navList"
-							[ngTemplateOutletContext]="{
-								navigationItem: navigationItemChild,
-								color: ColorDefinition.MAIN_BAND
-							}"
-						></ng-container>
+<ng-template #navigationMenu let-label="label" let-items="items" let-active="active" let-triggerItem="triggerItem">
+	<theme-menu
+		#navigationEntry
+		[label]="label"
+		[class.link-active]="active"
+		[class.navigation-overflow]="!triggerItem"
+		(closed)="resetDropdowns()"
+	>
+		<span themeMenuTrigger class="navigation-trigger-content">
+			@if (triggerItem) {
+				<ng-container [ngTemplateOutlet]="itemContent" [ngTemplateOutletContext]="{ item: triggerItem }"></ng-container>
+			} @else {
+				<fast-svg class="navigation-icon" [name]="icons.BARS" size="20" aria-hidden="true" />
+			}
+		</span>
+
+		<ng-template #menuEntries let-entries="entries">
+			@for (item of entries; track item.id) {
+				@if (item.children?.length) {
+					<button
+						#groupTrigger
+						themeMenuItem
+						type="button"
+						class="navigation-group"
+						[closeOnClick]="false"
+						[class.link-active]="item.active()"
+						[attr.aria-expanded]="expandedItems().has(item.id)"
+						(click)="toggleNavigation(item.id)"
+						(focus)="onMenuItemFocus($event, navigationEntry)"
+						(blur)="onNavigationFocusOut($event)"
+						(keydown.escape)="collapseNavigationGroup($event, item.id, groupTrigger)"
+					>
+						<ng-container [ngTemplateOutlet]="itemContent" [ngTemplateOutletContext]="{ item }"></ng-container>
+					</button>
+
+					@if (expandedItems().has(item.id)) {
+						<div
+							class="navigation-children"
+							tabindex="-1"
+							(keydown.escape)="collapseNavigationGroup($event, item.id, groupTrigger)"
+						>
+							<ng-container
+								[ngTemplateOutlet]="menuEntries"
+								[ngTemplateOutletContext]="{
+									entries: item.children
+								}"
+							></ng-container>
+						</div>
 					}
-				</div>
-			</div>
-		} @else if (navigationItem.route) {
-			<a
-				class="fpa-p-1 fpa-text fpa-link"
-				[routerLink]="navigationItem.route"
-				[class.link-active]="router.url === navigationItem.route"
-				(click)="resetDropdowns()"
-			>
-				<span>{{ navigationItem.label | themeUnwrapSignal }}</span>
-			</a>
-		}
-	</li>
+				} @else if (item.route) {
+					<a
+						themeMenuItem
+						[routerLink]="item.route"
+						[attr.aria-current]="item.active() ? 'page' : null"
+						(focus)="onMenuItemFocus($event, navigationEntry)"
+						(blur)="onNavigationFocusOut($event)"
+					>
+						<ng-container [ngTemplateOutlet]="itemContent" [ngTemplateOutletContext]="{ item }"></ng-container>
+					</a>
+				}
+			}
+		</ng-template>
+
+		<ng-container [ngTemplateOutlet]="menuEntries" [ngTemplateOutletContext]="{ entries: items }"></ng-container>
+	</theme-menu>
 </ng-template>

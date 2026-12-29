@@ -12,8 +12,8 @@ import {
 	HeaderComponent,
 	IconDefinition,
 	LanguageToggleComponent,
-	type MenuItem,
-	NotificationContainerComponent
+	NotificationContainerComponent,
+	type TopNavbarItem
 } from '@application-platform/shared-ui-theme';
 import { translateSignal } from '@jsverse/transloco';
 
@@ -41,7 +41,7 @@ export class AppComponent implements OnInit {
 	private readonly testLabel = translateSignal(i18nTextModules.homepage.AppComponent.menu.lbl.Test);
 
 	// Keep the menu stable until a label changes through the active language.
-	protected readonly menuItems = computed<MenuItem[]>(() => [
+	protected readonly menuItems = computed<TopNavbarItem[]>(() => [
 		{
 			id: 'home',
 			label: this.homeLabel(),

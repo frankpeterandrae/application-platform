@@ -34,6 +34,11 @@ export const i18nTextModules = {
 				Search: 'shared-ui-theme.Sidebar.lbl.Search',
 				SearchPlaceholder: 'shared-ui-theme.Sidebar.lbl.SearchPlaceholder'
 			}
+		},
+		TopNavbar: {
+			lbl: {
+				Navigation: 'shared-ui-theme.TopNavbar.lbl.Navigation'
+			}
 		}
 	}
 };

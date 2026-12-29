@@ -8,15 +8,15 @@ import { Component, computed, inject, input } from '@angular/core';
 import { ActivatedRoute, provideRouter, RouterOutlet, type Routes, withDisabledInitialNavigation } from '@angular/router';
 import { translateSignal } from '@jsverse/transloco';
 import { applicationConfig, type Meta, type StoryObj } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
-import type { MenuItem } from '../../../model';
+import type { MenuItem, TopNavbarItem } from '../../../model';
 import { expectedText, storyText } from '../../../story-text';
 import { LanguageToggleComponent } from '../../controls/language-toggle/language-toggle.component';
 
 import { HeaderComponent } from './header.component';
 
-const navigationItems: MenuItem[] = [
+const navigationItems: TopNavbarItem[] = [
 	{
 		id: 'home',
 		label: 'Home',
@@ -34,7 +34,7 @@ const navigationItems: MenuItem[] = [
 	}
 ];
 
-const nestedNavigationItems: MenuItem[] = [
+const nestedNavigationItems: TopNavbarItem[] = [
 	{
 		id: 'home',
 		label: 'Home',
@@ -128,7 +128,7 @@ const storyRoutes: Routes = [
 	`
 })
 class HeaderStoryHostComponent {
-	public readonly menuItems = input<MenuItem[]>([]);
+	public readonly menuItems = input<TopNavbarItem[]>([]);
 
 	public readonly showLanguageToggle = input(false);
 
@@ -147,7 +147,7 @@ class HeaderStoryHostComponent {
 	 * Translates menu labels recursively while preserving
 	 * identifiers, routes and other navigation properties.
 	 */
-	private localizeMenuItems(items: MenuItem[]): MenuItem[] {
+	private localizeMenuItems<T extends MenuItem>(items: readonly T[]): T[] {
 		return items.map((item) => {
 			const label = typeof item.label === 'string' ? item.label : item.label();
 
@@ -177,7 +177,11 @@ const meta: Meta<HeaderStoryHostComponent> = {
 ## Import
 
 \`\`\`typescript
-import { HeaderComponent, LanguageToggleComponent, type MenuItem } from '@application-platform/shared-ui-theme';
+import {
+    HeaderComponent,
+    LanguageToggleComponent,
+    type TopNavbarItem
+} from '@application-platform/shared-ui-theme';
 \`\`\`
 
 Displays application navigation through TopNavbarComponent and supports projected controls.
@@ -185,7 +189,7 @@ Displays application navigation through TopNavbarComponent and supports projecte
 ## Navigation configuration
 
 \`\`\`typescript
-protected readonly menuItems: MenuItem[] = [
+protected readonly menuItems: TopNavbarItem[] = [
   { id: 'home', label: 'Home', route: '/home' },
   { id: 'about', label: 'About', children: [
     { id: 'contact', label: 'Contact', route: '/contact' }
@@ -195,9 +199,29 @@ protected readonly menuItems: MenuItem[] = [
 
 Configure matching Angular Router routes in the application. Use stable IDs and translated labels (strings or signals). Import LanguageToggleComponent if projecting a language switch; configure its translation service as described in its documentation.
 
+## Responsive navigation
+
+HeaderComponent delegates navigation rendering and responsive item
+distribution to TopNavbarComponent.
+
+Top-level navigation entries support automatic, preferred and permanent
+overflow placement.
+
+Below a viewport width of 40rem, all navigation entries are displayed
+inside a single burger menu.
+
+Projected controls remain outside the overflow menu.
+
+See the Top Navbar documentation for placement configuration,
+keyboard interaction and focus management.
+
 ## Accessibility
 
-Provide meaningful navigation labels and keyboard-accessible projected controls. The showLanguageToggle and showPageContent controls are Storybook-only. See Top Navbar for navigation behavior.
+Provide meaningful navigation labels and keyboard-accessible projected
+controls.
+
+The showLanguageToggle and showPageContent controls belong to the
+Storybook host.
 				`
 			},
 			source: {
@@ -218,8 +242,12 @@ Provide meaningful navigation labels and keyboard-accessible projected controls.
 			description: 'Collection of navigation items, including optional nested items.',
 			table: {
 				type: {
-					summary: 'MenuItem[]',
-					detail: `interface MenuItem {
+					summary: 'readonly TopNavbarItem[]',
+					detail: `interface TopNavbarItem extends MenuItem {
+	readonly placement?: 'auto' | 'preferred' | 'overflow';
+}
+
+interface MenuItem {
 	id: string;
 	label: string | Signal<string>;
 	icon?: string;
@@ -281,7 +309,8 @@ export const WithDropdown: Story = {
 			}
 		}
 	},
-	play: async ({ canvas, userEvent, step, globals }) => {
+	play: async ({ canvas, canvasElement, userEvent, step, globals }) => {
+		const body = within(canvasElement.ownerDocument.body);
 		const local = expectedText(globals);
 
 		const dropdown = await canvas.findByRole('button', {
@@ -297,17 +326,21 @@ export const WithDropdown: Story = {
 
 			await expect(dropdown).toHaveAttribute('aria-expanded', 'true');
 
-			await expect(
-				await canvas.findByRole('link', {
-					name: local('Services', 'Dienstleistungen')
-				})
-			).toBeVisible();
+			await waitFor(async () => {
+				await expect(
+					body.getByRole('link', {
+						name: local('Services', 'Dienstleistungen')
+					})
+				).toBeVisible();
+			});
 
-			await expect(
-				await canvas.findByRole('link', {
-					name: local('Contact', 'Kontakt')
-				})
-			).toBeVisible();
+			await waitFor(async () => {
+				await expect(
+					body.getByRole('link', {
+						name: local('Contact', 'Kontakt')
+					})
+				).toBeVisible();
+			});
 		});
 
 		await step('Close the dropdown by clicking outside', async () => {
