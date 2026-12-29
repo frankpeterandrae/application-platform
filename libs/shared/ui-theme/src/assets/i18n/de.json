@@ -34,6 +34,11 @@
 				"Search": "Navigation durchsuchen",
 				"SearchPlaceholder": "Suchen ..."
 			}
+		},
+		"TopNavbar": {
+			"lbl": {
+				"Navigation": "Navigation"
+			}
 		}
 	}
 }

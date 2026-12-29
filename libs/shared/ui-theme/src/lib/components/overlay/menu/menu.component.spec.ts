@@ -17,9 +17,9 @@ import { MenuComponent } from './menu.component';
 @Component({
 	imports: [MenuComponent, MenuItemDirective],
 	template: `
-		<theme-menu label="Navigation">
+		<theme-menu label="Navigation" (closed)="onClosed()">
 			@for (item of items(); track item) {
-				<button themeMenuItem type="button" [disabled]="disabled()" (click)="onAction(item)">
+				<button themeMenuItem type="button" [disabled]="disabled()" [closeOnClick]="closeOnClick()" (click)="onAction(item)">
 					{{ item }}
 				</button>
 			}
@@ -34,6 +34,10 @@ class TestHostComponent {
 	public readonly disabled = signal(false);
 
 	public readonly onAction = vi.fn();
+
+	public readonly closeOnClick = signal(true);
+
+	public readonly onClosed = vi.fn();
 }
 
 describe('MenuComponent', () => {
@@ -353,5 +357,58 @@ describe('MenuComponent', () => {
 		} finally {
 			outsideButton.remove();
 		}
+	});
+
+	it('should keep the menu open when closeOnClick is disabled', () => {
+		fixture.componentInstance.closeOnClick.set(false);
+
+		trigger.click();
+		fixture.detectChanges();
+
+		const button = overlayContainer.querySelector('button') as HTMLButtonElement;
+
+		button.click();
+		fixture.detectChanges();
+
+		expect(fixture.componentInstance.onAction).toHaveBeenCalledExactlyOnceWith('Home');
+		expect(trigger.getAttribute('aria-expanded')).toBe('true');
+		expect(overlayContainer.querySelector('.fpa-menu-panel')).not.toBeNull();
+		expect(fixture.componentInstance.onClosed).not.toHaveBeenCalled();
+	});
+
+	it('should emit closed exactly once when selecting an action', () => {
+		trigger.click();
+		fixture.detectChanges();
+
+		const button = overlayContainer.querySelector('button') as HTMLButtonElement;
+
+		button.click();
+		fixture.detectChanges();
+
+		expect(fixture.componentInstance.onClosed).toHaveBeenCalledTimes(1);
+	});
+
+	it('should emit closed exactly once when toggling the menu closed', () => {
+		trigger.click();
+		fixture.detectChanges();
+
+		expect(fixture.componentInstance.onClosed).not.toHaveBeenCalled();
+
+		trigger.click();
+		fixture.detectChanges();
+
+		expect(fixture.componentInstance.onClosed).toHaveBeenCalledTimes(1);
+	});
+
+	it('should emit closed again after reopening the menu', () => {
+		for (let index = 0; index < 2; index++) {
+			trigger.click();
+			fixture.detectChanges();
+
+			trigger.click();
+			fixture.detectChanges();
+		}
+
+		expect(fixture.componentInstance.onClosed).toHaveBeenCalledTimes(2);
 	});
 });

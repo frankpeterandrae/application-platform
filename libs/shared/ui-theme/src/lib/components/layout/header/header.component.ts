@@ -5,7 +5,7 @@
 
 import { Component, input } from '@angular/core';
 
-import type { MenuItem } from '../../../model';
+import type { TopNavbarItem } from '../../../model';
 import { TopNavbarComponent } from '../../navigation/top-navbar/top-navbar.component';
 
 /**
@@ -18,5 +18,5 @@ import { TopNavbarComponent } from '../../navigation/top-navbar/top-navbar.compo
 	styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
-	public readonly menuItems = input<MenuItem[]>([]);
+	public readonly menuItems = input<readonly TopNavbarItem[]>([]);
 }

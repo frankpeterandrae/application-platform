@@ -9,10 +9,6 @@ import type { OverflowItem, OverflowLayout, OverflowResult } from './overflow.mo
  * Calculates the distribution of items within a horizontal container.
  */
 export class OverflowCalculator {
-	private constructor() {
-		/* empty */
-	}
-
 	/**
 	 * Distributes items according to their dimensions and placement.
 	 *

@@ -3,7 +3,7 @@
  * All rights reserved.
  */
 
-import { Directive, ElementRef, inject } from '@angular/core';
+import { Directive, ElementRef, inject, input } from '@angular/core';
 
 import { MENU_ITEM_ELEMENT } from './menu-item.token';
 import { MenuComponent } from './menu.component';
@@ -29,7 +29,14 @@ export class MenuItemDirective {
 
 	private readonly elementRef = inject<ElementRef<HTMLButtonElement | HTMLAnchorElement>>(ElementRef);
 
+	/** Whether activating the item closes the surrounding menu. */
+	public readonly closeOnClick = input(true);
+
 	protected onClick(): void {
+		if (!this.closeOnClick()) {
+			return;
+		}
+
 		const element = this.elementRef.nativeElement;
 
 		this.menu.close(element.ownerDocument.activeElement === element);

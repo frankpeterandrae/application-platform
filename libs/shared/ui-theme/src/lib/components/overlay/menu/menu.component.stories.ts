@@ -447,6 +447,34 @@ to prevent interaction.
 The MenuItemDirective automatically closes the menu when an enabled
 item is activated.
 
+Set \`closeOnClick\` to false for actions that should keep the menu
+open, such as expanding a nested navigation group.
+
+\`\`\`html
+<button
+themeMenuItem
+type="button"
+	[closeOnClick]="false"
+	[attr.aria-expanded]="expanded()"
+(click)="toggleGroup()"
+	>
+	{{ groupLabel() }}
+</button>
+\`\`\`
+
+The \`closed\` output is emitted once whenever an open menu closes.
+Use it to reset temporary presentation state, such as expanded
+navigation groups.
+
+\`\`\`html
+<theme-menu
+	[label]="navigationLabel()"
+(closed)="resetGroups()"
+	>
+	<!-- Navigation items -->
+</theme-menu>
+\`\`\`
+
 Use native horizontal rules to separate related groups of actions.
 
 ## Dynamic content

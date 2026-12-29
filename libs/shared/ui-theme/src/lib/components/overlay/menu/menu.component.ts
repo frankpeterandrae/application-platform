@@ -14,6 +14,7 @@ import {
 	inject,
 	Injector,
 	input,
+	output,
 	signal,
 	viewChild
 } from '@angular/core';
@@ -29,15 +30,18 @@ import { MENU_ITEM_ELEMENT } from './menu-item.token';
 	styleUrl: './menu.component.scss'
 })
 export class MenuComponent {
+	private readonly interactivityChecker = inject(InteractivityChecker);
+	private readonly injector = inject(Injector);
+
 	/** Accessible label of the menu trigger. */
 	public readonly label = input.required<string>();
+
+	/** Emitted when an open menu is closed. */
+	public readonly closed = output<void>();
 
 	private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 
 	private readonly isOpen = signal(false);
-
-	private readonly interactivityChecker = inject(InteractivityChecker);
-	private readonly injector = inject(Injector);
 
 	private readonly overlay = viewChild.required(CdkConnectedOverlay);
 
@@ -125,12 +129,18 @@ export class MenuComponent {
 	 * @param restoreFocus Whether to restore focus to the trigger.
 	 */
 	public close(restoreFocus = false): void {
+		if (!this.isOpen()) {
+			return;
+		}
+
 		this.focusedItem = null;
 		this.isOpen.set(false);
 
 		if (restoreFocus) {
 			this.trigger().nativeElement.focus();
 		}
+
+		this.closed.emit();
 	}
 
 	protected onOutsideClick(event: MouseEvent): void {

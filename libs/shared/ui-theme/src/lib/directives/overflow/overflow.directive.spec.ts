@@ -8,6 +8,7 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setupTestingModule } from '../../../test-setup';
+import { ResizeObserverMock } from '../../../testing/resize-observer.mock';
 
 import { OverflowMeasureDirective } from './overflow-measure.directive';
 import { OverflowDirective } from './overflow.directive';
@@ -41,48 +42,6 @@ class TestHostComponent {
 	public readonly showTrigger = signal(true);
 
 	public readonly placements = signal<Partial<Record<number, OverflowPlacement>>>({});
-}
-
-class ResizeObserverMock {
-	private static readonly observers = new Map<Element, ResizeObserverMock>();
-
-	constructor(private readonly callback: ResizeObserverCallback) {}
-
-	public observe(element: Element): void {
-		ResizeObserverMock.observers.set(element, this);
-	}
-
-	public disconnect(): void {
-		for (const [element, observer] of ResizeObserverMock.observers) {
-			if (observer === this) {
-				ResizeObserverMock.observers.delete(element);
-			}
-		}
-	}
-
-	public static resize(element: Element, width: number): void {
-		const observer = ResizeObserverMock.observers.get(element);
-
-		if (!observer) {
-			throw new Error('Element is not observed.');
-		}
-
-		const entry = {
-			target: element,
-			contentRect: new DOMRect(0, 0, width, 40),
-			borderBoxSize: [{ inlineSize: width, blockSize: 40 }]
-		} as unknown as ResizeObserverEntry;
-
-		observer.callback([entry], observer as unknown as ResizeObserver);
-	}
-
-	public static isObserved(element: Element): boolean {
-		return ResizeObserverMock.observers.has(element);
-	}
-
-	public static reset(): void {
-		ResizeObserverMock.observers.clear();
-	}
 }
 
 describe('OverflowDirective', () => {
