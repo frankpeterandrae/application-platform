@@ -327,5 +327,11 @@
 		"topRight": "Top right",
 		"bottomLeft": "Bottom left",
 		"bottomRight": "Bottom right"
+	},
+	"overflow": {
+		"containerWidth": "Maximum container width",
+		"visible": "Visible items",
+		"overflow": "Overflow items",
+		"selected": "Selected item"
 	}
 }
