@@ -1,0 +1,72 @@
+/*!
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+@use '../base/variables';
+
+.fpa-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.5rem;
+	padding: 0.5rem 0.75rem;
+	font: inherit;
+	line-height: 1.5;
+	text-align: start;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	color: var(--fpa-text);
+	background-color: transparent;
+	border: none;
+	border-radius: variables.$border-radius-small;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+
+	&:hover:not(:disabled) {
+		background-color: var(--fpa-hover);
+	}
+
+	&:active:not(:disabled) {
+		background-color: var(--fpa-active);
+	}
+
+	&:focus-visible {
+		background-color: var(--fpa-hover);
+		outline-offset: -2px;
+	}
+
+	&[aria-current='page'] {
+		background-color: var(--fpa-active);
+		color: var(--fpa-accent-text);
+		font-weight: 600;
+	}
+
+	&:disabled {
+		color: var(--fpa-disabled-text);
+		cursor: not-allowed;
+	}
+
+	> fast-svg {
+		display: inline-flex;
+		flex-shrink: 0;
+	}
+}
+
+.fpa-menu-panel > hr {
+	width: 100%;
+	margin: 0.25rem 0;
+	border: none;
+	border-top: 1px solid var(--fpa-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fpa-menu-item {
+		transition: none;
+	}
+}

@@ -1,0 +1,39 @@
+<!--
+  ~ Copyright (c) 2026. Frank-Peter Andrä
+  ~ All rights reserved.
+  -->
+
+<button
+	#trigger
+	cdkOverlayOrigin
+	#origin="cdkOverlayOrigin"
+	type="button"
+	class="fpa-menu-trigger"
+	[attr.aria-label]="label()"
+	[attr.aria-expanded]="open()"
+	(click)="toggle()"
+>
+	<ng-content select="[themeMenuTrigger]">
+		{{ label() }}
+	</ng-content>
+</button>
+
+<ng-template
+	cdkConnectedOverlay
+	[cdkConnectedOverlayOrigin]="origin"
+	[cdkConnectedOverlayOpen]="open()"
+	[cdkConnectedOverlayPositions]="positions"
+	[cdkConnectedOverlayHasBackdrop]="false"
+	[cdkConnectedOverlayPush]="true"
+	[cdkConnectedOverlayFlexibleDimensions]="true"
+	[cdkConnectedOverlayGrowAfterOpen]="true"
+	[cdkConnectedOverlayViewportMargin]="8"
+	[cdkConnectedOverlayDisableClose]="true"
+	(overlayOutsideClick)="onOutsideClick($event)"
+	(overlayKeydown)="onOverlayKeydown($event)"
+	(detach)="close()"
+>
+	<div class="fpa-menu-panel fpa-raised" (focusin)="onPanelFocusIn($event)">
+		<ng-content></ng-content>
+	</div>
+</ng-template>

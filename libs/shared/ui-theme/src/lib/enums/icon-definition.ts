@@ -7,6 +7,7 @@
 export enum IconDefinition {
 	ATTENTION = 'theme/svg/attention',
 	AVATAR = 'theme/svg/avatar',
+	BARS = 'theme/svg/bars',
 	BRUSH = 'theme/svg/paintbrush',
 	CARET_DOWN = 'theme/svg/caret_down',
 	CARET_LEFT = 'theme/svg/caret_left',
@@ -15,6 +16,7 @@ export enum IconDefinition {
 	CLOSE = 'theme/svg/close',
 	COMPUTER = 'theme/svg/computer',
 	DICE_FIVE = 'theme/svg/dice_five',
+	ELLIPSIS = 'theme/svg/ellipsis',
 	ENGLISH = 'theme/svg/english',
 	ENGLISH_MONOCHROME = 'theme/svg/english_monochrome',
 	ERROR = 'theme/svg/error',

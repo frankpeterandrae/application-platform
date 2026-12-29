@@ -310,5 +310,22 @@
 		"image": "Illustrated mountain landscape",
 		"link": "Example link",
 		"linkTarget": "Link destination"
+	},
+	"menu": {
+		"navigation": "Navigation",
+		"moreActions": "More actions",
+		"options": "Options",
+		"profile": "Profile",
+		"logout": "Sign out",
+		"dynamicItems": "Dynamic items",
+		"addItem": "Add item",
+		"removeItem": "Remove item",
+		"item": "Item",
+		"longContent": "Long menu",
+		"longLabel": "This is a particularly long menu label that should automatically wrap across multiple lines.",
+		"topLeft": "Top left",
+		"topRight": "Top right",
+		"bottomLeft": "Bottom left",
+		"bottomRight": "Bottom right"
 	}
 }
