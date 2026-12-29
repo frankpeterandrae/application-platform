@@ -28,6 +28,8 @@ export * from './lib/components/navigation/top-navbar/top-navbar.component';
 export * from './lib/components/overlay/dialog/dialog-service';
 export * from './lib/components/overlay/dialog/dialog-tokens';
 export * from './lib/components/overlay/dialog/dialog.component';
+export * from './lib/components/overlay/menu/menu-item.directive';
+export * from './lib/components/overlay/menu/menu.component';
 export * from './lib/components/overlay/notification/notification-container.component';
 export * from './lib/components/overlay/notification/notification.model';
 export * from './lib/components/overlay/notification/notification.service';

@@ -310,5 +310,22 @@
 		"image": "Illustrierte Berglandschaft",
 		"link": "Beispiellink",
 		"linkTarget": "Linkziel"
+	},
+	"menu": {
+		"navigation": "Navigation",
+		"moreActions": "Weitere Aktionen",
+		"options": "Optionen",
+		"profile": "Profil",
+		"logout": "Abmelden",
+		"dynamicItems": "Dynamische Einträge",
+		"addItem": "Eintrag hinzufügen",
+		"removeItem": "Eintrag entfernen",
+		"item": "Eintrag",
+		"longContent": "Umfangreiches Menü",
+		"longLabel": "Dies ist eine besonders lange Menübeschriftung, die automatisch über mehrere Zeilen umgebrochen werden soll.",
+		"topLeft": "Oben links",
+		"topRight": "Oben rechts",
+		"bottomLeft": "Unten links",
+		"bottomRight": "Unten rechts"
 	}
 }
