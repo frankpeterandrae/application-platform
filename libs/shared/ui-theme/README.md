@@ -49,6 +49,8 @@ Component selector prefix: `theme-`.
 
 - `TooltipDirective`
 - `FloatingLabelDirective`
+- `OverflowDirective`
+- `OverflowMeasureDirective`
 - `UnwrapSignalPipe`
 
 The complete public API is available in
