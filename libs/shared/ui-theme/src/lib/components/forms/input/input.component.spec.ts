@@ -26,6 +26,11 @@ describe('InputComponent', () => {
 		fixture.detectChanges();
 	});
 
+	afterEach(() => {
+		// The component removes the host ID used by Angular's test cleanup.
+		fixture.nativeElement.remove();
+	});
+
 	it('should tolerate input and blur before Angular forms registers callbacks', () => {
 		const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
 

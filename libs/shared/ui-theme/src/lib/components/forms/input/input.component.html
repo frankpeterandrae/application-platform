@@ -9,11 +9,11 @@
 >
 	@if (label()) {
 		@if (isDynamic()) {
-			<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-input-label" [for]="id()">
+			<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-input-label" [for]="controlId()">
 				{{ label() }}
 			</label>
 		} @else {
-			<label class="fpa-input-label" [for]="id()">
+			<label class="fpa-input-label" [for]="controlId()">
 				{{ label() }}
 			</label>
 		}
@@ -27,7 +27,7 @@
 		#input
 		class="fpa-input"
 		[ngClass]="{ 'fpa-dark-text': darkText() }"
-		[id]="id()"
+		[id]="controlId()"
 		[type]="type()"
 		[placeholder]="placeholder()"
 		[value]="value()"

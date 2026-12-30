@@ -4,12 +4,13 @@
  */
 
 import { ConnectedPosition, OverlayModule } from '@angular/cdk/overlay';
-import { Component, computed, ElementRef, forwardRef, input, signal, viewChild, viewChildren } from '@angular/core';
+import { Component, computed, ElementRef, forwardRef, inject, input, signal, viewChild, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 
 import { FloatingLabelDirective } from '../../../directives/floating-label.directive';
 import { IconDefinition } from '../../../enums';
+import { ControlIdService } from '../control-id.service';
 
 /**
  * Represents an option displayed by SelectComponent.
@@ -29,6 +30,9 @@ export type SelectValue<T = unknown> = T | T[] | undefined;
  */
 @Component({
 	selector: 'theme-select',
+	host: {
+		'[attr.id]': 'null'
+	},
 	imports: [OverlayModule, FloatingLabelDirective, FastSvgComponent],
 	templateUrl: './select.component.html',
 	styleUrls: ['./select.component.scss'],
@@ -41,6 +45,8 @@ export type SelectValue<T = unknown> = T | T[] | undefined;
 	]
 })
 export class SelectComponent<T = unknown> implements ControlValueAccessor {
+	private readonly generatedId = inject(ControlIdService).generateId('select');
+
 	public readonly id = input<string>('');
 	public readonly label = input<string>('');
 	public readonly options = input<SelectOption<T>[]>([]);
@@ -75,11 +81,7 @@ export class SelectComponent<T = unknown> implements ControlValueAccessor {
 		}
 	];
 
-	private static nextId = 0;
-
-	private readonly generatedId = `theme-select-${SelectComponent.nextId++}`;
-
-	protected readonly controlId = computed(() => this.id() || this.generatedId);
+	protected readonly controlId = computed(() => this.id().trim() || this.generatedId);
 	protected readonly listboxId = computed(() => `${this.controlId()}-listbox`);
 
 	protected readonly activeIndex = signal<number | null>(null);

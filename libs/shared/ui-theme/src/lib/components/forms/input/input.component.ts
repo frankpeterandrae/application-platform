@@ -4,18 +4,22 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { type ElementRef, Component, forwardRef, input, output, signal, viewChild } from '@angular/core';
+import { type ElementRef, Component, computed, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 
 import { FloatingLabelDirective } from '../../../directives/floating-label.directive';
 import { IconDefinition } from '../../../enums';
+import { ControlIdService } from '../control-id.service';
 
 /**
  * Reusable text/number input that integrates with Angular forms.
  */
 @Component({
 	selector: 'theme-input',
+	host: {
+		'[attr.id]': 'null'
+	},
 	imports: [CommonModule, FastSvgComponent, FloatingLabelDirective],
 	templateUrl: './input.component.html',
 	styleUrls: ['./input.component.scss'],
@@ -28,6 +32,8 @@ import { IconDefinition } from '../../../enums';
 	]
 })
 export class InputComponent implements ControlValueAccessor {
+	private readonly generatedId = inject(ControlIdService).generateId('input');
+
 	public readonly id = input<string>('');
 	public readonly inputElement = viewChild.required<ElementRef<HTMLInputElement>>('input');
 	public readonly label = input.required<string>();
@@ -45,6 +51,8 @@ export class InputComponent implements ControlValueAccessor {
 
 	public readonly value = signal<string | number>('');
 	public readonly formDisabled = signal(false);
+
+	protected readonly controlId = computed(() => this.id().trim() || this.generatedId);
 
 	public inputFocused = false;
 	public error?: string;

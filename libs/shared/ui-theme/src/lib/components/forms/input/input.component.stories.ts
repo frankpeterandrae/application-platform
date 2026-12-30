@@ -59,7 +59,7 @@ import { InputComponent } from './input.component';
 class InputStoryHostComponent {
 	/** @ignore */
 	protected readonly text = storyText('input');
-	public readonly id = input('storybook-input');
+	public readonly id = input('');
 	public readonly label = input('Username');
 	public readonly type = input('text');
 	public readonly placeholder = input('');
@@ -159,20 +159,24 @@ Use a string FormControl for numeric input: user edits emit strings even with ty
 
 ## Form state and accessibility
 
-Initialize and reset through the FormControl; use disable() and enable() for form-level disabled state. The disabled input alone does not disable the FormControl. Prefer the form value over the optional valueChange event. Provide a unique id, meaningful translated label and accessible validation feedback. Placeholder text is not a label.
+Initialize and reset through the FormControl. Use disable() and enable() for form-level disabled state. The disabled input alone does not disable the FormControl. Prefer the form value over the optional valueChange event.
+
+The component automatically generates a unique, stable ID and associates the label with the native input. Provide an explicit ID when an external reference is required. Explicit IDs must be unique within the document.
+
+Provide a meaningful translated label and accessible validation feedback. Placeholder text is not a label.
 
 The initialValue, formDisabled, required, minLength and showFormState controls are Storybook-only.
 				`
 			},
 			source: {
 				language: 'html',
-				code: `<theme-input id="username" label="Username"
+				code: `<theme-input label="Username"
 	[formControl]="usernameControl" />`
 			}
 		}
 	},
 	args: {
-		id: 'storybook-input',
+		id: '',
 		label: 'Username',
 		type: 'text',
 		placeholder: '',
@@ -193,7 +197,8 @@ The initialValue, formDisabled, required, minLength and showFormState controls a
 	argTypes: {
 		id: {
 			control: 'text',
-			description: 'Unique id of the native input.'
+			description:
+				'Optional control ID. A unique, stable ID is generated when the value is omitted, empty or contains only whitespace.'
 		},
 		label: {
 			control: 'text',

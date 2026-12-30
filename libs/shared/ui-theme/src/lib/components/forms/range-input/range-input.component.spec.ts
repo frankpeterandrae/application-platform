@@ -278,7 +278,6 @@ describe('RangeInputComponent', () => {
 			await fixture.whenStable();
 			fixture.detectChanges();
 		});
-
 		it('should render a labeled numeric input in single mode', () => {
 			const inputs = getNumericInputs();
 
@@ -288,6 +287,7 @@ describe('RangeInputComponent', () => {
 			const label = fixture.nativeElement.querySelector('theme-input label') as HTMLLabelElement;
 
 			expect(label.htmlFor).toBe(inputs[0].id);
+			expect(label.control).toBe(inputs[0]);
 			expect(label.textContent?.trim()).toBe('Volume');
 		});
 
@@ -297,14 +297,20 @@ describe('RangeInputComponent', () => {
 			await fixture.whenStable();
 			fixture.detectChanges();
 
-			const [from, to] = getNumericInputs();
+			const inputs = getNumericInputs();
 
-			expect(getNumericInputs()).toHaveLength(2);
+			expect(inputs).toHaveLength(2);
+
+			const [from, to] = inputs;
+
 			expect(from.value).toBe('25');
 			expect(to.value).toBe('75');
 
 			expect(from.max).toBe('75');
 			expect(to.min).toBe('25');
+
+			expect(from.id).not.toBe('');
+			expect(to.id).not.toBe('');
 			expect(from.id).not.toBe(to.id);
 		});
 

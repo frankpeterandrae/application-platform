@@ -13,11 +13,11 @@
 >
 	@if (label()) {
 		@if (isDynamic()) {
-			<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-textarea-label" [for]="id()">
+			<label themeFloatingLabel [floating]="isFloating() || isFilled()" class="fpa-textarea-label" [for]="controlId()">
 				{{ label() }}
 			</label>
 		} @else {
-			<label class="fpa-textarea-label" [for]="id()">
+			<label class="fpa-textarea-label" [for]="controlId()">
 				{{ label() }}
 			</label>
 		}
@@ -27,7 +27,7 @@
 		class="fpa-textarea"
 		#textarea
 		[ngClass]="{ 'fpa-dark-text': darkText() }"
-		[id]="id()"
+		[id]="controlId()"
 		[placeholder]="placeholder()"
 		[value]="value()"
 		(focus)="onFocus()"
