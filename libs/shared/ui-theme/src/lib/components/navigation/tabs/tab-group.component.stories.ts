@@ -6,7 +6,7 @@
 import { Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { expectedText, storyText } from '../../../story-text';
 
@@ -34,6 +34,15 @@ const defaultTabs: TabExample[] = [
 		id: 'settings',
 		label: 'Settings',
 		content: 'Configure your project preferences.'
+	}
+];
+
+const narrowTabs: TabExample[] = [
+	...defaultTabs,
+	{
+		id: 'history',
+		label: 'History',
+		content: 'Project change history.'
 	}
 ];
 
@@ -70,10 +79,19 @@ const longLabelTabs: TabExample[] = [
 	imports: [TabGroupComponent, TabComponent, TranslocoPipe],
 	template: `
 		<div [style.max-width]="maxWidth()">
-			<theme-tab-group>
+			@if (showHeading()) {
+				<h2 class="fpa-h3" [id]="headingId">
+					{{ text('Project settings') }}
+				</h2>
+			}
+
+			<theme-tab-group
+				[ariaLabel]="showHeading() ? undefined : text('Project navigation')"
+				[ariaLabelledBy]="showHeading() ? headingId : undefined"
+			>
 				@for (tab of tabs(); track tab.id) {
 					<theme-tab [label]="text(tab.label)">
-						<section class="fpa-p-2">
+						<section>
 							<h2 class="fpa-h3">
 								{{ text(tab.label) }}
 							</h2>
@@ -107,11 +125,17 @@ const longLabelTabs: TabExample[] = [
 	`
 })
 class TabsStoryHostComponent {
+	private static nextId = 0;
+
+	protected readonly headingId = `storybook-tabs-heading-${TabsStoryHostComponent.nextId++}`;
+
 	public readonly tabs = input<TabExample[]>([]);
 
 	public readonly maxWidth = input('48rem');
 
 	public readonly richContent = input(false);
+
+	public readonly showHeading = input(false);
 
 	/** @ignore */
 	protected readonly text = storyText('tabs');
@@ -136,30 +160,65 @@ Manages projected tabs and their active state. Import both components.
 
 ## Usage
 
-Project theme-tab elements directly into theme-tab-group. Each tab requires a label and can contain arbitrary Angular content. The first tab is activated when none is active; the group maintains one active tab when tabs exist.
+Project theme-tab elements directly into theme-tab-group.
+Each tab requires a label and supports arbitrary Angular content.
 
-The active signal belongs to TabComponent; it is not an input or two-way model. The group has no public selected-index input or change output.
+The first tab is activated when no tab is active.
+The group maintains exactly one active tab whenever tabs are available.
+
+The active signal belongs to TabComponent.
+The group does not expose a selected-index input or change output.
+
+## Responsive behavior
+
+Tabs remain in a single horizontal row.
+
+When the available width is insufficient, scroll buttons appear
+depending on the current scroll position.
+
+Scrolling does not change the selected tab.
+Selecting a tab automatically brings it into view.
+
+The active indicator follows the selected tab and adapts to its width.
 
 ## Accessibility
 
-Use meaningful translated tab labels. ArrowLeft and ArrowRight move between tabs and activate them; Home and End select the first and last tab. Space activates the focused tab. Keep projected controls accessible and avoid using tabs as a replacement for route navigation.
+Provide an accessible name using ariaLabel or ariaLabelledBy.
+Prefer ariaLabelledBy when a visible heading is available.
 
-The tabs, maxWidth and richContent controls are demonstration-host settings.
+Each tab is associated with its corresponding panel.
+Inactive panels remain in the DOM and are hidden.
+
+| Key | Action |
+| --- | --- |
+| Tab | Move between focusable controls and the active panel |
+| ArrowRight | Activate the next tab |
+| ArrowLeft | Activate the previous tab |
+| Home | Activate the first tab |
+| End | Activate the last tab |
+| Enter / Space | Activate the focused tab |
+
+Animations respect the user's reduced-motion preference.
+
+## Storybook controls
+
+The tabs, maxWidth, richContent and showHeading controls belong
+to the demonstration host.
 				`
 			},
 			source: {
-				code: `<theme-tab-group>
-	<theme-tab label="Overview">
-		<p>Overview content</p>
-	</theme-tab>
+				code: `<theme-tab-group ariaLabel="Project navigation">
+    <theme-tab label="Overview">
+        <p>Overview content</p>
+    </theme-tab>
 
-	<theme-tab label="Details">
-		<p>Details content</p>
-	</theme-tab>
+    <theme-tab label="Details">
+        <p>Details content</p>
+    </theme-tab>
 
-	<theme-tab label="Settings">
-		<p>Settings content</p>
-	</theme-tab>
+    <theme-tab label="Settings">
+        <p>Settings content</p>
+    </theme-tab>
 </theme-tab-group>`
 			}
 		}
@@ -167,7 +226,8 @@ The tabs, maxWidth and richContent controls are demonstration-host settings.
 	args: {
 		tabs: defaultTabs,
 		maxWidth: '48rem',
-		richContent: false
+		richContent: false,
+		showHeading: false
 	},
 	argTypes: {
 		tabs: {
@@ -195,6 +255,13 @@ The tabs, maxWidth and richContent controls are demonstration-host settings.
 		richContent: {
 			control: 'boolean',
 			description: 'Displays additional structured HTML content ' + 'inside the overview tab.',
+			table: {
+				category: 'Storybook Host'
+			}
+		},
+		showHeading: {
+			control: 'boolean',
+			description: 'Uses a visible heading to provide the accessible name of the tab list.',
 			table: {
 				category: 'Storybook Host'
 			}
@@ -242,7 +309,7 @@ export const ManyTabs: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: 'Demonstrates a large number of tabs and ' + 'wrapping within the available container width.'
+				story: 'Demonstrates horizontal scrolling and navigation buttons when the tabs exceed the available width.'
 			}
 		}
 	}
@@ -250,12 +317,13 @@ export const ManyTabs: Story = {
 
 export const LongLabels: Story = {
 	args: {
-		tabs: longLabelTabs
+		tabs: longLabelTabs,
+		maxWidth: '36rem'
 	},
 	parameters: {
 		docs: {
 			description: {
-				story: 'Demonstrates tabs with longer labels, including ' + 'localized text that requires additional space.'
+				story: 'Demonstrates long translated labels and an active indicator that adapts to different tab widths.'
 			}
 		}
 	}
@@ -276,12 +344,13 @@ export const RichContent: Story = {
 
 export const NarrowLayout: Story = {
 	args: {
-		maxWidth: '16rem'
+		tabs: narrowTabs,
+		maxWidth: '20rem'
 	},
 	parameters: {
 		docs: {
 			description: {
-				story: 'Demonstrates tab wrapping and content layout ' + 'within a narrow container.'
+				story: 'Demonstrates tab navigation and horizontal scrolling inside a narrow container.'
 			}
 		}
 	}
@@ -298,7 +367,9 @@ export const TabSelection: Story = {
 	play: async ({ canvas, userEvent, step, globals }) => {
 		const local = expectedText(globals);
 
-		const tablist = await canvas.findByRole('tablist');
+		const tablist = await canvas.findByRole('tablist', {
+			name: local('Project navigation', 'Projektnavigation')
+		});
 		const controls = within(tablist);
 
 		const overview = await controls.findByRole('tab', {
@@ -316,9 +387,11 @@ export const TabSelection: Story = {
 		await step('Verify the initial tab panel', async () => {
 			await expect(overview).toHaveAttribute('aria-selected', 'true');
 
-			await expect(await canvas.findByRole('tabpanel')).toHaveTextContent(
-				local('General information about the project.', 'Allgemeine Informationen zum Projekt.')
-			);
+			await expect(
+				await canvas.findByRole('tabpanel', {
+					name: local('Overview', 'Übersicht')
+				})
+			).toHaveTextContent(local('General information about the project.', 'Allgemeine Informationen zum Projekt.'));
 		});
 
 		await step('Select the details tab', async () => {
@@ -328,9 +401,11 @@ export const TabSelection: Story = {
 
 			await expect(overview).toHaveAttribute('aria-selected', 'false');
 
-			await expect(await canvas.findByRole('tabpanel')).toHaveTextContent(
-				local('Additional project information and details.', 'Zusätzliche Projektinformationen und Details.')
-			);
+			await expect(
+				await canvas.findByRole('tabpanel', {
+					name: 'Details'
+				})
+			).toHaveTextContent(local('Additional project information and details.', 'Zusätzliche Projektinformationen und Details.'));
 
 			await expect(canvas.getAllByRole('tabpanel')).toHaveLength(1);
 		});
@@ -340,9 +415,30 @@ export const TabSelection: Story = {
 
 			await expect(settings).toHaveAttribute('aria-selected', 'true');
 
-			await expect(await canvas.findByRole('tabpanel')).toHaveTextContent(
-				local('Configure your project preferences.', 'Konfiguriere deine Projekteinstellungen.')
-			);
+			await expect(
+				await canvas.findByRole('tabpanel', {
+					name: local('Settings', 'Einstellungen')
+				})
+			).toHaveTextContent(local('Configure your project preferences.', 'Konfiguriere deine Projekteinstellungen.'));
+		});
+
+		await step('Verify the indicator matches the selected tab', async () => {
+			const indicator = tablist.querySelector('.tab-indicator');
+
+			await expect(indicator).not.toBeNull();
+
+			if (!indicator) {
+				return;
+			}
+
+			await waitFor(async () => {
+				const indicatorRect = indicator.getBoundingClientRect();
+				const tabRect = settings.getBoundingClientRect();
+
+				await expect(Math.abs(indicatorRect.left - tabRect.left)).toBeLessThan(1.5);
+
+				await expect(Math.abs(indicatorRect.width - tabRect.width)).toBeLessThan(1.5);
+			});
 		});
 	}
 };
@@ -418,6 +514,132 @@ export const KeyboardNavigation: Story = {
 			await expect(await canvas.findByRole('tabpanel')).toHaveTextContent(
 				local('General information about the project.', 'Allgemeine Informationen zum Projekt.')
 			);
+		});
+	}
+};
+
+export const AccessibleLabel: Story = {
+	args: {
+		showHeading: true
+	},
+	parameters: {
+		docs: {
+			description: {
+				story: 'Demonstrates how a visible heading provides the accessible name of the tab list using aria-labelledby.'
+			}
+		}
+	},
+	play: async ({ canvas, globals, step }) => {
+		const local = expectedText(globals);
+		const label = local('Project settings', 'Projekteinstellungen');
+
+		await step('Verify the visible heading labels the tab list', async () => {
+			const heading = await canvas.findByRole('heading', {
+				name: label
+			});
+
+			const tablist = await canvas.findByRole('tablist', {
+				name: label
+			});
+
+			await expect(tablist).toHaveAttribute('aria-labelledby', heading.id);
+			await expect(tablist).not.toHaveAttribute('aria-label');
+		});
+	}
+};
+
+export const ScrollNavigation: Story = {
+	args: {
+		tabs: manyTabs,
+		maxWidth: '24rem'
+	},
+	parameters: {
+		docs: {
+			description: {
+				story: 'Verifies horizontal scrolling, scroll button visibility and preservation of the active tab.'
+			}
+		}
+	},
+	play: async ({ canvas, userEvent, step, globals }) => {
+		const local = expectedText(globals);
+
+		const leftLabel = local('Scroll tabs to the left', 'Tabs nach links scrollen');
+
+		const rightLabel = local('Scroll tabs to the right', 'Tabs nach rechts scrollen');
+
+		const overview = await canvas.findByRole('tab', {
+			name: local('Overview', 'Übersicht')
+		});
+
+		const lastTab = await canvas.findByRole('tab', {
+			name: local('Permissions', 'Berechtigungen')
+		});
+
+		await step('Verify the initial scroll position', async () => {
+			await expect(await canvas.findByRole('button', { name: rightLabel })).toBeVisible();
+
+			await expect(canvas.queryByRole('button', { name: leftLabel })).toBeNull();
+
+			await expect(overview).toHaveAttribute('aria-selected', 'true');
+		});
+
+		await step('Scroll to the right without changing the selection', async () => {
+			const rightButton = canvas.getByRole('button', {
+				name: rightLabel
+			});
+
+			await userEvent.click(rightButton);
+
+			await waitFor(async () => {
+				await expect(canvas.getByRole('button', { name: leftLabel })).toBeVisible();
+
+				await expect(rightButton).toBeVisible();
+			});
+
+			await expect(overview).toHaveAttribute('aria-selected', 'true');
+		});
+
+		await step('Scroll back to the beginning', async () => {
+			const leftButton = canvas.getByRole('button', {
+				name: leftLabel
+			});
+
+			await userEvent.click(leftButton);
+
+			await waitFor(async () => {
+				await expect(canvas.queryByRole('button', { name: leftLabel })).toBeNull();
+
+				await expect(canvas.getByRole('button', { name: rightLabel })).toHaveFocus();
+			});
+
+			await expect(overview).toHaveAttribute('aria-selected', 'true');
+		});
+
+		await step('Automatically scroll to the last tab', async () => {
+			await userEvent.click(overview);
+			await userEvent.keyboard('{End}');
+
+			await expect(lastTab).toHaveFocus();
+			await expect(lastTab).toHaveAttribute('aria-selected', 'true');
+
+			await waitFor(async () => {
+				await expect(canvas.queryByRole('button', { name: rightLabel })).toBeNull();
+
+				await expect(canvas.getByRole('button', { name: leftLabel })).toBeVisible();
+			});
+		});
+
+		await step('Automatically scroll back to the first tab', async () => {
+			await userEvent.keyboard('{Home}');
+
+			await expect(overview).toHaveFocus();
+			await expect(overview).toHaveAttribute('aria-selected', 'true');
+
+			await waitFor(async () => {
+				await expect(canvas.queryByRole('button', { name: leftLabel })).toBeNull();
+
+				await expect(canvas.getByRole('button', { name: rightLabel })).toBeVisible();
+			});
 		});
 	}
 };

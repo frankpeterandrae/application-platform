@@ -35,6 +35,12 @@
 				"SearchPlaceholder": "Suchen ..."
 			}
 		},
+		"TabGroup": {
+			"lbl": {
+				"ScrollLeft": "Tabs nach links scrollen",
+				"ScrollRight": "Tabs nach rechts scrollen"
+			}
+		},
 		"TopNavbar": {
 			"lbl": {
 				"Navigation": "Navigation"

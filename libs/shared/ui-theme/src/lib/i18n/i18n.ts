@@ -35,6 +35,12 @@ export const i18nTextModules = {
 				SearchPlaceholder: 'shared-ui-theme.Sidebar.lbl.SearchPlaceholder'
 			}
 		},
+		TabGroup: {
+			lbl: {
+				ScrollLeft: 'shared-ui-theme.TabGroup.lbl.ScrollLeft',
+				ScrollRight: 'shared-ui-theme.TabGroup.lbl.ScrollRight'
+			}
+		},
 		TopNavbar: {
 			lbl: {
 				Navigation: 'shared-ui-theme.TopNavbar.lbl.Navigation'

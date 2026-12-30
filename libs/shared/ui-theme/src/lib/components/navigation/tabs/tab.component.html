@@ -3,8 +3,6 @@
   ~ All rights reserved.
   -->
 
-@if (active()) {
-	<div role="tabpanel">
-		<ng-content />
-	</div>
-}
+<div class="tab-panel" role="tabpanel" [id]="panelId" [attr.aria-labelledby]="tabId" [hidden]="!active()" tabindex="0">
+	<ng-content />
+</div>
