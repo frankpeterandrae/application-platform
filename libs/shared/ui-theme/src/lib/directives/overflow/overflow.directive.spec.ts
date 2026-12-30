@@ -85,8 +85,8 @@ describe('OverflowDirective', () => {
 		expect(layout.overflow()).toEqual([]);
 	});
 
-	it('should distribute items after receiving all measurements', () => {
-		ResizeObserverMock.resize(container, 484);
+	it('should distribute items based on the available content-box width', () => {
+		ResizeObserverMock.resize(container, 484, 572);
 
 		expect(layout.ready()).toBe(true);
 		expect(layout.visible()).toEqual([1, 2, 3, 4, 5]);

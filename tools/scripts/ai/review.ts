@@ -161,7 +161,7 @@ async function runChecks(files: string[], projects: string[], options: Set<strin
 	if (!projects.length) return;
 	const queue: string[] = [];
 	const parallel = options.has('--serial') ? 1 : 2;
-	for (const target of ['lint', 'test']) {
+	for (const target of ['lint', 'test', 'typecheck']) {
 		if (!options.has('--' + target)) continue;
 		let available: Set<string>;
 		try {
@@ -302,7 +302,8 @@ export async function review(args: string[]): Promise<string> {
 	progress('Git-Status und Änderungen lesen …');
 	const options = new Set(args);
 	for (const option of options) {
-		if (!['--include-untracked', '--lint', '--test', '--fresh', '--serial'].includes(option)) throw new Error('Unknown option.');
+		if (!['--include-untracked', '--lint', '--test', '--fresh', '--serial', '--typecheck'].includes(option))
+			throw new Error('Unknown option.');
 	}
 	if (git(['rev-parse', '--show-prefix']).trim()) throw new Error('Run from the repository root.');
 	const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']).trim();
@@ -325,7 +326,7 @@ export async function review(args: string[]): Promise<string> {
 		'## Nx · included paths only',
 		options.has('--fresh') ? 'Nx cache bypassed' : 'Nx cache policy: workspace default',
 		...status,
-		'Requested checks: ' + (['lint', 'test'].filter((t) => options.has('--' + t)).join(', ') || 'none'),
+		'Requested checks: ' + (['lint', 'test', 'typecheck'].filter((t) => options.has('--' + t)).join(', ') || 'none'),
 		'## Diffs and new files',
 		...details
 	].join('\n\n');

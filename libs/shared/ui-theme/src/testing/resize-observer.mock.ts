@@ -25,21 +25,26 @@ export class ResizeObserverMock {
 		}
 	}
 
-	/** Delivers a resize notification with the given width in pixels. */
-	public static resize(element: Element, width: number): void {
+	/** Delivers a resize notification with the given dimensions in pixels. */
+	public static resize(element: Element, contentWidth: number, borderWidth = contentWidth): void {
+		const entry = {
+			target: element,
+			contentRect: new DOMRect(0, 0, contentWidth, 40),
+			borderBoxSize: [{ inlineSize: borderWidth, blockSize: 40 }]
+		} as unknown as ResizeObserverEntry;
+
+		ResizeObserverMock.notify(element, [entry]);
+	}
+
+	/** Delivers custom resize notifications to the registered observer. */
+	public static notify(element: Element, entries: ResizeObserverEntry[]): void {
 		const observer = ResizeObserverMock.observers.get(element);
 
 		if (!observer) {
 			throw new Error('Element is not observed.');
 		}
 
-		const entry = {
-			target: element,
-			contentRect: new DOMRect(0, 0, width, 40),
-			borderBoxSize: [{ inlineSize: width, blockSize: 40 }]
-		} as unknown as ResizeObserverEntry;
-
-		observer.callback([entry], observer as unknown as ResizeObserver);
+		observer.callback(entries, observer as unknown as ResizeObserver);
 	}
 
 	/** Reports whether an observer is registered for the element. */

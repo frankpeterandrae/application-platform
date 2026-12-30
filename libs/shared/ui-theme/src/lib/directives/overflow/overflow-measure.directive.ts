@@ -3,7 +3,9 @@
  * All rights reserved.
  */
 
-import { afterNextRender, DestroyRef, Directive, ElementRef, inject, input, signal } from '@angular/core';
+import { Directive, input } from '@angular/core';
+
+import { ElementWidthObserver } from '../../utils/element-width-observer';
 
 import type { OverflowPlacement } from './overflow.model';
 
@@ -18,46 +20,9 @@ import type { OverflowPlacement } from './overflow.model';
 	}
 })
 export class OverflowMeasureDirective {
-	private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-	private readonly destroyRef = inject(DestroyRef);
-
-	private readonly measuredWidth = signal<number | null>(null);
-
 	/** Current border-box width in CSS pixels. */
-	public readonly width = this.measuredWidth.asReadonly();
+	public readonly width = ElementWidthObserver.observe('border-box');
 
 	/** Placement preference or measurement role of the element. */
 	public readonly overflowPlacement = input<OverflowPlacement | 'trigger'>('auto');
-
-	constructor() {
-		afterNextRender(() => {
-			this.observeWidth();
-		});
-	}
-
-	private observeWidth(): void {
-		const element = this.elementRef.nativeElement;
-
-		this.measuredWidth.set(element.getBoundingClientRect().width);
-
-		if (typeof ResizeObserver === 'undefined') {
-			return;
-		}
-
-		const observer = new ResizeObserver((entries) => {
-			const entry = entries.at(0);
-
-			if (!entry) {
-				return;
-			}
-
-			const width = entry.borderBoxSize[0]?.inlineSize ?? element.getBoundingClientRect().width;
-
-			this.measuredWidth.set(width);
-		});
-
-		observer.observe(element, { box: 'border-box' });
-
-		this.destroyRef.onDestroy(() => observer.disconnect());
-	}
 }
