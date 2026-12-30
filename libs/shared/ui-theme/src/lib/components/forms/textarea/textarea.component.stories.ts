@@ -53,7 +53,7 @@ import { TextareaComponent } from './textarea.component';
 class TextareaStoryHostComponent {
 	/** @ignore */
 	protected readonly text = storyText('textarea');
-	public readonly id = input('storybook-textarea');
+	public readonly id = input('');
 	public readonly label = input('Comments');
 	public readonly placeholder = input('');
 	public readonly isDynamic = input(true);
@@ -139,20 +139,22 @@ Use setValue(), reset(), disable() and enable() on the FormControl. The valueCha
 
 ## Accessibility
 
-Provide a unique id and meaningful translated label. Do not substitute a placeholder for a label. Provide accessible validation feedback in the consuming form.
+The component automatically generates a unique, stable ID and associates the label with the native textarea. Provide an explicit ID when an external reference is required. Explicit IDs must be unique within the document.
+
+Provide a meaningful translated label. Do not substitute a placeholder for a label. Provide accessible validation feedback in the consuming form.
 
 The initialValue, formDisabled, required, minLength and showFormState controls are Storybook-only.
 				`
 			},
 			source: {
 				language: 'html',
-				code: `<theme-textarea id="comments" label="Comments"
+				code: `<theme-textarea label="Comments"
 	[formControl]="commentsControl" />`
 			}
 		}
 	},
 	args: {
-		id: 'storybook-textarea',
+		id: '',
 		label: 'Comments',
 		placeholder: '',
 		isDynamic: true,
@@ -168,7 +170,8 @@ The initialValue, formDisabled, required, minLength and showFormState controls a
 	argTypes: {
 		id: {
 			control: 'text',
-			description: 'Unique id of the native textarea.'
+			description:
+				'Optional control ID. A unique, stable ID is generated when the value is omitted, empty or contains only whitespace.'
 		},
 		label: {
 			control: 'text',

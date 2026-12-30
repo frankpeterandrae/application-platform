@@ -4,16 +4,20 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, forwardRef, input, output, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { FloatingLabelDirective } from '../../../directives/floating-label.directive';
+import { ControlIdService } from '../control-id.service';
 
 /**
  * Reusable textarea that integrates with Angular forms.
  */
 @Component({
 	selector: 'theme-textarea',
+	host: {
+		'[attr.id]': 'null'
+	},
 	imports: [CommonModule, FloatingLabelDirective],
 	templateUrl: './textarea.component.html',
 	styleUrl: './textarea.component.scss',
@@ -26,8 +30,10 @@ import { FloatingLabelDirective } from '../../../directives/floating-label.direc
 	]
 })
 export class TextareaComponent implements ControlValueAccessor {
-	/** Optional id for the input element. */
-	public id = input<string>('');
+	private readonly generatedId = inject(ControlIdService).generateId('textarea');
+
+	/** Optional ID for the native textarea element. */
+	public readonly id = input<string>('');
 	/** Reference to the input element. */
 	public readonly textareaElement = viewChild.required<ElementRef>('textarea');
 	public label = input<string>('');
@@ -45,6 +51,8 @@ export class TextareaComponent implements ControlValueAccessor {
 	public error?: string;
 
 	public readonly formDisabled = signal(false);
+
+	protected readonly controlId = computed(() => this.id().trim() || this.generatedId);
 
 	private onChange: (value: string) => void = () => undefined;
 	private onTouched: () => void = () => undefined;

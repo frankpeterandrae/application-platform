@@ -77,7 +77,7 @@ const countryOptions: SelectOption<string>[] = [
 class SelectStoryHostComponent {
 	/** @ignore */
 	protected readonly text = storyText('select');
-	public readonly id = input('storybook-select');
+	public readonly id = input('');
 	public readonly label = input('Select Country');
 	public readonly options = input<SelectOption<string>[]>([]);
 
@@ -176,8 +176,9 @@ Single selection returns T or undefined; multiple selection returns T[]. Set emp
 
 ## Accessibility and form state
 
-Use meaningful translated labels, unique IDs (or the generated ID), and the built-in keyboard navigation. The options use CDK Overlay. Disable via the FormControl. Form-related story controls are not component inputs.
-				`
+The component automatically generates a unique, stable ID and associates the label with the combobox trigger. Listbox and option IDs are derived from the control ID. Provide an explicit ID when an external reference is required. Explicit IDs must be unique within the document.
+
+Use meaningful translated labels and the built-in keyboard navigation. The options use CDK Overlay. Disable via the FormControl. Form-related story controls are not component inputs.				`
 			},
 			source: {
 				language: 'html',
@@ -187,7 +188,7 @@ Use meaningful translated labels, unique IDs (or the generated ID), and the buil
 		}
 	},
 	args: {
-		id: 'storybook-select',
+		id: '',
 		label: 'Select Country',
 		options: countryOptions,
 		emptySelection: true,
@@ -202,7 +203,8 @@ Use meaningful translated labels, unique IDs (or the generated ID), and the buil
 	argTypes: {
 		id: {
 			control: 'text',
-			description: 'Optional control id. A unique id is generated when omitted.'
+			description:
+				'Optional control ID. A unique, stable ID is generated when the value is omitted, empty or contains only whitespace.'
 		},
 		label: {
 			control: 'text',

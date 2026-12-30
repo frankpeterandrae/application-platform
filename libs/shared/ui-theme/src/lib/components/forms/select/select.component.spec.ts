@@ -33,6 +33,11 @@ describe('SelectComponent', () => {
 		fixture.detectChanges();
 	});
 
+	afterEach(() => {
+		// The component removes the host ID used by Angular's test cleanup.
+		fixture.nativeElement.remove();
+	});
+
 	it('should tolerate selection and blur before Angular forms registers callbacks', () => {
 		clickTrigger();
 

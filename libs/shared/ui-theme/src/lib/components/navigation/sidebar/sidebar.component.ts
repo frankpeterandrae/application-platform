@@ -14,8 +14,6 @@ import type { MenuItem } from '../../../model';
 import { UnwrapSignalPipe } from '../../../pipes/unwrap-signal/unwrap-signal.pipe';
 import { InputComponent } from '../../forms/input/input.component';
 
-let nextSidebarId = 0;
-
 /**
  * Renders a sidebar navigation with optional filtering.
  */
@@ -39,8 +37,6 @@ export class SidebarComponent {
 	public menuItemSelected = output<MenuItem>();
 	protected readonly searchLabel = translateSignal(i18nTextModules['shared-ui-theme'].Sidebar.lbl.Search);
 	protected readonly searchPlaceholder = translateSignal(i18nTextModules['shared-ui-theme'].Sidebar.lbl.SearchPlaceholder);
-
-	protected readonly searchInputId = `sidebar-search-${nextSidebarId++}`;
 
 	protected readonly searchTerm = signal('');
 

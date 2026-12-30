@@ -3,9 +3,10 @@
  * All rights reserved.
  */
 
-import { APP_ID, Component, effect, ElementRef, forwardRef, inject, input, output, untracked, viewChild } from '@angular/core';
+import { Component, effect, ElementRef, forwardRef, inject, input, output, untracked, viewChild } from '@angular/core';
 import { type ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
+import { ControlIdService } from '../control-id.service';
 import { InputComponent } from '../input/input.component';
 
 import type { RangeHandle, RangeInputMode, RangeInputOrientation, RangeInputValue } from './range-input.model';
@@ -47,6 +48,7 @@ export class RangeInputComponent implements ControlValueAccessor {
 	public readonly valueChange = output<RangeInputValue>();
 
 	protected readonly range = inject(RangeInputService);
+	private readonly baseId = inject(ControlIdService).generateId('range');
 
 	public readonly value = this.range.value;
 
@@ -56,19 +58,11 @@ export class RangeInputComponent implements ControlValueAccessor {
 
 	private readonly toSlider = viewChild<ElementRef<HTMLInputElement>>('toSlider');
 
-	private static nextId = 0;
-
-	private readonly svgId = `${inject(APP_ID)}-range-${RangeInputComponent.nextId++}`;
-
-	protected readonly gradientId = `${this.svgId}-gradient`;
-
-	protected readonly glowId = `${this.svgId}-glow`;
-
-	protected readonly clipId = `${this.svgId}-clip`;
-
-	protected readonly fromInputId = `${this.svgId}-input-from`;
-
-	protected readonly toInputId = `${this.svgId}-input-to`;
+	protected readonly gradientId = `${this.baseId}-gradient`;
+	protected readonly glowId = `${this.baseId}-glow`;
+	protected readonly clipId = `${this.baseId}-clip`;
+	protected readonly fromInputId = `${this.baseId}-input-from`;
+	protected readonly toInputId = `${this.baseId}-input-to`;
 
 	private onChange: (value: RangeInputValue) => void = () => undefined;
 

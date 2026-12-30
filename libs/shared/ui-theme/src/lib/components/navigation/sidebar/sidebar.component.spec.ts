@@ -84,15 +84,23 @@ describe('SidebarComponent', () => {
 		expect(emitSpy).toHaveBeenCalledWith(item);
 	});
 
-	it('should show the search input only when searchable is enabled', () => {
+	it('should render a labeled search input only when searchable is enabled', () => {
+		const element = fixture.nativeElement as HTMLElement;
+
 		fixture.detectChanges();
 
-		expect(fixture.nativeElement.querySelector('theme-input')).toBeNull();
+		expect(element.querySelector('theme-input')).toBeNull();
 
 		fixture.componentRef.setInput('searchable', true);
 		fixture.detectChanges();
 
-		expect(fixture.nativeElement.querySelector('theme-input')).not.toBeNull();
+		const input = element.querySelector('input[type="search"]') as HTMLInputElement;
+		const label = element.querySelector('theme-input label') as HTMLLabelElement;
+
+		expect(input).not.toBeNull();
+		expect(input.id).not.toBe('');
+		expect(label).not.toBeNull();
+		expect(label.control).toBe(input);
 	});
 
 	it('should filter menu items case-insensitively', () => {
