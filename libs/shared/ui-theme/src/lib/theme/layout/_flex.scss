@@ -70,7 +70,7 @@
 			justify-content: space-evenly;
 		}
 
-		.fpa-flex#{$breakpoint-prefix}-justify-star {
+		.fpa-flex#{$breakpoint-prefix}-justify-start {
 			justify-content: start;
 		}
 
@@ -94,7 +94,7 @@
 			align-items: flex-start;
 		}
 
-		.fpa-flex#{$breakpoint-prefix}-align-items-fe {
+		.fpa-flex#{$breakpoint-prefix}-align-items-flex-end {
 			align-items: flex-end;
 		}
 
@@ -106,7 +106,7 @@
 			align-items: baseline;
 		}
 
-		.fpa-flex#{$breakpoint-prefix}-align-items-flex-baseline {
+		.fpa-flex#{$breakpoint-prefix}-align-items-first-baseline {
 			align-items: first baseline;
 		}
 
@@ -114,7 +114,7 @@
 			align-items: last baseline;
 		}
 
-		.fpa-flex#{$breakpoint-prefix}-align-items-star {
+		.fpa-flex#{$breakpoint-prefix}-align-items-start {
 			align-items: start;
 		}
 
@@ -126,7 +126,7 @@
 			align-items: self-start;
 		}
 
-		.fpa-flex#{$breakpoint-prefix}-align-items-space-evenly {
+		.fpa-flex#{$breakpoint-prefix}-align-items-self-end {
 			align-items: self-end;
 		}
 
@@ -158,7 +158,7 @@
 			align-content: stretch;
 		}
 
-		.fpa-flex#{$breakpoint-prefix}-align-content-star {
+		.fpa-flex#{$breakpoint-prefix}-align-content-start {
 			align-content: start;
 		}
 
@@ -194,7 +194,7 @@
 			align-self: stretch;
 		}
 
-		.fpa-flex#{$breakpoint-prefix}-align-self-star {
+		.fpa-flex#{$breakpoint-prefix}-align-self-start {
 			align-self: start;
 		}
 
@@ -213,19 +213,19 @@
 		.fpa-flex#{$breakpoint-prefix}-align-self-last-baseline {
 			align-self: last baseline;
 		}
+	}
+}
 
-		@for $i from 0 through 5 {
-			.fpa-flex-shrink-#{ $i } {
-				flex-shrink: $i;
-			}
+@for $i from 0 through 5 {
+	.fpa-flex-shrink-#{$i} {
+		flex-shrink: $i;
+	}
 
-			.fpa-flex-#{ $i } {
-				flex: $i $i auto;
-			}
+	.fpa-flex-#{$i} {
+		flex: $i $i auto;
+	}
 
-			.fpa-flex-grow-#{ $i } {
-				flex-grow: $i;
-			}
-		}
+	.fpa-flex-grow-#{$i} {
+		flex-grow: $i;
 	}
 }

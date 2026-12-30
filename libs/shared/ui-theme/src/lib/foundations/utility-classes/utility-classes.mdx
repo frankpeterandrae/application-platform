@@ -223,12 +223,12 @@ preserving its aspect ratio.
 
 | Utility               | CSS property                  |
 | --------------------- | ----------------------------- |
-| `fpa-responsiv-image` | max-width: 100%; height: auto |
+| `fpa-responsive-image` | max-width: 100%; height: auto |
 
 <Source
 	language="html"
 	code={`<img
-    class="fpa-responsiv-image"
+    class="fpa-responsive-image"
     src="/assets/example.webp"
     alt="Description of the image"
     width="640"
@@ -317,9 +317,7 @@ for percentage-based sizing.
 
 ### Full width
 
-The fpa-with-max utility applies width: 100%.
-
-Prefer fpa-width-100 for new implementations.
+The `fpa-width-100` utility applies `width: 100%`.
 
 ### Border box
 
@@ -360,17 +358,6 @@ They do not require additional utility classes.
 ## Naming conventions
 
 Utility names follow the shared fpa- prefix convention.
-
-Some existing utilities contain historical naming
-inconsistencies.
-
-Examples include:
-
-- fpa-responsiv-image
-- fpa-with-max
-
-Use the currently implemented class names until
-their migration has been completed.
 
 ## Guidelines
 

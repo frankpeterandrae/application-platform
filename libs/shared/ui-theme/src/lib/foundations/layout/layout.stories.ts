@@ -12,7 +12,7 @@ type FlexDirection = 'row' | 'column' | 'row-reverse' | 'column-reverse';
 
 type FlexJustify = 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly';
 
-type FlexAlign = 'stretch' | 'flex-start' | 'center' | 'fe' | 'baseline';
+type FlexAlign = 'stretch' | 'flex-start' | 'center' | 'flex-end' | 'baseline';
 
 @Component({
 	selector: 'theme-layout-catalog-story',
@@ -195,7 +195,7 @@ const meta: Meta<LayoutCatalogStoryComponent> = {
 		},
 		align: {
 			control: 'select',
-			options: ['stretch', 'flex-start', 'center', 'fe', 'baseline']
+			options: ['stretch', 'flex-start', 'center', 'flex-end', 'baseline']
 		},
 		wrap: {
 			control: 'boolean'
