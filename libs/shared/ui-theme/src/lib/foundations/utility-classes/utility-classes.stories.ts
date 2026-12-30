@@ -147,10 +147,10 @@ const EXAMPLE_IMAGE = `data:image/svg+xml,${encodeURIComponent(EXAMPLE_SVG)}`;
 			}
 
 			@case ('image') {
-				<code>.fpa-responsiv-image</code>
+				<code>.fpa-responsive-image</code>
 
 				<div class="utility-frame fpa-mt-1" [style.width.px]="imageWidth()">
-					<img class="fpa-responsiv-image" [src]="imageSource" [alt]="imageLabel()" width="640" height="360" />
+					<img class="fpa-responsive-image" [src]="imageSource" [alt]="imageLabel()" width="640" height="360" />
 				</div>
 
 				<small class="fpa-block fpa-mt-05"> {{ imageWidth() }}px </small>
@@ -196,10 +196,10 @@ const EXAMPLE_IMAGE = `data:image/svg+xml,${encodeURIComponent(EXAMPLE_SVG)}`;
 				</section>
 
 				<section class="utility-section">
-					<code>.fpa-with-max</code>
+					<code>.fpa-width-100</code>
 
 					<div class="utility-frame fpa-mt-05">
-						<div class="utility-item fpa-with-max">100%</div>
+						<div class="utility-item fpa-width-100">100%</div>
 					</div>
 				</section>
 
