@@ -217,7 +217,10 @@
 		"features": "Available features",
 		"themeSupport": "Theme support",
 		"languageSwitching": "Language switching",
-		"accessibleComponents": "Accessible components"
+		"accessibleComponents": "Accessible components",
+		"projectNavigation": "Project navigation",
+		"projectSettings": "Project settings",
+		"historyContent": "Project change history."
 	},
 	"dialog": {
 		"openDialog": "Open dialog",

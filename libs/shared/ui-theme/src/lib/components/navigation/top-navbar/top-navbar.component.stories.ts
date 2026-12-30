@@ -682,12 +682,13 @@ export const NarrowLayout: Story = {
 				contact.focus();
 
 				await expect(contact).toHaveFocus();
+				await canvasElement.ownerDocument.fonts.ready;
 
 				const measurements = navigation.querySelectorAll<HTMLElement>('.navigation-measurement');
 
 				const triggerMeasurement = navigation.querySelector<HTMLElement>('.navigation-trigger-measurement');
 
-				if (!measurements.length || !triggerMeasurement) {
+				if (measurements.length < 2 || !triggerMeasurement) {
 					throw new Error('Navigation measurements are unavailable.');
 				}
 
@@ -700,9 +701,14 @@ export const NarrowLayout: Story = {
 					Number.parseFloat(styles.paddingLeft) +
 					Number.parseFloat(styles.paddingRight);
 
-				const requiredWidth = Math.ceil(
-					reservedWidth + measurements[0].getBoundingClientRect().width + triggerMeasurement.getBoundingClientRect().width + gap
-				);
+				const firstItemWidth = measurements[0].getBoundingClientRect().width;
+				const secondItemWidth = measurements[1].getBoundingClientRect().width;
+				const triggerWidth = triggerMeasurement.getBoundingClientRect().width;
+
+				const minimumWidth = reservedWidth + firstItemWidth + triggerWidth + gap;
+				const maximumWidth = minimumWidth + secondItemWidth + gap;
+
+				const requiredWidth = Math.ceil((minimumWidth + maximumWidth) / 2);
 
 				navbar.style.width = `${requiredWidth}px`;
 

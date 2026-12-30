@@ -217,7 +217,10 @@
 		"features": "Verfügbare Funktionen",
 		"themeSupport": "Theme-Unterstützung",
 		"languageSwitching": "Sprachwechsel",
-		"accessibleComponents": "Barrierefreie Komponenten"
+		"accessibleComponents": "Barrierefreie Komponenten",
+		"projectNavigation": "Projektnavigation",
+		"projectSettings": "Projekteinstellungen",
+		"historyContent": "Änderungsverlauf des Projekts."
 	},
 	"dialog": {
 		"openDialog": "Dialog öffnen",
