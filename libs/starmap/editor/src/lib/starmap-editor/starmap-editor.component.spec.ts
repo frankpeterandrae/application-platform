@@ -553,4 +553,14 @@ describe('StarmapEditorComponent', () => {
 
 		disabledFixture.destroy();
 	});
+
+	it('should expose map actions as an accessible toolbar in 2D mode', () => {
+		const host: HTMLElement = fixture.nativeElement;
+		const toolbar = host.querySelector('theme-button-bar [role="toolbar"]');
+
+		expect(toolbar).not.toBeNull();
+		expect(toolbar?.getAttribute('aria-label')).toBe('Map tools');
+		expect(toolbar?.querySelectorAll('button')).toHaveLength(6);
+		expect(toolbar?.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+	});
 });

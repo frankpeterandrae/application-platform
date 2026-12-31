@@ -22,7 +22,8 @@
 			"NewNebula": "Neuer Nebel",
 			"NewSystem": "Neues System",
 			"SaveMap": "Karte speichern",
-			"SelectObject": "Bitte ein Sternensystem oder einen Nebel auswählen."
+			"SelectObject": "Bitte ein Sternensystem oder einen Nebel auswählen.",
+			"Toolbar": "Kartenwerkzeuge"
 		},
 		"SystemEditor": {
 			"AddConnection": "Verbindung hinzufügen",

@@ -62,10 +62,10 @@ type MapView = '2d' | '3d';
 	styleUrl: './starmap-editor.component.scss'
 })
 export class StarmapEditorComponent {
-	protected readonly selectObjectLabel = translateSignal(i18nTextModules['starmap-editor'].StarmapEditor.SelectObject);
-	protected readonly fitToViewportLabel = translateSignal(i18nTextModules['starmap-editor'].StarmapEditor.FitToViewport);
-
 	protected readonly texts = i18nTextModules['starmap-editor'];
+	protected readonly selectObjectLabel = translateSignal(this.texts.StarmapEditor.SelectObject);
+	protected readonly fitToViewportLabel = translateSignal(this.texts.StarmapEditor.FitToViewport);
+	protected readonly toolbarLabel = translateSignal(this.texts.StarmapEditor.Toolbar);
 
 	protected readonly store = inject(StarMapStore);
 	private readonly starMapFileService = inject(StarMapFileService);
@@ -83,7 +83,6 @@ export class StarmapEditorComponent {
 
 	private readonly starmap = viewChild<StarmapComponent>(StarmapComponent);
 	private readonly starmap3d = viewChild<StarMap3dComponent>(StarMap3dComponent);
-
 	protected readonly menuItems = computed<MenuItem[]>(() => {
 		const map = this.store.map();
 
