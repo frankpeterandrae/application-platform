@@ -157,4 +157,60 @@ describe('ButtonComponent', () => {
 
 		expect(emitSpy).toHaveBeenCalledWith(event);
 	});
+
+	it('should preserve native tab navigation by default', () => {
+		fixture.detectChanges();
+
+		const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+		expect(button.hasAttribute('tabindex')).toBe(false);
+		expect(button.tabIndex).toBe(0);
+	});
+
+	it.each([0, -1])('should forward the configured tab index %i to the native button', (tabIndex) => {
+		fixture.componentRef.setInput('buttonTabIndex', tabIndex);
+		fixture.detectChanges();
+
+		const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+		expect(button.tabIndex).toBe(tabIndex);
+		expect(button.getAttribute('tabindex')).toBe(String(tabIndex));
+	});
+
+	it('should remove the tab index when the configuration is cleared', () => {
+		fixture.componentRef.setInput('buttonTabIndex', -1);
+		fixture.detectChanges();
+
+		const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+		expect(button.tabIndex).toBe(-1);
+
+		fixture.componentRef.setInput('buttonTabIndex', undefined);
+		fixture.detectChanges();
+
+		expect(button.hasAttribute('tabindex')).toBe(false);
+		expect(button.tabIndex).toBe(0);
+	});
+
+	it('should focus the native button programmatically even with a negative tab index', () => {
+		fixture.componentRef.setInput('buttonTabIndex', -1);
+		fixture.detectChanges();
+
+		const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+		component.focus();
+
+		expect(document.activeElement).toBe(button);
+	});
+
+	it('should not focus a disabled button programmatically', () => {
+		fixture.componentRef.setInput('disabled', true);
+		fixture.detectChanges();
+
+		const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+		component.focus();
+
+		expect(document.activeElement).not.toBe(button);
+	});
 });

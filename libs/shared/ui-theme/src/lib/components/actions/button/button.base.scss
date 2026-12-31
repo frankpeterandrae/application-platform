@@ -7,7 +7,7 @@
 
 .fpa-button {
 	border: none;
-	border-radius: variables.$border-radius-small;
+	border-radius: var(--fpa-button-border-radius, #{variables.$border-radius-small});
 	position: relative;
 	font-weight: 400;
 	text-transform: uppercase;
@@ -18,6 +18,8 @@
 		background-color 0.2s cubic-bezier(0.4, 0, 0.2, 2);
 	cursor: pointer;
 	display: inline-flex;
+	width: var(--fpa-button-width, auto);
+	justify-content: var(--fpa-button-justify-content, center);
 	align-items: center;
 	vertical-align: middle;
 
@@ -28,6 +30,5 @@
 }
 
 .fpa-button:active {
-	position: relative;
-	top: 1px;
+	top: var(--fpa-button-active-offset, 1px);
 }

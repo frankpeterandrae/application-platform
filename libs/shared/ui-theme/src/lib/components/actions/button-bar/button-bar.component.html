@@ -3,18 +3,50 @@
   ~ All rights reserved.
   -->
 
-<div class="fpa-mb-05 fpa-flex fpa-flex-row fpa-flex-align-items-center fpa-flex-justify-content-end">
+<div
+	class="fpa-button-bar fpa-mb-05"
+	[class.fpa-button-bar-grouped]="appearance() === 'grouped'"
+	[attr.data-alignment]="alignment()"
+	[attr.data-orientation]="effectiveOrientation()"
+	[attr.role]="mode()"
+	[attr.aria-label]="ariaLabel()"
+	[attr.aria-orientation]="mode() === 'toolbar' ? effectiveOrientation() : null"
+>
 	@for (button of buttons(); track $index) {
 		<theme-button
-			class="fpa-mr-05"
+			#visibleButton
 			(buttonClick)="button.callback()"
+			(keydownEvent)="onButtonKeydown($event, $index)"
+			(focusin)="onButtonFocus($index)"
 			[buttonText]="button.buttonText"
 			[icon]="button.icon"
 			[color]="button.color"
 			[type]="button.type ?? 'button'"
 			[iconEnd]="button.iconEnd ?? false"
 			[disabled]="button.disabled ?? false"
-		>
-		</theme-button>
+			[buttonTabIndex]="getButtonTabIndex($index)"
+		/>
 	}
 </div>
+
+@if (shouldMeasure()) {
+	<div class="fpa-overflow-measurements" aria-hidden="true" inert>
+		<div
+			themeOverflowMeasure
+			class="fpa-button-bar fpa-button-bar-grouped fpa-button-bar-measurement"
+			data-orientation="horizontal"
+			[attr.data-alignment]="alignment()"
+		>
+			@for (button of buttons(); track $index) {
+				<theme-button
+					[buttonText]="button.buttonText"
+					[icon]="button.icon"
+					[color]="button.color"
+					[iconEnd]="button.iconEnd ?? false"
+					[disabled]="true"
+					type="button"
+				/>
+			}
+		</div>
+	</div>
+}

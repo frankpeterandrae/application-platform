@@ -6,7 +6,7 @@
 .fpa-default {
 	background: var(--fpa-raised);
 	color: var(--fpa-text);
-	box-shadow: inset 0 0 0 1px var(--fpa-border);
+	box-shadow: var(--fpa-button-box-shadow, inset 0 0 0 1px var(--fpa-border));
 
 	&:hover:not(:disabled) {
 		background: var(--fpa-hover);

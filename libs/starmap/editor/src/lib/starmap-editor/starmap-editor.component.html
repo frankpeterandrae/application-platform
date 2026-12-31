@@ -75,7 +75,14 @@
 					/>
 				}
 				@if (mapView() === '2d') {
-					<theme-button-bar [buttons]="toolbarButtons()" />
+					<theme-button-bar
+						class="map-toolbar"
+						[buttons]="toolbarButtons()"
+						[ariaLabel]="toolbarLabel()"
+						appearance="grouped"
+						alignment="start"
+						mode="toolbar"
+					/>
 				} @else {
 					<theme-button
 						[buttonText]="fitToViewportLabel()"

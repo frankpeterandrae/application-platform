@@ -22,7 +22,8 @@ export const i18nTextModules = {
 			NewNebula: 'starmap-editor.StarmapEditor.NewNebula',
 			NewSystem: 'starmap-editor.StarmapEditor.NewSystem',
 			SaveMap: 'starmap-editor.StarmapEditor.SaveMap',
-			SelectObject: 'starmap-editor.StarmapEditor.SelectObject'
+			SelectObject: 'starmap-editor.StarmapEditor.SelectObject',
+			Toolbar: 'starmap-editor.StarmapEditor.Toolbar'
 		},
 		SystemEditor: {
 			AddConnection: 'starmap-editor.SystemEditor.AddConnection',

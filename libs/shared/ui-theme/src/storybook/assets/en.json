@@ -13,7 +13,11 @@
 		"keyboard": "Keyboard action",
 		"success": "Success",
 		"close": "Close",
-		"language": "Current language"
+		"language": "Current language",
+		"new": "New",
+		"formActions": "Form actions",
+		"pageNavigation": "Page navigation",
+		"editorActions": "Editor actions"
 	},
 	"forms": {
 		"value": "Value",

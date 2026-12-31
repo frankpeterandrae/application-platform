@@ -4,7 +4,7 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, type ElementRef, input, output, viewChild } from '@angular/core';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
 
 import { ButtonColorDefinition, IconDefinition } from '../../../enums';
@@ -37,6 +37,9 @@ export class ButtonComponent {
 	/** Flag to disable the button. */
 	public disabled = input<boolean>(false);
 
+	/** Optional tab index for composite widgets using roving tabindex. */
+	public readonly buttonTabIndex = input<0 | -1>();
+
 	/** Text for the Aria Label. */
 	public ariaLabel = input<string | undefined>();
 
@@ -55,6 +58,15 @@ export class ButtonComponent {
 
 	/** CSS classes for the content inside the button. */
 	public contentClasses: string[] = [];
+
+	private readonly buttonElement = viewChild.required<ElementRef<HTMLButtonElement>>('buttonElement');
+
+	/**
+	 * Moves keyboard focus to the native button.
+	 */
+	public focus(): void {
+		this.buttonElement().nativeElement.focus();
+	}
 
 	/**
 	 * Emits the button click event unless the button is disabled.

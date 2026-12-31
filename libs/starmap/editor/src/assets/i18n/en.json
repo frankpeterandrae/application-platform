@@ -22,7 +22,8 @@
 			"NewNebula": "New nebula",
 			"NewSystem": "New system",
 			"SaveMap": "Save map",
-			"SelectObject": "Select a star system or nebula."
+			"SelectObject": "Select a star system or nebula.",
+			"Toolbar": "Map tools"
 		},
 		"SystemEditor": {
 			"AddConnection": "Add connection",
