@@ -1,19 +1,15 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
-import type { CheckboxColorDefinition } from '../../../enums';
-
 /**
- * Configuration for a checkbox rendered by CheckboxGroupComponent.
+ * Configuration for an individual checkbox within a checkbox group.
  */
 export interface CheckboxConfig {
 	label: string;
-	id: string;
+	id?: string;
 	value: string;
-	color?: CheckboxColorDefinition;
 	disabled?: boolean;
 	checked?: boolean;
-	required?: boolean;
 }

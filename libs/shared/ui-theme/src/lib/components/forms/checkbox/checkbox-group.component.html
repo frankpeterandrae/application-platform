@@ -1,37 +1,60 @@
 <!--
-  ~ Copyright (c) 2026. Frank-Peter Andrä
+  ~ Copyright (c) 2026-2027. Frank-Peter Andrä
   ~ All rights reserved.
   -->
 
-<fieldset class="fpa-input-group fpa-mt-1">
+<fieldset
+	class="fpa-checkbox-group"
+	[disabled]="isDisabled()"
+	[attr.aria-describedby]="describedBy()"
+	[attr.aria-invalid]="isInvalid() || null"
+>
 	@if (label()) {
-		<legend class="fpa-input-label">{{ label() }}</legend>
+		<legend class="fpa-checkbox-group-label">
+			{{ label() }}
+		</legend>
 	}
 
-	<div class="fpa-flex fpa-flex-row">
-		@for (checkbox of checkboxes(); track checkbox.id) {
-			<div class="checkbox-wrapper fpa-mr-1" [ngClass]="'checkbox-wrapper--' + (checkbox.color ?? 'default')">
-				<input
-					[value]="checkbox.value"
-					[attr.id]="checkbox.id"
-					[checked]="isChecked(checkbox.value)"
-					[disabled]="disabled() || checkbox.disabled"
-					(change)="onCheckChange($event, checkbox)"
-					(blur)="onBlur()"
-					type="checkbox"
-					class="fpa-checkbox inp-cbx"
-				/>
+	@if (description()) {
+		<p class="fpa-checkbox-group-description" [id]="descriptionId">
+			{{ description() }}
+		</p>
+	}
 
-				<label [attr.for]="checkbox.id" class="cbx">
-					<span>
-						<svg viewBox="0 0 12 10" height="10px" width="12px">
-							<polyline points="1.5 6 4.5 9 10.5 1"></polyline>
-						</svg>
-					</span>
+	@if (selectAllLabel()) {
+		<theme-checkbox
+			class="fpa-checkbox-group-select-all"
+			[label]="selectAllLabel()"
+			[checked]="allSelected()"
+			[indeterminate]="partiallySelected()"
+			[disabled]="selectAllDisabled()"
+			(checkedChange)="onSelectAllChange($event)"
+			(blurred)="onBlur()"
+		/>
+	}
 
-					<span>{{ checkbox.label }}</span>
-				</label>
-			</div>
+	<div
+		class="fpa-checkbox-group-options"
+		[class.fpa-checkbox-group-vertical]="orientation() === 'vertical'"
+		[class.fpa-checkbox-group-nested]="!!selectAllLabel()"
+	>
+		@for (checkbox of checkboxes(); track checkbox.value) {
+			<theme-checkbox
+				[id]="checkbox.id ? groupId + '-option-' + checkbox.id : ''"
+				[label]="checkbox.label"
+				[value]="checkbox.value"
+				[checked]="selectedValues().includes(checkbox.value)"
+				[disabled]="isDisabled() || !!checkbox.disabled"
+				[invalid]="isInvalid()"
+				(checkedChange)="onCheckChange($event, checkbox)"
+				(blurred)="onBlur()"
+			/>
 		}
 	</div>
+
+	@if (isInvalid()) {
+		<p class="fpa-checkbox-group-error" [id]="errorId" role="alert">
+			{{ error() }}
+		</p>
+	}
 </fieldset>

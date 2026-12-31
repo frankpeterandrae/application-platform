@@ -1,0 +1,34 @@
+<!--
+  ~ Copyright (c) 2026-2027. Frank-Peter Andrä
+  ~ All rights reserved.
+  -->
+
+<div class="fpa-checkbox-wrapper" [class.fpa-checkbox-wrapper-invalid]="invalid()" [class.fpa-checkbox-wrapper-animate]="animate()">
+	<input
+		#checkbox
+		type="checkbox"
+		class="fpa-checkbox"
+		[id]="controlId()"
+		[value]="value()"
+		[checked]="isChecked()"
+		[indeterminate]="isIndeterminate()"
+		[disabled]="isDisabled()"
+		[attr.aria-invalid]="invalid() || null"
+		(change)="onChange(checkbox.checked)"
+		(blur)="onBlur()"
+	/>
+
+	<label class="fpa-checkbox-label" [for]="controlId()">
+		<span class="fpa-checkbox-indicator" aria-hidden="true">
+			<svg viewBox="0 0 12 10" width="12" height="10">
+				@if (isIndeterminate()) {
+					<path d="M1.5 5H10.5" />
+				} @else {
+					<polyline points="1.5 6 4.5 9 10.5 1" />
+				}
+			</svg>
+		</span>
+
+		<span class="fpa-checkbox-text">{{ label() }}</span>
+	</label>
+</div>
