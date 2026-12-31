@@ -15,6 +15,10 @@ function git(...args: string[]): void {
 	execFileSync('git', args, { cwd, stdio: 'pipe' });
 }
 
+function commit(message: string): void {
+	git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgSign=false', 'commit', '-qm', message);
+}
+
 async function run(...args: string[]): Promise<string> {
 	const previous = process.cwd();
 	try {
@@ -32,12 +36,12 @@ function put(name: string, value: string): void {
 describe('local review report', () => {
 	beforeEach(() => {
 		cwd = mkdtempSync(join(tmpdir(), 'ai-review-'));
-		git('init', '-q');
+		git('init', '-q', '--initial-branch=fixture');
 		put('.gitignore', 'tmp/\nnode_modules/\n');
 		put('sample.ts', 'original\n');
 		put('remove.ts', 'old\n');
 		git('add', '.');
-		git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgSign=false', 'commit', '-qm', 'initial');
+		commit('initial');
 		mkdirSync(join(cwd, 'node_modules/nx/bin'), { recursive: true });
 		put(
 			'node_modules/nx/bin/nx.js',
@@ -128,30 +132,156 @@ describe('local review report', () => {
 		put(
 			'node_modules/nx/bin/nx.js',
 			`
-			if (process.argv[2] === 'show') {
-				console.log(process.argv.includes('--with-target=test') ? '["demo"]' : '["demo","other"]');
-			} else if (process.argv.includes('--skip-nx-cache')) process.exitCode = 1;
-		`
+		if (process.argv[2] === 'show') {
+			const projects = {
+				'--with-target=lint': ['demo', 'other'],
+				'--with-target=test': ['demo'],
+				'--with-target=test-storybook': ['ui-storybook']
+			};
+
+			const target = process.argv.find(arg => arg.startsWith('--with-target='));
+			console.log(JSON.stringify(target ? projects[target] ?? [] : ['demo', 'other', 'ui-storybook']));
+		} else if (process.argv.includes('--skip-nx-cache')) {
+			process.exitCode = 1;
+		}
+	`
 		);
-		const result = spawnSync(process.execPath, [cli, '--lint', '--test'], { cwd, encoding: 'utf8' });
+
+		const result = spawnSync(process.execPath, [cli, '--lint', '--test'], {
+			cwd,
+			encoding: 'utf8'
+		});
+
 		expect(result.status).toBe(0);
-		expect(result.stderr).toContain('Fertig 3/3');
+		expect(result.stderr).toContain('Fertig 4/4');
+		expect(result.stderr).toContain('ui-storybook:test-storybook OK');
 		expect(result.stderr).toContain('Bericht fertig');
+
 		const report = readFileSync(join(cwd, result.stdout.trim()), 'utf8');
+
 		expect(report).toContain('demo:test — passed');
 		expect(report).toContain('other:test — no target');
-		expect(report).not.toContain('Fertig 3/3');
+		expect(report).toContain('ui-storybook:test-storybook — passed');
+		expect(report).not.toContain(':test-storybook — no target');
+		expect(report).not.toContain('[ai:review]');
 	});
 
-	it('supports explicit uncached serial runs', async () => {
+	it('runs both test targets once, serially and without the Nx cache', () => {
 		put('sample.ts', 'updated');
 		put(
 			'node_modules/nx/bin/nx.js',
 			`
-			if (process.argv[2] === 'show') console.log('["demo"]');
-			else if (!process.argv.includes('--skip-nx-cache')) process.exitCode = 1;
-		`
+		if (process.argv[2] === 'show') {
+			console.log('["demo"]');
+		} else if (process.argv[2] === 'run') {
+			require('node:fs').appendFileSync('node_modules/runs.log', process.argv[3] + '\\n');
+
+			if (!process.argv.includes('--skip-nx-cache')) process.exitCode = 1;
+		}
+	`
 		);
-		expect(await run('--test', '--serial', '--fresh')).toContain('demo:test — passed');
+
+		const result = spawnSync(process.execPath, [cli, '--test', '--serial', '--fresh'], {
+			cwd,
+			encoding: 'utf8'
+		});
+
+		expect(result.status).toBe(0);
+		expect(result.stderr.match(/(?:Start|Fertig) \d+\/\d+/g)).toEqual(['Start 1/2', 'Fertig 1/2', 'Start 2/2', 'Fertig 2/2']);
+
+		const runs = readFileSync(join(cwd, 'node_modules/runs.log'), 'utf8');
+		expect(runs.trim().split('\n').sort()).toEqual(['demo:test', 'demo:test-storybook']);
+
+		const report = readFileSync(join(cwd, result.stdout.trim()), 'utf8');
+
+		expect(report).toContain('demo:test — passed');
+		expect(report).toContain('demo:test-storybook — passed');
+	});
+
+	it.each([
+		{ scenario: 'disabled', calls: [], lines: [] },
+		{ scenario: 'unavailable', calls: ['show'], lines: [] },
+		{
+			scenario: 'lookup failure',
+			calls: ['show'],
+			lines: ['- test-storybook: target lookup failed. Checks skipped.']
+		},
+		{
+			scenario: 'run failure',
+			calls: ['show', 'run'],
+			lines: ['- demo:test-storybook — failed or unavailable (see local Nx run)']
+		}
+	])('handles Storybook checks ($scenario)', async ({ scenario, calls, lines }) => {
+		put('sample.ts', 'updated');
+		put(
+			'node_modules/nx/bin/nx.js',
+			`
+		const scenario = ${JSON.stringify(scenario)};
+		const args = process.argv.slice(2);
+		const lookup = args.includes('--with-target=test-storybook');
+		const story = args[1] === 'demo:test-storybook';
+
+		if (lookup || story) {
+			require('node:fs').appendFileSync('node_modules/storybook.log', args[0] + '\\n');
+		}
+
+		if (lookup && scenario === 'lookup failure') {
+			process.exitCode = 1;
+		} else if (args[0] === 'show') {
+			console.log(lookup && scenario === 'unavailable' ? '[]' : '["demo"]');
+		} else if (story) {
+			console.log('private diagnostic');
+			process.exitCode = 1;
+		}
+	`
+		);
+		put('node_modules/storybook.log', '');
+
+		const options = scenario === 'disabled' ? [] : ['--test'];
+		const report = await run(...options, '--typecheck', '--serial');
+		const log = readFileSync(join(cwd, 'node_modules/storybook.log'), 'utf8');
+
+		expect(log.split('\n').filter(Boolean)).toEqual(calls);
+		expect(report.split('\n').filter((line) => line.includes('test-storybook'))).toEqual(lines);
+		expect(report).toContain('demo:typecheck — passed');
+		expect(report).not.toContain('private diagnostic');
+		expect(report.includes('demo:test — passed')).toBe(scenario !== 'disabled');
+	});
+
+	it.each(['main', 'origin/main'])('includes committed changes since the merge base with %s', async (base) => {
+		git('switch', '-c', 'feature');
+		put('sample.ts', 'committed\n');
+		git('add', 'sample.ts');
+		commit('feature');
+
+		git('switch', 'fixture');
+		put('upstream.ts', 'upstream\n');
+		git('add', 'upstream.ts');
+		commit('upstream');
+
+		git('switch', 'feature');
+		git('branch', 'main', base === 'main' ? 'fixture' : 'HEAD');
+
+		if (base === 'origin/main') {
+			git('update-ref', 'refs/remotes/origin/main', 'fixture');
+		}
+
+		const report = await run('--test');
+
+		expect(report).toContain('Base: `' + base + '`');
+		expect(report).toContain('Committed  sample.ts');
+		expect(report).toContain('+committed');
+		expect(report).not.toContain('upstream.ts');
+		expect(report).toContain('demo:test — passed');
+	});
+
+	it('reports missing base refs and keeps working tree changes', async () => {
+		put('sample.ts', 'local\n');
+
+		const report = await run();
+
+		expect(report).toContain('Base unavailable. Committed changes excluded.');
+		expect(report).toContain('Unstaged  sample.ts');
+		expect(report).toContain('+local');
 	});
 });
