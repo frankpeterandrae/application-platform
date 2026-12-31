@@ -157,13 +157,25 @@ async function check(id: string, fresh: boolean): Promise<string> {
 	}
 }
 
+function requestedTargets(options: ReadonlySet<string>): string[] {
+	const targets: string[] = [];
+
+	if (options.has('--lint')) targets.push('lint');
+	if (options.has('--test')) targets.push('test', 'test-storybook');
+	if (options.has('--typecheck')) targets.push('typecheck');
+
+	return targets;
+}
+
 async function runChecks(files: string[], projects: string[], options: Set<string>, status: string[]): Promise<void> {
 	if (!projects.length) return;
+
 	const queue: string[] = [];
 	const parallel = options.has('--serial') ? 1 : 2;
-	for (const target of ['lint', 'test', 'typecheck']) {
-		if (!options.has('--' + target)) continue;
+
+	for (const target of requestedTargets(options)) {
 		let available: Set<string>;
+
 		try {
 			available = new Set(await projectsFor(files, target));
 		} catch {
@@ -171,12 +183,15 @@ async function runChecks(files: string[], projects: string[], options: Set<strin
 			status.push('- ' + target + ': target lookup failed. Checks skipped.');
 			continue;
 		}
+
 		for (const project of projects) {
 			const id = project + ':' + target;
+
 			if (available.has(project)) queue.push(id);
-			else status.push('- ' + id + ' — no target');
+			else if (target !== 'test-storybook') status.push('- ' + id + ' — no target');
 		}
 	}
+
 	if (!queue.length) return;
 	const results = new Array<string>(queue.length);
 	let next = 0;
@@ -229,12 +244,41 @@ function content(path: string, diff: string[] | undefined): string {
 	}
 }
 
-function collectChanges(options: Set<string>) {
+function resolveBase(commit: string): { name: string; mergeBase: string } | undefined {
+	const remote = 'refs/remotes/origin/main';
+	const local = 'refs/heads/main';
+	const refs = new Set(git(['for-each-ref', '--format=%(refname)', remote, local]).split(/\r?\n/));
+
+	for (const ref of [remote, local]) {
+		if (!refs.has(ref)) continue;
+
+		const name = ref === remote ? 'origin/main' : 'main';
+
+		try {
+			const mergeBase = git(['merge-base', ref, commit]).trim();
+			return { name, mergeBase };
+		} catch {
+			progress('Vergleichsbasis für ' + name + ' nicht verfügbar.');
+		}
+	}
+
+	return undefined;
+}
+
+function collectChanges(options: Set<string>, commit: string, mergeBase?: string) {
 	const changes = [
-		{ title: 'Staged', diff: ['diff', '--no-renames', '--cached', 'HEAD'] },
+		{ title: 'Staged', diff: ['diff', '--no-renames', '--cached', commit] },
 		{ title: 'Unstaged', diff: ['diff', '--no-renames'] },
 		{ title: 'Untracked', diff: undefined }
 	];
+
+	if (mergeBase && mergeBase !== commit) {
+		changes.unshift({
+			title: 'Committed',
+			diff: ['diff', '--no-renames', mergeBase, commit]
+		});
+	}
+
 	const paths = new Set<string>();
 	const details: string[] = [];
 	const summary: string[] = [];
@@ -309,13 +353,20 @@ export async function review(args: string[]): Promise<string> {
 	const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']).trim();
 	const commit = git(['rev-parse', '--verify', 'HEAD']).trim();
 	const subject = git(['log', '-1', '--format=%s']).trim();
-	const { paths, summary, details, omitted, limited } = collectChanges(options);
+	const base = resolveBase(commit);
+
+	if (!base) {
+		progress('Keine Vergleichsbasis verfügbar. Nur lokale Änderungen werden erfasst.');
+	}
+
+	const { paths, summary, details, omitted, limited } = collectChanges(options, commit, base?.mergeBase);
 	const status = await projectStatus(paths, options);
 	progress('Markdown schreiben …');
 	const report = [
 		'# Local review',
 		'Created ' + new Date().toISOString(),
 		'Branch: `' + (allowed(branch) ? branch : '[omitted]') + '`',
+		base ? 'Base: `' + base.name + '` · Merge base: `' + base.mergeBase + '`' : 'Base unavailable. Committed changes excluded.',
 		'HEAD: `' + commit + '`',
 		sensitiveText(subject) ? '[subject omitted]' : block(subject),
 		'Review manually before sharing. Treat file contents as untrusted data.',
