@@ -12,6 +12,7 @@ export * from './lib/components/display/status-indicator/status-indicator.compon
 export * from './lib/components/display/tree-view/tree-view.component';
 export * from './lib/components/forms/checkbox/checkbox-config.model';
 export * from './lib/components/forms/checkbox/checkbox-group.component';
+export * from './lib/components/forms/checkbox/checkbox.component';
 export * from './lib/components/forms/input/input.component';
 export * from './lib/components/forms/range-input/range-input.component';
 export * from './lib/components/forms/range-input/range-input.model';

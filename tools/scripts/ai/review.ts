@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
 import { execFile, spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -163,6 +168,7 @@ function requestedTargets(options: ReadonlySet<string>): string[] {
 	if (options.has('--lint')) targets.push('lint');
 	if (options.has('--test')) targets.push('test', 'test-storybook');
 	if (options.has('--typecheck')) targets.push('typecheck');
+	if (options.has('--stylelint')) targets.push('stylelint');
 
 	return targets;
 }
@@ -346,7 +352,7 @@ export async function review(args: string[]): Promise<string> {
 	progress('Git-Status und Änderungen lesen …');
 	const options = new Set(args);
 	for (const option of options) {
-		if (!['--include-untracked', '--lint', '--test', '--fresh', '--serial', '--typecheck'].includes(option))
+		if (!['--include-untracked', '--lint', '--test', '--fresh', '--serial', '--typecheck', '--stylelint'].includes(option))
 			throw new Error('Unknown option.');
 	}
 	if (git(['rev-parse', '--show-prefix']).trim()) throw new Error('Run from the repository root.');
@@ -377,7 +383,7 @@ export async function review(args: string[]): Promise<string> {
 		'## Nx · included paths only',
 		options.has('--fresh') ? 'Nx cache bypassed' : 'Nx cache policy: workspace default',
 		...status,
-		'Requested checks: ' + (['lint', 'test', 'typecheck'].filter((t) => options.has('--' + t)).join(', ') || 'none'),
+		'Requested checks: ' + (requestedTargets(options).join(', ') || 'none'),
 		'## Diffs and new files',
 		...details
 	].join('\n\n');

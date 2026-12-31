@@ -1,0 +1,201 @@
+/*!
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+:host {
+	display: block;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.fpa-checkbox-wrapper {
+	--checkbox-color: var(--fpa-primary);
+	--checkbox-border: var(--fpa-border);
+	--checkbox-check: var(--fpa-on-accent);
+
+	position: relative;
+	inline-size: fit-content;
+	max-inline-size: 100%;
+}
+
+.fpa-checkbox {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: 0;
+	clip-path: inset(50%);
+}
+
+.fpa-checkbox-label {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6875rem;
+	padding-block: 0.5rem;
+	color: var(--fpa-text);
+	line-height: 1.5rem;
+	cursor: pointer;
+	user-select: none;
+}
+
+.fpa-checkbox-indicator {
+	position: relative;
+	display: grid;
+	flex: 0 0 1.25rem;
+	place-items: center;
+	box-sizing: border-box;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	margin-block-start: 0.125rem;
+	border: 2px solid var(--checkbox-border);
+	border-radius: 0.25rem;
+	color: var(--checkbox-check);
+
+	svg {
+		position: relative;
+		fill: none;
+		stroke: currentcolor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-dasharray: 16;
+		stroke-dashoffset: 16;
+	}
+
+	&::before {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background-color: var(--checkbox-color);
+		opacity: 0;
+		content: '';
+	}
+}
+
+.fpa-checkbox-text {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+// Checked and indeterminate
+
+.fpa-checkbox:is(:checked, :indeterminate) + .fpa-checkbox-label {
+	.fpa-checkbox-indicator {
+		border-color: var(--checkbox-color);
+		background-color: var(--checkbox-color);
+
+		svg {
+			stroke-dashoffset: 0;
+		}
+	}
+}
+
+// Hover
+
+@media (hover: hover) {
+	.fpa-checkbox:enabled + .fpa-checkbox-label:hover {
+		.fpa-checkbox-indicator {
+			border-color: var(--checkbox-color);
+			box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--checkbox-color) 12%, transparent);
+		}
+	}
+}
+
+// Keyboard focus
+
+.fpa-checkbox:focus-visible + .fpa-checkbox-label {
+	.fpa-checkbox-indicator {
+		outline: 2px solid var(--fpa-focus);
+		outline-offset: 3px;
+	}
+}
+
+// Invalid
+
+.fpa-checkbox-wrapper-invalid {
+	--checkbox-border: var(--fpa-danger);
+	--checkbox-color: var(--fpa-danger);
+}
+
+// Disabled
+
+.fpa-checkbox:disabled + .fpa-checkbox-label {
+	color: var(--fpa-disabled-text);
+	cursor: not-allowed;
+
+	.fpa-checkbox-indicator {
+		border-color: color-mix(in srgb, var(--fpa-border), var(--fpa-disabled) 40%);
+		background-color: var(--fpa-disabled);
+		color: var(--fpa-disabled-text);
+	}
+}
+
+// Animation
+
+@media (prefers-reduced-motion: no-preference) {
+	.fpa-checkbox-indicator {
+		transition:
+			background-color 0.2s ease,
+			border-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.fpa-checkbox-wrapper-animate {
+		.fpa-checkbox:checked + .fpa-checkbox-label {
+			.fpa-checkbox-indicator {
+				animation: wave 0.4s ease;
+
+				&::before {
+					animation: ripple 0.6s ease;
+				}
+
+				svg {
+					animation: draw-check 0.3s ease 0.1s backwards;
+				}
+			}
+		}
+	}
+}
+
+@keyframes wave {
+	50% {
+		transform: scale(0.9);
+	}
+}
+
+@keyframes ripple {
+	from {
+		transform: scale(0);
+		opacity: 1;
+	}
+
+	to {
+		transform: scale(3.5);
+		opacity: 0;
+	}
+}
+
+@keyframes draw-check {
+	from {
+		stroke-dashoffset: 16;
+	}
+
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+// Windows High Contrast
+
+@media (forced-colors: active) {
+	.fpa-checkbox {
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+		inset-block-start: 0.625rem;
+		clip-path: none;
+	}
+
+	.fpa-checkbox-indicator {
+		visibility: hidden;
+	}
+}

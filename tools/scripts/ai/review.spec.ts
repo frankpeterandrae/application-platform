@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2027. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -242,7 +247,7 @@ describe('local review report', () => {
 		const log = readFileSync(join(cwd, 'node_modules/storybook.log'), 'utf8');
 
 		expect(log.split('\n').filter(Boolean)).toEqual(calls);
-		expect(report.split('\n').filter((line) => line.includes('test-storybook'))).toEqual(lines);
+		expect(report.split('\n').filter((line) => line.startsWith('- ') && line.includes('test-storybook'))).toEqual(lines);
 		expect(report).toContain('demo:typecheck — passed');
 		expect(report).not.toContain('private diagnostic');
 		expect(report.includes('demo:test — passed')).toBe(scenario !== 'disabled');
