@@ -1,10 +1,10 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
 import { TestBed } from '@angular/core/testing';
-import { DialogService, DialogType } from '@application-platform/shared-ui-theme';
+import { DialogHubService, DialogType } from '@application-platform/shared-ui-theme';
 import { vi } from 'vitest';
 
 import { setupTestingModule } from '../../test-setup';
@@ -15,10 +15,17 @@ import { ColorGridComponent } from './color-grid.component';
 
 describe('ColorGridComponent', () => {
 	it('renders distinct buttons for paints sharing a name and opens the selected paint', async () => {
-		const open = vi.fn();
+		const close = vi.fn();
+		const open = vi.fn().mockReturnValue({ close });
+
 		await setupTestingModule({
 			imports: [ColorGridComponent],
-			providers: [{ provide: DialogService, useValue: { open } }]
+			providers: [
+				{
+					provide: DialogHubService,
+					useValue: { open }
+				}
+			]
 		});
 
 		const first: RackColor = {
@@ -50,9 +57,19 @@ describe('ColorGridComponent', () => {
 		expect(buttons[1].textContent).toContain('2  -  1');
 
 		buttons[1].click();
-		expect(open).toHaveBeenCalledWith(ColorDetailsComponent, {
-			componentData: second,
-			settings: { title: 'Red', type: DialogType.INFO }
+
+		expect(open).toHaveBeenCalledExactlyOnceWith({
+			type: DialogType.INFO,
+			title: 'Red',
+			content: ColorDetailsComponent,
+			data: second,
+			width: '48rem'
 		});
+
+		expect(close).not.toHaveBeenCalled();
+
+		fixture.destroy();
+
+		expect(close).toHaveBeenCalledOnce();
 	});
 });

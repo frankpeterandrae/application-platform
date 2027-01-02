@@ -99,7 +99,10 @@
 		"PaintEditor": {
 			"lbl": {
 				"Brand": "Hersteller",
+				"Cancel": "Abbrechen",
 				"ColorGroup": "Farbgruppe",
+				"Delete": "Löschen",
+				"DeleteTitle": "Farbe löschen",
 				"Export": "Farbdaten exportieren",
 				"NewPaint": "Neue Farbe",
 				"NfcAssigned": "NFC-Tag zugeordnet",
@@ -109,16 +112,22 @@
 				"NfcFilterUnassigned": "Ohne NFC",
 				"NoColorGroup": "Keine ColorGroup zugewiesen",
 				"Retry": "Erneut versuchen",
+				"Save": "Speichern",
 				"Search": "Suche",
 				"Title": "Farbeditor",
 				"Unassigned": "Ohne Zuordnung"
 			},
 			"msg": {
+				"DeleteConfirmation": "Soll \"{{name}}\" wirklich gelöscht werden?",
+				"Deleted": "Farbe erfolgreich gelöscht.",
+				"DeleteFailed": "Farbe konnte nicht gelöscht werden.",
 				"ExportFailed": "Export fehlgeschlagen.",
 				"ExportPending": "Export läuft …",
 				"ExportSuccess": "Farbdaten exportiert.",
 				"NfcTagsLoadFailed": "NFC-Zuordnungen konnten nicht geladen werden.",
 				"NfcTagsLoading": "NFC-Zuordnungen werden geladen …",
+				"Saved": "Farbe erfolgreich gespeichert.",
+				"SaveFailed": "Farbe konnte nicht gespeichert werden.",
 				"SaveSuccess": "Erfolgreich gespeichert"
 			}
 		},
@@ -126,28 +135,17 @@
 			"lbl": {
 				"Barcode": "Barcode",
 				"Brand": "Hersteller",
-				"Cancel": "Abbrechen",
 				"Category": "Kategorie",
 				"ColorGroups": "Farbgruppen",
 				"Column": "Spalte",
-				"Delete": "Löschen",
-				"DeleteTitle": "Farbe löschen",
 				"MainColor": "Hauptfarbe",
 				"MatchColor": "Alternativfarbe",
 				"MatchColorHint": "Eine Alternativfarbe pro Zeile, z. B. Word Bearers Red (GW).",
 				"Name": "Name",
 				"Range": "Sortiment",
 				"Row": "Reihe",
-				"Save": "Speichern",
 				"SecondaryColor": "Sekundärfarbe",
 				"Sku": "SKU"
-			},
-			"msg": {
-				"DeleteConfirmation": "Soll \"{{name}}\" wirklich gelöscht werden?",
-				"Deleted": "Farbe erfolgreich gelöscht.",
-				"DeleteFailed": "Farbe konnte nicht gelöscht werden.",
-				"Saved": "Farbe erfolgreich gespeichert.",
-				"SaveFailed": "Farbe konnte nicht gespeichert werden."
 			}
 		},
 		"PaintSelection": {

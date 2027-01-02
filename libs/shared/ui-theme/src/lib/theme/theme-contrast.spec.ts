@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026-2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
@@ -65,9 +65,14 @@ describe.each(themes)('%s', (theme) => {
 			}
 
 			for (const accent of accentTokens) {
+				const isWarning = accent === 'warning';
+				const foreground = token(isWarning ? 'on-warning' : 'on-accent');
+				const stateMix = token(isWarning ? 'warning-state-mix' : 'state-mix');
+
 				for (const amount of [0, 0.08, 0.16]) {
-					const fill = mix(token(accent), token('state-mix'), amount);
-					expect(contrast(fill, token('on-accent')), accent + ' button text').toBeGreaterThanOrEqual(4.5);
+					const fill = mix(token(accent), stateMix, amount);
+
+					expect(contrast(fill, foreground), `${accent} button text at ${amount * 100}% state mix`).toBeGreaterThanOrEqual(4.5);
 				}
 			}
 		}

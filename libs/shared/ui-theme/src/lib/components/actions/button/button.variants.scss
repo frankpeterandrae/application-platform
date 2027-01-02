@@ -1,5 +1,5 @@
 /*!
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
@@ -32,6 +32,12 @@
 			background: color-mix(in srgb, var(--fpa-#{$variant}), var(--fpa-state-mix) 16%);
 		}
 	}
+}
+
+.fpa-warning {
+	--fpa-state-mix: var(--fpa-warning-state-mix);
+
+	color: var(--fpa-on-warning);
 }
 
 .fpa-no-color {

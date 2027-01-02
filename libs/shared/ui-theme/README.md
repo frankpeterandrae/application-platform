@@ -38,12 +38,27 @@ Component selector prefix: `theme-`.
 | Forms      | Checkbox Group, Dropdown Select, Input, Range Input, Select, Textarea |
 | Layout     | Card, Footer, Header                                                  |
 | Navigation | Pagination, Sidebar, Tabs, Top Navbar                                 |
-| Overlay    | Dialog, Notification Container                                        |
+| Overlay    | Notification Container                                                |
 
 ### Services
 
-- `DialogService`
+- `DialogHubService`
 - `NotificationService`
+
+### Dialogs
+
+Use `DialogHubService.open()` to open dialogs with text,
+Angular components or templates as content.
+
+The service manages dialog stacking, focus restoration,
+keyboard interaction and overlay cleanup.
+
+- `DialogConfig` defines the dialog configuration.
+- `DialogRef` provides programmatic control and typed results.
+- `DIALOG_HUB_DATA` provides data to dynamically created components.
+- `DialogConfirmStrategy` controls confirmation behavior.
+
+See the Dialog Hub stories in Storybook for usage examples.
 
 ### Directives and Pipes
 

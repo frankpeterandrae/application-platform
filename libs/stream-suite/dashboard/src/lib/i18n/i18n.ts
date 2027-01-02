@@ -99,7 +99,10 @@ export const i18nTextModules = {
 		PaintEditor: {
 			lbl: {
 				Brand: 'stream-suite-dashboard.PaintEditor.lbl.Brand',
+				Cancel: 'stream-suite-dashboard.PaintEditor.lbl.Cancel',
 				ColorGroup: 'stream-suite-dashboard.PaintEditor.lbl.ColorGroup',
+				Delete: 'stream-suite-dashboard.PaintEditor.lbl.Delete',
+				DeleteTitle: 'stream-suite-dashboard.PaintEditor.lbl.DeleteTitle',
 				Export: 'stream-suite-dashboard.PaintEditor.lbl.Export',
 				NewPaint: 'stream-suite-dashboard.PaintEditor.lbl.NewPaint',
 				NfcAssigned: 'stream-suite-dashboard.PaintEditor.lbl.NfcAssigned',
@@ -109,16 +112,22 @@ export const i18nTextModules = {
 				NfcFilterUnassigned: 'stream-suite-dashboard.PaintEditor.lbl.NfcFilterUnassigned',
 				NoColorGroup: 'stream-suite-dashboard.PaintEditor.lbl.NoColorGroup',
 				Retry: 'stream-suite-dashboard.PaintEditor.lbl.Retry',
+				Save: 'stream-suite-dashboard.PaintEditor.lbl.Save',
 				Search: 'stream-suite-dashboard.PaintEditor.lbl.Search',
 				Title: 'stream-suite-dashboard.PaintEditor.lbl.Title',
 				Unassigned: 'stream-suite-dashboard.PaintEditor.lbl.Unassigned'
 			},
 			msg: {
+				DeleteConfirmation: 'stream-suite-dashboard.PaintEditor.msg.DeleteConfirmation',
+				Deleted: 'stream-suite-dashboard.PaintEditor.msg.Deleted',
+				DeleteFailed: 'stream-suite-dashboard.PaintEditor.msg.DeleteFailed',
 				ExportFailed: 'stream-suite-dashboard.PaintEditor.msg.ExportFailed',
 				ExportPending: 'stream-suite-dashboard.PaintEditor.msg.ExportPending',
 				ExportSuccess: 'stream-suite-dashboard.PaintEditor.msg.ExportSuccess',
 				NfcTagsLoadFailed: 'stream-suite-dashboard.PaintEditor.msg.NfcTagsLoadFailed',
 				NfcTagsLoading: 'stream-suite-dashboard.PaintEditor.msg.NfcTagsLoading',
+				Saved: 'stream-suite-dashboard.PaintEditor.msg.Saved',
+				SaveFailed: 'stream-suite-dashboard.PaintEditor.msg.SaveFailed',
 				SaveSuccess: 'stream-suite-dashboard.PaintEditor.msg.SaveSuccess'
 			}
 		},
@@ -126,28 +135,17 @@ export const i18nTextModules = {
 			lbl: {
 				Barcode: 'stream-suite-dashboard.PaintEditorDialog.lbl.Barcode',
 				Brand: 'stream-suite-dashboard.PaintEditorDialog.lbl.Brand',
-				Cancel: 'stream-suite-dashboard.PaintEditorDialog.lbl.Cancel',
 				Category: 'stream-suite-dashboard.PaintEditorDialog.lbl.Category',
 				ColorGroups: 'stream-suite-dashboard.PaintEditorDialog.lbl.ColorGroups',
 				Column: 'stream-suite-dashboard.PaintEditorDialog.lbl.Column',
-				Delete: 'stream-suite-dashboard.PaintEditorDialog.lbl.Delete',
-				DeleteTitle: 'stream-suite-dashboard.PaintEditorDialog.lbl.DeleteTitle',
 				MainColor: 'stream-suite-dashboard.PaintEditorDialog.lbl.MainColor',
 				MatchColor: 'stream-suite-dashboard.PaintEditorDialog.lbl.MatchColor',
 				MatchColorHint: 'stream-suite-dashboard.PaintEditorDialog.lbl.MatchColorHint',
 				Name: 'stream-suite-dashboard.PaintEditorDialog.lbl.Name',
 				Range: 'stream-suite-dashboard.PaintEditorDialog.lbl.Range',
 				Row: 'stream-suite-dashboard.PaintEditorDialog.lbl.Row',
-				Save: 'stream-suite-dashboard.PaintEditorDialog.lbl.Save',
 				SecondaryColor: 'stream-suite-dashboard.PaintEditorDialog.lbl.SecondaryColor',
 				Sku: 'stream-suite-dashboard.PaintEditorDialog.lbl.Sku'
-			},
-			msg: {
-				DeleteConfirmation: 'stream-suite-dashboard.PaintEditorDialog.msg.DeleteConfirmation',
-				Deleted: 'stream-suite-dashboard.PaintEditorDialog.msg.Deleted',
-				DeleteFailed: 'stream-suite-dashboard.PaintEditorDialog.msg.DeleteFailed',
-				Saved: 'stream-suite-dashboard.PaintEditorDialog.msg.Saved',
-				SaveFailed: 'stream-suite-dashboard.PaintEditorDialog.msg.SaveFailed'
 			}
 		},
 		PaintSelection: {

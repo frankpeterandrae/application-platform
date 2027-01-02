@@ -1,10 +1,9 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
-import { OverlayRef } from '@angular/cdk/overlay';
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, Injector, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Scopes } from '@application-platform/shared-angular';
@@ -12,7 +11,10 @@ import { Paint, PaintBrandDefinition, PaintColorGroup, paintColorGroups, PaintId
 import {
 	ButtonColorDefinition,
 	ButtonComponent,
-	DialogService,
+	DialogAction,
+	DialogConfirmStrategy,
+	DialogHubService,
+	type DialogRef,
 	DialogType,
 	IconDefinition,
 	InputComponent,
@@ -24,7 +26,7 @@ import { NfcTagService } from '@application-platform/stream-suite-data-access';
 import { PaintApiService } from '@application-platform/stream-suite-paint-api';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
 import { FastSvgComponent } from '@push-based/ngx-fast-svg';
-import { finalize, take } from 'rxjs';
+import { catchError, defer, finalize, map, type Observable, of } from 'rxjs';
 
 import { DashboardContainerComponent } from '../dashboard-container/dashboard-container.component';
 import { i18nTextModules } from '../i18n/i18n';
@@ -82,16 +84,28 @@ export class PaintEditorComponent {
 	protected readonly nfcTagsLoadFailedLabel = translateSignal(this.messages.NfcTagsLoadFailed);
 	protected readonly retryLabel = translateSignal(this.label.Retry);
 
+	private readonly saveLabel = translateSignal(this.label.Save);
+	private readonly cancelLabel = translateSignal(this.label.Cancel);
+	private readonly deleteLabel = translateSignal(this.label.Delete);
+	private readonly deleteTitleLabel = translateSignal(this.label.DeleteTitle);
+
 	protected readonly ButtonColorDefinition = ButtonColorDefinition;
 
 	private readonly paintApiService = inject(PaintApiService);
-	private readonly dialogService = inject(DialogService);
+	private readonly dialogHub = inject(DialogHubService);
+	private readonly injector = inject(Injector);
 	private readonly notificationService = inject(NotificationService);
 	private readonly nfcTagService = inject(NfcTagService);
 
 	private readonly destroyRef = inject(DestroyRef);
 
-	private editorDialog: OverlayRef | undefined;
+	private readonly editorDialog = signal<DialogRef<Paint> | undefined>(undefined);
+
+	private readonly deleteDialog = signal<DialogRef<void> | undefined>(undefined);
+
+	private readonly confirmingDelete = computed(() => this.deleteDialog() !== undefined);
+
+	private readonly deleteDisabled = computed(() => !this.editorDialog()?.canDismiss || this.confirmingDelete());
 
 	protected readonly paints = signal<Paint[]>([]);
 
@@ -165,7 +179,8 @@ export class PaintEditorComponent {
 
 	constructor() {
 		this.destroyRef.onDestroy(() => {
-			this.editorDialog?.dispose();
+			this.deleteDialog()?.close();
+			this.editorDialog()?.close();
 		});
 
 		this.loadData();
@@ -235,35 +250,137 @@ export class PaintEditorComponent {
 	}
 
 	private openEditor(paint?: Paint): void {
-		if (this.editorDialog) {
+		if (this.editorDialog()) {
 			return;
 		}
 
-		const dialogRef = this.dialogService.open<PaintEditorDialogComponent, PaintEditorDialogData>(PaintEditorDialogComponent, {
-			componentData: {
+		const ref = this.dialogHub.open<PaintEditorDialogData, Paint>({
+			type: DialogType.FORM,
+			title: paint?.name ?? this.newPaintLabel,
+			content: PaintEditorDialogComponent,
+			data: {
 				paint,
 				brands: this.brands(),
 				paints: this.paints(),
-				onChanged: () => this.loadPaints()
+				confirmingDelete: this.confirmingDelete
 			},
-			settings: {
-				title: paint?.name ?? this.newPaintLabel(),
-				type: DialogType.INFO,
-				width: '100rem',
-				maxWidth: '90vw',
-				maxHeight: '90dvh',
-				closeOnBackdrop: false
+			width: '100rem',
+			closeOnBackdrop: false,
+			showCloseButton: false,
+			actions: {
+				confirm: {
+					label: this.saveLabel
+				},
+				cancel: {
+					label: this.cancelLabel
+				},
+				additional: paint
+					? [
+							{
+								id: 'delete',
+								label: this.deleteLabel,
+								color: ButtonColorDefinition.DANGER,
+								disabled: this.deleteDisabled,
+								callback: (): void => this.openDeleteConfirmation(paint)
+							}
+						]
+					: [],
+				onConfirm: (result) => this.savePaint(result, !paint)
 			}
 		});
 
-		this.editorDialog = dialogRef;
+		this.editorDialog.set(ref);
 
-		dialogRef
-			.detachments()
-			.pipe(take(1), takeUntilDestroyed(this.destroyRef))
-			.subscribe(() => {
-				this.editorDialog = undefined;
+		ref.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+			this.deleteDialog()?.close();
+			this.editorDialog.set(undefined);
+		});
+	}
+
+	private savePaint(paint: Paint, isNew: boolean): Observable<boolean> {
+		return this.processMutation(
+			() => (isNew ? this.paintApiService.createPaint(paint) : this.paintApiService.updatePaint(paint)),
+			this.messages.Saved,
+			this.messages.SaveFailed
+		);
+	}
+
+	private openDeleteConfirmation(paint: Paint): void {
+		const editor = this.editorDialog();
+
+		if (!editor || this.deleteDisabled()) {
+			return;
+		}
+
+		const injector = Injector.create({
+			parent: this.injector,
+			providers: []
+		});
+
+		try {
+			const ref = this.dialogHub.open({
+				type: DialogType.CONFIRM,
+				title: this.deleteTitleLabel,
+				content: translateSignal(this.messages.DeleteConfirmation, { name: paint.name }, undefined, injector),
+				confirmStrategy: DialogConfirmStrategy.CONTROLLED,
+				actions: {
+					confirm: {
+						label: this.deleteLabel,
+						color: ButtonColorDefinition.DANGER
+					},
+					cancel: {
+						label: this.cancelLabel
+					},
+					onConfirm: () => this.deletePaint(paint)
+				}
 			});
+
+			this.deleteDialog.set(ref);
+
+			ref.closed
+				.pipe(
+					takeUntilDestroyed(this.destroyRef),
+					finalize(() => {
+						this.deleteDialog.set(undefined);
+						injector.destroy();
+					})
+				)
+				.subscribe((result) => {
+					if (result.action === DialogAction.CONFIRM) {
+						editor.close();
+					}
+				});
+		} catch (error) {
+			injector.destroy();
+			throw error;
+		}
+	}
+
+	private deletePaint(paint: Paint): Observable<boolean> {
+		return this.processMutation(() => this.paintApiService.deletePaint(paint.id), this.messages.Deleted, this.messages.DeleteFailed);
+	}
+
+	private processMutation(request: () => Observable<unknown>, successKey: string, errorKey: string): Observable<boolean> {
+		return defer(request).pipe(
+			map(() => {
+				this.notificationService.success({
+					key: successKey,
+					scope: Scopes.STREAM_DASHBOARD
+				});
+
+				this.loadPaints();
+
+				return true;
+			}),
+			catchError(() => {
+				this.notificationService.error({
+					key: errorKey,
+					scope: Scopes.STREAM_DASHBOARD
+				});
+
+				return of(false);
+			})
+		);
 	}
 
 	private loadData(): void {

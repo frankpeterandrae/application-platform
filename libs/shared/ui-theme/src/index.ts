@@ -1,8 +1,13 @@
 /*
- * Copyright (c) 2024-2026. Frank-Peter Andrä
+ * Copyright (c) 2024-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
+export { DIALOG_HUB_DATA } from './lib/components/overlay/dialog-hub/dialog-tokens';
+export { DialogAction, DialogCloseReason, type DialogResult } from './lib/components/overlay/dialog-hub/dialog-result.model';
+export { DialogConfirmStrategy, DialogType } from './lib/components/overlay/dialog-hub/dialog-type.enum';
+export { DialogHubService } from './lib/components/overlay/dialog-hub/dialog-hub.service';
+export { DialogRef } from './lib/components/overlay/dialog-hub/dialog-ref';
 export * from './lib/components/actions/button-bar/button-bar.component';
 export * from './lib/components/actions/button/button.component';
 export * from './lib/components/controls/language-toggle/language-toggle.component';
@@ -26,9 +31,6 @@ export * from './lib/components/navigation/sidebar/sidebar.component';
 export * from './lib/components/navigation/tabs/tab-group.component';
 export * from './lib/components/navigation/tabs/tab.component';
 export * from './lib/components/navigation/top-navbar/top-navbar.component';
-export * from './lib/components/overlay/dialog/dialog-service';
-export * from './lib/components/overlay/dialog/dialog-tokens';
-export * from './lib/components/overlay/dialog/dialog.component';
 export * from './lib/components/overlay/menu/menu-item.directive';
 export * from './lib/components/overlay/menu/menu.component';
 export * from './lib/components/overlay/notification/notification-container.component';
@@ -41,4 +43,6 @@ export * from './lib/directives/overflow/overflow.directive';
 export * from './lib/enums';
 export * from './lib/model';
 export * from './lib/pipes/unwrap-signal/unwrap-signal.pipe';
+export type { DialogActions, DialogButton, DialogCustomAction, DialogText } from './lib/components/overlay/dialog-hub/dialog-action.model';
+export type { DialogConfig, DialogContent, DialogTemplateContext } from './lib/components/overlay/dialog-hub/dialog-config.model';
 export type { OverflowPlacement } from './lib/directives/overflow/overflow.model';

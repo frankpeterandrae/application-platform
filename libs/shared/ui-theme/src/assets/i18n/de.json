@@ -4,7 +4,9 @@
 			"lbl": {
 				"Accept": "Bestätigen",
 				"Close": "Schließen",
-				"Decline": "Abbrechen"
+				"Decline": "Abbrechen",
+				"Ok": "OK",
+				"Save": "Speichern"
 			}
 		},
 		"Footer": {

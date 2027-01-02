@@ -1,14 +1,14 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
 import { HttpErrorResponse } from '@angular/common/http';
-import { signal } from '@angular/core';
+import { isSignal, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { Scopes } from '@application-platform/shared-angular';
 import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
-import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared-ui-theme';
+import { type DialogConfig, DialogHubService, DialogRef, NotificationService } from '@application-platform/shared-ui-theme';
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-suite-data-access';
 import type { NfcLearningError, NfcLearningTagDetection } from '@application-platform/stream-suite-protocol';
 import { of, Subject, throwError } from 'rxjs';
@@ -87,17 +87,13 @@ describe('NfcTagEditorComponent', () => {
 		error: vi.fn()
 	};
 
-	const dialogService = {
-		open: vi.fn((_component: unknown, _config: DialogConfigModel<unknown>) => {
-			const detached = new Subject<void>();
+	const dialogHub = {
+		open: vi.fn((config: DialogConfig) => {
+			const ref = new DialogRef<void>('nfc-confirmation', config.actions ?? {}, vi.fn(), () => undefined);
 
-			return {
-				dispose: vi.fn(() => {
-					detached.next();
-					detached.complete();
-				}),
-				detachments: () => detached.asObservable()
-			};
+			vi.spyOn(ref, 'close');
+
+			return ref;
 		})
 	};
 
@@ -154,8 +150,8 @@ describe('NfcTagEditorComponent', () => {
 					useValue: notificationService
 				},
 				{
-					provide: DialogService,
-					useValue: dialogService
+					provide: DialogHubService,
+					useValue: dialogHub
 				}
 			]
 		});
@@ -251,10 +247,9 @@ describe('NfcTagEditorComponent', () => {
 
 		detections.next(detection);
 
-		expect(dialogService.open).toHaveBeenCalledOnce();
-		expect(dialogService.open.mock.lastCall?.[1].settings.content).toBe(
-			`Soll der NFC-Tag „${tag.uid}“ von „citadel:21-04“ zu „${paint.name}“ umgeordnet werden?`
-		);
+		expect(dialogHub.open).toHaveBeenCalledOnce();
+
+		expect(confirmationContent()).toBe(`Soll der NFC-Tag „${tag.uid}“ von „citadel:21-04“ zu „${paint.name}“ umgeordnet werden?`);
 
 		expect(nfcTagService.updateTag).not.toHaveBeenCalled();
 	});
@@ -357,7 +352,7 @@ describe('NfcTagEditorComponent', () => {
 
 			expect(nfcTagApiService.getTag).toHaveBeenCalledOnce();
 
-			expect(dialogService.open).toHaveBeenCalledOnce();
+			expect(dialogHub.open).toHaveBeenCalledOnce();
 		});
 
 		it('should reject confirmation of an outdated learning session', () => {
@@ -403,7 +398,7 @@ describe('NfcTagEditorComponent', () => {
 
 			openReassignmentDialog();
 
-			expect(dialogService.open).toHaveBeenCalledTimes(2);
+			expect(dialogHub.open).toHaveBeenCalledTimes(2);
 
 			acceptConfirmation();
 
@@ -415,12 +410,36 @@ describe('NfcTagEditorComponent', () => {
 		it('should require confirmation before removing a tag', () => {
 			openRemoveDialog();
 
-			expect(dialogService.open).toHaveBeenCalledOnce();
-			expect(dialogService.open.mock.lastCall?.[1].settings.content).toBe(
-				`Soll die Zuordnung des NFC-Tags „${tag.uid}“ wirklich entfernt werden?`
-			);
+			expect(dialogHub.open).toHaveBeenCalledOnce();
+
+			expect(confirmationContent()).toBe(`Soll die Zuordnung des NFC-Tags „${tag.uid}“ wirklich entfernt werden?`);
 
 			expect(nfcTagService.deleteTag).not.toHaveBeenCalled();
+		});
+
+		it('should release the busy state when opening a confirmation fails', () => {
+			const error = new Error('Failed to open confirmation');
+
+			dialogHub.open.mockImplementationOnce(() => {
+				throw error;
+			});
+
+			tags.set([tag]);
+			fixture.detectChanges();
+
+			expect(() => fixture.componentInstance['removeTag'](tag)).toThrow(error);
+
+			expect(fixture.componentInstance.busy()).toBe(false);
+			expect(nfcTagService.deleteTag).not.toHaveBeenCalled();
+
+			openRemoveDialog();
+
+			expect(dialogHub.open).toHaveBeenCalledTimes(2);
+			expect(currentConfirmation().isClosed).toBe(false);
+
+			currentConfirmation().cancel();
+
+			expect(fixture.componentInstance.busy()).toBe(false);
 		});
 
 		it('should remove a tag after confirmation', () => {
@@ -492,27 +511,18 @@ describe('NfcTagEditorComponent', () => {
 	});
 
 	describe('learning lifecycle', () => {
-		it('should close an open confirmation when destroyed', () => {
+		it('should close pending confirmations and stop learning when destroyed', () => {
 			openReassignmentDialog();
 
-			const dialog = dialogService.open.mock.results.at(-1)?.value;
-
-			assert(dialog);
+			const dialog = currentConfirmation();
 
 			fixture.destroy();
 
-			expect(dialog.dispose).toHaveBeenCalledOnce();
+			expect(dialog.close).toHaveBeenCalledOnce();
+			expect(dialog.isClosed).toBe(true);
 			expect(learningService.stop).toHaveBeenCalledOnce();
-		});
 
-		it('should not execute a confirmation after destruction', () => {
-			openReassignmentDialog();
-
-			const config = dialogService.open.mock.lastCall?.[1];
-
-			fixture.destroy();
-
-			config?.settings.onAccept?.();
+			dialog.confirm();
 
 			expect(nfcTagService.updateTag).not.toHaveBeenCalled();
 		});
@@ -549,7 +559,7 @@ describe('NfcTagEditorComponent', () => {
 
 			expect(nfcTagService.createTag).not.toHaveBeenCalled();
 			expect(nfcTagService.updateTag).not.toHaveBeenCalled();
-			expect(dialogService.open).not.toHaveBeenCalled();
+			expect(dialogHub.open).not.toHaveBeenCalled();
 			expect(notificationService.info).not.toHaveBeenCalled();
 
 			expect(fixture.componentInstance.busy()).toBe(false);
@@ -587,36 +597,46 @@ describe('NfcTagEditorComponent', () => {
 			expect(notificationService.success).not.toHaveBeenCalled();
 		});
 
-		it('should translate the reassignment confirmation', () => {
+		it('should preserve the learning session when reassignment is declined', () => {
 			openReassignmentDialog();
 
-			const config = dialogService.open.mock.lastCall?.[1];
+			declineConfirmation();
 
-			expect(config?.settings.content).toBe(
-				`Soll der NFC-Tag „${tag.uid}“ von „citadel:21-04“ zu „Mephiston Red“ umgeordnet werden?`
-			);
+			expect(nfcTagService.updateTag).not.toHaveBeenCalled();
+			expect(notificationService.success).not.toHaveBeenCalled();
+			expect(learningService.stop).not.toHaveBeenCalled();
+			expect(learningService.start).toHaveBeenCalledOnce();
+			expect(fixture.componentInstance.busy()).toBe(false);
 		});
 	});
 
+	function currentConfirmation(): DialogRef<void> {
+		const ref = dialogHub.open.mock.results.at(-1)?.value;
+
+		assert(ref);
+
+		return ref;
+	}
+
+	function confirmationContent(): string {
+		const content = dialogHub.open.mock.lastCall?.[0].content;
+
+		assert(isSignal(content));
+
+		const value = content();
+
+		assert(typeof value === 'string');
+
+		return value;
+	}
+
 	function acceptConfirmation(): void {
-		const config = dialogService.open.mock.lastCall?.[1];
-
-		assert(config?.settings.onAccept);
-
-		config.settings.onAccept();
-
-		dialogService.open.mock.results.at(-1)?.value.dispose();
-
+		currentConfirmation().confirm();
 		fixture.detectChanges();
 	}
 
 	function declineConfirmation(): void {
-		const config = dialogService.open.mock.lastCall?.[1];
-
-		config?.settings.onDecline?.();
-
-		dialogService.open.mock.results.at(-1)?.value.dispose();
-
+		currentConfirmation().cancel();
 		fixture.detectChanges();
 	}
 

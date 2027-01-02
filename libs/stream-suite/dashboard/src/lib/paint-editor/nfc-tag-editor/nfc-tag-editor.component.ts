@@ -1,19 +1,19 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
-import type { OverlayRef } from '@angular/cdk/overlay';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, DestroyRef, effect, inject, Injector, input, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, Injector, input, OnInit, type Signal, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Scopes } from '@application-platform/shared-angular';
 import type { Paint, PaintNfcTag } from '@application-platform/shared-paint';
 import {
 	ButtonColorDefinition,
 	ButtonComponent,
-	DialogComponent,
-	DialogService,
+	DialogAction,
+	DialogHubService,
+	type DialogRef,
 	DialogType,
 	IconDefinition,
 	NotificationService
@@ -21,7 +21,7 @@ import {
 import { NfcLearningService, NfcTagApiService, NfcTagService } from '@application-platform/stream-suite-data-access';
 import type { NfcLearningTagDetection } from '@application-platform/stream-suite-protocol';
 import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
-import { catchError, EMPTY, finalize, type Observable, of, take, throwError } from 'rxjs';
+import { catchError, EMPTY, finalize, type Observable, of, throwError } from 'rxjs';
 
 import { i18nTextModules } from '../../i18n/i18n';
 
@@ -54,7 +54,7 @@ export class NfcTagEditorComponent implements OnInit {
 
 	private readonly nfcTagApiService = inject(NfcTagApiService);
 
-	private readonly dialogService = inject(DialogService);
+	private readonly dialogHub = inject(DialogHubService);
 
 	private readonly notificationService = inject(NotificationService);
 
@@ -106,7 +106,7 @@ export class NfcTagEditorComponent implements OnInit {
 
 	protected readonly tags = computed(() => this.nfcTagService.findByPaintId(this.paint().id));
 
-	private confirmationDialog: OverlayRef | undefined;
+	private confirmationDialog: DialogRef | undefined;
 
 	private startRequested = false;
 
@@ -130,7 +130,7 @@ export class NfcTagEditorComponent implements OnInit {
 		this.destroyRef.onDestroy(() => {
 			this.destroyed = true;
 
-			this.confirmationDialog?.dispose();
+			this.confirmationDialog?.close();
 
 			if (this.startRequested) {
 				this.learningService.stop();
@@ -154,9 +154,7 @@ export class NfcTagEditorComponent implements OnInit {
 			return;
 		}
 
-		const content = this.confirmationText(messages.RemoveConfirmation, { uid: tag.uid });
-
-		this.openConfirmation(this.removeTitleLabel(), content, () => {
+		this.openConfirmation(this.removeTitleLabel, messages.RemoveConfirmation, { uid: tag.uid }, () => {
 			this.executeMutation(this.nfcTagService.deleteTag(tag.uid, tag.paintId), messages.Removed);
 		});
 	}
@@ -232,25 +230,28 @@ export class NfcTagEditorComponent implements OnInit {
 	private confirmReassignment(detection: NfcLearningTagDetection, tag: PaintNfcTag): void {
 		const previousPaint = this.paints().find((paint) => paint.id === tag.paintId);
 
-		const content = this.confirmationText(messages.ReassignConfirmation, {
-			uid: tag.uid,
-			previousName: previousPaint?.name ?? tag.paintId,
-			nextName: this.paint().name
-		});
+		this.openConfirmation(
+			this.reassignTitleLabel,
+			messages.ReassignConfirmation,
+			{
+				uid: tag.uid,
+				previousName: previousPaint?.name ?? tag.paintId,
+				nextName: this.paint().name
+			},
+			() => {
+				if (!this.learningService.isCurrentDetection(detection)) {
+					return;
+				}
 
-		this.openConfirmation(this.reassignTitleLabel(), content, () => {
-			if (!this.learningService.isCurrentDetection(detection) || this.destroyed || this.disabled()) {
-				return;
+				this.executeMutation(
+					this.nfcTagService.updateTag(tag.uid, {
+						paintId: detection.paintId,
+						expectedPaintId: tag.paintId
+					}),
+					messages.Reassigned
+				);
 			}
-
-			this.executeMutation(
-				this.nfcTagService.updateTag(tag.uid, {
-					paintId: detection.paintId,
-					expectedPaintId: tag.paintId
-				}),
-				messages.Reassigned
-			);
-		});
+		);
 	}
 
 	private canProcessDetection(detection: NfcLearningTagDetection): boolean {
@@ -263,48 +264,54 @@ export class NfcTagEditorComponent implements OnInit {
 		);
 	}
 
-	private confirmationText(key: string, params: Record<string, string>): string {
-		// The dialog takes a snapshot, so release the translation subscription immediately.
-		const injector = Injector.create({ parent: this.injector, providers: [] });
-		try {
-			return translateSignal(key, params, undefined, injector)();
-		} finally {
-			injector.destroy();
-		}
-	}
-
-	private openConfirmation(title: string, content: string, onAccept: () => void): void {
+	private openConfirmation(title: Signal<string>, messageKey: string, params: Record<string, string>, onConfirm: () => void): void {
 		if (this.confirming() || this.destroyed) {
 			return;
 		}
 
-		this.confirming.set(true);
-
-		const dialogRef = this.dialogService.open(DialogComponent, {
-			componentData: undefined,
-			settings: {
-				title,
-				content,
-				type: DialogType.CONFIRM,
-				acceptText: this.confirmLabel(),
-				declineText: this.cancelLabel(),
-				onAccept: () => {
-					if (!this.destroyed) {
-						onAccept();
-					}
-				}
-			}
+		const injector = Injector.create({
+			parent: this.injector,
+			providers: []
 		});
 
-		this.confirmationDialog = dialogRef;
+		this.confirming.set(true);
 
-		dialogRef
-			.detachments()
-			.pipe(take(1), takeUntilDestroyed(this.destroyRef))
-			.subscribe(() => {
-				this.confirmationDialog = undefined;
-				this.confirming.set(false);
+		try {
+			const ref = this.dialogHub.open({
+				type: DialogType.CONFIRM,
+				title,
+				content: translateSignal(messageKey, params, undefined, injector),
+				actions: {
+					confirm: {
+						label: this.confirmLabel
+					},
+					cancel: {
+						label: this.cancelLabel
+					}
+				}
 			});
+
+			this.confirmationDialog = ref;
+
+			ref.closed
+				.pipe(
+					takeUntilDestroyed(this.destroyRef),
+					finalize(() => {
+						this.confirmationDialog = undefined;
+						this.confirming.set(false);
+						injector.destroy();
+					})
+				)
+				.subscribe((result) => {
+					if (result.action === DialogAction.CONFIRM && !this.destroyed && !this.disabled()) {
+						onConfirm();
+					}
+				});
+		} catch (error) {
+			this.confirming.set(false);
+			injector.destroy();
+			throw error;
+		}
 	}
 
 	/**
