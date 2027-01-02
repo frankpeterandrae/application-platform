@@ -88,6 +88,37 @@ describe('local review report', () => {
 		expect(report).toContain('+input { color: blue; }');
 	});
 
+	it('keeps relative module paths visible and checks the rest of each line', async () => {
+		const named = "import { DIALOG_DATA } from './dialog-tokens';";
+		const barrel = "export * from './lib/components/navigation/top-navbar/top-navbar.component';";
+		const opaque = 'x'.repeat(48);
+
+		put(
+			'sample.ts',
+			[
+				named,
+				barrel,
+				"import { password } from './dialog-tokens';",
+				"export * from './secret/dialog-tokens';",
+				"export * from './" + opaque + "';",
+				named + ' // password = hidden',
+				"const value = './dialog-tokens';"
+			].join('\n')
+		);
+
+		put('new.ts', named);
+		put('example.md', barrel);
+
+		const report = await run('--include-untracked');
+
+		expect(report).toContain('+' + named + '\n+' + barrel);
+		expect(report).toContain('\n' + named + '\n');
+		expect(report).not.toContain('\n' + barrel);
+		expect(report).not.toContain(opaque);
+		expect(report).not.toContain('hidden');
+		expect(report).toContain('+[potentially sensitive line omitted]\n'.repeat(5));
+	});
+
 	it('filters long individual segments and opaque values in header-like hunk lines', async () => {
 		const segment = 'x'.repeat(48);
 		const opaque = 'abcd/'.repeat(10);
@@ -97,7 +128,7 @@ describe('local review report', () => {
 		const report = await run();
 		expect(report).not.toContain(segment);
 		expect(report).not.toContain(opaque);
-		expect(report).toContain('[potentially sensitive content omitted]');
+		expect(report).toContain('+[potentially sensitive line omitted]');
 	});
 
 	it('requires explicit consent for new text and excludes sensitive data', async () => {
@@ -113,6 +144,51 @@ describe('local review report', () => {
 		expect(report).toContain('visible sample');
 		expect(report).not.toContain('excluded value');
 		expect(report).not.toContain('.env.local');
+	});
+
+	it('preserves diff prefixes and surrounding code when masking lines', async () => {
+		put('sample.ts', 'before\ncookie = "hidden context"\ntoken = "hidden old"\nafter\n');
+		git('add', 'sample.ts');
+		commit('prepare fixture');
+
+		put('sample.ts', 'before\ncookie = "hidden context"\ntoken = "hidden new"\nafter\n');
+
+		const report = await run();
+		const marker = '[potentially sensitive line omitted]';
+
+		expect(report).toContain([' before', ' ' + marker, '-' + marker, '+' + marker, ' after'].join('\n'));
+		expect(report).not.toContain('hidden');
+	});
+
+	it('masks complete PEM blocks and individual lines in untracked files', async () => {
+		put('new.ts', 'before\n-----BEGIN PRIVATE KEY-----\nhidden\n-----END PRIVATE KEY-----\npassword = "hidden"\nafter\n');
+
+		const report = await run('--include-untracked');
+
+		expect(report).toContain('before\n' + '[potentially sensitive line omitted]\n'.repeat(4) + 'after');
+		expect(report).not.toContain('hidden');
+	});
+
+	it('masks paired inline PEM markers without hiding surrounding code', async () => {
+		put('sample.ts', 'before\nconst value = "-----BEGIN PRIVATE KEY-----\\nhidden\\n-----END PRIVATE KEY-----";\nafter\n');
+
+		const report = await run();
+
+		expect(report).toContain('+before\n+[potentially sensitive line omitted]\n+after');
+		expect(report).not.toContain('hidden');
+	});
+
+	const incompletePem = ['BEGIN', 'END'].map((marker) => '-----' + marker + ' PRIVATE KEY-----');
+	const yamlCases = ['|', '| # comment', '>2-', '|-2 # comment'].map((indicator) => 'secret: ' + indicator);
+	const incompleteValues = [...incompletePem, 'password =', ...yamlCases];
+
+	it.each(incompleteValues)('omits ambiguous multiline content for %s', async (line) => {
+		put('sample.ts', line + '\nhidden\n');
+
+		const report = await run();
+
+		expect(report).toContain('[potentially sensitive content omitted]');
+		expect(report).not.toContain('hidden');
 	});
 
 	it('records check failures without forwarding raw output', async () => {
@@ -132,6 +208,7 @@ describe('local review report', () => {
 		put('.gitignore', 'node_modules/\n');
 		await expect(run()).rejects.toThrow('Output must be ignored.');
 	});
+
 	it('shows progress on stderr and keeps stdout machine-readable', () => {
 		put('sample.ts', 'updated');
 		put(
