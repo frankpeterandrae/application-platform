@@ -1,5 +1,5 @@
 /*!
- * Copyright (c) 2024-2026. Frank-Peter Andrä
+ * Copyright (c) 2024-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 @use 'sass:color';
@@ -8,13 +8,13 @@
 $light-status: (
 	info: #245b8a,
 	success: #206341,
-	warning: #754b00,
+	warning: #ef6000,
 	danger: #a32020
 );
 $dark-status: (
 	info: #8bc6f4,
 	success: #7dd9a5,
-	warning: #f7c565,
+	warning: #ff8526,
 	danger: #ff9990
 );
 
@@ -26,6 +26,8 @@ $dark-status: (
 	}
 
 	--fpa-on-accent: #{$on-accent};
+	--fpa-on-warning: #101014;
+	--fpa-warning-state-mix: #fff;
 	--fpa-accent-text: #{color.mix($state-mix, map.get($palette, primary), 48%)};
 	--fpa-focus: var(--fpa-accent-text);
 	--fpa-hover: color-mix(in srgb, var(--fpa-surface), var(--fpa-text) 10%);

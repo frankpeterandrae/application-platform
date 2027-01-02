@@ -1,12 +1,10 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
-import { OverlayRef } from '@angular/cdk/overlay';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { type DialogConfigModel, DIALOG_DATA, DialogType } from '@application-platform/shared-ui-theme';
-import { vi } from 'vitest';
+import { DIALOG_HUB_DATA } from '@application-platform/shared-ui-theme';
 
 import { setupTestingModule } from '../../test-setup';
 import type { RackColor } from '../models/color.model';
@@ -36,26 +34,12 @@ describe('ColorDetailsComponent', () => {
 	};
 
 	async function createFixture(color: RackColor = defaultColor): Promise<ComponentFixture<ColorDetailsComponent>> {
-		const dialogData: DialogConfigModel<RackColor> = {
-			componentData: color,
-			settings: {
-				title: 'Color Details',
-				type: DialogType.INFO
-			}
-		};
-
 		await setupTestingModule({
 			imports: [ColorDetailsComponent],
 			providers: [
 				{
-					provide: OverlayRef,
-					useValue: {
-						dispose: vi.fn()
-					}
-				},
-				{
-					provide: DIALOG_DATA,
-					useValue: dialogData
+					provide: DIALOG_HUB_DATA,
+					useValue: color
 				}
 			]
 		});
@@ -78,7 +62,6 @@ describe('ColorDetailsComponent', () => {
 		expect(text).toContain('2');
 		expect(text).toContain('987654321');
 		expect(text).toContain('3 - 4');
-		expect(fixture.nativeElement.querySelector('dialog.fpa-raised.fpa-dark-surface')).toBeTruthy();
 		expect(fixture.nativeElement.querySelector('theme-paint-swatch svg radialGradient')).toBeTruthy();
 	});
 

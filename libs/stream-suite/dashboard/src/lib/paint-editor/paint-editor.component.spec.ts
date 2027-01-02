@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
@@ -8,7 +8,7 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { Scopes } from '@application-platform/shared-angular';
 import type { Paint, PaintId } from '@application-platform/shared-paint';
-import { type DialogConfigModel, DialogService, NotificationService } from '@application-platform/shared-ui-theme';
+import { type DialogConfig, DialogHubService, DialogRef, DialogType, NotificationService } from '@application-platform/shared-ui-theme';
 import { NfcTagService } from '@application-platform/stream-suite-data-access';
 import { PaintApiService } from '@application-platform/stream-suite-paint-api';
 import { of, Subject, throwError } from 'rxjs';
@@ -39,7 +39,10 @@ describe('PaintEditorComponent', () => {
 	const paintApiService = {
 		getBrands: vi.fn(() => of([])),
 		getPaints: vi.fn(() => of([paint])),
-		exportPaints: vi.fn()
+		exportPaints: vi.fn(),
+		createPaint: vi.fn(),
+		updatePaint: vi.fn(),
+		deletePaint: vi.fn()
 	};
 
 	const notificationService = {
@@ -50,13 +53,29 @@ describe('PaintEditorComponent', () => {
 		dismiss: vi.fn()
 	};
 
-	const dialogRef = {
-		dispose: vi.fn(),
-		detachments: vi.fn(() => new Subject<void>())
+	let editorRef: DialogRef<Paint>;
+	let confirmationRef: DialogRef<void>;
+
+	type EditorConfig = DialogConfig<PaintEditorDialogData, Paint> & {
+		readonly type: DialogType.FORM;
 	};
 
-	const dialogService = {
-		open: vi.fn((_component: unknown, _config: DialogConfigModel<PaintEditorDialogData>) => dialogRef)
+	type DeleteConfig = DialogConfig & {
+		readonly type: DialogType.CONFIRM;
+	};
+
+	const dialogHub = {
+		open: vi.fn((config: EditorConfig | DeleteConfig) => {
+			if (config.type === DialogType.FORM) {
+				editorRef = new DialogRef<Paint>('paint-editor', config.actions ?? {}, vi.fn(), () => paint);
+
+				return editorRef;
+			}
+
+			confirmationRef = new DialogRef<void>('delete-confirmation', config.actions ?? {}, vi.fn(), () => undefined);
+
+			return confirmationRef;
+		})
 	};
 
 	const secondPaint: Paint = {
@@ -106,8 +125,8 @@ describe('PaintEditorComponent', () => {
 					useValue: notificationService
 				},
 				{
-					provide: DialogService,
-					useValue: dialogService
+					provide: DialogHubService,
+					useValue: dialogHub
 				},
 				{
 					provide: ActivatedRoute,
@@ -355,60 +374,209 @@ describe('PaintEditorComponent', () => {
 	});
 
 	describe('paint editor dialog', () => {
-		it('should open the dialog for an existing paint', () => {
+		it('should open a single editor for an existing paint', () => {
+			selectPaint();
 			selectPaint();
 
-			expect(dialogService.open).toHaveBeenCalledWith(
-				PaintEditorDialogComponent,
+			expect(dialogHub.open).toHaveBeenCalledExactlyOnceWith(
 				expect.objectContaining({
-					componentData: expect.objectContaining({
-						paint
-					}),
-					settings: expect.objectContaining({
-						title: paint.name,
-						closeOnBackdrop: false
-					})
+					type: DialogType.FORM,
+					title: paint.name,
+					content: PaintEditorDialogComponent,
+					closeOnBackdrop: false,
+					data: expect.objectContaining({ paint })
 				})
 			);
 		});
 
-		it('should open the dialog for a new paint', () => {
+		it('should create a new paint without offering deletion', () => {
+			paintApiService.createPaint.mockReturnValueOnce(of(paint));
+
 			getButton('Neue Farbe').click();
 
-			expect(dialogService.open).toHaveBeenCalledWith(
-				PaintEditorDialogComponent,
+			const config = dialogHub.open.mock.calls[0][0];
+
+			expect(config.actions?.additional).toEqual([]);
+
+			editorRef.confirm();
+
+			expect(paintApiService.createPaint).toHaveBeenCalledExactlyOnceWith(paint);
+			expect(paintApiService.updatePaint).not.toHaveBeenCalled();
+			expect(editorRef.isClosed).toBe(true);
+
+			expect(notificationService.success).toHaveBeenCalledWith({
+				key: messages.Saved,
+				scope: Scopes.STREAM_DASHBOARD
+			});
+
+			expect(paintApiService.getPaints).toHaveBeenCalledTimes(2);
+		});
+
+		it('should prevent duplicate updates and close after successful processing', () => {
+			const response = new Subject<Paint>();
+
+			paintApiService.updatePaint.mockReturnValueOnce(response);
+
+			selectPaint();
+
+			editorRef.confirm();
+			editorRef.confirm();
+			editorRef.cancel();
+
+			expect(editorRef.busy()).toBe(true);
+			expect(editorRef.isClosed).toBe(false);
+			expect(paintApiService.updatePaint).toHaveBeenCalledExactlyOnceWith(paint);
+
+			response.next(paint);
+
+			expect(editorRef.isClosed).toBe(true);
+			expect(paintApiService.getPaints).toHaveBeenCalledTimes(2);
+
+			expect(notificationService.success).toHaveBeenCalledWith({
+				key: messages.Saved,
+				scope: Scopes.STREAM_DASHBOARD
+			});
+		});
+
+		it.each(['create', 'update'])('should keep the editor open after a failed %s', (operation) => {
+			const failure = throwError(() => new Error('Save failed'));
+
+			if (operation === 'create') {
+				paintApiService.createPaint.mockReturnValueOnce(failure);
+				getButton('Neue Farbe').click();
+			} else {
+				paintApiService.updatePaint.mockReturnValueOnce(failure);
+				selectPaint();
+			}
+
+			editorRef.confirm();
+
+			expect(editorRef.isClosed).toBe(false);
+			expect(editorRef.busy()).toBe(false);
+			expect(editorRef.canConfirm).toBe(true);
+			expect(paintApiService.getPaints).toHaveBeenCalledOnce();
+
+			expect(notificationService.error).toHaveBeenCalledWith({
+				key: messages.SaveFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
+		});
+
+		it('should preserve the editor when deletion is cancelled', () => {
+			selectPaint();
+
+			editorRef.executeAction('delete');
+
+			expect(dialogHub.open).toHaveBeenLastCalledWith(
 				expect.objectContaining({
-					componentData: expect.objectContaining({
-						paint: undefined
-					})
+					type: DialogType.CONFIRM
 				})
 			);
+
+			confirmationRef.cancel();
+
+			expect(confirmationRef.isClosed).toBe(true);
+			expect(editorRef.isClosed).toBe(false);
+			expect(paintApiService.deletePaint).not.toHaveBeenCalled();
+
+			editorRef.executeAction('delete');
+
+			expect(dialogHub.open).toHaveBeenCalledTimes(3);
 		});
 
-		it('should prevent multiple editor dialogs', () => {
-			selectPaint();
+		it('should close both dialogs after successful deletion', () => {
+			paintApiService.deletePaint.mockReturnValueOnce(of(undefined));
+
 			selectPaint();
 
-			expect(dialogService.open).toHaveBeenCalledTimes(1);
+			editorRef.executeAction('delete');
+			confirmationRef.confirm();
+
+			expect(paintApiService.deletePaint).toHaveBeenCalledExactlyOnceWith(paint.id);
+			expect(confirmationRef.isClosed).toBe(true);
+			expect(editorRef.isClosed).toBe(true);
+			expect(paintApiService.getPaints).toHaveBeenCalledTimes(2);
+
+			expect(notificationService.success).toHaveBeenCalledWith({
+				key: messages.Deleted,
+				scope: Scopes.STREAM_DASHBOARD
+			});
 		});
 
-		it('should close the dialog when the catalog is destroyed', () => {
+		it('should allow retrying a failed deletion', () => {
+			paintApiService.deletePaint
+				.mockReturnValueOnce(throwError(() => new Error('Delete failed')))
+				.mockReturnValueOnce(of(undefined));
+
 			selectPaint();
+
+			editorRef.executeAction('delete');
+			confirmationRef.confirm();
+
+			expect(confirmationRef.isClosed).toBe(false);
+			expect(confirmationRef.busy()).toBe(false);
+			expect(editorRef.isClosed).toBe(false);
+
+			expect(notificationService.error).toHaveBeenCalledWith({
+				key: messages.DeleteFailed,
+				scope: Scopes.STREAM_DASHBOARD
+			});
+
+			confirmationRef.confirm();
+
+			expect(confirmationRef.isClosed).toBe(true);
+			expect(editorRef.isClosed).toBe(true);
+		});
+
+		it('should release pending requests when the catalog is destroyed', () => {
+			const response = new Subject<Paint>();
+
+			paintApiService.updatePaint.mockReturnValueOnce(response);
+
+			selectPaint();
+			editorRef.confirm();
+
+			expect(response.observed).toBe(true);
 
 			fixture.destroy();
 
-			expect(dialogRef.dispose).toHaveBeenCalledOnce();
+			expect(editorRef.isClosed).toBe(true);
+			expect(response.observed).toBe(false);
 		});
 
-		it('should reload paints after the dialog changes the catalog', () => {
+		it('should close the confirmation and editor when destroyed', () => {
 			selectPaint();
 
-			const config = dialogService.open.mock.calls[0][1];
+			editorRef.executeAction('delete');
 
-			assert(config.componentData);
-			config.componentData.onChanged();
+			fixture.destroy();
 
-			expect(paintApiService.getPaints).toHaveBeenCalledTimes(2);
+			expect(confirmationRef.isClosed).toBe(true);
+			expect(editorRef.isClosed).toBe(true);
+		});
+
+		it('should allow retrying deletion when opening the confirmation fails', () => {
+			selectPaint();
+
+			const error = new Error('Failed to open confirmation');
+
+			dialogHub.open.mockImplementationOnce(() => {
+				throw error;
+			});
+
+			expect(() => editorRef.executeAction('delete')).toThrow(error);
+
+			expect(editorRef.isClosed).toBe(false);
+			expect(paintApiService.deletePaint).not.toHaveBeenCalled();
+
+			editorRef.executeAction('delete');
+
+			expect(dialogHub.open).toHaveBeenCalledTimes(3);
+			expect(confirmationRef.isClosed).toBe(false);
+
+			confirmationRef.cancel();
+
+			expect(editorRef.isClosed).toBe(false);
 		});
 	});
 });

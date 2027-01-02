@@ -1,0 +1,88 @@
+<!--
+  ~ Copyright (c) 2027. Frank-Peter Andrä
+  ~ All rights reserved.
+  -->
+
+<dialog
+	open
+	aria-modal="true"
+	[attr.aria-labelledby]="titleId"
+	[attr.aria-busy]="ref.busy()"
+	[attr.data-dialog-type]="config.type"
+	class="fpa-raised fpa-box-shadow fpa-width-100"
+	[style.max-height]="config.maxHeight ?? '90dvh'"
+>
+	<header>
+		@if (statusIcon; as icon) {
+			<span class="dialog-status" aria-hidden="true">
+				<fast-svg [name]="icon" [size]="'20'" />
+			</span>
+		}
+
+		<h2 [id]="titleId">
+			{{ title() }}
+		</h2>
+
+		@if (config.showCloseButton !== false) {
+			<theme-button [icon]="icons.CLOSE" [ariaLabel]="closeLabel()" [disabled]="!ref.canDismiss" (buttonClick)="ref.cancel(button)" />
+		}
+	</header>
+
+	<div class="dialog-content">
+		@let body = content();
+
+		@switch (body.kind) {
+			@case ('text') {
+				{{ body.value }}
+			}
+			@case ('template') {
+				<ng-container [ngTemplateOutlet]="body.value" [ngTemplateOutletContext]="context" />
+			}
+			@case ('component') {
+				<ng-container [ngComponentOutlet]="body.value" />
+			}
+		}
+	</div>
+
+	<footer>
+		@if (additional.length > 0) {
+			<div class="dialog-actions">
+				@for (action of additional; track action.id) {
+					<theme-button
+						[buttonText]="text(action.label)"
+						[icon]="action.icon"
+						[color]="action.color ?? colors.DEFAULT"
+						[disabled]="!ref.canExecuteAction(action)"
+						(buttonClick)="ref.executeAction(action.id)"
+					/>
+				}
+			</div>
+		}
+
+		<div class="dialog-actions">
+			@if (cancel) {
+				<theme-button
+					[buttonText]="cancel.label !== undefined ? text(cancel.label) : cancelLabel()"
+					[icon]="cancel.icon"
+					[color]="cancel.color ?? colors.DEFAULT"
+					[disabled]="!ref.canCancel"
+					(buttonClick)="ref.cancel(button)"
+				/>
+			}
+
+			<div class="dialog-confirm" [class.dialog-confirm-busy]="ref.busy()">
+				<theme-button
+					[buttonText]="confirm?.label !== undefined ? text(confirm?.label) : confirmLabel()"
+					[icon]="confirm?.icon"
+					[color]="confirm?.color ?? colors.PRIMARY"
+					[disabled]="!ref.canConfirm"
+					(buttonClick)="ref.confirm(button)"
+				/>
+
+				@if (ref.busy()) {
+					<span class="fpa-spinner" aria-hidden="true"></span>
+				}
+			</div>
+		</div>
+	</footer>
+</dialog>

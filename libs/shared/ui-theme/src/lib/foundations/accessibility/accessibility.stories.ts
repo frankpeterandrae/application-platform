@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
@@ -91,7 +91,7 @@ type AccessibilityMode = 'focus' | 'keyboard' | 'accessible-names' | 'status' | 
 						>
 							<fast-svg [name]="status.icon" [size]="'24'" aria-hidden="true" />
 
-							<span>{{ status.label() }}</span>
+							<span class="fpa-text">{{ status.label() }}</span>
 						</div>
 					}
 				</div>

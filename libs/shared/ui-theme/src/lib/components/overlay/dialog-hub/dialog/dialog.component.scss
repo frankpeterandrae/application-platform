@@ -1,0 +1,179 @@
+/*!
+ * Copyright (c) 2027. Frank-Peter Andrä
+ * All rights reserved.
+ */
+
+@use '../../../../theme/base/variables';
+
+dialog {
+	--dialog-status-color: var(--fpa-info);
+	--dialog-divider: color-mix(in srgb, var(--fpa-border) 32%, transparent);
+
+	position: static;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--dialog-divider);
+	border-radius: variables.$border-radius * 2;
+	overflow: hidden;
+	color: var(--fpa-text);
+}
+
+dialog[data-dialog-type='success'] {
+	--dialog-status-color: var(--fpa-success);
+}
+
+dialog[data-dialog-type='warning'],
+dialog[data-dialog-type='confirm'] {
+	--dialog-status-color: var(--fpa-warning);
+}
+
+dialog[data-dialog-type='error'] {
+	--dialog-status-color: var(--fpa-danger);
+}
+
+header,
+footer {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+	padding: 1rem 1.5rem;
+}
+
+header {
+	border-bottom: 1px solid var(--dialog-divider);
+
+	h2 {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		font-size: 1.25rem;
+		line-height: 1.3;
+		overflow-wrap: anywhere;
+	}
+
+	theme-button {
+		flex-shrink: 0;
+	}
+}
+
+.dialog-status {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, var(--dialog-status-color) 12%, transparent);
+	color: var(--dialog-status-color);
+}
+
+.dialog-content {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	padding: 1.5rem;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+	overscroll-behavior: contain;
+	line-height: 1.5;
+}
+
+footer {
+	flex-wrap: wrap;
+	justify-content: space-between;
+	border-top: 1px solid var(--dialog-divider);
+}
+
+.dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+
+	&:last-child {
+		justify-content: flex-end;
+		margin-inline-start: auto;
+	}
+}
+
+.dialog-confirm {
+	display: inline-grid;
+	place-items: center;
+
+	theme-button,
+	.fpa-spinner {
+		grid-area: 1 / 1;
+	}
+
+	.fpa-spinner {
+		width: 1.25rem;
+		height: 1.25rem;
+		margin: 0;
+		border-width: 3px;
+		animation-duration: 0.8s;
+		pointer-events: none;
+	}
+}
+
+.dialog-confirm-busy {
+	cursor: progress;
+
+	theme-button {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dialog-confirm .fpa-spinner {
+		animation: none;
+	}
+}
+
+@media (width <= 35rem) {
+	header,
+	footer,
+	.dialog-content {
+		padding: 1rem;
+	}
+
+	header {
+		gap: 0.5rem;
+
+		h2 {
+			font-size: 1.125rem;
+		}
+	}
+
+	footer {
+		gap: 0.5rem;
+	}
+
+	.dialog-actions:not(:last-child) {
+		width: 100%;
+
+		theme-button {
+			--fpa-button-width: 100%;
+
+			flex: 1 1 auto;
+		}
+	}
+}
+
+@media (height <= 26rem) {
+	header,
+	footer {
+		padding: 0.5rem 1rem;
+	}
+
+	.dialog-content {
+		padding: 1rem;
+	}
+}

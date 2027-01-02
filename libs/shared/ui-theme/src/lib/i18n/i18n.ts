@@ -4,7 +4,9 @@ export const i18nTextModules = {
 			lbl: {
 				Accept: 'shared-ui-theme.Dialog.lbl.Accept',
 				Close: 'shared-ui-theme.Dialog.lbl.Close',
-				Decline: 'shared-ui-theme.Dialog.lbl.Decline'
+				Decline: 'shared-ui-theme.Dialog.lbl.Decline',
+				Ok: 'shared-ui-theme.Dialog.lbl.Ok',
+				Save: 'shared-ui-theme.Dialog.lbl.Save'
 			}
 		},
 		Footer: {

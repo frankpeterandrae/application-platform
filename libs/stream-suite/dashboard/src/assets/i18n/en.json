@@ -99,7 +99,10 @@
 		"PaintEditor": {
 			"lbl": {
 				"Brand": "Manufacturer",
+				"Cancel": "Cancel",
 				"ColorGroup": "Color group",
+				"Delete": "Delete",
+				"DeleteTitle": "Delete paint",
 				"Export": "Export paint data",
 				"NewPaint": "New paint",
 				"NfcAssigned": "NFC tag assigned",
@@ -109,16 +112,22 @@
 				"NfcFilterUnassigned": "No NFC",
 				"NoColorGroup": "No color group assigned",
 				"Retry": "Retry",
+				"Save": "Save",
 				"Search": "Search",
 				"Title": "Paint editor",
 				"Unassigned": "Unassigned"
 			},
 			"msg": {
+				"DeleteConfirmation": "Do you really want to delete \"{{name}}\"?",
+				"Deleted": "Paint successfully deleted.",
+				"DeleteFailed": "Could not delete paint.",
 				"ExportFailed": "Export failed.",
 				"ExportPending": "Export in progress …",
 				"ExportSuccess": "Paint data exported.",
 				"NfcTagsLoadFailed": "Failed to load NFC tag associations.",
 				"NfcTagsLoading": "Loading NFC tag associations …",
+				"Saved": "Paint successfully saved.",
+				"SaveFailed": "Could not save paint.",
 				"SaveSuccess": "Saved successfully"
 			}
 		},
@@ -126,28 +135,17 @@
 			"lbl": {
 				"Barcode": "Barcode",
 				"Brand": "Manufacturer",
-				"Cancel": "Cancel",
 				"Category": "Category",
 				"ColorGroups": "Color groups",
 				"Column": "Column",
-				"Delete": "Delete",
-				"DeleteTitle": "Delete paint",
 				"MainColor": "Main color",
 				"MatchColor": "Matching paint",
 				"MatchColorHint": "Enter one matching paint per line, e.g. Word Bearers Red (GW).",
 				"Name": "Name",
 				"Range": "Range",
 				"Row": "Row",
-				"Save": "Save",
 				"SecondaryColor": "Secondary color",
 				"Sku": "SKU"
-			},
-			"msg": {
-				"DeleteConfirmation": "Do you really want to delete \"{{name}}\"?",
-				"Deleted": "Paint successfully deleted.",
-				"DeleteFailed": "Could not delete paint.",
-				"Saved": "Paint successfully saved.",
-				"SaveFailed": "Could not save paint."
 			}
 		},
 		"PaintSelection": {
