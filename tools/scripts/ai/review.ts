@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026. Frank-Peter Andrä
+ * Copyright (c) 2026-2027. Frank-Peter Andrä
  * All rights reserved.
  */
 
@@ -55,6 +55,17 @@ function sensitiveText(value: string): boolean {
 		if (/\.[a-z]{2}/i.test(match[1])) return true;
 	}
 	return false;
+}
+
+function isSafeModuleLine(body: string): boolean {
+	const match = /^((?:import|export)\s+(?:type\s+)?(?:\{[\w$,\s]+\}|\*)\s+from\s+)(['"])(\.\.?\/[\w./-]+)\2;?$/.exec(body);
+
+	if (!match || sensitiveText(match[1])) return false;
+
+	// Keep the suffix length for opaque-value and credential checks.
+	const path = match[3].replace(/-tokens$/, '-module');
+
+	return !path.split('/').some(sensitiveText);
 }
 
 const source = /\.(?:[cm]?[jt]sx?|html|s?css|mdx?|php|rs|sql|ya?ml|json)$/i;
@@ -221,11 +232,94 @@ async function runChecks(files: string[], projects: string[], options: Set<strin
 	progress(done + ' Prüfungen abgeschlossen, davon ' + failed + ' fehlgeschlagen oder nicht verfügbar.');
 }
 
-function sensitiveDiff(value: string, path: string): boolean {
-	// Only the header repeats the validated path. Scan every hunk verbatim.
-	const firstHunk = value.search(/^@@ /m);
-	const end = firstHunk < 0 ? value.length : firstHunk;
-	return sensitiveText(value.slice(0, end).replaceAll(path, ' ') + value.slice(end));
+const omittedLine = '[potentially sensitive line omitted]';
+const omittedContent = '[potentially sensitive content omitted]';
+interface RedactionState {
+	inHeader: boolean;
+	isScript: boolean;
+	diffPath: string | undefined;
+	endMarker?: string;
+}
+
+function isInlinePem(body: string, markers: RegExpMatchArray[]): boolean {
+	if (markers.length !== 2) return false;
+
+	const begin = /^-{5}BEGIN [A-Z0-9 -]+?-{5}/.exec(body.slice(markers[0].index));
+
+	if (!begin) return false;
+
+	return body.startsWith(begin[0].replace('BEGIN', 'END'), markers[1].index);
+}
+
+function isIncompleteValue(body: string): boolean {
+	const openTemplate = (body.match(/`/g)?.length ?? 0) % 2 !== 0;
+	const yaml = /:\s*[|>]([1-9+-]{0,2})(?:[ \t]+#.*)?$/.exec(body);
+	const yamlBlock = yaml !== null && !/^\d\d$|^[+-]{2}$/.test(yaml[1]);
+
+	return openTemplate || yamlBlock || /(?:[=:({+\\]|\[|[|>][+-]?)$/.test(body);
+}
+
+function redactBody(line: string, state: RedactionState): string | undefined {
+	const prefix = state.diffPath ? (/^[+ -]/.exec(line)?.[0] ?? '') : '';
+	const body = line.slice(prefix.length).trim();
+	const masked = prefix + omittedLine;
+
+	if (/^-{5}BEGIN [A-Z0-9 -]+-{5}$/.test(body)) {
+		if (state.endMarker) return undefined;
+
+		state.endMarker = body.replace('BEGIN', 'END');
+	}
+
+	if (state.endMarker) {
+		if (body === state.endMarker) delete state.endMarker;
+
+		return masked;
+	}
+
+	const markers = [...body.matchAll(/-{5}(?:BEGIN|END)/gi)];
+
+	if (markers.length) return isInlinePem(body, markers) ? masked : undefined;
+
+	if (!sensitiveText(line) || (state.isScript && isSafeModuleLine(body))) return line;
+
+	return isIncompleteValue(body) ? undefined : masked;
+}
+
+function redactLine(line: string, state: RedactionState): string | undefined {
+	const hunk = state.diffPath && /^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@/.exec(line);
+
+	if (hunk) {
+		if (state.endMarker) return undefined;
+
+		state.inHeader = false;
+
+		return sensitiveText(line) ? hunk[0] + ' ' + omittedLine : line;
+	}
+
+	if (state.inHeader && state.diffPath) {
+		return sensitiveText(line.replaceAll(state.diffPath, ' ')) ? undefined : line;
+	}
+
+	return redactBody(line, state);
+}
+
+function redactContent(value: string, path: string, isDiff: boolean): string {
+	const lines = value.split('\n');
+	const state: RedactionState = {
+		inHeader: isDiff,
+		isScript: /\.[cm]?[jt]sx?$/i.test(path),
+		diffPath: isDiff ? path : undefined
+	};
+
+	for (const [index, line] of lines.entries()) {
+		const result = redactLine(line, state);
+
+		if (result === undefined) return omittedContent;
+
+		lines[index] = result;
+	}
+
+	return state.endMarker ? omittedContent : block(lines.join('\n'));
 }
 
 function content(path: string, diff: string[] | undefined): string {
@@ -243,8 +337,7 @@ function content(path: string, diff: string[] | undefined): string {
 			value = readFileSync(path, 'utf8');
 		}
 		if (Buffer.byteLength(value) > maxFile || /[\0\uFFFD]/.test(value)) return '[large or binary content omitted]';
-		if (diff ? sensitiveDiff(value, path) : sensitiveText(value)) return '[potentially sensitive content omitted]';
-		return value ? block(value) : '[empty]';
+		return value ? redactContent(value, path, Boolean(diff)) : '[empty]';
 	} catch {
 		return '[unreadable or over limit]';
 	}
